@@ -175,7 +175,22 @@ def _local_idos_report(data, valuation):
 
     lines.append("---")
     lines.append("⚠️ 免责声明：本报告仅为个人研究辅助，所有数值由模型推算，不构成任何投资建议。投资有风险，决策须自主。")
-    return "\\n".join(lines)
+    # 规范化：表格前必须有空行。
+    # 否则 Markdown 解析器会把「标题/粗体说明 + 表格行」视为同一个块，
+    # 块的 every(startsWith("|")) 判定失败，表格会退化成纯文本 pipe 行。
+    norm = []
+    for i, ln in enumerate(lines):
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+        is_tbl_head = (
+            ln.strip().startswith("|")
+            and bool(nxt)
+            and "-" in nxt
+            and set(nxt) <= set("|-: ")
+        )
+        if is_tbl_head and norm and norm[-1].strip() != "":
+            norm.append("")
+        norm.append(ln)
+    return "\n".join(norm)
 
 
 # ===================== 10 角辩论庭 + 首席仲裁官 + 加权投票 =====================
