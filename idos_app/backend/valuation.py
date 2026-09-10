@@ -152,7 +152,7 @@ def derive_growth(data, default_mean, fallback_std=0.05):
     roe = data.get("roe")
     payout = data.get("payout_ratio")
     if roe and payout is not None:
-        roe_f = float(roe) / 100.0 if float(roe) > 1 else float(roe)   # 兼容历史小数口径
+        roe_f = float(roe) / 100.0   # 兼容历史小数口径
         retention = max(0.0, 1.0 - min(float(payout), 1.0))            # 派息率>100% 时留存率封底为0
         g = roe_f * retention
         g = max(0.0, min(g, 0.20))                       # 长期增速合理上限 20%
@@ -163,7 +163,7 @@ def derive_growth(data, default_mean, fallback_std=0.05):
 
 def select_valuation_model(data):
     fcf = data.get("fcf")
-    if not data.get("shares") or data["shares"] <= 0:
+    if not data.get("shares") or data["shares"] <= 0 or data.get("dcf_blocked_reason"):
         fcf = None  # 缺少有效股数，无法计算每股 DCF。
     dps = data.get("dps")
     payout = data.get("payout_ratio")
@@ -173,6 +173,8 @@ def select_valuation_model(data):
     if is_fin:
         reasons.append("金融机构（银行/保险）经营现金流与分红结构特殊，DCF 的自由现金流与 DDM 的股利政策均不适用；建议改用 PB-ROE 或 内含价值(EV) 框架。")
         return {"model": "NONE", "applicable": ["PB-ROE", "EV(内含价值)"], "reasons": reasons}
+    if fcf and fcf > 0 and (not dps or dps <= 0):
+        return {"model": "DCF", "reasons": ["自由现金流与股数可用，但缺少有效每股股利，仅运行 DCF。"]}
     if fcf and fcf > 0 and (payout is None or payout < 0.3):
         reasons.append("自由现金流为正且分红率偏低(<30%)，成长再投资特征明显 → 适用 DCF（现金流贴现）。")
         return {"model": "DCF", "reasons": reasons}

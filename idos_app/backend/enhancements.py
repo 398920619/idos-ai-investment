@@ -36,15 +36,15 @@ def data_audit(data: dict) -> dict:
     ocf = _safe(data.get("ocf"))
     fcf = _safe(data.get("fcf"))
     roe_reported = _safe(data.get("roe"))
-    eps = _safe(data.get("eps"))
+    eps = _safe(data.get("eps_reported") if data.get("eps_reported") is not None else data.get("eps"))
     dps = _safe(data.get("dps"))
 
     # 交叉验算 1：ROE = 净利润 / 净资产
     if net_income and equity:
-        roe_calc = net_income / equity
+        roe_calc = net_income / equity * 100
         if roe_reported is not None:
             diff = abs(roe_calc - roe_reported)
-            ok = diff <= 0.005
+            ok = diff <= 0.5
             logs.append({
                 "check": "ROE 验算",
                 "formula": "净利润 / 净资产",
@@ -98,6 +98,10 @@ def data_audit(data: dict) -> dict:
         "raw_fields": {
             "price": price,
             "shares": shares,
+            "share_capital_cny": data.get("share_capital_cny"),
+            "capex": data.get("capex"),
+            "interest_bearing_debt": data.get("interest_bearing_debt"),
+            "net_debt": data.get("net_debt"),
             "total_assets": total_assets,
             "net_income": net_income,
             "equity": equity,

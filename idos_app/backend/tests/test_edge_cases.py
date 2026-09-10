@@ -30,3 +30,13 @@ class EdgeTests(unittest.TestCase):
         for p in [0,-1,float('nan')]:
             with self.assertRaises(ValueError):
                 valuation.run_valuation({**get_sample('600519'),'price':p})
+
+    def test_quick_mode_does_not_call_ai(self):
+        from unittest.mock import patch
+        from fastapi.testclient import TestClient
+        import main
+        with TestClient(main.app) as client, patch.object(main.data_provider, 'get_stock_data', return_value=get_sample('600519')), patch.object(main.ll, 'build_learning_context', return_value={}), patch.object(main.pf, 'generate_idos_report') as report, patch.object(main.pf, 'generate_prefailure') as debate:
+            response=client.post('/api/stock/analyze',data={'code':'600519','mode':'quick'})
+            self.assertEqual(response.status_code,200)
+            report.assert_not_called()
+            debate.assert_not_called()

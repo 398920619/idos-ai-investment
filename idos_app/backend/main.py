@@ -107,7 +107,7 @@ def analyze(
         except Exception as e:
             logger.warning("enhancement %s failed: %s", _name, e)
 
-    if include_ai and mode in ("full", "quick"):
+    if include_ai and mode == "full":
         rep = pf.generate_idos_report(data, val, extra_context=extra_context)
         result["idos_report"] = rep
 

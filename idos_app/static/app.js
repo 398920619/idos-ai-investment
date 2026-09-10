@@ -941,7 +941,7 @@ async function analyze(){
   const mode = el("modeSeg").dataset.mode || "full";
   const fd=new FormData();
   fd.append("code",code); fd.append("mode",mode);
-  fd.append("include_ai","true"); fd.append("include_prefailure","true");
+  fd.append("include_ai",String(mode==="full")); fd.append("include_prefailure",String(mode==="full"));
   const f=el("fileInput").files[0]; if(f) fd.append("file",f);
   el("loading").classList.remove("hidden");
   el("results").classList.add("hidden");

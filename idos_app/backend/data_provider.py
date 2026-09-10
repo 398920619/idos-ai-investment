@@ -8,6 +8,7 @@ A股财务：AKShare 新浪年报（利润表/现金流量表/资产负债表，
 所有数值计算在本地完成，AI 只做解读（符合 IDOS 防幻觉铁律）。
 """
 import os
+import math
 import re
 import logging
 import datetime
@@ -73,7 +74,8 @@ def _to_float(x, default=None):
             x = x.replace(",", "").replace("%", "").replace("--", "").strip()
             if x in ("", "-", "None"):
                 return default
-        return float(x)
+        value = float(x)
+        return value if math.isfinite(value) else default
     except Exception:
         return default
 
@@ -213,30 +215,58 @@ def _lazy_akshare():
 
 
 def _col(df, *candidates):
+    # 先精确匹配，防止“负债合计”命中“流动负债合计”。
     for c in candidates:
-        hit = [x for x in df.columns if c in x]
-        if hit:
+        if c in df.columns:
+            return c
+    for c in candidates:
+        hit = [x for x in df.columns if c in str(x)]
+        if len(hit) == 1:
             return hit[0]
     return None
 
 
+def _annual_dates(df):
+    if df is None or df.empty:
+        return set()
+    dates = df.iloc[:, 0].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+    return {d for d in dates if len(d) == 8 and d.endswith("1231")}
+
+
 def _latest_annual(df, date_col):
-    df = df.copy()
-    df[date_col] = df[date_col].astype(str)
-    df = df.sort_values(date_col).drop_duplicates(date_col)
-    yr = df[df[date_col].str.endswith("1231")]
-    return yr.iloc[-1] if len(yr) else df.iloc[-1]
+    dates = df[date_col].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+    annual = df[dates.str.endswith("1231") & (dates.str.len() == 8)]
+    if annual.empty:
+        raise ValueError("缺少年度财报，不能用中报冒充全年数据")
+    return annual.loc[dates.loc[annual.index].idxmax()]
 
 
 def _gval(row, df, *cands):
-    """安全取值：列不存在返回 None（避免银行/保险等列名不同导致崩溃）。"""
     if row is None or df is None:
         return None
     for c in cands:
         col = _col(df, c)
         if col:
-            return _to_float(row[col])
+            value = _to_float(row[col])
+            if value is not None:
+                return value
     return None
+
+
+def fetch_a_share_count(code):
+    """独立股本结构源，字段单位为股；绝不以实收资本（元）代替股份数。"""
+    ak = _lazy_akshare()
+    suffix = {"sh": "SH", "sz": "SZ", "bj": "BJ"}[_a_prefix(code)]
+    frame = ak.stock_zh_a_gbjg_em(symbol=f"{code}.{suffix}")
+    frame = frame.sort_values("变更日期", ascending=False)
+    for _, row in frame.iterrows():
+        if str(row["变更日期"]) > datetime.date.today().isoformat():
+            continue
+        shares = _to_float(row["总股本"])
+        if shares and shares > 0:
+            return {"shares": shares, "shares_source": "东方财富股本结构（单位：股）",
+                    "shares_as_of": str(row["变更日期"])}
+    raise ValueError("无有效股份数量")
 
 
 def fetch_a_fundamentals(code: str):
@@ -261,49 +291,66 @@ def fetch_a_fundamentals(code: str):
         return None
 
     out = {}
-    p = c = b = None
-    if pl is not None:
-        dcol = pl.columns[0]
-        p = _latest_annual(pl, dcol)
-        out["report_year"] = str(p[dcol])[:4]
-    if cf is not None:
-        c = _latest_annual(cf, cf.columns[0])
-    if bs is not None:
-        b = _latest_annual(bs, bs.columns[0])
-
-    net_income = _gval(p, pl, "净利润", "归母净利润", "归属于母公司股东的净利润")
+    frames = [frame for frame in (pl, cf, bs) if frame is not None and not frame.empty]
+    common = set.intersection(*[_annual_dates(frame) for frame in frames]) if frames else set()
+    if not common:
+        raise ValueError("三张财报没有共同年度，停止混用不同报告期")
+    report_date = max(common)
+    def annual_row(frame):
+        if frame is None or frame.empty:
+            return None
+        dates = frame.iloc[:, 0].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+        return frame[dates == report_date].iloc[-1]
+    p, c, b = (annual_row(frame) for frame in (pl, cf, bs))
+    out.update(report_year=report_date[:4], report_date=report_date,
+               financial_currency="CNY", financial_units="元", roe_unit="percent")
+    net_income = _gval(p, pl, "归属于母公司所有者的净利润", "归属于母公司股东的净利润", "归母净利润")
     revenue = _gval(p, pl, "营业总收入", "营业收入", "已赚保费", "保费业务收入", "利息收入")
     cogs = _gval(p, pl, "营业成本", "营业总成本")
     eps = _gval(p, pl, "每股收益", "基本每股收益")
-    shares = _gval(b, bs, "股本", "实收资本", "普通股股本")
-    equity = _gval(b, bs, "归属于母公司", "股东权益合计", "所有者权益合计")
+    share_capital = _gval(b, bs, "实收资本(或股本)", "股本", "实收资本")
+    shares = None
+    try:
+        out.update(fetch_a_share_count(code))
+        shares = out["shares"]
+    except Exception as exc:
+        logger.warning("A share count unavailable %s: %s", code, type(exc).__name__)
+        out["data_warnings"] = ["股份数量未核实，不以股本金额代替股份数"]
+    equity = _gval(b, bs, "归属于母公司股东权益合计", "归属于母公司所有者权益合计")
     total_assets = _gval(b, bs, "资产总计")
     total_liab = _gval(b, bs, "负债合计")
     cash = _gval(b, bs, "货币资金")
     ocf = _gval(c, cf, "经营活动产生的现金流量净额")
     capex = _gval(c, cf, "购建固定")
-    fcf = (ocf - capex) if (ocf is not None and capex is not None) else ocf
+    fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
 
+    if shares and net_income and eps and net_income > 0 and eps > 0:
+        eps_ratio = (net_income / shares) / eps
+        if not 0.2 <= eps_ratio <= 5:
+            shares = None
+            out.pop("shares", None)
+            out["data_warnings"] = ["股份数与披露 EPS 相差超过五倍，疑似单位或股本变动问题，停止每股 DCF 估值"]
     # 分红（最新年度）
     dps = None
     try:
         dv = ak.stock_dividend_cninfo(symbol=code)
-        dv = dv.sort_values("实施方案公告日期")
-        mask = (
-            dv["报告时间"].astype(str).str.contains("年报")
-            | dv["分红类型"].astype(str).str.contains("年度")
-        )
-        ann = dv[mask]
-        if len(ann):
-            last = ann.iloc[-1]
-            ps = _to_float(last["派息比例"])  # 每10股派X元
-            if ps is not None:
-                dps = ps / 10.0
+        # 按财报所属年度汇总中期、季度及年度分红，不能只取最后一次派息。
+        ann = dv[dv["报告时间"].astype(str).str.startswith(out["report_year"])]
+        ann = ann.drop_duplicates(subset=["报告时间", "除权日", "派息比例"])
+        amounts = [_to_float(value) for value in ann["派息比例"]]
+        if amounts and all(value is not None for value in amounts):
+            dps = sum(amounts) / 10.0  # 源字段为每 10 股派息金额。
+            out["dividend_basis"] = out["report_year"] + " 财年已披露实施分红合计（含中期/季度）"
     except Exception as e:
         logger.warning("A dividend fetch failed %s: %s", code, e)
 
     out.update({
         "net_income": net_income,
+        "net_income_consolidated": _gval(p, pl, "净利润"),
+        "eps_reported": eps,
+        "share_capital_cny": share_capital,
+        "ocf": ocf, "capex": abs(capex) if capex is not None else None,
+        "cash": cash, "total_liab": total_liab,
         "revenue": revenue,
         "eps": eps,
         "shares": shares,
@@ -322,8 +369,15 @@ def fetch_a_fundamentals(code: str):
         out["debt_ratio"] = round(total_liab / total_assets * 100, 2)
     if shares and dps and net_income:
         out["payout_ratio"] = round(dps * shares / net_income, 4)
-    if total_liab is not None and cash is not None:
-        out["net_debt"] = round(total_liab - cash, 2)
+    debt_names = ("短期借款", "长期借款", "应付债券", "租赁负债", "一年内到期的非流动负债", "应付短期债券")
+    components = {name: _gval(b, bs, name) for name in debt_names}
+    if any(value is not None for value in components.values()) and cash is not None:
+        debt = sum(value or 0 for value in components.values())
+        out.update(interest_bearing_debt=debt, net_debt=round(debt - cash, 2),
+                   debt_components=components,
+                   net_debt_basis="已披露借款、债券、租赁及一年内到期非流动负债合计减货币资金（近似口径）")
+    else:
+        out["dcf_blocked_reason"] = "缺少有息债务或货币资金，无法确认净负债"
     # A股行业
     try:
         info = ak.stock_individual_info_em(symbol=code)
@@ -1166,6 +1220,9 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     data.setdefault("net_debt", None)
     if data.get("is_financial"):
         data["fcf"] = None  # 金融机构自由现金流不适用，避免展示无意义大数
+    notes.extend(data.get("data_warnings") or [])
+    if data.get("shares_source"):
+        notes.append("股份数量来源：" + data["shares_source"] + "；股本金额不作为股份数")
     data["notes"] = notes
     data["fetched_at"] = datetime.datetime.now().isoformat(timespec="seconds")
 
@@ -1185,7 +1242,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     else:
         data["dividend_yield"] = None
     if data.get("net_income") and shares:
-        data["eps"] = round(data["net_income"] / shares, 4)
+        data["eps_current_shares"] = round(data["net_income"] / shares, 4)
+        data["eps"] = data.get("eps_reported") if data.get("eps_reported") is not None else data["eps_current_shares"]
     else:
         data["eps"] = data.get("eps")
     if data.get("revenue") and shares:
@@ -1195,7 +1253,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     if data.get("roe") is None and data.get("net_income") and data.get("equity"):
         data["roe"] = round(data["net_income"] / data["equity"] * 100, 2)
     # ROE 统一为百分比口径（22.23 表示 22.23%）；历史小数口径一律纠正
-    if data.get("roe") is not None and 0 < data["roe"] <= 1:
+    if data.get("roe_unit") == "fraction" and data.get("roe") is not None:
         data["roe"] = round(data["roe"] * 100, 2)
     # ---- ROE 口径校准：比率类指标常来自 TTM/中报，金额类来自年报，两者可差数倍 ----
     # 例：泡泡玛特 2026 中报 ROE=22.23%（半年单期），2025 年报期末净资产口径=57%。
