@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+akshare
+numpy
+pandas
+openai
+pyjwt
+segno
+python-dotenv
+python-docx

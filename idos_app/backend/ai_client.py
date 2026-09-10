@@ -1,0 +1,72 @@
+"""AI 客户端：DeepSeek（OpenAI 兼容）+ 自动 fallback。无 API Key 或全部失败时返回 None，由调用方走本地模板。"""
+import logging
+import os
+from typing import Optional
+from openai import OpenAI
+import config
+
+logger = logging.getLogger("idos.ai")
+
+
+def has_key():
+    return bool(config.DEEPSEEK_API_KEY)
+
+
+def _providers(model: Optional[str] = None):
+    """返回按优先级排序的 provider 列表（可扩展为配置文件）"""
+    providers = []
+    # 1) 主用 DeepSeek
+    if config.DEEPSEEK_API_KEY:
+        providers.append({
+            "name": "deepseek",
+            "api_key": config.DEEPSEEK_API_KEY,
+            "base_url": config.DEEPSEEK_BASE_URL,
+            "model": model or config.DEEPSEEK_MODEL,
+        })
+    # 2) 备选 OpenAI 兼容端点（环境变量 ALT_MODEL_URL/KEY/NAME）
+    alt_url = getattr(config, "ALT_MODEL_URL", None) or os.getenv("ALT_MODEL_URL")
+    alt_key = getattr(config, "ALT_MODEL_KEY", None) or os.getenv("ALT_MODEL_KEY")
+    alt_name = getattr(config, "ALT_MODEL_NAME", None) or os.getenv("ALT_MODEL_NAME", "gpt-4o-mini")
+    if alt_url and alt_key:
+        providers.append({
+            "name": "alt",
+            "api_key": alt_key,
+            "base_url": alt_url,
+            "model": alt_name,
+        })
+    return providers
+
+
+def _call_provider(provider: dict, system: str, user: str, max_tokens: int, temperature: float, json_mode: bool):
+    client = OpenAI(api_key=provider["api_key"], base_url=provider["base_url"])
+    kwargs = dict(
+        model=provider["model"],
+        messages=[{"role": "system", "content": system},
+                  {"role": "user", "content": user}],
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
+    if json_mode:
+        # 部分备选模型不支持 json_object，失败时会进入 except 切换
+        kwargs["response_format"] = {"type": "json_object"}
+    resp = client.chat.completions.create(**kwargs)
+    return resp.choices[0].message.content
+
+
+def chat(system, user, max_tokens=2200, temperature=0.3, json_mode=False, model: Optional[str] = None):
+    providers = _providers(model)
+    if not providers:
+        logger.info("无可用 AI provider，走本地模板")
+        return None
+    last_err = None
+    for p in providers:
+        try:
+            text = _call_provider(p, system, user, max_tokens, temperature, json_mode)
+            logger.info("AI 调用成功：provider=%s model=%s", p["name"], p["model"])
+            return text
+        except Exception as e:
+            last_err = e
+            logger.warning("Provider %s/%s 调用失败：%s", p["name"], p["model"], e)
+            continue
+    logger.warning("所有 AI provider 均失败：%s", last_err)
+    return None
