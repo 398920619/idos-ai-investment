@@ -119,7 +119,7 @@ def _run_dcf(data, p, rng):
 
 def _run_ddm(data, p, rng):
     dps0 = float(data["dps"])
-    shares = float(data["shares"])
+    shares = float(data.get("shares") or 0)
     N = p["mc_runs"]
     g = rng.normal(p["base_growth_mean"], p["base_growth_std"], N)
     r = rng.normal(p["cost_equity_mean"], p["cost_equity_std"], N)
@@ -134,6 +134,8 @@ def _run_ddm(data, p, rng):
         "inputs": {
             "dps0": dps0,
             "base_growth_mean": p["base_growth_mean"],
+            "base_growth_std": p["base_growth_std"],
+            "cost_equity_std": p["cost_equity_std"],
             "cost_equity_mean": p["cost_equity_mean"],
             "terminal_growth_range": [p["terminal_growth_low"], p["terminal_growth_high"]],
             "stage1_years": p["stage1_years"],
@@ -161,6 +163,8 @@ def derive_growth(data, default_mean, fallback_std=0.05):
 
 def select_valuation_model(data):
     fcf = data.get("fcf")
+    if not data.get("shares") or data["shares"] <= 0:
+        fcf = None  # 缺少有效股数，无法计算每股 DCF。
     dps = data.get("dps")
     payout = data.get("payout_ratio")
     roe = data.get("roe")
@@ -172,15 +176,15 @@ def select_valuation_model(data):
     if fcf and fcf > 0 and (payout is None or payout < 0.3):
         reasons.append("自由现金流为正且分红率偏低(<30%)，成长再投资特征明显 → 适用 DCF（现金流贴现）。")
         return {"model": "DCF", "reasons": reasons}
-    if payout and payout >= 0.5 and roe and 10 <= roe <= 25:
+    if dps and dps > 0 and payout and payout >= 0.5 and roe and 10 <= roe <= 25:
         reasons.append("分红率高(≥50%)且 ROE 稳定(10%~25%)，盈利可预测 → 适用 DDM（股利贴现）。")
         return {"model": "DDM", "reasons": reasons}
     if fcf and fcf > 0 and payout and 0.3 <= payout < 0.5:
         reasons.append("自由现金流为正且分红率中等(30%~50%)，两种模型均有参考意义 → 双模型并行(DCF+DDM)。")
-        return {"model": "DUAL", "reasons": reasons}
+        return {"model": "DUAL" if dps and dps > 0 else "DCF", "reasons": reasons}
     if fcf and fcf > 0 and payout and payout >= 0.5:
         reasons.append("自由现金流为正且高分红（即使 ROE 超出经典区间），消费蓝筹特征 → 双模型并行(DCF+DDM)互相校验。")
-        return {"model": "DUAL", "reasons": reasons}
+        return {"model": "DUAL" if dps and dps > 0 else "DCF", "reasons": reasons}
     if dps and dps > 0 and payout and payout >= 0.3:
         reasons.append("有稳定股利且分红率≥30% → 适用 DDM。")
         return {"model": "DDM", "reasons": reasons}
@@ -188,17 +192,48 @@ def select_valuation_model(data):
     return {"model": "NONE", "applicable": ["PS(市销率)", "赛道预期", "实物期权"], "reasons": reasons}
 
 
+def _validate_params(params):
+    """在分配模拟数组前校验参数，避免无效输入和无界资源消耗。"""
+    for key, value in params.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value):
+            raise ValueError(f"{key} 必须为有限数值")
+    for key, low, high in (("mc_runs", 100, 100000), ("stage1_years", 1, 50)):
+        value = params[key]
+        if not isinstance(value, int) or not low <= value <= high:
+            raise ValueError(f"{key} 必须为 {low} 到 {high} 的整数")
+    for key in ("base_growth_std", "wacc_std", "cost_equity_std"):
+        if key in params and not 0 <= params[key] <= 1:
+            raise ValueError(f"{key} 必须在 0 到 1 之间")
+    if not -1 < params["base_growth_mean"] <= 1:
+        raise ValueError("base_growth_mean 必须大于 -1 且不超过 1")
+    low, high = params["terminal_growth_low"], params["terminal_growth_high"]
+    if not -1 < low <= high < 1:
+        raise ValueError("永续增长上下界必须满足 -1 < low <= high < 1")
+    rate = params.get("wacc_mean", params.get("cost_equity_mean"))
+    if not 0 < rate <= 1 or rate <= high:
+        raise ValueError("贴现率必须在 0 到 1 之间且高于永续增长上界")
+
+
 def run_valuation(data, override_params=None):
     """主入口：选型 + 蒙特卡洛 + 情景汇总。"""
     selection = select_valuation_model(data)
     model = selection["model"]
     price = float(data["price"])
+    if not np.isfinite(price) or price <= 0:
+        raise ValueError("股票价格必须为正的有限数值")
 
     p_dcf = dict(config.DEFAULT_PARAMS["dcf"])
     p_ddm = dict(config.DEFAULT_PARAMS["ddm"])
     if override_params:
         p_dcf.update(override_params.get("dcf", {}))
         p_ddm.update(override_params.get("ddm", {}))
+
+    _validate_params(p_dcf)
+    _validate_params(p_ddm)
+    if model == "DUAL":
+        # 两模型逐样本平均，必须使用相同模拟次数。
+        runs = max(p_dcf["mc_runs"], p_ddm["mc_runs"])
+        p_dcf["mc_runs"] = p_ddm["mc_runs"] = runs
 
     result = {
         "model": model,
@@ -210,7 +245,7 @@ def run_valuation(data, override_params=None):
 
     if model in ("DCF", "DUAL") and data.get("fcf") and data["fcf"] > 0:
         # 增速由基本面推导（g = ROE×留存率），不再用固定 12%
-        if override_params and override_params.get("_force_growth"):
+        if override_params and override_params.get("_force_growth") in (True, "dcf"):
             # 压力测试沙盘：用户显式给定增速，跳过基本面推导
             gm = float(p_dcf.get("base_growth_mean", config.DEFAULT_PARAMS["dcf"]["base_growth_mean"]))
             gs = float(p_dcf.get("base_growth_std", config.DEFAULT_PARAMS["dcf"]["base_growth_std"]))
@@ -221,7 +256,7 @@ def run_valuation(data, override_params=None):
         rng = np.random.default_rng(p_dcf["seed"])
         result["dcf"] = _run_dcf(data, p_dcf, rng)
     if model in ("DDM", "DUAL") and data.get("dps") and data["dps"] > 0:
-        if override_params and override_params.get("_force_growth"):
+        if override_params and override_params.get("_force_growth") in (True, "ddm"):
             gm = float(p_ddm.get("base_growth_mean", config.DEFAULT_PARAMS["ddm"]["base_growth_mean"]))
             gs = float(p_ddm.get("base_growth_std", config.DEFAULT_PARAMS["ddm"]["base_growth_std"]))
         else:

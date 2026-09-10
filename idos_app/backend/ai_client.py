@@ -70,3 +70,36 @@ def chat(system, user, max_tokens=2200, temperature=0.3, json_mode=False, model:
             continue
     logger.warning("所有 AI provider 均失败：%s", last_err)
     return None
+
+
+def structured_chat(system, user, validator):
+    """结构化咨询：检查截断、格式与字段，并返回可展示的失败原因。"""
+    providers = _providers()
+    if not providers:
+        return {"output": None, "reason": "未配置可用 AI 服务"}
+    reason = "AI 服务暂不可用"
+    for provider in providers:
+        with OpenAI(api_key=provider['api_key'], base_url=provider['base_url'],
+                    timeout=60, max_retries=0) as client:
+            for budget in (4096, 8192):
+                try:
+                    response = client.chat.completions.create(
+                        model=provider['model'],
+                        messages=[{"role": "system", "content": system},
+                                  {"role": "user", "content": user + " 每条证据简洁，最多 4 条；只输出完整 JSON 对象。"}],
+                        max_tokens=budget, temperature=0.3,
+                        response_format={"type": "json_object"})
+                    choice = response.choices[0]
+                    if choice.finish_reason == 'length':
+                        reason = "模型输出达到长度限制"
+                        continue
+                    output = validator(choice.message.content or '')
+                    if output is not None:
+                        return {"output": output, "provider": provider['name'], "model": provider['model']}
+                    reason = "模型返回格式不完整或缺少必要字段"
+                except Exception as exc:
+                    status = getattr(exc, 'status_code', None)
+                    reason = {401: "AI 服务凭证无效", 402: "AI 服务余额不足", 429: "AI 服务请求限流"}.get(status, "AI 服务请求失败或超时")
+                    logger.warning("Structured consultation failed: provider=%s status=%s type=%s", provider['name'], status, type(exc).__name__)
+                    break
+    return {"output": None, "reason": reason}

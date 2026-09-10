@@ -962,35 +962,39 @@ def run_single_master(master_key: str, stock: Dict, use_llm: bool = True) -> Dic
     prompt = ep.build_master_prompt(master_key, stock)
     prompt = prompt.replace("{RAG_CONTEXT}", rag_text)
 
-    output = None
-    llm_used = False
-    if use_llm:
-        text = _llm_call(prompt, "请基于你的哲学给出 JSON 决策。",
-                          json_mode=True, max_tokens=1200, temperature=0.5)
-        if text:
-            parsed = _safe_json(text)
-            if parsed:
-                output = parsed
-                llm_used = True
-            else:
-                logger.warning("大师 %s LLM 返回 JSON 解析失败", master_key)
-
-    if not output:
+    result = (ai_client.structured_chat(prompt, "请基于你的哲学给出 JSON 决策。", _validate_master_output)
+              if use_llm else {"output": None, "reason": "本次咨询未启用 AI"})
+    output = result.get("output")
+    llm_used = output is not None
+    if not llm_used:
         output = _local_master_judgment(master_key, stock, hits)
-        return {
-            "master": master_key, "name": cfg["name"], "emoji": cfg["emoji"],
-            "rag_hits": hits, "llm_used": False, "output": output,
-            "source": "本地规则（LLM 未启用/失败）",
-            "prompt_excerpt": prompt[:300],
-            "models": cfg.get("models", []),
-        }
     return {
         "master": master_key, "name": cfg["name"], "emoji": cfg["emoji"],
-        "rag_hits": hits, "llm_used": True, "output": output,
-        "source": "DeepSeek LLM",
-        "prompt_excerpt": prompt[:300],
-        "models": cfg.get("models", []),
+        "rag_hits": hits, "llm_used": llm_used, "output": output,
+        "source": ("DeepSeek LLM" if result.get("provider") == "deepseek" else "备用模型 LLM") if llm_used else "本地规则",
+        "fallback_reason": result.get("reason"), "model": result.get("model"),
+        "prompt_excerpt": prompt[:300], "models": cfg.get("models", []),
     }
+
+
+def _validate_master_output(text):
+    output = _safe_json(text)
+    if not isinstance(output, dict) or output.get("verdict") not in ("BUY", "HOLD", "SELL", "AVOID"):
+        return None
+    if not isinstance(output.get("thesis"), str) or not output["thesis"].strip():
+        return None
+    confidence = output.get("confidence")
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 100:
+        return None
+    chain = output.get("evidence_chain")
+    if not isinstance(chain, list) or not chain or not all(isinstance(e, dict) for e in chain):
+        return None
+    for key in ("risks", "checklist_pass", "checklist_fail", "multidisciplinary_models", "models_used"):
+        if key in output and (not isinstance(output[key], list) or not all(isinstance(x, str) for x in output[key])):
+            return None
+    if not isinstance(output.get("evidence_audit", {}), dict):
+        return None
+    return output
 
 
 def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Dict:

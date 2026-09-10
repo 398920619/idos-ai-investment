@@ -28,24 +28,65 @@ function fmt(v, c){ if(v==null||isNaN(v)) return "—"; return Number(v).toLocal
 function pct(v){ if(v==null||isNaN(v)) return "—"; return (v*100).toFixed(2)+"%"; }
 
 /* ---------------- 迷你 Markdown 渲染 ---------------- */
-function mdToHtml(md){
-  const lines = md.split("\n"); let html="", inList=false;
-  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code>$1</code>");
-  for(let raw of lines){
-    let line=raw;
-    if(/^####\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h4>"+inline(line.slice(5))+"</h4>"; continue; }
-    if(/^###\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h3>"+inline(line.slice(4))+"</h3>"; continue; }
-    if(/^##\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h2>"+inline(line.slice(3))+"</h2>"; continue; }
-    if(/^#\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h1>"+inline(line.slice(2))+"</h1>"; continue; }
-    if(/^>\s?/.test(line)){ html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>"; continue; }
-    if(/^[-*]\s/.test(line)){ if(!inList){html+="<ul>";inList=true;} html+="<li>"+inline(line.slice(2))+"</li>"; continue; }
-    if(line.trim()===""){ if(inList){html+="</ul>";inList=false;} continue; }
-    if(inList){html+="</ul>";inList=false;}
-    html+="<p>"+inline(line)+"</p>";
+// 仅把带分隔行的 Markdown 识别为表格，避免将正文中的竖线误判。
+function markdownCells(line){
+  const cells = []; let cell = "", ticks = 0;
+  const text = line.trim();
+  for(let i=0;i<text.length;i++){
+    if(text[i]==="\\" && text[i+1]==="|"){ cell+="|"; i++; continue; }
+    if(text[i]==="`"){
+      let n=1; while(text[i+n]==="`") n++;
+      ticks = ticks===n ? 0 : (ticks===0 ? n : ticks);
+      cell+="`".repeat(n); i+=n-1; continue;
+    }
+    if(text[i]==="|" && !ticks){ cells.push(cell.trim()); cell=""; }
+    else cell+=text[i];
   }
-  if(inList) html+="</ul>";
-  return html;
+  cells.push(cell.trim());
+  if(text.startsWith("|")) cells.shift();
+  if(text.endsWith("|") && cells[cells.length-1]==="") cells.pop();
+  return cells;
+}
+function mdToHtml(md){
+  const lines = String(md ?? "").replace(/\r\n?/g,"\n").split("\n");
+  let html="", inList=false;
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const inline=s=>esc(s).replace(/`([^`]+)`|\*\*(.+?)\*\*/g,(_,code,bold)=>code!==undefined?`<code>${code}</code>`:`<strong>${bold}</strong>`);
+  const closeList=()=>{if(inList){html+="</ul>";inList=false;}};
+  const nextNonblank=i=>{while(i<lines.length && !lines[i].trim()) i++; return i;};
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();
+    const sepIdx=nextNonblank(i+1), headers=markdownCells(line);
+    const separators=sepIdx<lines.length?markdownCells(lines[sepIdx]):[];
+    if(line.includes("|") && headers.length>=2 && separators.length===headers.length && separators.every(c=>/^:?-{3,}:?$/.test(c))){
+      closeList();
+      const align=separators.map(c=>c.startsWith(":")&&c.endsWith(":")?"center":c.endsWith(":")?"right":"left");
+      const row=(cells,tag)=>"<tr>"+headers.map((_,k)=>`<${tag}${tag==="th"?' scope="col"':""} class="align-${align[k]}">${inline(cells[k]||"")}</${tag}>`).join("")+"</tr>";
+      html+='<div class="markdown-table-wrap" role="region" aria-label="报告数据表格，可横向滚动" tabindex="0"><table class="markdown-table"><thead>'+row(headers,"th")+'</thead><tbody>';
+      i=sepIdx;
+      while(true){
+        const n=nextNonblank(i+1);
+        if(n>=lines.length || !lines[n].includes("|")) break;
+        const following=nextNonblank(n+1);
+        if(following<lines.length){
+          const candidate=markdownCells(lines[following]);
+          if(candidate.length===headers.length && candidate.every(c=>/^:?-{3,}:?$/.test(c))) break;
+        }
+        const cells=markdownCells(lines[n]);
+        if(cells.length!==headers.length || cells.every(c=>/^:?-{3,}:?$/.test(c))) break;
+        html+=row(cells,"td"); i=n;
+      }
+      html+='</tbody></table></div>'; continue;
+    }
+    const heading=line.match(/^(#{1,4})\s+(.+)$/);
+    if(heading){closeList(); const n=heading[1].length; html+=`<h${n}>${inline(heading[2])}</h${n}>`;continue;}
+    if(/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)){closeList();html+="<hr>";continue;}
+    if(/^>\s?/.test(line)){closeList();html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>";continue;}
+    if(/^[-*]\s/.test(line)){if(!inList){html+="<ul>";inList=true;}html+="<li>"+inline(line.slice(2))+"</li>";continue;}
+    closeList();
+    if(line) html+="<p>"+inline(line)+"</p>";
+  }
+  closeList(); return html;
 }
 
 /* ---------------- 向导 ---------------- */
@@ -119,6 +160,9 @@ function drawMCChart(hist, scenarios, price, cur){
 /* ---------------- 渲染结果（总入口） ---------------- */
 function renderResult(r){
   CURRENT=r;
+  MASTER_REQUEST++;
+  EXP=null;
+  if(el("expSingleResult")) el("expSingleResult").innerHTML="";
   el("results").classList.remove("hidden");
   buildWizard();
   renderOverview(r);
@@ -287,7 +331,7 @@ function buildParamPanel(v){
 
 function paramForm(key, inputs, label){
   const fields = [
-    {id:`${key}-base_growth_mean`, name:"永续增速 g", unit:"%", def:inputs.base_growth_mean, step:0.1},
+    {id:`${key}-base_growth_mean`, name:"阶段一增速 g", unit:"%", def:inputs.base_growth_mean, step:0.1},
     {id:`${key}-base_growth_std`, name:"增速波动 σ", unit:"%", def:inputs.base_growth_std, step:0.1},
     {id:`${key}-wacc_mean`, name:"贴现率 WACC", unit:"%", def:inputs.wacc_mean, step:0.1},
     {id:`${key}-wacc_std`, name:"WACC 波动 σ", unit:"%", def:inputs.wacc_std, step:0.1},
@@ -305,9 +349,9 @@ function paramForm(key, inputs, label){
     : (key==="ddm"?`<div class="param-row"><label>每股股利 DPS</label><b>${inputs.dps0!=null?fmt(inputs.dps0,2):'—'}</b></div>`:"");
   return `<div class="param-form" data-key="${key}" style="display:none">
     <div class="sub-h" style="margin-bottom:6px">${label} 可编辑参数</div>
-    ${fields.map(f=>`<div class="param-row">
+    ${fields.filter(f=>f.def != null && Number.isFinite(Number(f.def))).map(f=>`<div class="param-row">
       <label>${f.name}</label>
-      <input type="number" id="${f.id}" value="${fmt(f.def*100,2)}" step="${f.step}" ${f.name.includes("年数")||f.name.includes("次数")?`onchange="syncPct('${f.id}')"`:`oninput="syncPct('${f.id}')"`}>
+      <input type="number" id="${f.id}" value="${Number((Number(f.def)*(f.unit==="%"?100:1)).toFixed(6))}" step="${f.step}" ${f.name.includes("年数")||f.name.includes("次数")?`onchange="syncPct('${f.id}')"`:`oninput="syncPct('${f.id}')"`}>
       <span class="unit">${f.unit}</span>
     </div>`).join("")}
     ${readonly}
@@ -815,7 +859,7 @@ function renderDebate(r){
   let grid="";
   (p.roles||[]).forEach(role=>{
     const sb = role.stance==='看涨'?'<span class="badge red">看涨</span>': role.stance==='看空'?'<span class="badge green">看空</span>': role.stance==='风控'?'<span class="badge gray">风控</span>':'<span class="badge gray">中性</span>';
-    grid+=`<div class="role-card"><div class="role-name">${role.name}</div><div class="stance">${sb}</div><div class="arg">${role.argument}</div></div>`;
+    grid+=`<div class="role-card"><div class="role-name">${role.name}</div><div class="stance">${sb}</div><div class="arg markdown">${mdToHtml(role.argument)}</div></div>`;
   });
   el("debate").innerHTML = grid;
 
@@ -825,7 +869,7 @@ function renderDebate(r){
   const bear = cd.bearish_pct!=null?cd.bearish_pct:0;
   const diverg = (arb.key_divergences||[]).map(d=>`<li>${d}</li>`).join("") || "<li>—</li>";
   el("arbitrator").innerHTML = `
-    <p>${arb.summary||''}</p>
+    <div class="markdown">${mdToHtml(arb.summary)}</div>
     <div class="consensus-dist">
       <div class="cd-row"><span>乐观共识 ${bull}%</span><div class="cd-bar"><div class="cd-fill bull" style="width:${bull}%"></div></div></div>
       <div class="cd-row"><span>悲观共识 ${bear}%</span><div class="cd-bar"><div class="cd-fill bear" style="width:${bear}%"></div></div></div>
@@ -1036,31 +1080,8 @@ async function loadExperts(){
 
     // 2. 拉 7 步流水线结果
     const eco = window.__LAST_ECON__ || {};
-    const cn = (eco.clock||[]).find(c=>c.region==="CN") || {};
-    const us = (eco.clock||[]).find(c=>c.region==="US") || {};
-    const fin = CURRENT?.data?.financials || {};
-    const stock = {
-      basic: Object.assign({product: CURRENT?.data?.sector || "?"}, CURRENT?.data?.basic || {}),
-      financials: {
-        roe: fin.roe, pe_ttm: fin.pe_ttm, pb: fin.pb, div_yield: fin.div_yield,
-        gross_margin: fin.gross_margin, net_margin: fin.net_margin,
-        debt_ratio: fin.debt_ratio, fcf: fin.fcf,
-        customer_concentration: fin.customer_concentration || "?",
-        capital_allocation_score: fin.capital_allocation_score || 5.0,
-        revenue_growth: fin.revenue_growth,
-        net_income_growth: fin.net_income_growth,
-        operating_margin: fin.operating_margin,
-      },
-      valuation: CURRENT?.valuation || {},
-      prefailure: CURRENT?.prefailure || {},
-      economy: {
-        phase_cn: CURRENT?.economy?.phase_cn || cn.phase || "复苏",
-        phase_us: CURRENT?.economy?.phase_us || us.phase || "过热",
-        ind_impact: window.__LAST_SCEN__?.industry_impacts?.find(x=>x.industry===(CURRENT?.data?.sector||""))?.impact ?? 0,
-      },
-      economy_snap: eco.snapshot || {},
-      data_summary: await ensureDataSummary(),
-    };
+    const stock = {...expertStockContext(eco), data_summary: await ensureDataSummary()};
+
     const cr = await fetch(API+"/api/experts/council", {
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify(stock)
@@ -1119,7 +1140,7 @@ function renderExperts(j){
     return `<div class="debate-card">
       <h4>${roleMap[k]||k}</h4>
       <p><span class="verdict ${v.toLowerCase()}" style="color:${c}">${v}</span> · 置信 ${a.confidence||0}% · 证据 ${(a.evidence_chain||[]).length}</p>
-      <p style="font-size:12px">${a.thesis||""}</p>
+      <div class="markdown" style="font-size:12px">${mdToHtml(a.thesis)}</div>
       <p style="font-size:10px;color:#64748b">模型：${models||'—'}</p>
       ${renderDerivation(a)}
       ${renderAudit(a.evidence_audit)}
@@ -1130,13 +1151,13 @@ function renderExperts(j){
   // 多空
   const bull = j.research_bull || {};
   el("expBull").innerHTML = `<p><b>权重 ${bull.weight||0}</b> vs 空头 ${bull.bear_weight||0}</p>
-    <p style="font-size:13px">${bull.thesis||""}</p>
+    <div class="markdown" style="font-size:13px">${mdToHtml(bull.thesis)}</div>
     ${renderDerivation(bull)}
     ${renderAudit(bull.evidence_audit)}
     ${renderChain(bull.evidence_chain)}`;
   const bear = j.research_bear || {};
   el("expBear").innerHTML = `<p><b>权重 ${bear.weight||0}</b> vs 多头 ${bull.weight||0}</p>
-    <p style="font-size:13px">${bear.thesis||""}</p>
+    <div class="markdown" style="font-size:13px">${mdToHtml(bear.thesis)}</div>
     ${renderDerivation(bear)}
     ${renderAudit(bear.evidence_audit)}
     ${renderChain(bear.evidence_chain)}`;
@@ -1145,7 +1166,7 @@ function renderExperts(j){
   const tr = j.trader || {};
   el("expTrader").innerHTML = `
     <p>行动：<b style="color:#1e40af;font-size:16px">${tr.action||"?"}</b> · 仓位 ${tr.position_size||"?"} · 置信 ${tr.confidence||0}%</p>
-    <p style="font-size:12px">${tr.thesis||""}</p>
+    <div class="markdown" style="font-size:12px">${mdToHtml(tr.thesis)}</div>
     ${renderDerivation(tr)}
     ${renderChain(tr.evidence_chain)}
     <p style="font-size:11px;color:#94a3b8">⛔ 止损 ${tr.stop_loss_pct||0}% · 🎯 止盈 ${(tr.take_profit_pct||0).toFixed(1)}%</p>`;
@@ -1153,7 +1174,7 @@ function renderExperts(j){
   // 风控
   const rk = j.risk_debate || {};
   const renderRisk = (o,col)=>(o?`
-    <div class="risk-row"><b style="color:${col}">${o.verdict || '?'} ·</b> ${o.thesis||""}</div>
+    <div class="risk-row markdown"><b style="color:${col}">${o.verdict || '?'} ·</b> ${mdToHtml(o.thesis)}</div>
     ${renderChain(o.evidence_chain)}`:'<div class="risk-row">—</div>');
   el("expRisk").innerHTML = `
     ${renderRisk(rk.aggressive, "#dc2626")}
@@ -1167,29 +1188,36 @@ function renderExperts(j){
   el("expDecision").innerHTML = `
     <h2 style="color:${c};font-size:36px;margin:0">${v}</h2>
     <p style="font-size:18px">置信 ${d.confidence||0}% · 仓位上限 ${d.position_size||"?"}</p>
-    <p style="font-size:14px;line-height:1.6;margin-top:12px">${d.thesis||""}</p>
+    <div class="markdown" style="font-size:14px;line-height:1.6;margin-top:12px">${mdToHtml(d.thesis)}</div>
     ${renderDerivation(d)}
     <p style="font-size:11px;color:#cbd5e1;margin-top:8px">共识强度 ${d.consensus_strength||0} · 分析师综合信号 ${d.analyst_signal||0}</p>`;
 }
 
-async function runSingleMaster(key){
-  const eco = await ensureEconomy();
-  const cn = (eco.clock||[]).find(c=>c.region==="CN") || {};
-  const fin = CURRENT?.data?.financials || {};
-  const stock = {
-    basic: Object.assign({product: CURRENT?.data?.sector || "?"}, CURRENT?.data?.basic || {}),
-    financials: {
-      roe: fin.roe, pe_ttm: fin.pe_ttm, pb: fin.pb, div_yield: fin.div_yield,
-      gross_margin: fin.gross_margin, net_margin: fin.net_margin,
-      debt_ratio: fin.debt_ratio, fcf: fin.fcf,
-      customer_concentration: fin.customer_concentration || "?",
-      capital_allocation_score: fin.capital_allocation_score || 5.0,
-    },
-    valuation: CURRENT?.valuation || {},
+function expertStockContext(eco = {}) {
+  const data = CURRENT?.data || {};
+  const fin = {...data, ...(data.financials || {})};
+  const val = CURRENT?.valuation || {};
+  const sc = val.scenarios || {};
+  return {
+    basic: {...data.basic, name:data.name, code:data.code, market:data.market,
+      price:data.price, currency:data.currency, industry:data.sector, product:data.sector},
+    financials: {...fin, pe_ttm:fin.pe_ttm ?? fin.pe, div_yield:fin.div_yield ?? fin.dividend_yield},
+    valuation: {...val, method:val.model, p50:sc.p50, p10:sc.p10, p90:sc.p90,
+      upside:sc.margin_of_safety_p50},
     prefailure: CURRENT?.prefailure || {},
-    economy: { phase_cn: cn.phase || "复苏" },
-    economy_snap: eco.snapshot || {},
+    economy: {
+      phase_cn: CURRENT?.economy?.phase_cn || (eco.clock||[]).find(c=>c.region==="CN")?.phase || "未知",
+      phase_us: CURRENT?.economy?.phase_us || (eco.clock||[]).find(c=>c.region==="US")?.phase || "未知",
+      ind_impact: window.__LAST_SCEN__?.industry_impacts?.find(x=>x.industry===data.sector)?.impact ?? 0,
+    },
+    economy_snap:eco.snapshot || {},
   };
+}
+let MASTER_REQUEST = 0;
+async function runSingleMaster(key){
+  if(!CURRENT){toast("请先分析股票");return;}
+  const requestId = ++MASTER_REQUEST;
+  const stock = expertStockContext(window.__LAST_ECON__ || {});
   el("expSingleResult").innerHTML = `<p class="msg">⏳ 调用 ${key} 思考中…</p>`;
   try{
     const r = await fetch(API+`/api/experts/master/${key}`, {
@@ -1198,6 +1226,7 @@ async function runSingleMaster(key){
     });
     const j = await r.json();
     if(j.detail){ throw new Error(j.detail); }
+    if(requestId !== MASTER_REQUEST) return;
     const o = j.output || {};
     const v = o.verdict || "?";
     const color = v==="BUY" ? "#16a34a" : v==="SELL"||v==="AVOID" ? "#dc2626" : "#ca8a04";
@@ -1212,9 +1241,10 @@ async function runSingleMaster(key){
     el("expSingleResult").innerHTML = `
       <div class="card" style="border-left:4px solid ${color};margin-top:12px">
         <h4>${j.emoji} ${j.name} <span class="tag">${j.source||"本地"}</span></h4>
+        ${j.fallback_reason?`<div class="msg warn">${mdToHtml(j.fallback_reason)}</div>`:""}
         <p><b style="color:${color};font-size:20px">${v}</b> · 置信 ${o.confidence||0}%</p>
         <p style="font-size:10px;color:#94a3b8">${o.confidence_derivation||''}</p>
-        <p style="font-size:13px;line-height:1.6">${o.thesis||""}</p>
+        <div class="markdown" style="font-size:13px;line-height:1.6">${mdToHtml(o.thesis)}</div>
         <p style="font-size:11px;color:#64748b">模型：${(o.multidisciplinary_models||o.models_used||[]).join(' · ')||'—'}</p>
         <details open><summary>证据链 (${(o.evidence_chain||[]).length} 条)</summary>
           <ul>${chain}</ul></details>
@@ -1231,6 +1261,7 @@ async function runSingleMaster(key){
         <p style="font-size:14px;color:#475569;margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:6px"><b>一句话：</b>${o.one_line||""}</p>
       </div>`;
   }catch(e){
+    if(requestId !== MASTER_REQUEST) return;
     el("expSingleResult").innerHTML = `<p class="msg err">✗ 失败：${e.message}</p>`;
   }
 }

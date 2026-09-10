@@ -3,6 +3,7 @@ import os
 import io
 import logging
 from fastapi import FastAPI, Request, Form, File, UploadFile, HTTPException
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -64,7 +65,7 @@ def samples():
 
 
 @app.post("/api/stock/analyze")
-async def analyze(
+def analyze(
     code: str = Form(...),
     mode: str = Form("full"),           # full | quick
     include_ai: bool = Form(True),
@@ -107,11 +108,7 @@ async def analyze(
             logger.warning("enhancement %s failed: %s", _name, e)
 
     if include_ai and mode in ("full", "quick"):
-        rep = pf.generate_idos_report(data, val)
-        if extra_context:
-            # 用补充材料重新生成一次（仅在 full 时）
-            if mode == "full":
-                rep = pf.generate_idos_report(data, val)  # 本地/AI 已含 data；补充材料作为旁注
+        rep = pf.generate_idos_report(data, val, extra_context=extra_context)
         result["idos_report"] = rep
 
     if include_prefailure and mode in ("full",):
@@ -142,16 +139,18 @@ async def api_recompute(request: Request):
         body = await request.json()
     except Exception:
         raise HTTPException(status_code=400, detail="请求体需为 JSON")
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="请求体需为 JSON 对象")
     code = body.get("code")
     params = body.get("params", {})
     if not code or not isinstance(params, dict):
         raise HTTPException(status_code=400, detail="缺少 code 或 params")
     try:
-        data = data_provider.get_stock_data(code)
+        data = await run_in_threadpool(data_provider.get_stock_data, code)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
     # 构造覆盖：用户给的 key 直接落到对应模型
-    override = {"_force_growth": True}
+    override = {}
     model_key = params.get("model", "dcf")  # dcf | ddm
     if model_key not in ("dcf", "ddm"):
         raise HTTPException(status_code=400, detail="model 只能是 dcf 或 ddm")
@@ -163,8 +162,12 @@ async def api_recompute(request: Request):
     }
     over = {k: v for k, v in params.items() if k in allowed}
     override[model_key] = over
+    if "base_growth_mean" in over or "base_growth_std" in over:
+        override["_force_growth"] = model_key
     try:
-        val = valuation.run_valuation(data, override)
+        val = await run_in_threadpool(valuation.run_valuation, data, override)
+    except (ValueError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.exception("recompute failed")
         raise HTTPException(status_code=500, detail=f"重算失败：{e}")
@@ -189,7 +192,7 @@ async def api_backtest(request: Request):
     margin = min(max(float(body.get("margin", 0.15)), 0.0), 1.0)
     try:
         import backtest as bt
-        res = bt.run_backtest(norm, market=market, years=years, margin=margin)
+        res = await run_in_threadpool(bt.run_backtest, norm, market=market, years=years, margin=margin)
     except Exception as e:
         logger.exception("backtest failed")
         raise HTTPException(status_code=500, detail=f"回测失败：{e}")
@@ -320,7 +323,7 @@ async def api_experts_council(request: Request):
         }
         # 为本地模板提供缺失字段默认值，避免 evidence 中大量 ?
         stock["basic"].setdefault("product", "?")
-        res = eg.run_council(stock)
+        res = await run_in_threadpool(eg.run_council, stock)
         return JSONResponse(res)
     except Exception as e:
         logger.exception("experts council failed")
@@ -346,7 +349,7 @@ async def api_expert_single(master_key: str, request: Request):
         }
         stock["basic"].setdefault("product", "?")
         use_llm = bool(body.get("use_llm", True))
-        res = eg.run_single_master(master_key, stock, use_llm=use_llm)
+        res = await run_in_threadpool(eg.run_single_master, master_key, stock, use_llm=use_llm)
         if "error" in res:
             raise HTTPException(status_code=404, detail=res["error"])
         return JSONResponse(res)
@@ -521,7 +524,7 @@ async def api_save(request: Request):
 
 # ---------- 压力测试沙盘（纯本地）----------
 @app.post("/api/stock/stress")
-async def api_stress(
+def api_stress(
     code: str = Form(...),
     growth: float = Form(None),          # 永续增速 %（如 12 表示 12%）
     wacc: float = Form(None),            # 贴现率 %
@@ -547,6 +550,8 @@ async def api_stress(
         overrides["dps_mult"] = dps_mult
     try:
         return JSONResponse(st.run_stress(data, val, overrides))
+    except (ValueError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.exception("stress failed")
         raise HTTPException(status_code=500, detail=str(e))

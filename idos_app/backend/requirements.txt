@@ -9,3 +9,5 @@ pyjwt
 segno
 python-dotenv
 python-docx
+
+reportlab

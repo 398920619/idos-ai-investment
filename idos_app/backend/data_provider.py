@@ -1090,6 +1090,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     sample = get_sample(code)
 
     mode = force_mode or DATA_MODE
+    if mode not in ("auto", "live", "sample"):
+        raise ValueError("数据模式必须为 auto、live 或 sample")
     notes = []
     data = None
     live_price = False
@@ -1134,6 +1136,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
                 notes.append("仅获实时价，基本面暂缺")
 
     if data is None:
+        if mode == "live":
+            raise ValueError("实时行情获取失败，live 模式不使用离线样例")
         if sample is None:
             raise ValueError("无可用数据（既无网络也无样例）：%s" % code)
         data = dict(sample)
