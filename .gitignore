@@ -2,8 +2,10 @@
 .workbuddy/
 idos_app/backend/.workbuddy/
 
-# ===== 密钥与环境（.env 含 API key，绝不传；.env.example 示例可留） =====
-.env
+# ===== 密钥与环境 =====
+# 注意：用户 2026-09-10 明确要求将 backend/.env（含真实 API key）一并上传至私有仓库。
+# 仅限本项目私有仓库使用；若仓库将来转公开，务必先撤销其中的 DeepSeek key。
+# .env
 !.env.example
 
 # ===== 数据库（含用户录入/会话/采集数据） =====
