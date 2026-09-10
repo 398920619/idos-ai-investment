@@ -93,6 +93,7 @@ def generate_idos_report(data, valuation):
     return {"source": "local-template", "report": _local_idos_report(data, valuation)}
 
 
+
 def _local_idos_report(data, valuation):
     cur = data.get("currency", "CNY")
     sel = valuation.get("selection", {})
@@ -101,54 +102,80 @@ def _local_idos_report(data, valuation):
     lines.append(f"# {data.get('name')}（{data.get('code')}）IDOS 五步分析报告")
     lines.append(f"> 数据来源：{data.get('data_source')}｜模型选型：**{valuation.get('model')}**")
     lines.append("")
-    # 第一步
+
+    # 第一步：战略筛选漏斗（表格）
     lines.append("## 第一步 战略筛选漏斗（看什么）")
-    lines.append(f"- 行业属性：{data.get('sector') or '—'}；是否金融机构：{data.get('is_financial')}")
-    lines.append(f"- 致命负债筛查：净负债 {_b(data.get('net_debt'))} {cur}（负值代表净现金，安全性高）。")
-    lines.append("- 初筛颠覆风险：①行业需求永久性下滑；②政策/监管重创；③技术路线被颠覆。")
-    lines.append(f"- 第一版主要矛盾：市场担忧的 vs 实际基本面（ROE {_roepct(data.get("roe"))}、分红率 {_pct(data.get('payout_ratio'))}）。")
     concl = "通过（可进入深度解剖）" if not data.get("is_financial") else "暂缓（金融机构需专用框架）"
-    lines.append(f"- **防御检查点结论：{concl}**")
+    lines.append("| 检查项 | 数值/结论 | 说明 |")
+    lines.append("|---|---|---|")
+    lines.append(f"| 行业属性 | {data.get('sector') or '—'} | 初判生意模式与周期位置 |")
+    lines.append(f"| 是否金融机构 | {'是' if data.get('is_financial') else '否'} | 金融机构需用 PB-ROE/资本充足率框架 |")
+    lines.append(f"| 净负债 | {_b(data.get('net_debt'))} {cur} | 负值=净现金，安全性更高 |")
+    lines.append(f"| ROE | {_roepct(data.get('roe'))} | 资本回报质量 |")
+    lines.append(f"| 分红率 | {_pct(data.get('payout_ratio'))} | 资本配置与再投资特征 |")
+    lines.append(f"| 主要矛盾 | 市场担忧 vs 实际基本面 | 第一版假设，需用后续步骤证伪 |")
+    lines.append(f"| 防御检查点结论 | **{concl}** | — |")
     lines.append("")
-    # 第二步
+
+    # 第二步：深度解剖与实地验证（表格）
     lines.append("## 第二步 深度解剖与实地验证（看透）")
-    lines.append(f"- 芒格做空清单：①高 ROE 是否靠杠杆堆出（净负债 {_b(data.get('net_debt'))}）；②分红/现金流是否可持续；③成长性是否已被估值透支。")
-    lines.append(f"- 一致性验证：FCF {_b(data.get('fcf'))} 与净利润 {_b(data.get('net_income'))} 口径需比对；若为金融机构，利润波动受拨备影响大。")
-    lines.append("- 待验证项：①近 3 年营收/利润复合增速；②资本开支强度；③大股东与治理。")
-    lines.append("- **防御检查点结论：数据基本自洽，关键假设待用户用实时财报核验。**")
+    lines.append("| 检查项 | 数值 | 解读 |")
+    lines.append("|---|---|---|")
+    lines.append(f"| FCF | {_b(data.get('fcf'))} {cur} | 利润含金量与再投资能力 |")
+    lines.append(f"| 净利润 | {_b(data.get('net_income'))} {cur} | 与 FCF 口径比对，看利润质量 |")
+    lines.append(f"| 毛利率 | {_pct(data.get('gross_margin'))} | 定价权与成本结构 |")
+    lines.append(f"| 负债率 | {_pct(data.get('debt_ratio'))} | 高杠杆会放大周期波动 |")
+    lines.append(f"| 芒格做空清单 | ROE/净负债/成长透支 | 高 ROE 是否靠杠杆？分红是否可持续？ |")
+    lines.append(f"| 待验证项 | ① 近 3 年营收/利润复合增速 ② 资本开支强度 ③ 大股东与治理 | 需用户用实时财报核验 |")
+    lines.append(f"| 防御检查点结论 | **数据基本自洽，关键假设待核验** | — |")
     lines.append("")
-    # 第三步
+
+    # 第三步：估值定价与肥尾压测（表格）
     lines.append("## 第三步 估值定价与肥尾压测（值多少）")
-    lines.append("选型理由：" + "；".join(sel.get("reasons", [])))
+    lines.append(f"**选型理由**：{'；'.join(sel.get('reasons', []))}")
     if sc:
-        lines.append(f"- 蒙特卡洛 1 万次（含 Student-t 肥尾 + 极端崩溃情景注入）：")
-        lines.append(f"  - 乐观(P90)：**{sc['optimistic_p90']}** {cur}")
-        lines.append(f"  - 中性(P50)：**{sc['neutral_p50']}** {cur}")
-        lines.append(f"  - 悲观(P10)：**{sc['pessimistic_p10']}** {cur}")
-        lines.append(f"  - 肥尾极端低位(P5)：**{sc['fat_tail_p5']}** {cur}（左尾极端风险价）")
-        lines.append(f"- 当前价 {sc['current_price']} {cur}；中性安全边际 {sc['margin_of_safety_p50']}%；概率价值高于现价 {sc['prob_value_above_price']}%。")
-        lines.append(f"- 建议观察价（50% 安全边际参考）：**{round(sc['neutral_p50']*0.5,2)}** {cur}。")
-    lines.append("- **防御检查点结论：估值区间已给出，肥尾左尾须作为仓位上限约束。**")
+        lines.append("| 情景 | 估值 | 含义 |")
+        lines.append("|---|---|---|")
+        lines.append(f"| 乐观（P90） | **{sc['optimistic_p90']}** {cur} | 偏乐观假设下的内在价值 |")
+        lines.append(f"| 中性（P50） | **{sc['neutral_p50']}** {cur} | 基准假设下的内在价值 |")
+        lines.append(f"| 悲观（P10） | **{sc['pessimistic_p10']}** {cur} | 偏悲观假设下的内在价值 |")
+        lines.append(f"| 肥尾极端低位（P5） | **{sc['fat_tail_p5']}** {cur} | 左尾极端风险价 |")
+        lines.append(f"| 当前价 | **{sc['current_price']}** {cur} | — |")
+        lines.append(f"| 中性安全边际 | **{sc['margin_of_safety_p50']}%** | P50 相对现价的空间 |")
+        lines.append(f"| 价值高于现价概率 | **{sc['prob_value_above_price']}%** | 蒙特卡洛 1 万次统计 |")
+        lines.append(f"| 50%安全边际观察价 | **{round(sc['neutral_p50']*0.5,2)}** {cur} | 仅供参考的极端击球区 |")
+    lines.append(f"- **防御检查点结论：估值区间已给出，肥尾左尾须作为仓位上限约束。**")
     lines.append("")
-    # 第四步
+
+    # 第四步：终极多维审判（表格）
     lines.append("## 第四步 终极多维审判（买不买）")
     if sc and sc.get("margin_of_safety_p50") is not None and sc["margin_of_safety_p50"] > 30:
         verdict = "通过（安全边际充足，但仅作研究参考）"
     else:
         verdict = "未通过/暂缓（安全边际不足或数据有限）"
-    lines.append(f"- 主次矛盾校验：当前以次要矛盾（短期情绪）驱动时需触发最高警告。")
-    lines.append(f"- 通关结论：**{verdict}**")
-    lines.append("- 强制看空报告：①若行业需求证伪，估值中枢下移 30%+；②若分红不可持续，DDM 失效；③若宏观利率上行，贴现率抬升压缩估值。12 个月腰斩推演：现价腰斩需估值与情绪双杀，概率中等偏低但非零。量化止损：单仓≤15%、行业≤30%。跟踪指标：FCF、分红率、ROE、毛利率、负债率。")
+    lines.append("| 维度 | 结论 | 说明 |")
+    lines.append("|---|---|---|")
+    lines.append(f"| 主次矛盾校验 | 当前以次要矛盾（短期情绪）驱动时需触发最高警告 | 避免被短期叙事带偏 |")
+    lines.append(f"| 通关结论 | **{verdict}** | 综合估值、质量、风险后的初步裁决 |")
+    lines.append(f"| 强制看空报告 | 需求证伪/分红失效/贴现率上行 | 任一情景发生都可能导致估值中枢下移 30%+ |")
+    lines.append(f"| 12 个月腰斩推演 | 估值与情绪双杀 | 概率中等偏低但非零 |")
+    lines.append(f"| 量化风控 | 单仓≤15%、行业≤30% | 硬止损与仓位上限 |")
     lines.append("")
-    # 第五步
+
+    # 第五步：决策跟踪与复盘（表格）
     lines.append("## 第五步 决策跟踪与复盘（怎么修正）")
-    lines.append("- 决策档案：记录本次选型与情景假设。")
-    lines.append("- 季度跟踪 5 指标：营收增速、净利润、FCF、分红率、ROE。")
-    lines.append("- 复盘纠偏：当实际增速偏离假设 >30% 时重新建模。")
+    lines.append("| 跟踪项 | 频率 | 纠偏标准 |")
+    lines.append("|---|---|---|")
+    lines.append("| 营收增速 | 季度 | 实际增速偏离假设 >30% 时重新建模 |")
+    lines.append("| 净利润 | 季度 | 与 FCF 口径出现持续背离时预警 |")
+    lines.append("| FCF | 季度 | 自由现金流转负或大幅下滑时复核 |")
+    lines.append("| 分红率 | 季度 | 分红不可持续时 DDM/绝对估值失效 |")
+    lines.append("| ROE | 季度 | ROE 趋势恶化时重新评估护城河 |")
     lines.append("")
+
     lines.append("---")
     lines.append("⚠️ 免责声明：本报告仅为个人研究辅助，所有数值由模型推算，不构成任何投资建议。投资有风险，决策须自主。")
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 
 # ===================== 10 角辩论庭 + 首席仲裁官 + 加权投票 =====================

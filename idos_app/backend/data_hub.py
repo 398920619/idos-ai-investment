@@ -25,7 +25,16 @@ import sqlite3
 
 logger = logging.getLogger("idos.datahub")
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "idos_data.db")
+# 数据文件放到独立可写目录，避免后端代码目录在某些环境下只读导致 "readonly database"
+DB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+DB_PATH = os.path.join(DB_DIR, "idos_data.db")
+
+
+def _ensure_db_dir():
+    try:
+        os.makedirs(DB_DIR, exist_ok=True)
+    except Exception as e:
+        logger.warning("create db dir fail %s: %s", DB_DIR, e)
 
 # 情绪词典（中文投资语境，轻量可解释）
 _POS = ["增长", "大涨", "超预期", "创新高", "爆火", "热销", "售罄", "扩店", "上调", "买入",
@@ -81,6 +90,7 @@ CREATE TABLE IF NOT EXISTS collect_log (
 
 
 def _conn():
+    _ensure_db_dir()
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn

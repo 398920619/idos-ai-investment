@@ -1011,6 +1011,7 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
     evidences = []
     verdict = "HOLD"
     thesis = "数据不足，建议补充"
+    custom_risks = ["证据时效性", "模型假设", "黑天鹅"]
 
     # 通用证据：估值
     evidences.append(_evidence(
@@ -1044,10 +1045,38 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
         upside_score = 35 if upside > 30 else 20 if upside > 10 else 5 if upside > 0 else -20
         roe_score = min(30, max(0, roe * 1.5))
         score = upside_score + roe_score
+        # 估值安全边际证据
+        if upside > 30:
+            evidences.append(_evidence("估值存在安全边际", "upside", f"{upside:+.1f}%", "估值模型", "价格相对内在价值有折扣，符合芒格「以合理价格买优秀公司」的取向。", data_quality=0.8, logic_strength=0.75))
+        elif upside > 0:
+            evidences.append(_evidence("估值空间温和", "upside", f"{upside:+.1f}%", "估值模型", "上涨空间有限，需等待更好的击球区。", data_quality=0.75, logic_strength=0.65))
+        else:
+            evidences.append(_evidence("估值缺乏安全边际", "upside", f"{upside:+.1f}%", "估值模型", "当前价格高于内在价值，易陷入「好公司但买贵了」的心理陷阱。", data_quality=0.8, logic_strength=0.8, conflict_risk=0.35))
+        # 资本回报质量证据
+        if roe >= 15:
+            evidences.append(_evidence("高资本回报", "ROE", f"{roe:.1f}%", "本地财报", "ROE>=15% 显示生意模式优秀，具备长期复利基础。", data_quality=0.85, logic_strength=0.8))
+        elif roe >= 8:
+            evidences.append(_evidence("资本回报合格", "ROE", f"{roe:.1f}%", "本地财报", "ROE 处于及格线，但非卓越生意。", data_quality=0.85, logic_strength=0.65))
+        else:
+            evidences.append(_evidence("资本回报平庸", "ROE", f"{roe:.1f}%", "本地财报", "ROE<8% 说明资本效率不足，难以形成长期复利。", data_quality=0.85, logic_strength=0.75, conflict_risk=0.3))
+        # 心理陷阱证据
         if upside > 50:
-            evidences.append(_evidence("警惕叙事溢价", "upside", f"{upside:+.1f}%", "行为金融推断", "上涨空间过大，需检查是否陷入群体性乐观。", conflict_risk=0.4))
+            evidences.append(_evidence("警惕叙事溢价", "upside", f"{upside:+.1f}%", "行为金融推断", "上涨空间过大，需检查是否陷入群体性乐观与叙事自我强化。", conflict_risk=0.4))
+        elif upside < 0:
+            evidences.append(_evidence("避免追高热忱", "upside", f"{upside:+.1f}%", "行为金融推断", "市场可能过度悲观，但也可能真的在理性重估；需用清单抑制冲动。", conflict_risk=0.25))
         verdict = "BUY" if score >= 50 else "HOLD" if score >= 20 else "SELL"
-        thesis = f"芒格视角：跨学科证据（ROE/估值/心理陷阱）综合，{verdict}"
+        if verdict == "BUY":
+            thesis = f"芒格视角：ROE {roe:.1f}% 显示生意优秀，估值提供 {upside:+.1f}% 的安全边际，跨学科证据支持买入；但须用清单排除心理陷阱。"
+        elif verdict == "SELL":
+            thesis = f"芒格视角：ROE {roe:.1f}% 与估值 {upside:+.1f}% 的组合显示「好公司可能买贵了」或生意平庸，建议减仓/回避。"
+        else:
+            thesis = f"芒格视角：ROE {roe:.1f}% 与估值 {upside:+.1f}% 处于模糊区，既不够便宜也不够优秀，持币等待更清晰的击球区。"
+        custom_risks = [
+            "证据时效性：财务数据为历史，未来 ROE 可能因竞争/周期变化",
+            "模型假设：DCF/DDM 增速假设若错，内在价值会大幅偏移",
+            "心理陷阱：好公司≠好价格，需克制追逐热门叙事的冲动",
+            "能力圈：若看不懂该生意的 10 年后状态，应直接排除"
+        ]
 
     elif master_key == "graham":
         cp, cf = [], []
@@ -1149,10 +1178,10 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
         "evidence_chain": evidences,
         "evidence_audit": audit,
         "models_used": cfg.get("models", []),
-        "risks": ["证据时效性", "模型假设", "黑天鹅"] + (["LLM 未启用，本地规则可能偏保守"] if not hits else []),
+        "risks": custom_risks + (["LLM 未启用，本地规则可能偏保守"] if not hits else []),
         "checklist_pass": [e["claim"] for e in evidences if e["conflict_risk"] < 0.3][:4],
         "checklist_fail": [e["claim"] for e in evidences if e["conflict_risk"] >= 0.3][:4],
-        "one_line": f"{cfg['name']}：{verdict}，{thesis[:40]}",
+        "one_line": f"{cfg['name']}：{verdict}，{thesis[:60]}",
     }
 
 

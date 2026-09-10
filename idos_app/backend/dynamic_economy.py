@@ -12,6 +12,7 @@ IDOS 动态经济模型 —— 「可交互 · 可推演 · 可触发」的经�
 铁律：所有计算本地完成，不依赖 AI，可复现。
 """
 import math
+import re
 import time
 import logging
 import datetime
@@ -242,6 +243,14 @@ _CLOCK_ASSETS = {
     "衰退": ("债券", "周期股/商品", "增长通胀双落 → 宽松预期升温，长久期债券受益"),
 }
 
+# 阶段 → 对投资者的明确建议（解决"周期判断滞胀但文案说环境利好"的矛盾）
+_PHASE_ADVICE = {
+    "复苏": "当前处于复苏象限：增长回升、通胀回落，企业盈利分子端改善，风险资产（股票）相对有利；但需确认增长动能持续。",
+    "过热": "当前处于过热象限：增长与通胀双升，商品/实物资产占优，长久期债券受压，高估值成长股估值承压。",
+    "滞胀": "当前处于滞胀象限：增长回落、通胀高企，股债双杀风险最大，应优先现金/短债防御，等待通胀回落或增长见底。",
+    "衰退": "当前处于衰退象限：增长与通胀双落，宽松预期升温，长久期债券受益，股票需等待盈利拐点确认。",
+}
+
 
 def _zscore(latest, hist):
     if not hist or len(hist) < 6:
@@ -278,6 +287,7 @@ def clock_position(snap, region="CN"):
         "inflation": i, "inflation_z": round(iz, 2),
         "phase": phase,
         "overweight": over, "underweight": under, "logic": logic,
+        "phase_advice": _PHASE_ADVICE.get(phase, ""),
     }
 
 
@@ -460,9 +470,29 @@ def _fx_forecast(snap, horizon=12):
             "note": "基于中美10Y利差动量的简化利率平价；极端波动期汇率近乎不可预测（文档结论）"}
 
 
+def _forecast_target_date(as_of, freq, horizon):
+    """由 as_of 日期和预测步长推算目标期（季度→2028-Q3，月度→2027-09）"""
+    if not as_of:
+        return None
+    try:
+        d = datetime.datetime.strptime(as_of, "%Y-%m-%d").date()
+    except Exception:
+        return None
+    if freq == "季度":
+        q = (d.month - 1) // 3 + 1
+        total_q = d.year * 4 + q - 1 + horizon
+        ty, tq = total_q // 4, total_q % 4 + 1
+        return f"{ty}-Q{tq}"
+    else:
+        total_m = d.year * 12 + d.month - 1 + horizon
+        ty, tm = total_m // 12, total_m % 12 + 1
+        return f"{ty}-{tm:02d}"
+
+
 def build_forecasts(snap):
     """经济观测表：核心指标预测（Table 6 规格）"""
     out = []
+    as_of = snap.get("as_of")
     specs = [
         ("中国 GDP 同比%", snap["china"].get("gdp_hist") or [], 8, "季度", "RandomForest/ARIMA 集成"),
         ("中国 CPI 同比%", snap["china"].get("cpi_hist") or [], 12, "月", "RF+GBM 集成"),
@@ -476,15 +506,18 @@ def build_forecasts(snap):
         if len(hist) >= 10:
             r = forecast_indicator(hist, h, name)
             if r:
-                r.update({"name": name, "freq": freq, "family": fam, "current": hist[-1]})
+                r.update({"name": name, "freq": freq, "family": fam, "current": hist[-1],
+                          "target_date": _forecast_target_date(as_of, freq, h)})
                 out.append(r)
         else:
             cur = hist[-1] if hist else None
             out.append({"name": name, "freq": freq, "family": fam, "current": cur,
+                        "target_date": _forecast_target_date(as_of, freq, h),
                         "forecast": None, "note": "历史序列不足，等待数据补齐"})
     fxr = _fx_forecast(snap)
     fxr.update({"name": "USDCNY", "freq": "月", "family": "LSTM-XGBoost 类(利差替代)",
-                "current": snap["fx"]["usdcny"]})
+                "current": snap["fx"]["usdcny"],
+                "target_date": _forecast_target_date(as_of, "月", 12)})
     out.append(fxr)
     return out
 
@@ -669,6 +702,7 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
     return res
 
 
+
 def forecast_backtest(n_test=12, min_train=16):
     """
     经济预测历史回测（诚实评估预测能力）
@@ -677,7 +711,7 @@ def forecast_backtest(n_test=12, min_train=16):
     逐点滚动预测下一期，再与真实值对比。任何用未来数据回看的做法都是自欺欺人。
 
     输出：每个指标的实际值序列 / 集成预测序列 / 基线(朴素: 上一期不变)序列
-          + RMSE / MAE / 方向命中率 / 是否优于朴素基线。
+          + 日期标签 + RMSE / MAE / 方向命中率 / 是否优于朴素基线。
     """
     snap = fetch_macro()
     # 从宏观数据源中挑出有历史序列的指标
@@ -687,7 +721,7 @@ def forecast_backtest(n_test=12, min_train=16):
         raw = {}
 
         def _event_series(fn, label, n=160):
-            """事件型宏观数据（商品/日期/今值）：按日期升序取最近 n 期的「今值」"""
+            """事件型宏观数据（商品/日期/今值）：按日期升序取最近 n 期的「今值」与对应日期"""
             try:
                 df = getattr(ak, fn)()
             except Exception as e:
@@ -700,19 +734,32 @@ def forecast_backtest(n_test=12, min_train=16):
             if "日期" in d.columns:
                 d["_d"] = d["日期"].astype(str)
                 d = d.sort_values("_d")
-            # 同时剔除 None 与 NaN（宏观历史常含空档，NaN 会让 RMSE 变成 nan）
-            vals = [x for x in d["_v"].tolist()
-                    if x is not None and not (isinstance(x, float) and math.isnan(x))]
-            if len(vals) >= min_train + 4:
-                raw[label] = vals[-n:]
+            # 标准化日期标签：季度→YYYY-QN，月度/日度→YYYY-MM
+            labels = []
+            for ds in d["_d"].tolist():
+                ds = str(ds)
+                qm = re.search(r"(\d{4}).*第(\d)[^季]*季度", ds)
+                if qm:
+                    labels.append(f"{qm.group(1)}-Q{qm.group(2)}")
+                    continue
+                mm = re.search(r"(\d{4})[-/\.\s](\d{2})", ds)
+                if mm:
+                    labels.append(f"{mm.group(1)}-{mm.group(2)}")
+                    continue
+                labels.append(ds[:10])
+            rows = [(labels[idx], _num(v)) for idx, v in enumerate(d["_v"].tolist())
+                    if _num(v) is not None]
+            if len(rows) >= min_train + 4:
+                rows = rows[-n:]
+                raw[label] = ([r[0] for r in rows], [r[1] for r in rows])
 
         _event_series("macro_china_gdp_yearly", "中国GDP同比")
         _event_series("macro_china_cpi_monthly", "中国CPI同比")
         _event_series("macro_china_pmi_yearly", "中国PMI")
-        for k, v in raw.items():
-            s = [x for x in (v or []) if x is not None]
+        for k, (dates, vals) in raw.items():
+            s = [float(v) for v in vals if v is not None]
             if len(s) >= min_train + 4:
-                cands.append((k, s))
+                cands.append((k, dates, s))
     except Exception as e:
         logger.warning("forecast backtest data fail: %s", e)
 
@@ -721,12 +768,13 @@ def forecast_backtest(n_test=12, min_train=16):
         out["note"] = "未取到足够长的宏观历史序列，无法做预测回测。"
         return out
 
-    for name, series in cands:
+    for name, dates, series in cands:
         y = [float(v) for v in series]
         n = len(y)
         k = min(n_test, n - min_train)
         if k <= 2:
             continue
+        test_dates = dates[-k:]
         actual, pred, naive = [], [], []
         for i in range(n - k, n):
             train = y[:i]
@@ -769,6 +817,7 @@ def forecast_backtest(n_test=12, min_train=16):
             return (hit / tot) if tot else None
         out["indicators"].append({
             "name": name,
+            "dates": test_dates,
             "points": len(a),
             "actual": [round(float(x), 3) for x in a],
             "pred": [round(float(x), 3) for x in p],

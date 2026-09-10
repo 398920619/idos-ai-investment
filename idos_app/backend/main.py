@@ -15,6 +15,8 @@ import enhancements as enh
 import learning_loop as ll
 import industry as ind
 import stress as st
+import market_scan as ms
+import industry_chain as ichain
 import auth
 import payment
 import sample_data
@@ -128,6 +130,12 @@ async def analyze(
         result["industry_quiz"] = ind.get_quiz(data.get("sector"))
     except Exception as e:
         logger.warning("new modules failed: %s", e)
+
+    # 产业链深度分析（腾讯等旗舰公司 curated，其余按行业骨架 generic）
+    try:
+        result["chain"] = ichain.get_chain_analysis(data)
+    except Exception as e:
+        logger.warning("chain analysis failed: %s", e)
 
     # 保存历史（若带 token）
     token = None
@@ -570,6 +578,19 @@ async def api_shock(
     except Exception as e:
         logger.exception("shock failed")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ---------- 全市场主动观测（扫描 A/港/美 买点候选）----------
+@app.get("/api/market/scan")
+async def api_market_scan(force: int = 0, top_n: int = 24):
+    """扫描观测宇宙，按估值吸引力+质量+入场时机三维打分，返回买点候选名单。
+    force=1 强制重扫；结果缓存 6 小时。"""
+    try:
+        payload = ms.scan_market(force=bool(force), top_n=max(8, min(int(top_n), 48)))
+        return JSONResponse(payload)
+    except Exception as e:
+        logger.exception("market scan failed")
+        raise HTTPException(status_code=500, detail=f"全市场扫描失败：{e}")
 
 
 # ---------- 行业认知体系（纯本地）----------

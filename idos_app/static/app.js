@@ -18,7 +18,8 @@ const STEPS = [
   {label:"⑦ IDOS 报告", tip:"五步深度分析全文"},
   {label:"⑧ 专家流水线", tip:"6 大师独立判断 + 7 步协作"},
   {label:"⑨ 经济观测", tip:"宏观驾驶舱：时钟 · 预测 · 因子矩阵 · 情景推演"},
-  {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"}
+  {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"},
+  {label:"⑪ 全市场观测", tip:"主动扫描 A/港/美，提示当前或即将到达好买点的公司"}
 ];
 
 /* ---------------- 工具 ---------------- */
@@ -27,24 +28,43 @@ function toast(msg){ const t=el("toast"); t.textContent=msg; t.classList.add("sh
 function fmt(v, c){ if(v==null||isNaN(v)) return "—"; return Number(v).toLocaleString("zh-CN",{maximumFractionDigits:c??2}); }
 function pct(v){ if(v==null||isNaN(v)) return "—"; return (v*100).toFixed(2)+"%"; }
 
-/* ---------------- 迷你 Markdown 渲染 ---------------- */
+/* ---------------- 迷你 Markdown 渲染（支持标题/列表/引用/表格） ---------------- */
 function mdToHtml(md){
-  const lines = md.split("\n"); let html="", inList=false;
+  if(!md) return "";
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code>$1</code>");
-  for(let raw of lines){
-    let line=raw;
-    if(/^####\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h4>"+inline(line.slice(5))+"</h4>"; continue; }
-    if(/^###\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h3>"+inline(line.slice(4))+"</h3>"; continue; }
-    if(/^##\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h2>"+inline(line.slice(3))+"</h2>"; continue; }
-    if(/^#\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h1>"+inline(line.slice(2))+"</h1>"; continue; }
-    if(/^>\s?/.test(line)){ html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>"; continue; }
-    if(/^[-*]\s/.test(line)){ if(!inList){html+="<ul>";inList=true;} html+="<li>"+inline(line.slice(2))+"</li>"; continue; }
-    if(line.trim()===""){ if(inList){html+="</ul>";inList=false;} continue; }
-    if(inList){html+="</ul>";inList=false;}
-    html+="<p>"+inline(line)+"</p>";
+  const blocks = md.split(/\n\s*\n/);
+  let html = "";
+  for(const blk of blocks){
+    const lines = blk.split("\n").filter(l=>l.trim()!=="");
+    // 表格块：所有行以 | 开头，且第二行为分隔线 |---|---|
+    if(lines.length>=2 && lines.every(l=>l.trim().startsWith("|"))){
+      const rows = lines.map(l=>l.trim().split("|").slice(1,-1).map(c=>c.trim()));
+      if(rows.length>=2 && rows[1].every(c=>/^[-:\s]+$/i.test(c))){
+        const head = rows[0];
+        const body = rows.slice(2);
+        html += `<table class="mini-table"><thead><tr>${head.map(h=>`<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${
+          body.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join("")}</tr>`).join("")
+        }</tbody></table>`;
+        continue;
+      }
+    }
+    // 非表格块按行处理
+    let inList=false;
+    for(const raw of lines){
+      let line=raw;
+      if(/^####\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h4>"+inline(line.slice(5))+"</h4>"; continue; }
+      if(/^###\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h3>"+inline(line.slice(4))+"</h3>"; continue; }
+      if(/^##\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h2>"+inline(line.slice(3))+"</h2>"; continue; }
+      if(/^#\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h1>"+inline(line.slice(2))+"</h1>"; continue; }
+      if(/^>\s?/.test(line)){ html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>"; continue; }
+      if(/^[-*]\s/.test(line)){ if(!inList){html+="<ul>";inList=true;} html+="<li>"+inline(line.slice(2))+"</li>"; continue; }
+      if(line.trim()===""){ if(inList){html+="</ul>";inList=false;} continue; }
+      if(inList){html+="</ul>";inList=false;}
+      html+="<p>"+inline(line)+"</p>";
+    }
+    if(inList) html+="</ul>";
   }
-  if(inList) html+="</ul>";
   return html;
 }
 
@@ -77,6 +97,7 @@ function goStep(idx){
     else { Object.values(ECO_CHARTS).forEach(c=>{ try{ c.resize(); }catch(e){} }); }
   }
   if(idx===9){ loadDataHub(); }
+  if(idx===10){ loadMarketScan(0); }
 }
 function prevStep(){ const cur=el("wizardPages").querySelector(".wizard-page.active"); const idx=parseInt(cur.dataset.step||0); goStep(idx-1); }
 function nextStep(){ const cur=el("wizardPages").querySelector(".wizard-page.active"); const idx=parseInt(cur.dataset.step||0); goStep(idx+1); }
@@ -128,6 +149,7 @@ function renderResult(r){
   renderDecisionMap(r);
   renderSurvival(r);
   renderIndustry(r);
+  renderChain(r);
   renderDebate(r);
   renderLearning(r);
   renderReport(r);
@@ -561,12 +583,62 @@ function renderIndustry(r){
       </div>
       <div class="grid cols-2" style="margin-top:12px">
         <div><div class="sub-h">关键驱动</div><div class="chips">${drivers}</div>
-        <div class="sub-h" style="margin-top:8px">周期先行指标</div><div class="chips">${cycle}</div></div>
+        <div class="sub-h" style="margin-top:8px">周期先行指标</div><div class="chips">${cycle}</div>
+        <div class="sub-h" style="margin-top:8px">📚 学习策略</div><p class="msg" style="margin:0;font-size:12px;line-height:1.5">${I.learning_strategy||"暂无该行业学习路径，建议从商业模式、周期指标、红旗信号三方面补课。"}</p></div>
         <div><div class="sub-h">🚩 红旗扫描</div><ul class="vlog-list">${flags}</ul></div>
       </div>
       ${I.sector_note?`<p class="msg">⚠️ 分类修正：${I.sector_note}${I.sector_original?`（原 GICS 分类：${I.sector_original}）`:''}</p>`:''}
       ${paHtml}
       <p class="msg">代表标的：${reps}　<button class="btn sm" onclick="startQuiz()">📝 行业认知护照测试</button></p>
+    </div>`;
+}
+
+function renderChain(r){
+  const c = r.chain;
+  const box = el("chain");
+  if(!c || (!c.upstream && !c.downstream && !c.business_lines)){
+    if(box) box.innerHTML = "";
+    return;
+  }
+  const mkt = (r.data&&r.data.market==='HK')?'港股':(r.data&&r.data.market==='US')?'美股':'A股';
+  const isCurated = c.type==="curated";
+  const tag = isCurated ? `<span class="tag" style="background:#16a34a;color:#fff">旗舰库定制</span>`
+                        : (c.type==="generic" ? `<span class="tag">行业骨架</span>` : `<span class="tag">未识别</span>`);
+  let blHtml = "";
+  if(c.business_lines){
+    blHtml = `<div class="card" style="margin-top:12px;border-left:3px solid #16a34a">
+      <h3>🏢 主营业务拆解 ${tag}</h3>
+      <table class="mini-table"><thead><tr><th>业务线</th><th>营收占比(约)</th><th>说明</th></tr></thead><tbody>${
+        c.business_lines.map(b=>`<tr><td style="text-align:left">${b.name}</td><td style="text-align:left">${b.share||'—'}</td><td style="text-align:left">${b.note||''}</td></tr>`).join("")
+      }</tbody></table></div>`;
+  }
+  let geHtml = "";
+  if(c.growth_engines){
+    geHtml = `<div class="card" style="margin-top:12px;border-left:3px solid #2563eb">
+      <h3>🚀 未来高发展业务及领袖</h3>
+      <table class="mini-table"><thead><tr><th>业务</th><th>业务领袖</th><th>为什么是高增长方向</th></tr></thead><tbody>${
+        c.growth_engines.map(g=>`<tr><td style="text-align:left"><b>${g.name}</b></td><td style="text-align:left">${g.leader||'—'}</td><td style="text-align:left">${g.why||''}</td></tr>`).join("")
+      }</tbody></table></div>`;
+  }
+  if(!blHtml && !geHtml){
+    // generic 也给出业务提示
+    blHtml = `<div class="card" style="margin-top:12px">
+      <p class="msg">按「${c.sector||''}」行业框架梳理（通用骨架，非「${c.company||''}」定制）：建议补充其真实分部收入与上下游龙头后再下结论。</p></div>`;
+  }
+  const col = (arr,title)=> `<div class="chain-col"><div class="chain-h">${title}</div><ul class="vlog-list">${(arr||[]).map(x=>`<li>${x}</li>`).join("")||'<li class="vok">—</li>'}</ul></div>`;
+  box.innerHTML = `
+    <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0">
+      <h3 style="color:#fff">🔗 产业链深度分析 · ${c.company||''} <span class="tag">${mkt} ${c.ticker||''}</span></h3>
+      <p class="msg" style="color:#cbd5e1">${c.summary||''}</p>
+      <div class="chain-grid">
+        ${col(c.upstream,"⬆ 上游（资源/要素/技术）")}
+        ${col(c.midstream,"⬌ 中游（平台/制造/运营）")}
+        ${col(c.downstream,"⬇ 下游（用户/客户/生态）")}
+      </div>
+      ${blHtml}
+      ${geHtml}
+      <p class="msg" style="color:#cbd5e1;white-space:pre-line">${c.chain_note||''}</p>
+      ${c.verify?`<p class="msg" style="color:#94a3b8">📌 核对来源：${c.verify}</p>`:''}
     </div>`;
 }
 
@@ -657,7 +729,7 @@ function renderEconBacktest(j){
       grid:{left:52,right:24,top:34,bottom:30},
       tooltip:{trigger:"axis"},
       legend:{data:["实际值","模型预测","朴素基线"], top:2, textStyle:{fontSize:11}},
-      xAxis:{type:"category", data:i.actual.map((_,k)=>"T"+(k+1)), axisLabel:{fontSize:10}},
+      xAxis:{type:"category", data:(i.dates&&i.dates.length?i.dates:i.actual.map((_,k)=>"T"+(k+1))), axisLabel:{fontSize:10, rotate:30}},
       yAxis:{type:"value", scale:true, axisLabel:{fontSize:10}, splitLine:{lineStyle:{color:"#e2e8f0"}}},
       series:[
         {name:"实际值", type:"line", data:i.actual, smooth:true, symbolSize:5,
@@ -1279,9 +1351,10 @@ function renderEconomy(j){
       <div class="val" style="font-size:18px">${c.phase}</div>
       <div class="sub">增长 ${fmt(c.growth,1)}% (z ${fmt(c.growth_z,1)}) · 通胀 ${fmt(c.inflation,1)}% (z ${fmt(c.inflation_z,1)})</div>
       <div class="sub">超配 <b style="color:#dc2626">${c.overweight}</b> / 低配 <b style="color:#16a34a">${c.underweight}</b></div>
+      <div class="sub" style="margin-top:6px;color:#475569;line-height:1.5">${c.phase_advice||c.logic}</div>
     </div>`).join("");
   el("econClockText").innerHTML=`<div class="kpis">${clockRows}</div>
-    <p class="msg">${(j.clock||[]).map(c=>c.region+"："+c.logic).join("<br>")}</p>`;
+    <p class="msg">${(j.clock||[]).map(c=>`<b>${c.region} · ${c.phase}</b>：${c.phase_advice||c.logic}`).join("<br>")}</p>`;
   const cn=(j.clock||[])[0]||{};
   el("econPhaseTag").textContent="当前中国周期："+(cn.phase||"—")+" · 因子权重动态调整";
 
@@ -1291,14 +1364,15 @@ function renderEconomy(j){
     const dis=f.disagreement!=null? (f.disagreement*100).toFixed(1)+"%":"—";
     const disCls=(f.disagreement||0)>0.3?"style='color:#b45309;font-weight:600'":"";
     const w=f.weights? Object.entries(f.weights).map(([k,v])=>k+" "+Math.round(v*100)+"%").join(" · "):"—";
-    return `<tr><td>${f.name}</td><td>${fmt(f.current,2)}</td>
+    const target = f.target_date ? `<span class="tag" style="font-size:10px">${f.target_date}</span>` : '—';
+    return `<tr><td>${f.name} ${target}</td><td>${fmt(f.current,2)}</td>
       <td><b>${hasF? fmt(f.forecast,2):'—'}</b></td>
       <td>${hasF? "["+fmt(f.lo,2)+", "+fmt(f.hi,2)+"]":'—'}</td>
       <td ${disCls}>${hasF? dis:'—'}</td><td>${w}</td><td>${f.note||f.family||''}</td></tr>`;
   }).join("");
   el("econForecast").innerHTML=`
-    <table class="mini-table"><thead><tr><th>指标</th><th>当前</th><th>预测</th><th>80%区间</th><th>分歧度</th><th>模型权重</th><th>说明</th></tr></thead><tbody>${fr}</tbody></table>
-    <p class="msg">分歧度 = 各模型预测的离散程度，越大代表未来不确定性越高（文档：分歧越大，不确定性越高）。</p>`;
+    <table class="mini-table"><thead><tr><th>指标·目标期</th><th>当前</th><th>预测</th><th>80%区间</th><th>分歧度</th><th>模型权重</th><th>说明</th></tr></thead><tbody>${fr}</tbody></table>
+    <p class="msg">目标期 = 以当前日期为起点、按指标频率（月/季度）推算的预测终点；分歧度 = 各模型预测的离散程度，越大代表未来不确定性越高。</p>`;
 
   // 4) 因子暴露热力图 + 冲击映射
   drawBetaHeat(j.betas||{});
@@ -1463,6 +1537,65 @@ function renderScenario(s){
     <div class="kpis">${ca}</div>
     <p class="msg">政策乘数解读：${(s.policy||{}).note||''}</p>
     <p class="msg warn">输入：GDP ${inp.gdp_delta>0?"+":""}${inp.gdp_delta}pp · CPI ${inp.cpi_delta>0?"+":""}${inp.cpi_delta}pp · 利率 ${inp.rate_bp>0?"+":""}${inp.rate_bp}bp · 人民币 ${inp.fx_pct>0?"贬值":"升值"} ${Math.abs(inp.fx_pct)}%　（β为研究性映射，非投资建议）</p>`;
+}
+
+/* ---------------- 全市场主动观测 ---------------- */
+async function loadMarketScan(force){
+  const btn = el("msScanBtn");
+  if(btn){ btn.disabled=true; btn.textContent="扫描中…"; }
+  el("msList").innerHTML = `<p class="loading">🔭 正在扫描 A/港/美 观测宇宙（首次约 30-60 秒，结果缓存 6 小时）…</p>`;
+  try{
+    const r = await fetch(API+"/api/market/scan?force="+(force?1:0)+"&top_n=24");
+    const j = await r.json();
+    if(j.detail) throw new Error(j.detail);
+    renderMarketScan(j);
+  }catch(e){
+    el("msList").innerHTML = `<p class="msg err">扫描失败：${e.message}</p>`;
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent="🔭 扫描全市场买点"; }
+  }
+}
+
+function renderMarketScan(j){
+  const cs = j.candidates||[];
+  el("msMeta").textContent = `更新于 ${j.updated_at||''} · 扫描 ${j.scanned||0}/${j.universe_size||0} 只 · ${j.source_note||''}`;
+  if(!cs.length){ el("msList").innerHTML = `<p class="msg">未取到候选，请稍后重试。</p>`; return; }
+  const rows = cs.map((c,i)=>{
+    const mkt = c.market==='HK'?'港股':c.market==='US'?'美股':'A股';
+    const cur = c.currency|| (c.market==='HK'?'HKD':c.market==='US'?'USD':'CNY');
+    const scoreColor = c.score>=75?'#16a34a':c.score>=60?'#2563eb':c.score>=45?'#d97706':'#dc2626';
+    const sig = c.buy_signal ? `<span class="tag" style="background:#16a34a;color:#fff">🟢 买点信号</span>` : '';
+    const reasons = (c.reasons||[]).map(x=>`<li>${x}</li>`).join('');
+    const flags = (c.flags||[]).map(x=>`<li class="vwarn">${x}</li>`).join('');
+    const comp = c.components||{};
+    return `<div class="scan-card" onclick="pickScan('${c.code}')">
+      <div class="scan-rank">${i+1}</div>
+      <div class="scan-main">
+        <div class="scan-head"><b>${c.name}</b> <span class="badge gray">${c.code}</span> <span class="tag">${mkt}</span> <span class="tag" style="background:${scoreColor};color:#fff">评级 ${c.grade}</span> ${sig}</div>
+        <div class="scan-kpis">
+          <span>现价 <b>${fmt(c.price)} ${cur}</b></span>
+          <span>PE ${fmt(c.pe_ttm,1)}</span>
+          <span>PB ${fmt(c.pb,2)}</span>
+          <span>ROE ${fmt(c.roe,1)}%</span>
+          <span>股息率 ${fmt(c.dividend_yield,2)}%</span>
+          <span>近一日 ${fmt(c.change_pct,2)}%</span>
+        </div>
+        <div class="scan-score"><div class="scan-bar"><div class="scan-fill" style="width:${c.score}%;background:${scoreColor}"></div></div><span class="scan-score-num">${c.score} 分</span><span class="scan-comp">估值${comp.valuation??'-'} · 质量${comp.quality??'-'} · 时机${comp.timing??'-'}</span></div>
+        <ul class="scan-reasons">${reasons}</ul>
+        ${flags?`<ul class="scan-flags">${flags}</ul>`:''}
+      </div>
+    </div>`;
+  }).join("");
+  el("msList").innerHTML = `<div class="scan-list">${rows}</div>
+    <p class="msg">点击任意卡片 → 进入该标的完整 IDOS 分析（估值/辩论/压力测试）。评分越高代表「估值吸引力+质量+入场时机」综合越优，但仍需人工复核，且依赖免费数据源的实时性与完整性。</p>`;
+}
+
+async function pickScan(code){
+  el("codeInput").value = code;
+  el("modeSeg").dataset.mode = "full";
+  goStep(0);
+  toast("正在加载 "+code+" 的完整分析…");
+  await analyze();
 }
 
 /* ---------------- 初始化 ---------------- */

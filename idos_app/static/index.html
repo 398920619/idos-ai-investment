@@ -151,6 +151,7 @@
         <div class="wizard-page" data-step="3" id="pageIndustry">
           <div class="page-title">④ 行业认知体系 + 认知护照 <span class="tag">能力圈映射</span></div>
           <div id="industry"></div>
+          <div id="chain"></div>
           <div class="card" id="quizPanel" style="display:none">
             <div class="quiz-header">
               <h3>行业认知护照 · 分层拷问 <span class="tag" id="quizIndustry"></span></h3>
@@ -382,6 +383,20 @@
           </div>
         </div>
       </div>
+
+        <!-- 第 10 步：全市场主动观测 -->
+        <div class="wizard-page" data-step="10" id="pageMarket">
+          <div class="page-title">⑪ 全市场主动观测 <span class="tag">扫描 A/港/美 · 主动提示买点候选</span></div>
+          <div class="card">
+            <div class="row" style="flex-wrap:wrap">
+              <button class="btn primary" id="msScanBtn" onclick="loadMarketScan(0)">🔭 扫描全市场买点</button>
+              <button class="btn" id="msForceBtn" onclick="loadMarketScan(1)">↻ 强制重扫</button>
+              <span class="msg" id="msMeta"></span>
+            </div>
+            <p class="msg">系统自动扫描约 60 只 A/港/美核心标的，用「估值吸引力 + 质量 + 入场时机」三维打分（0-100）排序，主动把当前或即将到达好买点的公司列出来。结果缓存 6 小时，命中「买点信号」的标的请再进入完整 IDOS 分析复核。<b>这是初筛提示，不是买卖指令。</b></p>
+          </div>
+          <div id="msList"></div>
+        </div>
 
       <div class="wizard-footer">
         <button class="btn" onclick="prevStep()">上一步</button>

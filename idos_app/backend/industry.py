@@ -21,6 +21,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["社零增速", "渠道库存周转", "批价(如飞天批价)", "可支配收入"],
         "red_flags": ["渠道压货/窜货", "批价倒挂", "主力产品老化", "政务消费退潮"],
         "representative": ["贵州茅台", "五粮液", "泸州老窖"],
+        "learning_strategy": "1) 先理解高端白酒的社交货币属性与批价体系；2) 跟踪渠道库存、批价倒挂、宴席恢复；3) 用 ROE 与现金流验证品牌护城河。",
     },
     "新能源/电池": {
         "name": "新能源 / 电池",
@@ -29,6 +30,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["产能利用率", "锂价", "新能源车渗透率", "海外政策"],
         "red_flags": ["产能严重过剩", "价格战", "技术路线颠覆", "补贴退坡"],
         "representative": ["宁德时代", "比亚迪", "亿纬锂能"],
+        "learning_strategy": "1) 掌握锂电池技术路线与成本结构；2) 紧盯碳酸锂价格、产能利用率、客户结构；3) 警惕价格战与产能过剩对 ROE 的侵蚀。",
     },
     "互联网/平台": {
         "name": "互联网 / 平台",
@@ -37,6 +39,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["宏观消费", "监管态度", "资本开支强度", "海外扩张"],
         "red_flags": ["用户见顶", "变现不及预期", "监管重锤", "烧钱无尽头"],
         "representative": ["腾讯控股", "阿里巴巴", "美团"],
+        "learning_strategy": "1) 理解网络效应、ARPU 与 MAU；2) 跟踪广告/电商收入、云与 AI capex、监管风向；3) 验证 FCF 与资本配置纪律。",
     },
     "半导体/科技": {
         "name": "半导体 / 科技",
@@ -45,6 +48,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["全球半导体销售额", "库存周转", "资本开支", "设备出货"],
         "red_flags": ["周期下行", "制裁断供", "价格崩塌", "产能过剩"],
         "representative": ["中芯国际", "北方华创", "英伟达(美股)"],
+        "learning_strategy": "1) 区分周期与成长：全球半导体销售额、库存、资本开支；2) 跟踪国产替代进度与制程良率；3) 注意制裁、价格战与估值波动。",
     },
     "软件/云计算": {
         "name": "软件 / 云计算",
@@ -53,6 +57,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["IT 预算", "利率(影响久期)", "企业开支", "汇率"],
         "red_flags": ["增长失速", "高估值无盈利", "客户集中", "汇率冲击"],
         "representative": ["微软(美股)", "Salesforce", "用友网络"],
+        "learning_strategy": "1) 理解订阅模式、NRR、毛利率；2) 跟踪 IT 预算、AI 增量、客户集中度；3) 用 Rule of 40 评估成长与盈利平衡。",
     },
     "汽车/新能源": {
         "name": "汽车 / 新能源车",
@@ -61,6 +66,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["乘用车销量", "价格战", "电池成本", "政策补贴"],
         "red_flags": ["价格战失血", "库存高企", "召回/安全", "需求疲软"],
         "representative": ["比亚迪", "特斯拉(美股)", "理想汽车"],
+        "learning_strategy": "1) 掌握锂电池技术路线与成本结构；2) 紧盯碳酸锂价格、产能利用率、客户结构；3) 警惕价格战与产能过剩对 ROE 的侵蚀。",
     },
     "银行": {
         "name": "银行",
@@ -69,6 +75,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["LPR/利率", "地产风险", "社融", "经济复苏"],
         "red_flags": ["不良双升", "息差持续收窄", "地产敞口", "再融资压力"],
         "representative": ["招商银行", "建设银行", "宁波银行"],
+        "learning_strategy": "1) 理解净息差 NIM、不良率、拨备覆盖率；2) 跟踪 LPR、地产敞口、社融；3) 用分红与资本充足率评估稳健性。",
     },
     "保险": {
         "name": "保险",
@@ -77,6 +84,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["长端利率", "权益市场", "保费增速", "退保率"],
         "red_flags": ["长端利率下行压制 EV", "NBV 负增长", "投资踩雷", "退保上升"],
         "representative": ["中国平安", "中国人寿", "友邦(港股)"],
+        "learning_strategy": "1) 理解 EV、NBV、投资收益率三角；2) 跟踪长端利率、代理人改革、权益配置；3) 警惕退保与投资踩雷。",
     },
     "医药": {
         "name": "医药 / 创新药",
@@ -85,6 +93,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["集采政策", "医保结余", "利率", "临床数据"],
         "red_flags": ["集采压价", "临床失败", "专利悬崖", "反腐"],
         "representative": ["恒瑞医药", "药明康德", "信达生物"],
+        "learning_strategy": "1) 区分创新药、仿制药、CXO 商业模式；2) 跟踪集采、医保谈判、管线临床；3) 用 rNPV 思维评估管线价值。",
     },
     "公用事业/铁路": {
         "name": "公用事业 / 交运",
@@ -93,6 +102,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["煤价/电价", "宏观经济", "利率", "通胀"],
         "red_flags": ["电价管制", "资本开支超支", "运量下滑", "分红削减"],
         "representative": ["大秦铁路", "长江电力", "中国神华"],
+        "learning_strategy": "1) 理解价格管制、发电量/运量、分红稳定性；2) 跟踪煤价、利率、资本开支；3) 用股息率与负债率评估防御价值。",
     },
     "房地产": {
         "name": "房地产",
@@ -101,6 +111,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["商品房销售", "居民杠杆", "利率", "保交楼"],
         "red_flags": ["销售腰斩", "债务违约", "土储错配", "融资断裂"],
         "representative": ["万科A", "保利发展", "华润置地"],
+        "learning_strategy": "1) 理解土储质量、负债期限、销售回款；2) 跟踪商品房销售、居民杠杆、保交楼；3) 警惕债务违约与土储错配。",
     },
     "能源/石油": {
         "name": "能源 / 石油 煤炭",
@@ -109,6 +120,7 @@ INDUSTRY_DB = {
         "cycle_indicators": ["油价/煤价", "OPEC+", "全球需求", "碳政策"],
         "red_flags": ["价格暴跌", "资本开支失控", "能源转型替代", "地缘缓和"],
         "representative": ["中国海油", "中国神华", "埃克森美孚(美股)"],
+        "learning_strategy": "1) 理解油价/煤价、产量、资本纪律；2) 跟踪 OPEC+、全球需求、碳政策；3) 用分红与成本曲线评估安全边际。",
     },
     "潮玩/盲盒/Z世代": {
         "name": "潮玩 / 盲盒（Z世代 IP 消费）",
@@ -121,6 +133,7 @@ INDUSTRY_DB = {
                       "海外扩张不及预期/地缘抵制", "仿冒品泛滥侵蚀品牌", "渠道压货虚增流水",
                       "Z世代消费趋势切换(下一个 Labubu 在哪)"],
         "representative": ["泡泡玛特(09992.HK)", "布鲁可(00325.HK)", "卡游", "万代(日本)", "乐高(未上市)"],
+        "learning_strategy": "1) 理解 IP 情绪价值、抽盒博弈与复购飞轮；2) 跟踪核心 IP 生命周期、二手溢价、海外门店；3) 警惕单一 IP 依赖与 Z 世代趋势切换。",
         "product_analysis": {
             "core_ips": "泡泡玛特核心 IP 矩阵：LABUBU(精灵潮玩,收入占比最高)、SKULLPANDA、MOLLY、DIMOO、星星人(STAR)等；生命周期验证需跟踪分 IP 收入增速与二手溢价率",
             "ip_lifecycle": "潮玩 IP 平均商业生命周期 3-5 年(LABUBU 已超预期延续)，验证信号：二手溢价率持续下行→破发；新品抽盒率与隐藏款热度；会员复购率",
@@ -137,6 +150,7 @@ GENERIC = {
     "cycle_indicators": ["宏观景气", "行业产能", "利率", "政策"],
     "red_flags": ["需求崩塌", "价格战", "高杠杆", "技术替代"],
     "representative": [],
+    "learning_strategy": "1) 理解行业商业模式与核心驱动；2) 跟踪周期先行指标与竞争格局；3) 用财务数据与一手证据验证判断。",
 }
 
 
@@ -210,6 +224,7 @@ def industry_card(data: dict, valuation: dict):
         "currency": cur,
         # 产品/核心 IP 维度分析（仅知识库配置了该行业的才有）
         "product_analysis": prof.get("product_analysis"),
+        "learning_strategy": prof.get("learning_strategy", GENERIC.get("learning_strategy", "")),
         "sector_original": data.get("sector_original"),
         "sector_note": data.get("sector_note"),
     }
