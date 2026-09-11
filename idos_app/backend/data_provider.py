@@ -516,7 +516,7 @@ def fetch_hk_financial_history(code: str, years: int = 8):
         if ind is not None and len(ind):
             row = ind.iloc[0]
             get = lambda k: _to_float(row[_col(ind, k)]) if _col(ind, k) else None
-            shares = get("已发行股本")
+            shares = get("已发行股本(股)")
             payout = _hk_safe_pct(get("派息比率"))
             if payout is not None and payout > 1:
                 payout = round(payout / 100, 4)   # 统一为小数口径
@@ -593,7 +593,7 @@ def fetch_hk_fundamentals(code: str):
         if ind is not None and len(ind):
             row = ind.iloc[0]
             get = lambda k: _to_float(row[_col(ind, k)]) if _col(ind, k) else None
-            shares = get("已发行股本")
+            shares = get("已发行股本(股)")
             dps = get("每股股息TTM")
             payout = get("派息比率")
             roe = get("股东权益回报率")

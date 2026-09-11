@@ -55,3 +55,55 @@ test('parameter form keeps years/runs in native units and filters model fields',
  assert.ok(!html.includes('id="dcf-cost_equity_mean"'));
  assert.ok(!html.includes('value="NaN"'));
 });
+
+test('unavailable valuation shows actual reason and disables recompute',()=>{
+ const nodes={};
+ context.document={getElementById:id=>nodes[id]??=( {innerHTML:'',textContent:'',disabled:false})};
+ context.renderValuation({data:{currency:'HKD'},valuation:{model:'NONE',selection:{reasons:['缺少有效总发行股数']}}});
+ assert.equal(nodes.recomputeBtn.disabled,true);
+ assert.equal(nodes.resetParamsBtn.disabled,true);
+ assert.equal(nodes.paramModelTag.textContent,'暂无可用模型');
+ assert.match(nodes.valSummary.innerHTML,/缺少有效总发行股数/);
+ assert.ok(!nodes.valSummary.innerHTML.includes('金融机构'));
+});
+
+test('failed data refresh preserves previous valuation',async()=>{
+ const nodes={paramModel:{value:'dcf'}};
+ context.document={getElementById:id=>nodes[id]??={innerHTML:'',textContent:''},querySelectorAll:()=>[]};
+ vm.runInContext('CURRENT={data:{code:"00700"},valuation:{model:"DCF",scenarios:{p50:100}}}',context);
+ context.fetch=async()=>({ok:true,json:async()=>({data:{code:'00700'},valuation:{model:'NONE',selection:{reasons:['缺少股数']}}})});
+ await context.runRecompute();
+ assert.match(nodes.recomputeResult.innerHTML,/已保留上次估值/);
+ assert.equal(vm.runInContext('CURRENT.valuation.scenarios.p50',context),100);
+});
+
+test('late recompute cannot overwrite a different stock',async()=>{
+ const nodes={paramModel:{value:'dcf'}};
+ context.document={getElementById:id=>nodes[id]??={innerHTML:'',textContent:''},querySelectorAll:()=>[]};
+ vm.runInContext('CURRENT={data:{code:"00700"},valuation:{model:"DCF",scenarios:{p50:100}}}',context);
+ let resolve;
+ context.fetch=()=>new Promise(r=>{resolve=r});
+ const pending=context.runRecompute();
+ vm.runInContext('CURRENT={data:{code:"601899"},valuation:{model:"DCF",scenarios:{p50:30}}}',context);
+ resolve({ok:true,json:async()=>({data:{code:'00700'},valuation:{model:'DCF',scenarios:{p50:200}}})});
+ await pending;
+ assert.equal(vm.runInContext('CURRENT.data.code',context),'601899');
+ assert.equal(vm.runInContext('CURRENT.valuation.scenarios.p50',context),30);
+});
+
+test('only the newest analysis response is rendered',async()=>{
+ const nodes={codeInput:{value:'00700'},modeSeg:{dataset:{mode:'quick'}},fileInput:{files:[]}};
+ context.document={getElementById:id=>nodes[id]??={classList:{add(){},remove(){}},innerHTML:''}};
+ context.FormData=class{append(){}};
+ const requests=[];
+ context.fetch=()=>new Promise(resolve=>requests.push(resolve));
+ const rendered=[];
+ const original=context.renderResult;
+ context.renderResult=r=>rendered.push(r.code);
+ try{
+  const first=context.analyze();nodes.codeInput.value='601899';const second=context.analyze();
+  requests[1]({ok:true,json:async()=>({code:'601899'})});await second;
+  requests[0]({ok:true,json:async()=>({code:'00700'})});await first;
+  assert.deepEqual(rendered,['601899']);
+ }finally{context.renderResult=original;}
+});

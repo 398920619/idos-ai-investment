@@ -2,6 +2,8 @@
 const API = "";
 let TOKEN = localStorage.getItem("idos_token") || "";
 let CURRENT = null;
+let ANALYZE_REQUEST = 0;
+let RECOMPUTE_REQUEST = 0;
 let MC_CHART = null;
 let BT_CHART = null;
 let ECON = null;
@@ -262,8 +264,13 @@ function renderDupont(r){
 /* ---------------- 估值与蒙特卡洛 ---------------- */
 function renderValuation(r){
   const v=r.valuation, d=r.data, cur=d.currency||"CNY";
-  if(v.model==="NONE"){
-    el("valSummary").innerHTML = `<div class="card"><p class="msg">该标的为金融机构或缺乏稳健现金流/分红，DCF/DDM 均不适用。建议改用 PB-ROE / 内含价值(EV) 等专用框架。</p></div>`;
+  const available = v.model !== "NONE" && !!v.scenarios;
+  if(el("recomputeBtn")) el("recomputeBtn").disabled = !available;
+  if(el("resetParamsBtn")) el("resetParamsBtn").disabled = !available;
+  el("recomputeResult").innerHTML = "";
+  if(!available){
+    el("valSummary").innerHTML = `<div class="card markdown">${mdToHtml((v.selection?.reasons || ["估值所需数据不完整，请重新分析。"]).join("\n"))}</div>`;
+    el("paramModelTag").textContent = "暂无可用模型";
     el("paramPanel").innerHTML = "<p class='msg'>无可编辑参数。</p>";
     el("scenarioTable").innerHTML = "";
     el("scenarioCards").innerHTML = "";
@@ -370,7 +377,11 @@ function switchParamModel(force){
 }
 
 async function runRecompute(){
-  if(!CURRENT){ toast("请先完成一次分析"); return; }
+  if(!CURRENT || !CURRENT.valuation?.scenarios){ toast("暂无可重算的估值，请先重新分析股票"); return; }
+  const snapshot = CURRENT;
+  const requestId = ++RECOMPUTE_REQUEST;
+  const analysisId = ANALYZE_REQUEST;
+  const isCurrent = () => requestId === RECOMPUTE_REQUEST && analysisId === ANALYZE_REQUEST && CURRENT === snapshot;
   const sel = el("paramModel"); const model = sel? sel.value : (CURRENT.valuation.dcf?"dcf":"ddm");
   const params = {model: model};
   const mapping = {
@@ -388,15 +399,19 @@ async function runRecompute(){
   });
   el("recomputeResult").innerHTML = "<span class='msg'>重算中…</span>";
   try{
-    const resp = await fetch(API+"/api/stock/recompute", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:CURRENT.data.code, params})});
+    const resp = await fetch(API+"/api/stock/recompute", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:snapshot.data.code, params})});
+    if(!isCurrent()) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"失败"); }
     const j = await resp.json();
-    // 保留原 selection、idos_report 等
-    j.valuation.selection = CURRENT.valuation.selection;
+    if(!isCurrent()) return;
+    if(!j.valuation?.scenarios){
+      throw new Error((j.valuation?.selection?.reasons || ["重新获取的数据不完整，请稍后重试"]).join("；") + "；已保留上次估值");
+    }
+    CURRENT.data = j.data;
     CURRENT.valuation = j.valuation;
     renderValuation(CURRENT);
     el("recomputeResult").innerHTML = "<span class='msg ok'>✓ 已按新参数重算估值与分布图</span>";
-  }catch(e){ el("recomputeResult").innerHTML = `<span class='msg err'>${e.message}</span>`; }
+  }catch(e){ if(!isCurrent()) return; el("recomputeResult").innerHTML = `<span class='msg err'>${e.message}</span>`; }
 }
 function resetParams(){ if(CURRENT){ renderValuation(CURRENT); el("recomputeResult").innerHTML=""; } }
 
@@ -938,6 +953,9 @@ function renderReport(r){
 async function analyze(){
   const code=el("codeInput").value.trim();
   if(!code){ toast("请输入股票代码"); return; }
+  const requestId = ++ANALYZE_REQUEST;
+  RECOMPUTE_REQUEST++;
+  MASTER_REQUEST++;
   const mode = el("modeSeg").dataset.mode || "full";
   const fd=new FormData();
   fd.append("code",code); fd.append("mode",mode);
@@ -948,11 +966,13 @@ async function analyze(){
   if(MC_CHART){ MC_CHART.dispose(); MC_CHART=null; }
   try{
     const resp=await fetch(API+"/api/stock/analyze",{method:"POST",body:fd});
+    if(requestId !== ANALYZE_REQUEST) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"分析失败"); }
     const r=await resp.json();
+    if(requestId !== ANALYZE_REQUEST) return;
     el("loading").classList.add("hidden");
     renderResult(r);
-  }catch(e){ el("loading").classList.add("hidden"); toast("错误："+e.message); }
+  }catch(e){ if(requestId !== ANALYZE_REQUEST) return; el("loading").classList.add("hidden"); toast("错误："+e.message); }
 }
 
 async function saveHistory(code,model,payload){

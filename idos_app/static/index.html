@@ -79,8 +79,8 @@
                   <p class="msg">参数面板会在分析完成后加载。</p>
                 </div>
                 <div class="row" style="margin-top:10px">
-                  <button class="btn primary" onclick="runRecompute()">♻ 用以上参数重算估值</button>
-                  <button class="btn" onclick="resetParams()">复位默认</button>
+                  <button class="btn primary" id="recomputeBtn" onclick="runRecompute()">♻ 用以上参数重算估值</button>
+                  <button class="btn" id="resetParamsBtn" onclick="resetParams()">复位默认</button>
                 </div>
                 <div id="recomputeResult" class="msg"></div>
               </div>

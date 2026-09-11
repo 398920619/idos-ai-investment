@@ -151,8 +151,8 @@ def derive_growth(data, default_mean, fallback_std=0.05):
     注意：roe 为百分比口径（22.23 表示 22.23%），payout_ratio 为小数（0.4 表示 40%）。"""
     roe = data.get("roe")
     payout = data.get("payout_ratio")
-    if roe and payout is not None:
-        roe_f = float(roe) / 100.0   # 兼容历史小数口径
+    if roe is not None and payout is not None:
+        roe_f = float(roe) / 100.0   # 输入单位明确为百分比
         retention = max(0.0, 1.0 - min(float(payout), 1.0))            # 派息率>100% 时留存率封底为0
         g = roe_f * retention
         g = max(0.0, min(g, 0.20))                       # 长期增速合理上限 20%
@@ -190,6 +190,10 @@ def select_valuation_model(data):
     if dps and dps > 0 and payout and payout >= 0.3:
         reasons.append("有稳定股利且分红率≥30% → 适用 DDM。")
         return {"model": "DDM", "reasons": reasons}
+    if data.get("fcf") and data["fcf"] > 0 and (not data.get("shares") or data["shares"] <= 0):
+        return {"model": "NONE", "reasons": ["已取得现金流，但缺少有效总发行股数，无法计算每股 DCF；请重新获取数据。"], "missing_fields": ["shares"]}
+    if data.get("dcf_blocked_reason"):
+        return {"model": "NONE", "reasons": [data["dcf_blocked_reason"]]}
     reasons.append("既无稳健自由现金流，也无有意义的分红，DCF/DDM 均缺乏可依赖的基数 → 当前不适用，建议用 PS/期权价值/赛道预期等非贴现框架，或补充财报数据。")
     return {"model": "NONE", "applicable": ["PS(市销率)", "赛道预期", "实物期权"], "reasons": reasons}
 
@@ -233,8 +237,12 @@ def run_valuation(data, override_params=None):
     _validate_params(p_dcf)
     _validate_params(p_ddm)
     if model == "DUAL":
-        # 两模型逐样本平均，必须使用相同模拟次数。
-        runs = max(p_dcf["mc_runs"], p_ddm["mc_runs"])
+        # 明确指定次数时采用用户值；未指定时保留默认值。
+        requested = [(override_params or {}).get(key, {}).get("mc_runs") for key in ("dcf", "ddm")]
+        requested = [n for n in requested if n is not None]
+        if len(set(requested)) > 1:
+            raise ValueError("双模型必须使用相同的模拟次数")
+        runs = requested[0] if requested else p_dcf["mc_runs"]
         p_dcf["mc_runs"] = p_ddm["mc_runs"] = runs
 
     result = {
@@ -247,22 +255,21 @@ def run_valuation(data, override_params=None):
 
     if model in ("DCF", "DUAL") and data.get("fcf") and data["fcf"] > 0:
         # 增速由基本面推导（g = ROE×留存率），不再用固定 12%
+        gm, gs = derive_growth(data, p_dcf["base_growth_mean"], p_dcf["base_growth_std"])
         if override_params and override_params.get("_force_growth") in (True, "dcf"):
-            # 压力测试沙盘：用户显式给定增速，跳过基本面推导
-            gm = float(p_dcf.get("base_growth_mean", config.DEFAULT_PARAMS["dcf"]["base_growth_mean"]))
-            gs = float(p_dcf.get("base_growth_std", config.DEFAULT_PARAMS["dcf"]["base_growth_std"]))
-        else:
-            gm, gs = derive_growth(data, p_dcf["base_growth_mean"])
+            explicit = override_params.get("dcf", {})
+            gm = explicit.get("base_growth_mean", gm)
+            gs = explicit.get("base_growth_std", gs)
         p_dcf["base_growth_mean"] = gm
         p_dcf["base_growth_std"] = gs
         rng = np.random.default_rng(p_dcf["seed"])
         result["dcf"] = _run_dcf(data, p_dcf, rng)
     if model in ("DDM", "DUAL") and data.get("dps") and data["dps"] > 0:
+        gm, gs = derive_growth(data, p_ddm["base_growth_mean"], p_ddm["base_growth_std"])
         if override_params and override_params.get("_force_growth") in (True, "ddm"):
-            gm = float(p_ddm.get("base_growth_mean", config.DEFAULT_PARAMS["ddm"]["base_growth_mean"]))
-            gs = float(p_ddm.get("base_growth_std", config.DEFAULT_PARAMS["ddm"]["base_growth_std"]))
-        else:
-            gm, gs = derive_growth(data, p_ddm["base_growth_mean"])
+            explicit = override_params.get("ddm", {})
+            gm = explicit.get("base_growth_mean", gm)
+            gs = explicit.get("base_growth_std", gs)
         p_ddm["base_growth_mean"] = gm
         p_ddm["base_growth_std"] = gs
         rng = np.random.default_rng(p_ddm["seed"])
