@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="idos-build" content="20261021-visual-research-5">
+  <title>IDOS · 经济预测</title>
+  <link rel="stylesheet" href="/static/reports.css?v=20261021-visual-5"><link rel="stylesheet" href="/static/economy.css?v=20261021-visual-5">
+  <link rel="stylesheet" href="/static/macro-charts.css?v=20261021-visual-5a">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">IDOS</a><nav data-idos-nav aria-label="主要栏目"></nav></header>
+<main>
+  <p class="eyebrow">未来展望 · 现实证据 · 后续检验</p>
+  <h1>经济预测</h1>
+  <p class="macro-intro">先看中美经济方向，再看增长与通胀的历史和未来。点开图旁依据，核对日期、口径与来源。</p>
+  <button id="reloadMacro">读取最新已采集结果</button><p id="macroStatus" role="status">正在读取本机宏观结果…</p>
+  <nav class="macro-jumps" aria-label="经济图表目录"><a href="#macro-observation">中美时钟</a><a href="#macroReader">增长与通胀展望</a><a href="#macro-transmission">行业传导</a></nav>
+  <section class="macro-section" id="macro-observation"><div id="macroObservation"></div></section>
+  <div id="macroReader" class="macro-reader"></div>
+  <section class="macro-section" id="macro-transmission"><h2>行业因子传导</h2><div id="macroTransmission"></div></section>
+  <details class="macro-section" id="macro-scenario">
+    <summary>条件冲击推演 · 假设变化如何传导</summary>
+    <p class="macro-note">以下系数是预设研究规则，没有历史回归或样本外校准。输出是条件映射数值，不是可执行收益预测，不自动修改公司估值或仓位。</p>
+    <div id="macroPresets" class="macro-actions"></div>
+    <form id="macroScenarioForm" class="macro-form">
+      <label>GDP增速变化（百分点）<input id="macroGdp" type="number" min="-2" max="2" step="0.1" value="0" required></label>
+      <label>CPI变化（百分点）<input id="macroCpi" type="number" min="-1" max="3" step="0.1" value="0" required></label>
+      <label>政策利率变化（基点）<input id="macroRate" type="number" min="-100" max="100" step="25" value="0" required></label>
+      <label>人民币贬值（%，负数为升值）<input id="macroFx" type="number" min="-5" max="5" step="0.5" value="0" required></label>
+      <label>公司名称（可选）<input id="macroCompany" type="text" maxlength="80"></label>
+      <label>公司行业（可选）<input id="macroSector" type="text" maxlength="80"></label>
+      <div class="macro-actions"><button id="macroScenarioRun" type="submit">计算条件映射</button><button id="macroScenarioReset" type="button">重置条件</button></div>
+    </form>
+    <p id="macroScenarioStatus" role="status"></p><div id="macroScenarioResult"></div>
+  </details>
+  <details class="macro-section" id="macro-report">
+    <summary>宏观报告 · 保存、读取与导出</summary>
+    <p>按本次可取得的观察快照与机构出版物生成，不调用AI。机构版本与统计快照分别保存，旧报告不会因打开而重新生成。</p>
+    <div class="macro-actions"><button id="macroReportBuild">生成并保存宏观报告</button><button id="macroReportRead">读取最近保存报告</button><button id="macroReportExport" disabled>导出 Markdown</button></div>
+    <p id="macroReportStatus" role="status"></p><article id="macroReportOutput" class="macro-document"></article>
+  </details>
+</main>
+<script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/chat-markdown.js"></script>
+<script src="/static/macro-view.js?v=20261021-visual-5"></script><script src="/static/macro-dashboard.js?v=20261021-visual-5"></script><script src="/static/economy-page.js?v=20261021-visual-5"></script><script src="/static/site-shell.js?v=20261021-visual-5"></script>
+</body></html>

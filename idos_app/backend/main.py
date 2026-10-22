@@ -1,8 +1,11 @@
 """IDOS 投资决策助手 - FastAPI 主程序"""
 import os
 import io
+import json
 import logging
 from fastapi import FastAPI, Request, Form, File, UploadFile, HTTPException
+from pathlib import Path
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -15,12 +18,11 @@ import enhancements as enh
 import learning_loop as ll
 import industry as ind
 import stress as st
-import market_scan as ms
-import industry_chain as ichain
 import auth
 import payment
 import sample_data
 import pdf_report
+import discovery_api
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("idos.main")
@@ -29,13 +31,88 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "..", "static")
 
 app = FastAPI(title="IDOS 投资决策助手", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:8011","http://localhost:8011","http://127.0.0.1:8000","http://localhost:8000"], allow_methods=["*"], allow_headers=["*"])
+app.include_router(discovery_api.router)
+import studio_api
+app.include_router(studio_api.router)
+import report_center
+app.include_router(report_center.router)
+import business_api
+app.include_router(business_api.router)
+import macro_outlook
+app.include_router(macro_outlook.router)
+
+APP_BUILD='20261021-visual-research-5'
+
+@app.get('/api/app-version')
+def app_version():
+    import hashlib
+    root=Path(__file__).resolve().parents[1];h=hashlib.sha256()
+    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html'):
+        file=root/name
+        if file.is_file():h.update(name.encode());h.update(file.read_bytes())
+    return JSONResponse({'build':APP_BUILD,'revision':h.hexdigest(),'label':'图形化公司研究与中美经济趋势'},headers={'Cache-Control':'no-store'})
+
+@app.middleware('http')
+async def fresh_pages(request,call_next):
+    response=await call_next(request)
+    if request.url.path in ('/','/analysis','/studio','/reports','/policy','/economy'):
+        response.headers['Cache-Control']='no-store'
+    return response
+
+@app.middleware('http')
+async def local_record_boundary(request, call_next):
+    if request.url.path.startswith('/api/studio'):
+        try: discovery_api.require_local_origin(request)
+        except HTTPException as exc: return JSONResponse({'detail':exc.detail},status_code=exc.status_code)
+    return await call_next(request)
+
+
+@app.get('/studio')
+def research_studio_page():
+    return FileResponse(os.path.join(STATIC, 'studio.html'))
+
+
+@app.get('/economy')
+def economy_page():
+    return FileResponse(os.path.join(STATIC, 'economy.html'))
+
+@app.on_event('startup')
+async def start_research_inspector():
+    import asyncio
+    import research_ops
+    app.state.inspector = asyncio.create_task(research_ops.scheduler())
+    import rolling_forecast
+    rolling_forecast.start_scheduler()
+
+@app.on_event('shutdown')
+async def stop_research_inspector():
+    import asyncio
+    import rolling_forecast
+    await rolling_forecast.stop_scheduler()
+    task = getattr(app.state, 'inspector', None)
+    if task:
+        task.cancel()
+        try: await task
+        except asyncio.CancelledError: pass
+
 
 
 def _read_upload_text(file: UploadFile):
     try:
-        data = file.file.read()
+        data = file.file.read(18000001)
+        if len(data)>18000000:raise ValueError('附件超过18MB')
         name = (file.filename or "").lower()
+        if name.endswith('.pdf'):
+            from pypdf import PdfReader
+            reader=PdfReader(io.BytesIO(data))
+            if reader.is_encrypted:raise ValueError('不能读取加密PDF')
+            pages=[page.extract_text() or '' for page in reader.pages[:100]]
+            if not any(t.strip() for t in pages):raise ValueError('PDF没有可提取正文，可能为扫描件；需要OCR后再上传')
+            digest=__import__('hashlib').sha256(data).hexdigest()
+            archive=Path(__file__).resolve().parents[1]/'upgrade/cache/user-research'/(digest+'.pdf')
+            archive.parent.mkdir(parents=True,exist_ok=True);archive.write_bytes(data)
+            return '\n'.join('[PDF页 '+str(i+1)+']\n'+text for i,text in enumerate(pages))[:60000]
         if name.endswith(".docx"):
             try:
                 from docx import Document
@@ -50,8 +127,8 @@ def _read_upload_text(file: UploadFile):
                 continue
         return ""
     except Exception as e:
-        logger.warning("upload read failed: %s", e)
-        return ""
+        logger.warning("upload read failed: %s", type(e).__name__)
+        raise HTTPException(400,detail=str(e) if isinstance(e,ValueError) else "附件正文读取失败，请检查格式或提供可提取文字的PDF") from e
 
 
 @app.get("/api/health")
@@ -66,7 +143,7 @@ def samples():
 
 
 @app.post("/api/stock/analyze")
-async def analyze(
+def analyze(
     code: str = Form(...),
     mode: str = Form("full"),           # full | quick
     include_ai: bool = Form(True),
@@ -74,24 +151,56 @@ async def analyze(
     rates: str = Form(""),              # 宏观 Regime 输入：up/flat/down
     inflation: str = Form(""),          # high/low/mid
     credit: str = Form(""),             # tight/loose/mid
+    industry_params: str = Form(""),   # Assumptions only; financials fetched afresh.
+    research_pack_id: str = Form(""),
+    research_metadata: str = Form(""),
     file: UploadFile = File(None),
 ):
     try:
-        data = data_provider.get_stock_data(code)
+        if research_pack_id:
+            from research_pack import get
+            data=get(research_pack_id)['stock']
+            if discovery_api.resolve(code)!=discovery_api.resolve(data['code']):raise ValueError('研究快照与股票代码不一致')
+        else:
+            data = data_provider.get_stock_data(discovery_api.resolve(code),force_mode='live')
+        from research_pack import build as freeze_pack
+        if not research_pack_id:
+            research_pack_id=freeze_pack(data)['id']
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-    val = valuation.run_valuation(data)
+    # Parse explicit industry assumptions before selecting the permitted framework.
+    overrides = None
+    if industry_params:
+        try:
+            if len(industry_params) > 65536:
+                raise ValueError("行业参数过长")
+            overrides = json.loads(industry_params)
+            if not isinstance(overrides, dict) or any(not isinstance(overrides.get(key, {}), dict) for key in ("assumptions", "channel")):
+                raise ValueError("行业参数格式错误")
+        except ValueError as exc:
+            raise HTTPException(400, detail=str(exc)) from exc
+    try:
+        val = discovery_api.legacy_valuation(data, industry_overrides=overrides)
+        val["industry_valuation"] = discovery_api.industry_valuation(data, overrides)
+    except (ValueError, TypeError, OverflowError) as exc:
+        raise HTTPException(400, detail="行业估值参数或数据无效："+str(exc)) from exc
 
+    try:
+        metadata=json.loads(research_metadata) if research_metadata else {}
+        if not isinstance(metadata,dict) or len(research_metadata)>4000:raise ValueError()
+    except (ValueError,TypeError):raise HTTPException(400,detail="研报出处格式无效")
     extra_context = ""
     if file is not None and file.filename:
         txt = _read_upload_text(file)
         if txt:
-            extra_context = f"\n\n【用户上传补充材料({file.filename})】：\n{txt[:2000]}"
+            extra_context = f"\n\n【用户上传补充材料({file.filename})】：\n{txt[:60000]}"
 
     result = {
+        "research_pack_id": research_pack_id,
         "data": data,
         "valuation": val,
+        "industry_valuation": val.get("industry_valuation"),
         "upload_note": (file.filename if file and file.filename else None),
     }
 
@@ -108,13 +217,7 @@ async def analyze(
         except Exception as e:
             logger.warning("enhancement %s failed: %s", _name, e)
 
-    if include_ai and mode in ("full", "quick"):
-        rep = pf.generate_idos_report(data, val)
-        if extra_context:
-            # 用补充材料重新生成一次（仅在 full 时）
-            if mode == "full":
-                rep = pf.generate_idos_report(data, val)  # 本地/AI 已含 data；补充材料作为旁注
-        result["idos_report"] = rep
+    # Full company research collects evidence before AI analysis below.
 
     if include_prefailure and mode in ("full",):
         pr = pf.generate_prefailure(data, val)
@@ -131,12 +234,30 @@ async def analyze(
     except Exception as e:
         logger.warning("new modules failed: %s", e)
 
-    # 产业链深度分析（腾讯等旗舰公司 curated，其余按行业骨架 generic）
+    # Evidence-first report is present in quick mode too; original AI prose remains separate.
     try:
-        result["chain"] = ichain.get_chain_analysis(data)
-    except Exception as e:
-        logger.warning("chain analysis failed: %s", e)
-
+        from research_report import build as build_evidence_report
+        prepared=discovery_api.supplement(data)
+        inputs={"stock":prepared,"assumptions":{**prepared.get('default_assumptions',{}),**((overrides or {}).get('assumptions',{}))},"channel":(overrides or {}).get('channel',{})}
+        if mode=='full':
+            from research_pack import build as freeze_pack
+            from company_research import company_report
+            result['research_report']=company_report({'pack_id':research_pack_id,'assumptions':inputs['assumptions'],'channel':inputs['channel'],'use_ai':include_ai,'supplemental_text':extra_context,'supplemental_metadata':metadata})
+        else:
+            result['research_report']=build_evidence_report(inputs)
+            result['research_report']['research_pack_id']=research_pack_id
+            result['research_report']['markdown']='> 快速财务摘要：本次未重新采集外部资料。完整研究请在公司研究档案生成，或选择完整分析。\n\n'+result['research_report']['markdown']
+            result['research_report']['reader_markdown']='> 快速财务摘要：本次没有生成完整研究。请切换完整分析，或在研究工作台查看保存的报告。\n\n'+result['research_report']['reader_markdown']
+            if research_pack_id:
+                import local_store
+                with local_store.connection() as conn:
+                    for row in conn.execute("SELECT payload FROM records WHERE kind='report' ORDER BY created_at DESC LIMIT 100"):
+                        saved=json.loads(row[0])
+                        if saved.get('research_pack_id')==research_pack_id and saved.get('snapshot',{}).get('assumptions')==inputs['assumptions'] and saved.get('snapshot',{}).get('channel',{})==inputs['channel']:
+                            result['research_report']=saved
+                            break
+    except (ValueError,TypeError,KeyError) as exc:
+        result['research_report_error']=str(exc)
     # 保存历史（若带 token）
     token = None
     # token 通过 header 传；这里简单从 form 不取，改由前端另存
@@ -150,16 +271,26 @@ async def api_recompute(request: Request):
         body = await request.json()
     except Exception:
         raise HTTPException(status_code=400, detail="请求体需为 JSON")
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="请求体需为 JSON 对象")
     code = body.get("code")
     params = body.get("params", {})
     if not code or not isinstance(params, dict):
         raise HTTPException(status_code=400, detail="缺少 code 或 params")
     try:
-        data = data_provider.get_stock_data(code)
+        from research_pack import get, build as freeze_pack
+        pack_id=body.get('research_pack_id')
+        if pack_id:
+            data=get(pack_id)['stock']
+            if discovery_api.resolve(code)!=discovery_api.resolve(data['code']):
+                raise ValueError('研究快照与股票代码不一致')
+        else:
+            data = await run_in_threadpool(data_provider.get_stock_data, code)
+            pack_id=freeze_pack(data)['id']
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
     # 构造覆盖：用户给的 key 直接落到对应模型
-    override = {"_force_growth": True}
+    override = {}
     model_key = params.get("model", "dcf")  # dcf | ddm
     if model_key not in ("dcf", "ddm"):
         raise HTTPException(status_code=400, detail="model 只能是 dcf 或 ddm")
@@ -171,12 +302,16 @@ async def api_recompute(request: Request):
     }
     over = {k: v for k, v in params.items() if k in allowed}
     override[model_key] = over
+    if "base_growth_mean" in over or "base_growth_std" in over:
+        override["_force_growth"] = model_key
     try:
-        val = valuation.run_valuation(data, override)
+        val = await run_in_threadpool(discovery_api.legacy_valuation, data, override)
+    except (ValueError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.exception("recompute failed")
         raise HTTPException(status_code=500, detail=f"重算失败：{e}")
-    return JSONResponse({"data": data, "valuation": val})
+    return JSONResponse({"data": data, "valuation": val, "research_pack_id": pack_id})
 
 
 @app.post("/api/stock/backtest")
@@ -186,6 +321,8 @@ async def api_backtest(request: Request):
         body = await request.json()
     except Exception:
         raise HTTPException(status_code=400, detail="请求体需为 JSON")
+    if not isinstance(body, dict):
+        raise HTTPException(400, detail='请求须为 JSON 对象')
     code = body.get("code")
     if not code:
         raise HTTPException(status_code=400, detail="缺少 code")
@@ -193,14 +330,24 @@ async def api_backtest(request: Request):
     if market == "A":
         raise HTTPException(status_code=400,
                             detail="A股历史回测建设中（新浪年报历史序列接入中）；当前支持美股与港股")
-    years = min(max(int(body.get("years", 8)), 4), 10)
-    margin = min(max(float(body.get("margin", 0.15)), 0.0), 1.0)
+    try:
+        import math
+        years = min(max(int(body.get("years", 8)), 4), 10)
+        margin = float(body.get("margin", 0.15))
+        if not math.isfinite(margin):raise ValueError()
+        margin = min(max(margin, 0.0), 1.0)
+        model = body.get('model') or ('DCF' if market=='US' else None)
+        if model not in (None,'DCF','DDM'):raise ValueError()
+    except (TypeError,ValueError,OverflowError):
+        raise HTTPException(400,detail='请检查年数、安全边际及模型（DCF/DDM）')
     try:
         import backtest as bt
-        res = bt.run_backtest(norm, market=market, years=years, margin=margin)
+        res = await run_in_threadpool(bt.run_backtest, norm, market=market, years=years, margin=margin, model=model)
     except Exception as e:
         logger.exception("backtest failed")
         raise HTTPException(status_code=500, detail=f"回测失败：{e}")
+    if res.get('status')=='insufficient_point_in_time_data':
+        return JSONResponse(res)
     if res.get("error"):
         raise HTTPException(status_code=502, detail=res["error"])
     return JSONResponse(res)
@@ -211,7 +358,7 @@ async def api_economy_dashboard():
     """经济观测表：实时宏观面板 + 美林时钟 + 三模型集成预测 + 因子暴露矩阵 + 冲击映射。"""
     try:
         import dynamic_economy as de
-        return JSONResponse(de.dashboard())
+        return JSONResponse(await run_in_threadpool(de.dashboard))
     except Exception as e:
         logger.exception("economy dashboard failed")
         raise HTTPException(status_code=500, detail=f"经济面板失败：{e}")
@@ -221,11 +368,32 @@ async def api_economy_dashboard():
 async def api_economy_forecast_backtest(n_test: int = 8):
     """经济预测历史回测：walk-forward 逐点预测 vs 真实值 vs 朴素基线。"""
     try:
-        import dynamic_economy as de
-        return JSONResponse(de.forecast_backtest(n_test=max(3, min(int(n_test), 24))))
+        import rolling_forecast
+        return JSONResponse(await run_in_threadpool(rolling_forecast.current_validation))
     except Exception as e:
         logger.exception("economy forecast backtest failed")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get('/api/economy/forecast_history')
+def macro_forecast_history():
+    import rolling_forecast
+    return {'records':rolling_forecast.history(), 'refresh':rolling_forecast.scheduler_status()}
+
+
+@app.get('/api/economy/forecast_history/{rid}')
+def macro_forecast_version(rid: str):
+    import rolling_forecast
+    try:return rolling_forecast.get_record(rid)
+    except LookupError as exc:raise HTTPException(404,detail=str(exc))
+    except ValueError as exc:raise HTTPException(400,detail=str(exc))
+
+
+@app.post('/api/economy/forecast_refresh')
+async def macro_forecast_refresh(request: Request):
+    discovery_api.require_local_origin(request)
+    import rolling_forecast
+    return await run_in_threadpool(rolling_forecast.refresh_once,False)
 
 
 @app.get("/api/economy/snapshot")
@@ -233,7 +401,9 @@ async def api_economy_snapshot():
     """轻量宏观快照（专家流水线用）：实时数据 + 美林时钟相位，跳过耗时的预测计算。"""
     try:
         import dynamic_economy as de
-        snap = de.fetch_macro()
+        snap = await run_in_threadpool(de.fetch_macro)
+        import rolling_forecast
+        saved_forecasts = rolling_forecast.history()
         return JSONResponse({
             "snapshot": {
                 "中国": {
@@ -252,6 +422,9 @@ async def api_economy_snapshot():
             },
             "clock": [de.clock_position(snap, "CN"), de.clock_position(snap, "US")],
             "as_of": snap["as_of"],
+            "field_provenance": snap.get("field_provenance", {}),
+            "forecast_id": saved_forecasts[0]['id'] if saved_forecasts else None,
+            "note": "公司页仅显示宏观观察摘要；完整预测与历史检验统一在经济预测栏目。",
         })
     except Exception as e:
         logger.exception("economy snapshot failed")
@@ -325,10 +498,11 @@ async def api_experts_council(request: Request):
             "economy": body.get("economy", {}),
             "economy_snap": body.get("economy_snap", {}),
             "data_summary": body.get("data_summary", {}),
+            "research_evidence": body.get("research_evidence", []),
         }
         # 为本地模板提供缺失字段默认值，避免 evidence 中大量 ?
         stock["basic"].setdefault("product", "?")
-        res = eg.run_council(stock)
+        res = await run_in_threadpool(eg.run_council, stock)
         return JSONResponse(res)
     except Exception as e:
         logger.exception("experts council failed")
@@ -354,7 +528,8 @@ async def api_expert_single(master_key: str, request: Request):
         }
         stock["basic"].setdefault("product", "?")
         use_llm = bool(body.get("use_llm", True))
-        res = eg.run_single_master(master_key, stock, use_llm=use_llm)
+        stock['research_evidence']=body.get('research_evidence',[])
+        res = await run_in_threadpool(eg.run_single_master, master_key, stock, use_llm=use_llm)
         if "error" in res:
             raise HTTPException(status_code=404, detail=res["error"])
         return JSONResponse(res)
@@ -465,16 +640,31 @@ async def api_data_summary(code: str, days: int = 180):
 
 
 @app.post("/api/stock/report/pdf")
+@app.post("/api/stock/report/docx")
 async def api_report_pdf(request: Request):
     """根据前端传来的分析结果 JSON 生成可下载的 PDF 报告。"""
     try:
         body = await request.json()
     except Exception:
         raise HTTPException(status_code=400, detail="请求体需为分析结果 JSON")
+    if isinstance(body, dict) and ('version' in body or 'code' in body):
+        import report_export
+        try:
+            report = await run_in_threadpool(report_export.resolve, body.get('code'), body.get('version'))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        is_word=request.url.path.endswith('/docx')
+        content = await run_in_threadpool(report_export.word if is_word else report_export.pdf, report)
+        return Response(content=content, media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document' if is_word else 'application/pdf',
+                        headers={'Content-Disposition': 'attachment; filename=IDOS_research.'+('docx' if is_word else 'pdf')})
+    if request.url.path.endswith('/docx'):
+        raise HTTPException(status_code=400,detail='Word 导出需选择已保存的研究报告版本')
     if not isinstance(body, dict) or not body.get("data"):
         raise HTTPException(status_code=400, detail="缺少 data 字段")
     try:
-        pdf_bytes = pdf_report.build_pdf(body)
+        pdf_bytes = await run_in_threadpool(pdf_report.build_pdf, body)
     except Exception as e:
         logger.exception("PDF 生成失败")
         raise HTTPException(status_code=500, detail=f"PDF 生成失败：{e}")
@@ -529,7 +719,7 @@ async def api_save(request: Request):
 
 # ---------- 压力测试沙盘（纯本地）----------
 @app.post("/api/stock/stress")
-async def api_stress(
+def api_stress(
     code: str = Form(...),
     growth: float = Form(None),          # 永续增速 %（如 12 表示 12%）
     wacc: float = Form(None),            # 贴现率 %
@@ -541,7 +731,7 @@ async def api_stress(
         data = data_provider.get_stock_data(code)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
-    val = valuation.run_valuation(data)
+    val = discovery_api.legacy_valuation(data)
     overrides = {}
     if growth is not None:
         overrides["growth"] = growth
@@ -555,6 +745,8 @@ async def api_stress(
         overrides["dps_mult"] = dps_mult
     try:
         return JSONResponse(st.run_stress(data, val, overrides))
+    except (ValueError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.exception("stress failed")
         raise HTTPException(status_code=500, detail=str(e))
@@ -578,19 +770,6 @@ async def api_shock(
     except Exception as e:
         logger.exception("shock failed")
         raise HTTPException(status_code=500, detail=str(e))
-
-
-# ---------- 全市场主动观测（扫描 A/港/美 买点候选）----------
-@app.get("/api/market/scan")
-async def api_market_scan(force: int = 0, top_n: int = 24):
-    """扫描观测宇宙，按估值吸引力+质量+入场时机三维打分，返回买点候选名单。
-    force=1 强制重扫；结果缓存 6 小时。"""
-    try:
-        payload = ms.scan_market(force=bool(force), top_n=max(8, min(int(top_n), 48)))
-        return JSONResponse(payload)
-    except Exception as e:
-        logger.exception("market scan failed")
-        raise HTTPException(status_code=500, detail=f"全市场扫描失败：{e}")
 
 
 # ---------- 行业认知体系（纯本地）----------
@@ -644,7 +823,7 @@ async def api_outcome(strategy_id: int = Form(...), correct: bool = Form(...)):
 # ---------- 静态资源 ----------
 @app.get("/")
 def index():
-    return FileResponse(os.path.join(STATIC, "index.html"))
+    return FileResponse(discovery_api.APP_DIR / "upgrade" / "index.html",headers={'Cache-Control':'no-store'})
 
 
 if os.path.isdir(STATIC):

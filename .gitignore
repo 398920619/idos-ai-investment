@@ -30,5 +30,7 @@ _test_report.pdf
 # ===== 文档抽取测试大文件（非核心代码） =====
 docx_images/
 
-# ===== 运行时生成的数据与扫描缓存（非源码） =====
-idos_app/data/
+# 本机验收产物、备份和临时上传目录
+/output/
+/tmp/
+.pytest_cache/

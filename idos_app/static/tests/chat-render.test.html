@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Chat renderer regression tests</title>
+<script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js"></script>
+<h1>聊天渲染回归测试</h1><ul id="results"></ul><div id="fixture"></div>
+<script>
+const root=document.getElementById('fixture'),results=document.getElementById('results');
+const tests=[
+ ['Markdown表格与列表', '|项目|值|\n|---|---|\n|PE|20|\n\n1. 核验\n2. 计算', r=>r.querySelectorAll('td').length===2&&r.querySelectorAll('ol li').length===2],
+ ['代码块与粗体', '**重点**\n\n```python\nprint("<unsafe>")\n```', r=>r.querySelector('strong').textContent==='重点'&&r.querySelector('pre code').textContent.includes('<unsafe>')],
+ ['原始HTML不执行、不创建图片', '<img src="https://example.invalid/tracker" onerror="alert(1)"><iframe srcdoc="bad"></iframe>', r=>!r.querySelector('img,iframe')&&r.textContent.includes('<img')],
+ ['危险链接协议被移除', '[bad](javascript:alert%281%29) [ok](https://example.com)', r=>[...r.querySelectorAll('a[href]')].every(a=>a.protocol==='https:')&&r.querySelectorAll('a[href]').length===1],
+ ['公式正常渲染', '\\(x^2+1\\)\n\n\\[\\frac{a}{b}\\]\n', r=>r.querySelectorAll('.katex').length===2],
+ ['公式不能生成受信任HTML或外链图片', '\\(\\href{javascript:alert(1)}{x}\\)', r=>!r.querySelector('a[href],img,script')],
+ ['未完成流式代码块仍是安全文本', '```html\n<img src=x onerror=alert(1)>', r=>!r.querySelector('img')&&r.querySelector('code').textContent.includes('<img')]
+];
+let passed=0;
+for(const [name,text,check] of tests){let ok=false;try{renderChatMarkdown(root,text);ok=!!check(root);}catch(e){}const li=document.createElement('li');li.textContent=(ok?'通过：':'失败：')+name;results.append(li);if(ok)passed++;}
+root.replaceChildren();const p=document.createElement('p');p.id='test-summary';p.textContent=`${passed}/${tests.length} 通过`;document.body.append(p);
+</script></html>

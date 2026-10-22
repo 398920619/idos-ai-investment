@@ -1,11 +1,14 @@
+function escapeHtml(value){const e=document.createElement("span");e.textContent=String(value??"");return e.innerHTML;}
 /* IDOS 投资决策助手 - 前端逻辑（离线可用，ECharts 本地） */
 const API = "";
 let TOKEN = localStorage.getItem("idos_token") || "";
 let CURRENT = null;
+let DISPLAYED_REPORT = null;
+let ANALYZE_REQUEST = 0;
+let RECOMPUTE_REQUEST = 0;
 let MC_CHART = null;
 let BT_CHART = null;
 let ECON = null;
-let ECO_CHARTS = {};
 let EXP = null;
 let EXPAND_ALL = false;
 const STEPS = [
@@ -15,11 +18,10 @@ const STEPS = [
   {label:"④ 行业认知", tip:"能力圈映射与认知护照"},
   {label:"⑤ 专家辩论", tip:"10 角观点 + 仲裁官共识"},
   {label:"⑥ 学习决策", tip:"Regime、策略库与再平衡"},
-  {label:"⑦ IDOS 报告", tip:"五步深度分析全文"},
-  {label:"⑧ 专家流水线", tip:"6 大师独立判断 + 7 步协作"},
-  {label:"⑨ 经济观测", tip:"宏观驾驶舱：时钟 · 预测 · 因子矩阵 · 情景推演"},
-  {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"},
-  {label:"⑪ 全市场观测", tip:"主动扫描 A/港/美，提示当前或即将到达好买点的公司"}
+  {label:"⑦ IDOS 报告", tip:"八个关键问题、经营模型、证据与版本"},
+  {label:"⑧ 专家流水线", tip:"共享证据的多维研究，流派观点不代表真人评价"},
+  {label:"⑨ 宏观关联", tip:"查看本公司需要核验的宏观问题；完整预测统一在经济预测栏目"},
+  {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"}
 ];
 
 /* ---------------- 工具 ---------------- */
@@ -28,44 +30,66 @@ function toast(msg){ const t=el("toast"); t.textContent=msg; t.classList.add("sh
 function fmt(v, c){ if(v==null||isNaN(v)) return "—"; return Number(v).toLocaleString("zh-CN",{maximumFractionDigits:c??2}); }
 function pct(v){ if(v==null||isNaN(v)) return "—"; return (v*100).toFixed(2)+"%"; }
 
-/* ---------------- 迷你 Markdown 渲染（支持标题/列表/引用/表格） ---------------- */
-function mdToHtml(md){
-  if(!md) return "";
-  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code>$1</code>");
-  const blocks = md.split(/\n\s*\n/);
-  let html = "";
-  for(const blk of blocks){
-    const lines = blk.split("\n").filter(l=>l.trim()!=="");
-    // 表格块：所有行以 | 开头，且第二行为分隔线 |---|---|
-    if(lines.length>=2 && lines.every(l=>l.trim().startsWith("|"))){
-      const rows = lines.map(l=>l.trim().split("|").slice(1,-1).map(c=>c.trim()));
-      if(rows.length>=2 && rows[1].every(c=>/^[-:\s]+$/i.test(c))){
-        const head = rows[0];
-        const body = rows.slice(2);
-        html += `<table class="mini-table"><thead><tr>${head.map(h=>`<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${
-          body.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join("")}</tr>`).join("")
-        }</tbody></table>`;
-        continue;
-      }
+/* ---------------- 迷你 Markdown 渲染 ---------------- */
+// 仅把带分隔行的 Markdown 识别为表格，避免将正文中的竖线误判。
+function markdownCells(line){
+  const cells = []; let cell = "", ticks = 0;
+  const text = line.trim();
+  for(let i=0;i<text.length;i++){
+    if(text[i]==="\\" && text[i+1]==="|"){ cell+="|"; i++; continue; }
+    if(text[i]==="`"){
+      let n=1; while(text[i+n]==="`") n++;
+      ticks = ticks===n ? 0 : (ticks===0 ? n : ticks);
+      cell+="`".repeat(n); i+=n-1; continue;
     }
-    // 非表格块按行处理
-    let inList=false;
-    for(const raw of lines){
-      let line=raw;
-      if(/^####\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h4>"+inline(line.slice(5))+"</h4>"; continue; }
-      if(/^###\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h3>"+inline(line.slice(4))+"</h3>"; continue; }
-      if(/^##\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h2>"+inline(line.slice(3))+"</h2>"; continue; }
-      if(/^#\s/.test(line)){ if(inList){html+="</ul>";inList=false;} html+="<h1>"+inline(line.slice(2))+"</h1>"; continue; }
-      if(/^>\s?/.test(line)){ html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>"; continue; }
-      if(/^[-*]\s/.test(line)){ if(!inList){html+="<ul>";inList=true;} html+="<li>"+inline(line.slice(2))+"</li>"; continue; }
-      if(line.trim()===""){ if(inList){html+="</ul>";inList=false;} continue; }
-      if(inList){html+="</ul>";inList=false;}
-      html+="<p>"+inline(line)+"</p>";
-    }
-    if(inList) html+="</ul>";
+    if(text[i]==="|" && !ticks){ cells.push(cell.trim()); cell=""; }
+    else cell+=text[i];
   }
-  return html;
+  cells.push(cell.trim());
+  if(text.startsWith("|")) cells.shift();
+  if(text.endsWith("|") && cells[cells.length-1]==="") cells.pop();
+  return cells;
+}
+function mdToHtml(md){
+  const lines = String(md ?? "").replace(/\r\n?/g,"\n").split("\n");
+  let html="", inList=false;
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const inline=s=>esc(s).replace(/`([^`]+)`|\*\*(.+?)\*\*/g,(_,code,bold)=>code!==undefined?`<code>${code}</code>`:`<strong>${bold}</strong>`);
+  const closeList=()=>{if(inList){html+="</ul>";inList=false;}};
+  const nextNonblank=i=>{while(i<lines.length && !lines[i].trim()) i++; return i;};
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();
+    const sepIdx=nextNonblank(i+1), headers=markdownCells(line);
+    const separators=sepIdx<lines.length?markdownCells(lines[sepIdx]):[];
+    if(line.includes("|") && headers.length>=2 && separators.length===headers.length && separators.every(c=>/^:?-{3,}:?$/.test(c))){
+      closeList();
+      const align=separators.map(c=>c.startsWith(":")&&c.endsWith(":")?"center":c.endsWith(":")?"right":"left");
+      const row=(cells,tag)=>"<tr>"+headers.map((_,k)=>`<${tag}${tag==="th"?' scope="col"':""} class="align-${align[k]}">${inline(cells[k]||"")}</${tag}>`).join("")+"</tr>";
+      html+='<div class="markdown-table-wrap" role="region" aria-label="报告数据表格，可横向滚动" tabindex="0"><table class="markdown-table"><thead>'+row(headers,"th")+'</thead><tbody>';
+      i=sepIdx;
+      while(true){
+        const n=nextNonblank(i+1);
+        if(n>=lines.length || !lines[n].includes("|")) break;
+        const following=nextNonblank(n+1);
+        if(following<lines.length){
+          const candidate=markdownCells(lines[following]);
+          if(candidate.length===headers.length && candidate.every(c=>/^:?-{3,}:?$/.test(c))) break;
+        }
+        const cells=markdownCells(lines[n]);
+        if(cells.length!==headers.length || cells.every(c=>/^:?-{3,}:?$/.test(c))) break;
+        html+=row(cells,"td"); i=n;
+      }
+      html+='</tbody></table></div>'; continue;
+    }
+    const heading=line.match(/^(#{1,4})\s+(.+)$/);
+    if(heading){closeList(); const n=heading[1].length; html+=`<h${n}>${inline(heading[2])}</h${n}>`;continue;}
+    if(/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)){closeList();html+="<hr>";continue;}
+    if(/^>\s?/.test(line)){closeList();html+="<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>";continue;}
+    if(/^[-*]\s/.test(line)){if(!inList){html+="<ul>";inList=true;}html+="<li>"+inline(line.slice(2))+"</li>";continue;}
+    closeList();
+    if(line) html+="<p>"+inline(line)+"</p>";
+  }
+  closeList(); return html;
 }
 
 /* ---------------- 向导 ---------------- */
@@ -76,6 +100,7 @@ function buildWizard(){
   ).join("");
 }
 function goStep(idx){
+  if(!CURRENT && window.IDOSReportRoute?.active()) idx=6;
   if(!el("wizardPages")) return;
   EXPAND_ALL = false;
   el("wizard").classList.remove("all-expanded");
@@ -92,12 +117,9 @@ function goStep(idx){
   if(idx===7){
     if(!EXP){ loadExperts(); }
   }
-  if(idx===8){
-    if(!ECON){ loadEconomy(); }
-    else { Object.values(ECO_CHARTS).forEach(c=>{ try{ c.resize(); }catch(e){} }); }
-  }
+  if(idx===6) window.IDOSReportRoute?.activate();
+  if(idx===8) window.IDOSCompanyMacro?.load();
   if(idx===9){ loadDataHub(); }
-  if(idx===10){ loadMarketScan(0); }
 }
 function prevStep(){ const cur=el("wizardPages").querySelector(".wizard-page.active"); const idx=parseInt(cur.dataset.step||0); goStep(idx-1); }
 function nextStep(){ const cur=el("wizardPages").querySelector(".wizard-page.active"); const idx=parseInt(cur.dataset.step||0); goStep(idx+1); }
@@ -113,14 +135,14 @@ function drawMCChart(hist, scenarios, price, cur){
   const dom = el("mcChart"); if(!dom) return;
   if(!hist || !hist.bins.length){ dom.innerHTML = "<p class='msg'>该股票 DCF/DDM 不适用，无贴现估值分布。</p>"; return; }
   if(MC_CHART){ MC_CHART.dispose(); MC_CHART=null; }
-  MC_CHART = echarts.init(dom, null, {renderer:"svg"});
+  MC_CHART = echarts.init(dom,"idos-fresh", {renderer:"svg"});
   const bins=hist.bins, counts=hist.counts;
-  const data = bins.map((b,i)=>({value:[b, counts[i]], itemStyle:{color: b>price?"#f87171":"#4ade80"}}));
+  const data = bins.map((b,i)=>({value:[b, counts[i]], itemStyle:{color: b>price?"#6889e7":"#ac97d3"}}));
   const marks = [
     {xAxis: price, name:"现价", lineStyle:{color:"#475569",type:"dashed",width:2}, label:{formatter:"现价 "+fmt(price,0)}},
     {xAxis: scenarios.p50, name:"P50", lineStyle:{color:"#2563eb",type:"dashed",width:1.5}, label:{formatter:"P50 "+fmt(scenarios.p50,0)}},
-    {xAxis: scenarios.p90, name:"P90", lineStyle:{color:"#dc2626",type:"dashed",width:1.5}, label:{formatter:"P90 "+fmt(scenarios.p90,0)}},
-    {xAxis: scenarios.p10, name:"P10", lineStyle:{color:"#16a34a",type:"dashed",width:1.5}, label:{formatter:"P10 "+fmt(scenarios.p10,0)}},
+    {xAxis: scenarios.p90, name:"P90", lineStyle:{color:"#4169d8",type:"dashed",width:1.5}, label:{formatter:"P90 "+fmt(scenarios.p90,0)}},
+    {xAxis: scenarios.p10, name:"P10", lineStyle:{color:"#8b78b9",type:"dashed",width:1.5}, label:{formatter:"P10 "+fmt(scenarios.p10,0)}},
     {xAxis: scenarios.p5, name:"P5", lineStyle:{color:"#b45309",type:"dotted",width:1.5}, label:{formatter:"P5 "+fmt(scenarios.p5,0)}},
   ];
   const option = {
@@ -140,16 +162,21 @@ function drawMCChart(hist, scenarios, price, cur){
 /* ---------------- 渲染结果（总入口） ---------------- */
 function renderResult(r){
   CURRENT=r;
+  window.IDOSReportRoute?.leaveReadonly();
+  MASTER_REQUEST++;
+  EXP=null;
+  if(el("expSingleResult")) el("expSingleResult").innerHTML="";
   el("results").classList.remove("hidden");
   buildWizard();
   renderOverview(r);
+  if(typeof renderIndustryModels === "function") renderIndustryModels(r.industry_valuation);
   renderAudit(r);
   renderDupont(r);
   renderValuation(r);
   renderDecisionMap(r);
+  if(typeof renderKellyPanel === "function") renderKellyPanel(r);
   renderSurvival(r);
   renderIndustry(r);
-  renderChain(r);
   renderDebate(r);
   renderLearning(r);
   renderReport(r);
@@ -159,6 +186,7 @@ function renderResult(r){
 
 function renderOverview(r){
   const d=r.data, v=r.valuation, cur=d.currency||"CNY";
+  const finCur=['CNY','HKD','USD'].includes(d.financial_currency)?d.financial_currency:'币种待核验';
   el("overview").innerHTML = `
     <div class="card">
       <h3>${d.name||''} <span class="tag">${d.market==='HK'?'港股':d.market==='US'?'美股':'A股'}</span> <span class="badge gray">${d.code}</span></h3>
@@ -167,15 +195,15 @@ function renderOverview(r){
         <div class="kpi"><div class="label">总市值</div><div class="val">${d.market_cap? (d.market_cap/1e9).toFixed(1)+'B': '—'}</div></div>
         <div class="kpi"><div class="label">ROE</div><div class="val">${fmt(d.roe,1)}%</div></div>
         <div class="kpi"><div class="label">分红率</div><div class="val">${fmt(d.payout_ratio!=null?d.payout_ratio*100:null,1)}%</div></div>
-        <div class="kpi"><div class="label">股息率</div><div class="val">${fmt(d.dividend_yield,2)}%</div></div>
-        <div class="kpi"><div class="label">每股FCF</div><div class="val">${fmt(d.fcf_per_share,2)}</div></div>
-        <div class="kpi"><div class="label">营收${d.report_ccy?('('+d.report_ccy+')'):''}</div><div class="val">${fmt(d.revenue_report_ccy!=null?d.revenue_report_ccy/1e8:d.revenue!=null?d.revenue/1e8:null,1)}亿</div></div>
-        <div class="kpi"><div class="label">净利${d.report_ccy?('('+d.report_ccy+')'):''}</div><div class="val">${fmt(d.net_income_report_ccy!=null?d.net_income_report_ccy/1e8:d.net_income!=null?d.net_income/1e8:null,1)}亿</div></div>
+        <div class="kpi"><div class="label">股息率</div><div class="val">${d.dividend_yield==null?'未计算':fmt(d.dividend_yield,2)+'%'}</div></div>
+        <div class="kpi"><div class="label">每股FCF · ${finCur}</div><div class="val">${fmt(d.fcf_per_share,2)}</div></div>
+        <div class="kpi"><div class="label">营收 · ${finCur}</div><div class="val">${fmt(d.revenue!=null?d.revenue/1e8:null,1)}亿</div></div>
+        <div class="kpi"><div class="label">净利 · ${finCur}</div><div class="val">${fmt(d.net_income!=null?d.net_income/1e8:null,1)}亿</div></div>
       </div>
       ${d.report_ccy && d.report_ccy!==cur ? `<p class="msg" style="margin-top:2px">💱 <b>财报原值（${d.report_ccy}，可直接核对年报）：</b>营收 ${fmt(d.revenue_report_ccy/1e8,1)}亿　净利 ${fmt(d.net_income_report_ccy/1e8,1)}亿　净资产 ${fmt(d.equity_report_ccy/1e8,1)}亿；已按即期汇率 ${d.fx_rate_cny_hkd?d.fx_rate_cny_hkd.toFixed(4):'—'} 换算为 ${cur} 用于估值。</p>`:''}
       ${d.roe_basis?`<p class="msg" style="margin-top:6px">📐 <b>ROE 口径：</b>${d.roe_basis}</p>`:''}
       ${d.pe_basis||d.pb_basis?`<p class="msg" style="margin-top:2px">📐 <b>估值口径：</b>${d.pe_basis||''}${d.pe_basis&&d.pb_basis?'　':''}${d.pb_basis||''}</p>`:''}
-      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情 + AKShare '+ (d.report_year||'最新') +' 年报）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${d.sector||'—'}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).join('；') }</span></p>
+      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${d.sector||'—'}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).join('；') }</span></p>
     </div>`;
 
   const sel=v.selection;
@@ -239,9 +267,15 @@ function renderDupont(r){
 
 /* ---------------- 估值与蒙特卡洛 ---------------- */
 function renderValuation(r){
+  if(r.valuation?.unified){renderUnifiedSimulation(r);return;}
   const v=r.valuation, d=r.data, cur=d.currency||"CNY";
-  if(v.model==="NONE"){
-    el("valSummary").innerHTML = `<div class="card"><p class="msg">该标的为金融机构或缺乏稳健现金流/分红，DCF/DDM 均不适用。建议改用 PB-ROE / 内含价值(EV) 等专用框架。</p></div>`;
+  const available = v.model !== "NONE" && !!v.scenarios;
+  if(el("recomputeBtn")) el("recomputeBtn").disabled = !available;
+  if(el("resetParamsBtn")) el("resetParamsBtn").disabled = !available;
+  el("recomputeResult").innerHTML = "";
+  if(!available){
+    el("valSummary").innerHTML = `<div class="card markdown">${mdToHtml((v.selection?.reasons || ["估值所需数据不完整，请重新分析。"]).join("\n"))}</div>`;
+    el("paramModelTag").textContent = "暂无可用模型";
     el("paramPanel").innerHTML = "<p class='msg'>无可编辑参数。</p>";
     el("scenarioTable").innerHTML = "";
     el("scenarioCards").innerHTML = "";
@@ -254,7 +288,7 @@ function renderValuation(r){
   const upBadge = (upside>0)?`<span class="badge red">潜在低估 +${upside}%</span>`:`<span class="badge green">潜在高估 ${upside}%</span>`;
   el("valSummary").innerHTML = `
     <div class="card">
-      <p class="msg">当前模型：<b>${v.model}</b>　${upBadge}　价值>现价概率 ${sc.prob_value_above_price}%　安全边际(P50) ${fmt(sc.margin_of_safety_p50,1)}%</p>
+      <p class="msg">假设分布未校准，不代表真实收益概率；P5不是最坏损失。当前模型：<b>${v.model}</b>　${upBadge}　假设模拟中价值>现价的比例 ${sc.prob_value_above_price}%　安全边际(P50) ${fmt(sc.margin_of_safety_p50,1)}%</p>
     </div>`;
 
   // 参数面板
@@ -267,9 +301,9 @@ function renderValuation(r){
       <tbody>
         <tr><td>均值</td><td>${fmt(sc.mean)}</td><td>${fmt((sc.mean-d.price)/d.price*100,1)}%</td></tr>
         <tr><td>乐观 P90</td><td>${fmt(sc.p90)}</td><td>${fmt((sc.p90-d.price)/d.price*100,1)}%</td></tr>
-        <tr><td>中性 P50</td><td class="cur">${fmt(sc.p50)}</td><td class="cur">${fmt((sc.p50-d.price)/d.price*100,1)}%</td></tr>
+        <tr><td>假设分布中位数 P50</td><td class="cur">${fmt(sc.p50)}</td><td class="cur">${fmt((sc.p50-d.price)/d.price*100,1)}%</td></tr>
         <tr><td>悲观 P10</td><td>${fmt(sc.p10)}</td><td>${fmt((sc.p10-d.price)/d.price*100,1)}%</td></tr>
-        <tr><td>肥尾 P5</td><td>${fmt(sc.p5)}</td><td>${fmt((sc.p5-d.price)/d.price*100,1)}%</td></tr>
+        <tr><td>假设分布 P5</td><td>${fmt(sc.p5)}</td><td>${fmt((sc.p5-d.price)/d.price*100,1)}%</td></tr>
         <tr><td>现价</td><td class="cur">${fmt(d.price)}</td><td>—</td></tr>
       </tbody>
     </table>`;
@@ -277,18 +311,38 @@ function renderValuation(r){
   // 情景卡片
   el("scenarioCards").innerHTML = `
     <div class="grid cols-3">
-      <div class="scenario-card opt"><div class="name">乐观情景 (P90)</div><div class="price">${fmt(sc.optimistic_p90)}</div><div class="name">${cur}</div></div>
-      <div class="scenario-card neu"><div class="name">中性情景 (P50)</div><div class="price">${fmt(sc.neutral_p50)}</div><div class="name">${cur}</div></div>
+      <div class="scenario-card opt"><div class="name">假设分布高分位 (P90)</div><div class="price">${fmt(sc.optimistic_p90)}</div><div class="name">${cur}</div></div>
+      <div class="scenario-card neu"><div class="name">假设分布中位数 (P50)</div><div class="price">${fmt(sc.neutral_p50)}</div><div class="name">${cur}</div></div>
       <div class="scenario-card pes"><div class="name">悲观情景 (P10)</div><div class="price">${fmt(sc.pessimistic_p10)}</div><div class="name">${cur}</div></div>
     </div>
     <div class="grid cols-3" style="margin-top:14px">
-      <div class="scenario-card tail"><div class="name">肥尾极端低位 (P5)</div><div class="price">${fmt(sc.fat_tail_p5)}</div><div class="name">左尾风险价 ${cur}</div></div>
+      <div class="scenario-card tail"><div class="name">假设分布左尾分位 (P5)</div><div class="price">${fmt(sc.fat_tail_p5)}</div><div class="name">左尾风险价 ${cur}</div></div>
       <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(sc.current_price)}</div><div class="name">${cur}</div></div>
-      <div class="scenario-card neu"><div class="name">安全边际 / 胜率</div><div class="price" style="font-size:18px">${fmt(sc.margin_of_safety_p50,1)}%</div><div class="name">价值>现价概率 ${sc.prob_value_above_price}%</div></div>
+      <div class="scenario-card neu"><div class="name">安全边际 / 模拟比例</div><div class="price" style="font-size:18px">${fmt(sc.margin_of_safety_p50,1)}%</div><div class="name">假设模拟中价值>现价的比例 ${sc.prob_value_above_price}%</div></div>
     </div>`;
 
   // 图表
   drawMCChart(v.histogram, sc, d.price, cur);
+}
+
+function renderUnifiedSimulation(r){
+  const v=r.valuation,sc=v.scenarios;
+  el('recomputeBtn').disabled=true;el('resetParamsBtn').disabled=true;
+  el('recomputeBtn').parentElement.hidden=true;
+  el('recomputeResult').replaceChildren();el('paramPanel').replaceChildren();
+  el('paramModelTag').textContent='统一模型：在工作台调整假设';
+  el('valSummary').textContent=`${v.model} · 确定性基准 ${fmt(v.deterministic_value)} ${v.currency}/股。${v.simulation_note||''} ${v.price_comparable?'':'财报与报价币种不同，分布保留财报币种，不计算相对现价。'}`;
+  el('scenarioTable').replaceChildren();el('scenarioCards').replaceChildren();
+  if(MC_CHART){MC_CHART.dispose();MC_CHART=null;}
+  el('mcChart').replaceChildren();
+  if(!sc){el('mcChart').textContent=(v.selection?.reasons||[]).join('；');return;}
+  const table=document.createElement('table');table.className='quantile-table';
+  for(const row of [['结果',`每股值（${v.currency}）`],['确定性基准',v.deterministic_value],['模拟P5',sc.p5],['模拟P10',sc.p10],['模拟P50',sc.p50],['模拟P90',sc.p90],['模拟P95',sc.p95]]){
+    const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=typeof value==='number'?fmt(value):value;tr.append(td);}table.append(tr);
+  }
+  el('scenarioTable').append(table);
+  el('scenarioCards').textContent=`四种参数情景见行业模型；模拟分位数与情景是不同实验。有效样本 ${v.simulation.valid}/${v.simulation.runs}。`;
+  if(window.echarts){MC_CHART=echarts.init(el('mcChart'),'idos-fresh',{renderer:'svg'});MC_CHART.setOption({tooltip:{trigger:'axis'},xAxis:{type:'category',data:v.histogram.bins.map(x=>Number(x).toFixed(2)),name:v.currency},yAxis:{type:'value',name:'样本数'},series:[{type:'bar',data:v.histogram.counts,itemStyle:{color:'#5378d9'}}]});}
 }
 
 function buildParamPanel(v){
@@ -309,7 +363,7 @@ function buildParamPanel(v){
 
 function paramForm(key, inputs, label){
   const fields = [
-    {id:`${key}-base_growth_mean`, name:"永续增速 g", unit:"%", def:inputs.base_growth_mean, step:0.1},
+    {id:`${key}-base_growth_mean`, name:"阶段一增速 g", unit:"%", def:inputs.base_growth_mean, step:0.1},
     {id:`${key}-base_growth_std`, name:"增速波动 σ", unit:"%", def:inputs.base_growth_std, step:0.1},
     {id:`${key}-wacc_mean`, name:"贴现率 WACC", unit:"%", def:inputs.wacc_mean, step:0.1},
     {id:`${key}-wacc_std`, name:"WACC 波动 σ", unit:"%", def:inputs.wacc_std, step:0.1},
@@ -327,9 +381,9 @@ function paramForm(key, inputs, label){
     : (key==="ddm"?`<div class="param-row"><label>每股股利 DPS</label><b>${inputs.dps0!=null?fmt(inputs.dps0,2):'—'}</b></div>`:"");
   return `<div class="param-form" data-key="${key}" style="display:none">
     <div class="sub-h" style="margin-bottom:6px">${label} 可编辑参数</div>
-    ${fields.map(f=>`<div class="param-row">
+    ${fields.filter(f=>f.def != null && Number.isFinite(Number(f.def))).map(f=>`<div class="param-row">
       <label>${f.name}</label>
-      <input type="number" id="${f.id}" value="${fmt(f.def*100,2)}" step="${f.step}" ${f.name.includes("年数")||f.name.includes("次数")?`onchange="syncPct('${f.id}')"`:`oninput="syncPct('${f.id}')"`}>
+      <input type="number" id="${f.id}" value="${Number((Number(f.def)*(f.unit==="%"?100:1)).toFixed(6))}" step="${f.step}" ${f.name.includes("年数")||f.name.includes("次数")?`onchange="syncPct('${f.id}')"`:`oninput="syncPct('${f.id}')"`}>
       <span class="unit">${f.unit}</span>
     </div>`).join("")}
     ${readonly}
@@ -348,7 +402,11 @@ function switchParamModel(force){
 }
 
 async function runRecompute(){
-  if(!CURRENT){ toast("请先完成一次分析"); return; }
+  if(!CURRENT || !CURRENT.valuation?.scenarios){ toast("暂无可重算的估值，请先重新分析股票"); return; }
+  const snapshot = CURRENT;
+  const requestId = ++RECOMPUTE_REQUEST;
+  const analysisId = ANALYZE_REQUEST;
+  const isCurrent = () => requestId === RECOMPUTE_REQUEST && analysisId === ANALYZE_REQUEST && CURRENT === snapshot;
   const sel = el("paramModel"); const model = sel? sel.value : (CURRENT.valuation.dcf?"dcf":"ddm");
   const params = {model: model};
   const mapping = {
@@ -366,15 +424,27 @@ async function runRecompute(){
   });
   el("recomputeResult").innerHTML = "<span class='msg'>重算中…</span>";
   try{
-    const resp = await fetch(API+"/api/stock/recompute", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:CURRENT.data.code, params})});
+    const resp = await fetch(API+"/api/stock/recompute", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:snapshot.data.code, research_pack_id:snapshot.research_pack_id, params})});
+    if(!isCurrent()) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"失败"); }
     const j = await resp.json();
-    // 保留原 selection、idos_report 等
-    j.valuation.selection = CURRENT.valuation.selection;
+    if(!isCurrent()) return;
+    if(!j.valuation?.scenarios){
+      throw new Error((j.valuation?.selection?.reasons || ["重新获取的数据不完整，请稍后重试"]).join("；") + "；已保留上次估值");
+    }
+    CURRENT.data = j.data;
+    CURRENT.research_pack_id = j.research_pack_id;
     CURRENT.valuation = j.valuation;
+    // Old prose must not be exported under the recomputed input snapshot.
+    delete CURRENT.research_report;
+    delete CURRENT.industry_valuation;
+    delete CURRENT.idos_report;
+    CURRENT.research_report_error = '估值参数已修改，原报告已失效。请到研究与升级中心按当前输入重新生成证据报告。';
+    window.IDOSReportRoute?.clear(CURRENT.research_report_error);
+    el('reportSrc').textContent = '待重新生成';
     renderValuation(CURRENT);
     el("recomputeResult").innerHTML = "<span class='msg ok'>✓ 已按新参数重算估值与分布图</span>";
-  }catch(e){ el("recomputeResult").innerHTML = `<span class='msg err'>${e.message}</span>`; }
+  }catch(e){ if(!isCurrent()) return; el("recomputeResult").innerHTML = `<span class='msg err'>${e.message}</span>`; }
 }
 function resetParams(){ if(CURRENT){ renderValuation(CURRENT); el("recomputeResult").innerHTML=""; } }
 
@@ -388,11 +458,11 @@ function renderDecisionMap(r){
     <div class="card">
       <div class="decision-banner ${zc}">${m.zone_cn}　|　${m.action}</div>
       <div class="grid cols-3" style="margin-top:12px">
-        <div class="scenario-card pes"><div class="name">绿色买入线 (P10)</div><div class="price">${fmt(m.buy_line)}</div><div class="name">低估建仓区</div></div>
+        <div class="scenario-card pes"><div class="name">悲观情景价 (P10)</div><div class="price">${fmt(m.buy_line)}</div><div class="name">研究参考</div></div>
         <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(r.data.price)}</div><div class="name">${r.data.currency||''}</div></div>
-        <div class="scenario-card opt"><div class="name">红色卖出线 (P90)</div><div class="price">${fmt(m.sell_line)}</div><div class="name">高估减仓区</div></div>
+        <div class="scenario-card opt"><div class="name">乐观情景价 (P90)</div><div class="price">${fmt(m.sell_line)}</div><div class="name">研究参考</div></div>
       </div>
-      <p class="msg">建议仓位：<b>${m.suggested_position_pct}%</b>　再平衡：${m.rebalance_rule}</p>
+      <p class="msg">仓位：<b>${m.suggested_position_pct==null?"待填写下方凯利假设":fmt(m.suggested_position_pct,2)+"%（未校准情景）"}</b>　再平衡：${m.rebalance_rule}</p>
     </div>`;
 }
 
@@ -456,20 +526,47 @@ function resetStress(){
 }
 
 /* ---------------- 历史回测（美股/港股） ---------------- */
+let BACKTEST_REQUEST = 0;
 async function runBacktest(){
   const code=curCode(); if(!code){ toast("请先分析一只股票"); return; }
+  const snapshot=CURRENT, requestId=++BACKTEST_REQUEST;
+  const isCurrent=()=>CURRENT===snapshot&&requestId===BACKTEST_REQUEST;
+  goStep(1);
+  el('backtestCard').style.display='';
+  el('backtestCard').scrollIntoView({behavior:'smooth',block:'start'});
   const mkt = CURRENT && CURRENT.data && CURRENT.data.market;
   if(mkt && mkt!=='US' && mkt!=='HK'){ toast("历史回测当前支持美股与港股（A股建设中）"); return; }
-  el("backtestResult").innerHTML=`<p class="loading">回测中：逐个年报时点重跑估值模型（约10-30秒）${mkt==='HK'?' · 港股年报+月K拉取中':''}…</p>`;
+  el("backtestResult").textContent=mkt==='US'?'正在读取原申报年度资料并重建 DCF；交易收益单独检查数据条件…':'正在读取历史财报并检查回测条件…';
   const btn=el("btRunBtn"); if(btn){ btn.disabled=true; }
   try{
-    const resp=await fetch(API+"/api/stock/backtest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code, years:8, margin:0.15})});
+    const resp=await fetch(API+"/api/stock/backtest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code, years:8, margin:0.15, ...(mkt==='US'?{model:'DCF'}:{})})});
+    if(!isCurrent())return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"回测失败"); }
-    renderBacktest(await resp.json());
-  }catch(e){ el("backtestResult").innerHTML=`<p class="msg err">${e.message}</p>`; }
-  finally{ if(btn){ btn.disabled=false; } }
+    const result=await resp.json();if(isCurrent())renderBacktest(result);
+  }catch(e){ if(isCurrent())el("backtestResult").textContent='未完成：'+e.message; }
+  finally{ if(btn&&requestId===BACKTEST_REQUEST){ btn.disabled=false; } }
 }
 function renderBacktest(j){
+  if(j.status==='historical_reconstruction'&&j.reconstruction_model==='DCF'){
+    window.renderDcfHistory(el('backtestResult'),j);return;
+  }
+  if(j.status==='historical_reconstruction'){
+    const box=el('backtestResult');box.replaceChildren();const note=document.createElement('p');note.textContent=j.note;box.append(note);
+    const table=document.createElement('table');table.className='mini-table';
+    const head=document.createElement('tr');for(const label of ['财年／可知日期','收入（亿元）','归母利润（亿元）','拟派股息（元/股）','DDM：悲观／中性／乐观／压力（CNY/股）']){const cell=document.createElement('th');cell.textContent=label;head.append(cell);}table.append(head);
+    for(const row of j.operating_history||[]){const tr=document.createElement('tr');for(const value of [row.year+' / '+row.published_at,fmt(row.revenue/1e8),fmt(row.net_income/1e8),row.dps,Object.values(row.ddm_scenarios).map(x=>fmt(x)).join(' / ')]){const td=document.createElement('td');td.textContent=value;tr.append(td);}table.append(tr);}
+    box.append(table);
+    const assumptions=document.createElement('p');assumptions.textContent='统一研究假设：预测5年、永续增长2%；悲观股息增长3%／权益成本11%，中性5%／10%，乐观7%／9%，压力−1%／13%。金额为人民币每股，不直接与港币股价比较。';box.append(assumptions);
+    for(const row of j.skipped_years||[]){const p=document.createElement('p');p.textContent=row.year+'：'+(row.missing||[]).join('；');box.append(p);}
+    for(const row of j.operating_history||[]){const p=document.createElement('p');p.textContent=row.year+'：'+row.basis;const a=document.createElement('a');a.href=row.source;a.textContent=' 查看原文';a.target='_blank';a.rel='noopener';p.append(a);box.append(p);}
+    const limits=document.createElement('p');limits.textContent='交易收益回测仍待完成：'+(j.strategy_blockers||[]).join('；');box.append(limits);return;
+  }
+  if(j.error){
+    el('backtestResult').replaceChildren();
+    const message=document.createElement('p');message.textContent=j.error;el('backtestResult').append(message);
+    for(const row of j.skipped_years||[]){const p=document.createElement('p');p.textContent=`${row.year??'年份未提供'}：${(row.missing||[]).join('；')}`;el('backtestResult').append(p);}
+    return;
+  }
   const m=j.metrics||{}, meta=j.meta||{}, cur=j.currency||"USD";
   const cagrS=m.cagr_strategy!=null? (m.cagr_strategy*100).toFixed(1)+"%":"—";
   const cagrB=m.cagr_buyhold!=null? (m.cagr_buyhold*100).toFixed(1)+"%":"—";
@@ -485,7 +582,7 @@ function renderBacktest(j){
       <div class="kpi"><div class="label">低估信号</div><div class="val">${m.n_undervalued||0} 次</div><div class="sub">信号后 12 个月均值 ${fwdU}</div></div>
     </div>`;
   const rows=(j.table||[]).map(t=>{
-    const ucol = t.upside==null? "—" : `<span style="color:${t.upside>=0?'#dc2626':'#16a34a'};font-weight:600">${(t.upside*100).toFixed(1)}%</span>`;
+    const ucol = t.upside==null? "—" : `<span style="color:${t.upside>=0?'#4169d8':'#8b78b9'};font-weight:600">${(t.upside*100).toFixed(1)}%</span>`;
     return `<tr><td>${t.year}</td><td>${t.report||''}</td><td>${t.date||''}</td><td>${t.model||''}</td><td>${fmt(t.price)}</td><td>${fmt(t.p50)}</td><td>${ucol}</td><td>${fmt(t.eps,2)}</td><td>${fmt(t.roe,1)}%</td></tr>`;
   }).join("");
   el("backtestResult").innerHTML=`
@@ -499,7 +596,7 @@ function renderBacktest(j){
 function drawBtChart(j, cur){
   const dom=el("btChart"); if(!dom) return;
   if(BT_CHART){ BT_CHART.dispose(); BT_CHART=null; }
-  BT_CHART=echarts.init(dom,null,{renderer:"svg"});
+  BT_CHART=echarts.init(dom,"idos-fresh",{renderer:"svg"});
   const tl=j.timeline||{};
   const dates=tl.dates||[], prices=tl.price||[];
   const pts=(j.model_points||[]).filter(p=>p.p50 && p.date);
@@ -515,8 +612,8 @@ function drawBtChart(j, cur){
        lineStyle:{width:2, color:"#2563eb"}, itemStyle:{color:"#2563eb"}},
       {name:"模型 P50", type:"scatter", symbolSize:10,
        data:pts.map(p=>({value:[p.date, p.p50], year:p.year})),
-       itemStyle:{color:"#dc2626"},
-       label:{show:true, formatter:p=>p.data.year, position:"top", fontSize:10, color:"#dc2626"}}
+       itemStyle:{color:"#4169d8"},
+       label:{show:true, formatter:p=>p.data.year, position:"top", fontSize:10, color:"#4169d8"}}
     ]
   };
   BT_CHART.setOption(option);
@@ -577,68 +674,18 @@ function renderIndustry(r){
     <div class="card">
       <h3>行业锚：${I.industry} <span class="tag">${I.sector_text||'—'}</span></h3>
       <div class="grid cols-3">
-        <div class="scenario-card neu"><div class="name">PE 合理中枢</div><div class="price" style="font-size:16px">${I.pe_band?I.pe_band.join(' ~ '):'—'}</div><div class="name">当前 PE ${I.current_pe!=null?I.current_pe:'—'}</div></div>
-        <div class="scenario-card neu"><div class="name">PB 合理中枢</div><div class="price" style="font-size:16px">${I.pb_band?I.pb_band.join(' ~ '):'—'}</div><div class="name">PS ${I.ps_band?I.ps_band.join(' ~ '):'—'}</div></div>
+        <div class="scenario-card neu"><div class="name">PE 框架假设带（非行业统计）</div><div class="price" style="font-size:16px">${I.pe_band?I.pe_band.join(' ~ '):'—'}</div><div class="name">当前 PE ${I.current_pe!=null?I.current_pe:'—'}</div></div>
+        <div class="scenario-card neu"><div class="name">PB 框架假设带（非行业统计）</div><div class="price" style="font-size:16px">${I.pb_band?I.pb_band.join(' ~ '):'—'}</div><div class="name">PS ${I.ps_band?I.ps_band.join(' ~ '):'—'}</div></div>
         <div class="scenario-card neu"><div class="name">估值带定位</div><div class="price" style="font-size:13px">${I.band_note||'—'}</div></div>
       </div>
       <div class="grid cols-2" style="margin-top:12px">
         <div><div class="sub-h">关键驱动</div><div class="chips">${drivers}</div>
-        <div class="sub-h" style="margin-top:8px">周期先行指标</div><div class="chips">${cycle}</div>
-        <div class="sub-h" style="margin-top:8px">📚 学习策略</div><p class="msg" style="margin:0;font-size:12px;line-height:1.5">${I.learning_strategy||"暂无该行业学习路径，建议从商业模式、周期指标、红旗信号三方面补课。"}</p></div>
+        <div class="sub-h" style="margin-top:8px">周期先行指标</div><div class="chips">${cycle}</div></div>
         <div><div class="sub-h">🚩 红旗扫描</div><ul class="vlog-list">${flags}</ul></div>
       </div>
       ${I.sector_note?`<p class="msg">⚠️ 分类修正：${I.sector_note}${I.sector_original?`（原 GICS 分类：${I.sector_original}）`:''}</p>`:''}
       ${paHtml}
       <p class="msg">代表标的：${reps}　<button class="btn sm" onclick="startQuiz()">📝 行业认知护照测试</button></p>
-    </div>`;
-}
-
-function renderChain(r){
-  const c = r.chain;
-  const box = el("chain");
-  if(!c || (!c.upstream && !c.downstream && !c.business_lines)){
-    if(box) box.innerHTML = "";
-    return;
-  }
-  const mkt = (r.data&&r.data.market==='HK')?'港股':(r.data&&r.data.market==='US')?'美股':'A股';
-  const isCurated = c.type==="curated";
-  const tag = isCurated ? `<span class="tag" style="background:#16a34a;color:#fff">旗舰库定制</span>`
-                        : (c.type==="generic" ? `<span class="tag">行业骨架</span>` : `<span class="tag">未识别</span>`);
-  let blHtml = "";
-  if(c.business_lines){
-    blHtml = `<div class="card" style="margin-top:12px;border-left:3px solid #16a34a">
-      <h3>🏢 主营业务拆解 ${tag}</h3>
-      <table class="mini-table"><thead><tr><th>业务线</th><th>营收占比(约)</th><th>说明</th></tr></thead><tbody>${
-        c.business_lines.map(b=>`<tr><td style="text-align:left">${b.name}</td><td style="text-align:left">${b.share||'—'}</td><td style="text-align:left">${b.note||''}</td></tr>`).join("")
-      }</tbody></table></div>`;
-  }
-  let geHtml = "";
-  if(c.growth_engines){
-    geHtml = `<div class="card" style="margin-top:12px;border-left:3px solid #2563eb">
-      <h3>🚀 未来高发展业务及领袖</h3>
-      <table class="mini-table"><thead><tr><th>业务</th><th>业务领袖</th><th>为什么是高增长方向</th></tr></thead><tbody>${
-        c.growth_engines.map(g=>`<tr><td style="text-align:left"><b>${g.name}</b></td><td style="text-align:left">${g.leader||'—'}</td><td style="text-align:left">${g.why||''}</td></tr>`).join("")
-      }</tbody></table></div>`;
-  }
-  if(!blHtml && !geHtml){
-    // generic 也给出业务提示
-    blHtml = `<div class="card" style="margin-top:12px">
-      <p class="msg">按「${c.sector||''}」行业框架梳理（通用骨架，非「${c.company||''}」定制）：建议补充其真实分部收入与上下游龙头后再下结论。</p></div>`;
-  }
-  const col = (arr,title)=> `<div class="chain-col"><div class="chain-h">${title}</div><ul class="vlog-list">${(arr||[]).map(x=>`<li>${x}</li>`).join("")||'<li class="vok">—</li>'}</ul></div>`;
-  box.innerHTML = `
-    <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0">
-      <h3 style="color:#fff">🔗 产业链深度分析 · ${c.company||''} <span class="tag">${mkt} ${c.ticker||''}</span></h3>
-      <p class="msg" style="color:#cbd5e1">${c.summary||''}</p>
-      <div class="chain-grid">
-        ${col(c.upstream,"⬆ 上游（资源/要素/技术）")}
-        ${col(c.midstream,"⬌ 中游（平台/制造/运营）")}
-        ${col(c.downstream,"⬇ 下游（用户/客户/生态）")}
-      </div>
-      ${blHtml}
-      ${geHtml}
-      <p class="msg" style="color:#cbd5e1;white-space:pre-line">${c.chain_note||''}</p>
-      ${c.verify?`<p class="msg" style="color:#94a3b8">📌 核对来源：${c.verify}</p>`:''}
     </div>`;
 }
 
@@ -673,7 +720,7 @@ async function gradeQuiz(){
     const radarHtml=Object.keys(radar).map(d=>`<span class="chip">${d} ${radar[d].toFixed(0)}%</span>`).join("");
     el("quizResult").innerHTML=`<div class="quiz-grade ${g.blocked_below_60?'grade-block':'grade-pass'}">
       <div class="price" style="font-size:20px">准确度 ${g.accuracy_pct}%　能力圈评分 ${g.ability_circle_score}/10</div>
-      <p>弱项维度：${g.weak_dims&&g.weak_dims.length?g.weak_dims.join('、'):'无'}　建议仓位上限 <b>${g.suggested_position_cap_pct}%</b></p>
+      <p>弱项维度：${g.weak_dims&&g.weak_dims.length?g.weak_dims.join('、'):'无'}　测验分数不能直接推导仓位</p>
       <p>维度雷达：${radarHtml}</p>
       <p>${g.note||''}</p>
       ${g.blocked_below_60?'<p class="msg err">⛔ 能力圈拦截：分数低于 60，建议先补课再深入该行业。</p>':''}
@@ -681,70 +728,8 @@ async function gradeQuiz(){
   }catch(e){ el("quizResult").innerHTML=`<p class='msg err'>错误：${e.message}</p>`; }
 }
 
-/* ---------------- 经济预测能力回测 ---------------- */
-let EBT_CHARTS = {};
-async function runEconBacktest(){
-  const btn = el("btBtBtn");
-  if(btn){ btn.disabled=true; btn.textContent="回测中…"; }
-  el("econBt").innerHTML = "<p class='loading'>逐点滚动预测中（walk-forward，约 10-30 秒）…</p>";
-  try{
-    const r = await fetch(API+"/api/economy/forecast_backtest?n_test=8");
-    const j = await r.json();
-    if(j.detail) throw new Error(j.detail);
-    renderEconBacktest(j);
-  }catch(e){ el("econBt").innerHTML = `<p class='msg err'>${e.message}</p>`; }
-  finally{ if(btn){ btn.disabled=false; btn.textContent="▶ 跑预测回测"; } }
-}
-
-function renderEconBacktest(j){
-  const inds = j.indicators || [];
-  if(!inds.length){ el("econBt").innerHTML = `<p class='msg err'>${j.note||"无可用数据"}</p>`; return; }
-  const rows = inds.map(i=>{
-    const ok = i.beat_naive;
-    const skill = i.skill_score!=null ? (i.skill_score*100).toFixed(1)+"%" : "—";
-    const dir = i.dir_hit_model!=null ? (i.dir_hit_model*100).toFixed(0)+"%" : "—";
-    return `<tr><td><b>${i.name}</b></td><td>${i.points}</td>
-      <td>${i.rmse_model!=null?i.rmse_model.toFixed(3):"—"}</td>
-      <td>${i.rmse_naive!=null?i.rmse_naive.toFixed(3):"—"}</td>
-      <td>${skill}</td><td>${dir}</td>
-      <td class="${ok?'vok':'vwarn'}">${ok?"✓ 跑赢基线":"✗ 未跑赢，别信短期预测"}</td></tr>`;
-  }).join("");
-  const charts = inds.map((i,idx)=>
-    `<div class="sub-h" style="margin-top:10px">${i.name}：实际 vs 预测</div>
-     <div id="ebtChart${idx}" style="width:100%;height:250px"></div>`).join("");
-  el("econBt").innerHTML = `
-    <p class="msg">${j.note||""}</p>
-    <table class="mini-table"><thead><tr>
-      <th>指标</th><th>观测点</th><th>模型 RMSE</th><th>基线 RMSE</th><th>技巧分</th><th>方向命中</th><th>结论</th>
-    </tr></thead><tbody>${rows}</tbody></table>
-    ${charts}`;
-  // 画折线图
-  Object.values(EBT_CHARTS).forEach(c=>{ try{ c.dispose(); }catch(e){} });
-  EBT_CHARTS = {};
-  inds.forEach((i,idx)=>{
-    const dom = el("ebtChart"+idx); if(!dom || typeof echarts==="undefined") return;
-    const c = echarts.init(dom,null,{renderer:"svg"});
-    EBT_CHARTS[idx]=c;
-    c.setOption({
-      grid:{left:52,right:24,top:34,bottom:30},
-      tooltip:{trigger:"axis"},
-      legend:{data:["实际值","模型预测","朴素基线"], top:2, textStyle:{fontSize:11}},
-      xAxis:{type:"category", data:(i.dates&&i.dates.length?i.dates:i.actual.map((_,k)=>"T"+(k+1))), axisLabel:{fontSize:10, rotate:30}},
-      yAxis:{type:"value", scale:true, axisLabel:{fontSize:10}, splitLine:{lineStyle:{color:"#e2e8f0"}}},
-      series:[
-        {name:"实际值", type:"line", data:i.actual, smooth:true, symbolSize:5,
-         lineStyle:{width:2.4,color:"#0f172a"}, itemStyle:{color:"#0f172a"}},
-        {name:"模型预测", type:"line", data:i.pred, smooth:true, symbolSize:4,
-         lineStyle:{width:2,color:"#dc2626",type:"solid"}, itemStyle:{color:"#dc2626"}},
-        {name:"朴素基线", type:"line", data:i.naive, smooth:true, symbolSize:3,
-         lineStyle:{width:1.4,color:"#94a3b8",type:"dashed"}, itemStyle:{color:"#94a3b8"}},
-      ]
-    });
-  });
-}
-
 /* ---------------- ⑩ 数据记录中心 ---------------- */
-const SENT_COLOR = {"正面":"#dc2626","偏正面":"#f97316","中性":"#64748b","偏负面":"#0ea5e9","负面":"#16a34a"};
+const SENT_COLOR = {"正面":"#4169d8","偏正面":"#f97316","中性":"#64748b","偏负面":"#0ea5e9","负面":"#8b78b9"};
 function setDhExamples(){
   const sector = (CURRENT && CURRENT.data && CURRENT.data.sector) || "";
   const map = {
@@ -838,7 +823,7 @@ async function collectData(){
     });
     const j = await r.json();
     if(j.detail) throw new Error(j.detail);
-    el("dhStatus").innerHTML = `<p class="msg" style="color:#16a34a">✓ 抓取 ${j.fetched} 条，新增入库 ${j.inserted} 条（重复自动跳过）${j.message?"　"+j.message:""}</p>`;
+    el("dhStatus").innerHTML = `<p class="msg" style="color:#8b78b9">✓ 抓取 ${j.fetched} 条，新增入库 ${j.inserted} 条（重复自动跳过）${j.message?"　"+j.message:""}</p>`;
     loadDataHub();
   }catch(e){ el("dhStatus").innerHTML = `<p class='msg err'>✗ ${e.message}</p>`; }
   finally{ if(btn){ btn.disabled=false; btn.textContent="📥 采集新闻/研报"; } }
@@ -887,7 +872,7 @@ function renderDebate(r){
   let grid="";
   (p.roles||[]).forEach(role=>{
     const sb = role.stance==='看涨'?'<span class="badge red">看涨</span>': role.stance==='看空'?'<span class="badge green">看空</span>': role.stance==='风控'?'<span class="badge gray">风控</span>':'<span class="badge gray">中性</span>';
-    grid+=`<div class="role-card"><div class="role-name">${role.name}</div><div class="stance">${sb}</div><div class="arg">${role.argument}</div></div>`;
+    grid+=`<div class="role-card"><div class="role-name">${role.name}</div><div class="stance">${sb}</div><div class="arg markdown">${mdToHtml(role.argument)}</div></div>`;
   });
   el("debate").innerHTML = grid;
 
@@ -897,7 +882,7 @@ function renderDebate(r){
   const bear = cd.bearish_pct!=null?cd.bearish_pct:0;
   const diverg = (arb.key_divergences||[]).map(d=>`<li>${d}</li>`).join("") || "<li>—</li>";
   el("arbitrator").innerHTML = `
-    <p>${arb.summary||''}</p>
+    <div class="markdown">${mdToHtml(arb.summary)}</div>
     <div class="consensus-dist">
       <div class="cd-row"><span>乐观共识 ${bull}%</span><div class="cd-bar"><div class="cd-fill bull" style="width:${bull}%"></div></div></div>
       <div class="cd-row"><span>悲观共识 ${bear}%</span><div class="cd-bar"><div class="cd-fill bear" style="width:${bear}%"></div></div></div>
@@ -913,7 +898,7 @@ function renderDebate(r){
     <p class="msg">${wv.note||''}</p>`;
 }
 
-/* ---------------- 自主学习闭环 ---------------- */
+/* ---------------- 研究跟踪与复盘 ---------------- */
 function renderLearning(r){
   const L = r.learning;
   if(!L){ el("learnSection")?.classList.add("hidden"); el("learning").innerHTML=""; return; }
@@ -921,12 +906,12 @@ function renderLearning(r){
   const reg = L.regime||{};
   const boost = reg.leverage_risk_boost ? ` <span class="badge red">⚠ 高杠杆风险权重上调</span>` : '';
   const strat = L.recommended_strategy;
-  const stratHtml = strat ? `<div class="scenario-card neu"><div class="name">当前 Regime 推荐策略</div><div class="price" style="font-size:16px">${strat.name}</div><div class="name">胜率 ${(strat.win_rate*100).toFixed(0)}% · 已用 ${strat.use_count} 次</div></div>` : `<p class="msg">无推荐策略。</p>`;
+  const stratHtml = strat ? `<div class="scenario-card neu"><div class="name">当前 Regime 推荐策略</div><div class="price" style="font-size:16px">${strat.name}</div><div class="name">人工反馈命中 ${strat.win_rate==null?"未结算":(strat.win_rate*100).toFixed(0)+"%"} · 结算 ${strat.settled_count||0} · 展示 ${strat.use_count} 次</div></div>` : `<p class="msg">无推荐策略。</p>`;
   const alerts = (L.threshold_alerts||[]).map(a=>{
     const cls = a.level==='danger'?'vwarn':a.level==='warn'?'vwarn':'vok';
     return `<li class="${cls}"><b>${a.metric}</b>：${a.msg}</li>`;
   }).join("") || '<li class="vok">当前未触发核心预警阈值。</li>';
-  const strRows = (L.strategies||[]).map(s=>`<tr><td>${s.name}</td><td>${s.regime_tag}</td><td>${(s.win_rate*100).toFixed(0)}%</td><td>${s.use_count}</td></tr>`).join("");
+  const strRows = (L.strategies||[]).map(s=>`<tr><td>${s.name}</td><td>${s.regime_tag}</td><td>${s.win_rate==null?"未结算":(s.win_rate*100).toFixed(0)+"%"}</td><td>${s.use_count}</td></tr>`).join("");
   const qc = L.quarterly_recompute||{};
   const diff = qc.diff;
   const diffHtml = diff ? `P50 ${fmt(diff.prev_p50)} → ${fmt(diff.cur_p50)}（${diff.p50_change_pct>0?'+':''}${diff.p50_change_pct}%）` : '首次分析，暂无历史快照可对比。';
@@ -940,47 +925,56 @@ function renderLearning(r){
       <p class="msg">${stratHtml}</p>
       <div class="grid cols-2" style="margin-top:6px">
         <div><div class="sub-h">🚨 预警阈值监控</div><ul class="vlog-list">${alerts}</ul></div>
-        <div><div class="sub-h">📚 策略库（按 Regime 排序）</div><table class="mini-table"><thead><tr><th>策略</th><th>适用</th><th>胜率</th><th>使用</th></tr></thead><tbody>${strRows||'<tr><td colspan="4">—</td></tr>'}</tbody></table></div>
+        <div><div class="sub-h">📚 策略库（按 Regime 排序）</div><table class="mini-table"><thead><tr><th>策略</th><th>适用</th><th>人工反馈命中（非投资胜率）</th><th>展示次数</th></tr></thead><tbody>${strRows||'<tr><td colspan="4">—</td></tr>'}</tbody></table></div>
       </div>
       <div class="grid cols-2" style="margin-top:12px">
         <div class="scenario-card neu"><div class="name">季度重算对比</div><div class="price" style="font-size:14px">${diffHtml}</div></div>
-        <div class="scenario-card neu"><div class="name">决策反馈统计</div><div class="price" style="font-size:14px">样本 ${fs.total||0} · 胜率 ${fs.win_rate!=null?(fs.win_rate*100).toFixed(0)+'%':'—'} · 均收益 ${fs.avg_pnl!=null?fmt(fs.avg_pnl,1)+'%':'—'}</div></div>
+        <div class="scenario-card neu"><div class="name">决策反馈统计</div><div class="price" style="font-size:14px">样本 ${fs.total||0} · 标签一致率 ${fs.win_rate!=null?(fs.win_rate*100).toFixed(0)+'%':'—'} · 均收益 ${fs.avg_pnl!=null?fmt(fs.avg_pnl,1)+'%':'—'}</div></div>
       </div>
       <p class="msg">${qc.note||''}</p>
     </div>`;
 }
 
 /* ---------------- IDOS 报告 ---------------- */
+function renderReportMarkdown(root,text){
+  if(window.renderChatMarkdown)window.renderChatMarkdown(root,text||'');
+  else root.innerHTML=mdToHtml(text||'');
+}
 function renderReport(r){
-  if(r.idos_report){
-    el("reportSection")?.classList.remove("hidden");
-    el("reportSrc").textContent = r.idos_report.source==='deepseek'?'由 DeepSeek 实时生成':'本地模板生成（DeepSeek 暂不可用：未配置 Key 或账户余额不足）';
-    el("report").innerHTML = mdToHtml(r.idos_report.report);
-  } else {
-    el("reportSection")?.classList.add("hidden");
-    el("report").innerHTML = "";
-  }
+  DISPLAYED_REPORT=r.research_report||null;
+  if(window.IDOSReportRoute) window.IDOSReportRoute.show(r);
+  else el('report').textContent='报告阅读器尚未加载，请刷新新版页面。';
 }
 
 /* ---------------- 操作 ---------------- */
 async function analyze(){
   const code=el("codeInput").value.trim();
   if(!code){ toast("请输入股票代码"); return; }
+  const requestId = ++ANALYZE_REQUEST;
+  RECOMPUTE_REQUEST++;
+  MASTER_REQUEST++;
   const mode = el("modeSeg").dataset.mode || "full";
   const fd=new FormData();
   fd.append("code",code); fd.append("mode",mode);
-  fd.append("include_ai","true"); fd.append("include_prefailure","true");
-  const f=el("fileInput").files[0]; if(f) fd.append("file",f);
+  fd.append("include_ai",String(mode==="full")); fd.append("include_prefailure",String(mode==="full"));
+  try {
+    const handoff=JSON.parse(sessionStorage.getItem("idos-industry-handoff")||"null");
+    if(handoff && handoff.code===code) {fd.append("industry_params",JSON.stringify({assumptions:handoff.assumptions,channel:handoff.channel}));if(handoff.research_pack_id)fd.append('research_pack_id',handoff.research_pack_id);}
+  } catch (_) {}
+  const f=el("fileInput").files[0]; if(f){fd.append("file",f);fd.append("research_metadata",JSON.stringify({institution:el("researchInstitution")?.value||"",published_at:el("researchDate")?.value||"",source:el("researchSource")?.value||"",title:f.name}));}
+  el("loading").textContent=mode==="quick"?"正在读取财报并计算估值，请稍候…":"正在读取财报、计算估值并生成研究报告，请稍候…";
   el("loading").classList.remove("hidden");
   el("results").classList.add("hidden");
   if(MC_CHART){ MC_CHART.dispose(); MC_CHART=null; }
   try{
     const resp=await fetch(API+"/api/stock/analyze",{method:"POST",body:fd});
+    if(requestId !== ANALYZE_REQUEST) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"分析失败"); }
     const r=await resp.json();
+    if(requestId !== ANALYZE_REQUEST) return;
     el("loading").classList.add("hidden");
     renderResult(r);
-  }catch(e){ el("loading").classList.add("hidden"); toast("错误："+e.message); }
+  }catch(e){ if(requestId !== ANALYZE_REQUEST) return; el("loading").classList.add("hidden"); toast("错误："+e.message); }
 }
 
 async function saveHistory(code,model,payload){
@@ -991,17 +985,20 @@ async function downloadPdf(){
   if(!CURRENT){ toast("请先完成一次分析"); return; }
   const btn=el("pdfBtn");
   const old=btn.textContent; btn.textContent="⏳ 生成中…"; btn.disabled=true;
+  const selected=DISPLAYED_REPORT;
+  const payload=selected?{code:selected.company?.code,version:selected.version}:CURRENT;
+  const downloadCode=selected?.company?.code||CURRENT.data.code;
   try{
     const resp=await fetch(API+"/api/stock/report/pdf",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(CURRENT)
+      body:JSON.stringify(payload)
     });
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"生成失败"); }
     const blob=await resp.blob();
     const url=URL.createObjectURL(blob);
     const a=document.createElement("a");
-    a.href=url; a.download=`IDOS_${CURRENT.data.code}.pdf`;
+    a.href=url; a.download=`IDOS_${downloadCode}${selected?'_'+selected.version.slice(0,12):''}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
     toast("PDF 已生成并开始下载");
@@ -1082,6 +1079,8 @@ async function ensureDataSummary(){
 }
 
 async function loadExperts(){
+  const stockSnapshot=CURRENT;
+  const sizingRevision=typeof KELLY_REVISION==="undefined"?0:KELLY_REVISION;
   const btn=el("expLoadBtn");
   btn.disabled=true; btn.textContent="⏳ 召集专家…";
   el("expStatus").textContent="";
@@ -1108,90 +1107,55 @@ async function loadExperts(){
 
     // 2. 拉 7 步流水线结果
     const eco = window.__LAST_ECON__ || {};
-    const cn = (eco.clock||[]).find(c=>c.region==="CN") || {};
-    const us = (eco.clock||[]).find(c=>c.region==="US") || {};
-    const fin = CURRENT?.data?.financials || {};
-    const stock = {
-      basic: Object.assign({product: CURRENT?.data?.sector || "?"}, CURRENT?.data?.basic || {}),
-      financials: {
-        roe: fin.roe, pe_ttm: fin.pe_ttm, pb: fin.pb, div_yield: fin.div_yield,
-        gross_margin: fin.gross_margin, net_margin: fin.net_margin,
-        debt_ratio: fin.debt_ratio, fcf: fin.fcf,
-        customer_concentration: fin.customer_concentration || "?",
-        capital_allocation_score: fin.capital_allocation_score || 5.0,
-        revenue_growth: fin.revenue_growth,
-        net_income_growth: fin.net_income_growth,
-        operating_margin: fin.operating_margin,
-      },
-      valuation: CURRENT?.valuation || {},
-      prefailure: CURRENT?.prefailure || {},
-      economy: {
-        phase_cn: CURRENT?.economy?.phase_cn || cn.phase || "复苏",
-        phase_us: CURRENT?.economy?.phase_us || us.phase || "过热",
-        ind_impact: window.__LAST_SCEN__?.industry_impacts?.find(x=>x.industry===(CURRENT?.data?.sector||""))?.impact ?? 0,
-      },
-      economy_snap: eco.snapshot || {},
-      data_summary: await ensureDataSummary(),
-    };
+    const stock = {...expertStockContext(eco), data_summary: await ensureDataSummary()};
+
     const cr = await fetch(API+"/api/experts/council", {
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify(stock)
     });
     const cj = await cr.json();
     if(cj.detail){ throw new Error(cj.detail); }
+    if(CURRENT!==stockSnapshot || sizingRevision!==(typeof KELLY_REVISION==="undefined"?0:KELLY_REVISION)){
+      EXP=null;
+      el("expStatus").textContent="研究标的或凯利假设已改变，旧流水线结果未应用；请重新召集专家。";
+      return;
+    }
     renderExperts(cj);
     el("expBody").style.display="";
-    el("expStatus").innerHTML = `<span style="color:#16a34a">✓ 流水线完成，耗时 ${cj.elapsed_ms} ms</span>`;
+    const hasResearch=Object.values(cj.analysts||{}).some(a=>a.evidence_chain?.length);
+    el("expStatus").textContent = hasResearch ? `${cj.llm_used?'专项研究已返回':'已读取保存的专项研究，本次未调用 AI'}；推论仍须核验 · 耗时 ${cj.elapsed_ms} ms` : `尚无通过原文检查的专项论证：${cj.fallback_reason||'查看各职责的资料缺口，补充原文后再研究'}。`;
   }catch(e){
-    el("expStatus").innerHTML = `<span style="color:#dc2626">✗ 加载失败：${e.message}</span>`;
+    el("expStatus").innerHTML = `<span style="color:#4169d8">✗ 加载失败：${e.message}</span>`;
   }finally{
     btn.disabled=false; btn.textContent="🧠 重新召集专家";
   }
 }
 
+async function refreshExpertMaterials(){
+  if(!CURRENT){toast('请先分析股票');return;}
+  const code=curCode(),button=el('expMaterialsBtn'),out=el('expMaterialsResult');button.disabled=true;out.textContent='正在采集官方披露与公开材料，不调用 AI…';
+  try{const response=await fetch(API+'/api/research/free-materials',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const result=await response.json();if(curCode()!==code)return;if(!response.ok)throw Error(result.detail||'采集未完成');out.replaceChildren();const note=document.createElement('p');note.textContent='已保存补充原文档案。旧报告与财务快照保持原版本；可重新召集专家读取这些材料，研究调用会耗用 AI。';out.append(note);window.renderEvidenceCards?.(out,result);}catch(error){out.textContent=error.message;}finally{button.disabled=false;}
+}
+
 function renderExperts(j){
   // 渲染 evidence_chain 通用函数
-  const renderChain = (arr, open=false)=>{
-    if(!arr || !arr.length) return '<p style="font-size:11px;color:#94a3b8">暂无结构化证据</p>';
-    return `<details ${open?'open':''}><summary style="font-size:12px">证据链 (${arr.length} 条)</summary>
-      <div style="margin-top:6px">${arr.map(e=>{
-        const src = e.source || '?';
-        const srcHtml = e.source_url
-          ? `<a href="${e.source_url}" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline">${src} ↗</a>`
-          : src;
-        const sc=e.source_credibility!=null?Math.round(e.source_credibility*100):'?';const dq=e.data_quality!=null?Math.round(e.data_quality*100):'?';const ls=e.logic_strength!=null?Math.round(e.logic_strength*100):'?';const cr=e.conflict_risk!=null?Math.round(e.conflict_risk*100):'?';
-        return `<div style="border-left:3px solid #cbd5e1;padding-left:8px;margin:6px 0">
-          <div style="font-size:12px"><b>${e.claim || '论断'}</b></div>
-          <div style="font-size:11px;color:#475569">指标：${e.indicator || '?'} · 值：${e.value != null ? e.value : '—'}</div>
-          <div style="font-size:11px;color:#64748b;margin:3px 0">${e.reasoning || ''}</div>
-          <div style="font-size:10px;color:#94a3b8">来源：${srcHtml} · 可信度 ${sc}% · 数据质量 ${dq}% · 逻辑强度 ${ls}% · 冲突风险 ${cr}%</div>
-        </div>`;
-      }).join('')}</div></details>`;
-  };
-  const renderAudit = (audit)=>{
-    if(!audit) return '';
-    return `<details><summary style="font-size:12px;color:#475569">证据审查：${audit.conflict_flag || '—'} · 来源 ${Math.round((audit.avg_source_credibility||0)*100)}% · 逻辑 ${Math.round((audit.avg_logic_strength||0)*100)}%</summary>
-      <p style="font-size:11px;color:#64748b">${audit.audit_summary || ''}</p></details>`;
-  };
-  const renderDerivation = (d)=>{
-    if(!d) return '';
-    return `<p style="font-size:10px;color:#94a3b8;margin-top:4px">${d.confidence_derivation || d.weight_derivation || ''}</p>`;
-  };
-
+  const renderChain=(arr,open=false)=>window.renderExpertChainHtml?.(arr,open)||'<p>论证视图尚未载入，请刷新后查看。</p>';
+  const renderAudit=audit=>audit?'<p>'+escapeHtml(audit.audit_summary||'引用及逻辑仍需人工核验')+'</p>':'';
+  const renderDerivation=()=>'';
   // 6 分析师
   const analysts = j.analysts || {};
   const roleMap = {
-    fundamental:"📊 基本面", technical:"📈 技术/估值", sentiment:"💬 情绪",
+    product_customer:"产品与客户", competition_chain:"竞争与产业链", management_capital:"管理层与资本配置", finance_valuation:"财务与估值", challenger:"反方质询", fundamental:"基本面", technical:"技术/估值", sentiment:"反方",
     industry_chain:"🔗 产业链", macro:"🌐 宏观", news:"📰 事件"
   };
   el("expAnalysts").innerHTML = Object.entries(analysts).map(([k,a])=>{
     const v = a.verdict || "?";
-    const c = v==="BUY" ? "#16a34a" : v==="SELL"||v==="AVOID" ? "#dc2626" : "#ca8a04";
+    const c = v==="BUY" ? "#8b78b9" : v==="SELL"||v==="AVOID" ? "#4169d8" : "#ca8a04";
     const models = (a.models_used||[]).join(" / ");
     return `<div class="debate-card">
-      <h4>${roleMap[k]||k}</h4>
-      <p><span class="verdict ${v.toLowerCase()}" style="color:${c}">${v}</span> · 置信 ${a.confidence||0}% · 证据 ${(a.evidence_chain||[]).length}</p>
-      <p style="font-size:12px">${a.thesis||""}</p>
+      <h4>${escapeHtml(a.role||roleMap[k]||k)}</h4>
+      <p>研究状态：${escapeHtml(v)} · 已定位论证 ${(a.evidence_chain||[]).length}</p>${(a.missing_questions||[]).length?"<p>关键资料缺口："+a.missing_questions.map(escapeHtml).join("；")+"</p>":""}
+      <div class="markdown" style="font-size:12px">${mdToHtml(a.thesis)}</div>
       <p style="font-size:10px;color:#64748b">模型：${models||'—'}</p>
       ${renderDerivation(a)}
       ${renderAudit(a.evidence_audit)}
@@ -1200,15 +1164,18 @@ function renderExperts(j){
   }).join("");
 
   // 多空
+  if(j.jury_meta){const note=document.createElement('p');note.textContent=`行业：${j.jury_meta.industry} · 本次 AI 步骤 ${j.jury_meta.calls}（最多${j.jury_meta.max_stage_calls||5}步，单步可能重试）。${j.jury_meta.cache_reused?'复用同一资料的已保存分析。':''}${j.jury_meta.note} ${j.jury_meta.public_person_note||""}`;el('expAnalysts').prepend(note);}
+  if(j.jury_meta?.materials_record_id){const source=document.createElement('p');source.textContent=`本次使用补充原文档案，采集于 ${j.jury_meta.materials_collected_at||'未记录'}。旧报告和财务快照保持原版本，需分别核对期间。`;el('expAnalysts').prepend(source);}
+  if(j.jury_meta?.stage_status){const stages=document.createElement('details'),summary=document.createElement('summary');summary.textContent='专项资料与执行状态';stages.append(summary);for(const [key,status] of Object.entries(j.jury_meta.stage_status)){const line=document.createElement('p');line.textContent=`${roleMap[key]||key}：${status.cache_reused?'复用保存结果':'本轮处理'}${status.reason?'；'+status.reason:''}${status.unreviewed_claim_ids?.length?'；尚未质询的论点：'+status.unreviewed_claim_ids.join('、'):''}`;stages.append(line);}el('expAnalysts').append(stages);}
   const bull = j.research_bull || {};
-  el("expBull").innerHTML = `<p><b>权重 ${bull.weight||0}</b> vs 空头 ${bull.bear_weight||0}</p>
-    <p style="font-size:13px">${bull.thesis||""}</p>
+  el("expBull").innerHTML = `<p>待检验观点，不按专家票数分配权重</p>
+    <div class="markdown" style="font-size:13px">${mdToHtml(bull.thesis)}</div>
     ${renderDerivation(bull)}
     ${renderAudit(bull.evidence_audit)}
     ${renderChain(bull.evidence_chain)}`;
   const bear = j.research_bear || {};
-  el("expBear").innerHTML = `<p><b>权重 ${bear.weight||0}</b> vs 多头 ${bull.weight||0}</p>
-    <p style="font-size:13px">${bear.thesis||""}</p>
+  el("expBear").innerHTML = `<p>替代解释与反对意见；尚未证实的风险不冒充事实</p>
+    <div class="markdown" style="font-size:13px">${mdToHtml(bear.thesis)}</div>
     ${renderDerivation(bear)}
     ${renderAudit(bear.evidence_audit)}
     ${renderChain(bear.evidence_chain)}`;
@@ -1216,52 +1183,62 @@ function renderExperts(j){
   // 交易员
   const tr = j.trader || {};
   el("expTrader").innerHTML = `
-    <p>行动：<b style="color:#1e40af;font-size:16px">${tr.action||"?"}</b> · 仓位 ${tr.position_size||"?"} · 置信 ${tr.confidence||0}%</p>
-    <p style="font-size:12px">${tr.thesis||""}</p>
+    <p>行动：<b style="color:#1e40af;font-size:16px">${tr.action||"?"}</b> · 仓位 ${tr.position_size||"?"}</p>
+    <div class="markdown" style="font-size:12px">${mdToHtml(tr.thesis)}</div>
     ${renderDerivation(tr)}
     ${renderChain(tr.evidence_chain)}
-    <p style="font-size:11px;color:#94a3b8">⛔ 止损 ${tr.stop_loss_pct||0}% · 🎯 止盈 ${(tr.take_profit_pct||0).toFixed(1)}%</p>`;
+    <p style="font-size:11px;color:#94a3b8">⛔ 止损 ${tr.stop_loss_pct==null?"未推导":tr.stop_loss_pct+"%"} · 🎯 止盈 ${tr.take_profit_pct==null?"未推导":tr.take_profit_pct.toFixed(1)+"%"}</p>`;
 
   // 风控
   const rk = j.risk_debate || {};
   const renderRisk = (o,col)=>(o?`
-    <div class="risk-row"><b style="color:${col}">${o.verdict || '?'} ·</b> ${o.thesis||""}</div>
+    <div class="risk-row markdown"><b style="color:${col}">${o.verdict || '?'} ·</b> ${mdToHtml(o.thesis)}</div>
     ${renderChain(o.evidence_chain)}`:'<div class="risk-row">—</div>');
   el("expRisk").innerHTML = `
-    ${renderRisk(rk.aggressive, "#dc2626")}
+    ${renderRisk(rk.aggressive, "#4169d8")}
     ${renderRisk(rk.moderate, "#ca8a04")}
-    ${renderRisk(rk.conservative, "#16a34a")}`;
+    ${renderRisk(rk.conservative, "#8b78b9")}`;
 
   // 最终决策
   const d = j.decision || {};
-  const v = d.verdict || "?";
-  const c = v==="BUY" ? "#22c55e" : v==="SELL"||v==="AVOID" ? "#f87171" : "#fbbf24";
+  const v = d.research_status || (d.confidence===0?'研究未完成':d.verdict) || "研究未完成";
+  const c = v==="BUY" ? "#9580c6" : v==="SELL"||v==="AVOID" ? "#6889e7" : "#fbbf24";
   el("expDecision").innerHTML = `
     <h2 style="color:${c};font-size:36px;margin:0">${v}</h2>
-    <p style="font-size:18px">置信 ${d.confidence||0}% · 仓位上限 ${d.position_size||"?"}</p>
-    <p style="font-size:14px;line-height:1.6;margin-top:12px">${d.thesis||""}</p>
+    <p style="font-size:18px">预测概率：尚不可评估 · 仓位：由组合风险预算单独计算</p>
+    <div class="markdown" style="font-size:14px;line-height:1.6;margin-top:12px">${mdToHtml(d.thesis)}</div>
     ${renderDerivation(d)}
-    <p style="font-size:11px;color:#cbd5e1;margin-top:8px">共识强度 ${d.consensus_strength||0} · 分析师综合信号 ${d.analyst_signal||0}</p>`;
+    <p style="font-size:11px;color:#cbd5e1;margin-top:8px">研究意见不等于独立证据；未进行样本外概率校准，不显示投资胜率。</p>`;
+  window.renderPairedExpertDebate?.(j);
 }
 
-async function runSingleMaster(key){
-  const eco = await ensureEconomy();
-  const cn = (eco.clock||[]).find(c=>c.region==="CN") || {};
-  const fin = CURRENT?.data?.financials || {};
-  const stock = {
-    basic: Object.assign({product: CURRENT?.data?.sector || "?"}, CURRENT?.data?.basic || {}),
-    financials: {
-      roe: fin.roe, pe_ttm: fin.pe_ttm, pb: fin.pb, div_yield: fin.div_yield,
-      gross_margin: fin.gross_margin, net_margin: fin.net_margin,
-      debt_ratio: fin.debt_ratio, fcf: fin.fcf,
-      customer_concentration: fin.customer_concentration || "?",
-      capital_allocation_score: fin.capital_allocation_score || 5.0,
-    },
-    valuation: CURRENT?.valuation || {},
+function expertStockContext(eco = {}) {
+  const data = CURRENT?.data || {};
+  const fin = {...data, ...(data.financials || {})};
+  const val = CURRENT?.valuation || {};
+  const sc = val.scenarios || {};
+  return {
+    basic: {...data.basic, name:data.name, code:data.code, market:data.market,
+      price:data.price, currency:data.currency, industry:data.sector, product:data.sector},
+    financials: {...fin, pe_ttm:fin.pe_ttm ?? fin.pe, div_yield:fin.div_yield ?? fin.dividend_yield},
+    valuation: {...val, method:val.model, p50:sc.p50, p10:sc.p10, p90:sc.p90,
+      upside:sc.margin_of_safety_p50},
+    position_sizing: CURRENT?.position_sizing || {},
+    research_evidence: CURRENT?.research_report?.sections || [],
     prefailure: CURRENT?.prefailure || {},
-    economy: { phase_cn: cn.phase || "复苏" },
-    economy_snap: eco.snapshot || {},
+    economy: {
+      phase_cn: CURRENT?.economy?.phase_cn || (eco.clock||[]).find(c=>c.region==="CN")?.phase || "未知",
+      phase_us: CURRENT?.economy?.phase_us || (eco.clock||[]).find(c=>c.region==="US")?.phase || "未知",
+      ind_impact: window.__LAST_SCEN__?.industry_impacts?.find(x=>x.industry===data.sector)?.impact ?? 0,
+    },
+    economy_snap:eco.snapshot || {},
   };
+}
+let MASTER_REQUEST = 0;
+async function runSingleMaster(key){
+  if(!CURRENT){toast("请先分析股票");return;}
+  const requestId = ++MASTER_REQUEST;
+  const stock = expertStockContext(window.__LAST_ECON__ || {});
   el("expSingleResult").innerHTML = `<p class="msg">⏳ 调用 ${key} 思考中…</p>`;
   try{
     const r = await fetch(API+`/api/experts/master/${key}`, {
@@ -1270,332 +1247,21 @@ async function runSingleMaster(key){
     });
     const j = await r.json();
     if(j.detail){ throw new Error(j.detail); }
-    const o = j.output || {};
-    const v = o.verdict || "?";
-    const color = v==="BUY" ? "#16a34a" : v==="SELL"||v==="AVOID" ? "#dc2626" : "#ca8a04";
-    const chain = (o.evidence_chain||[]).map(e=>{
-      const sc=e.source_credibility!=null?Math.round(e.source_credibility*100):'?';const dq=e.data_quality!=null?Math.round(e.data_quality*100):'?';const ls=e.logic_strength!=null?Math.round(e.logic_strength*100):'?';const cr=e.conflict_risk!=null?Math.round(e.conflict_risk*100):'?';
-      const srcHtml = e.source_url
-        ? `<a href="${e.source_url}" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline">${e.source||'?'} ↗</a>`
-        : (e.source||'?');
-      return `<li style="margin:4px 0"><b>${e.claim||'?'}</b> · ${e.indicator||'?'}=${e.value!=null?e.value:'—'}<br><span style="font-size:11px;color:#64748b">${e.reasoning||''}</span><br><span style="font-size:10px;color:#94a3b8">来源 ${srcHtml} · 可信 ${sc}% / 数据 ${dq}% / 逻辑 ${ls}% / 冲突 ${cr}%</span></li>`;
-    }).join('');
-    const audit=o.evidence_audit||{};
-    el("expSingleResult").innerHTML = `
-      <div class="card" style="border-left:4px solid ${color};margin-top:12px">
-        <h4>${j.emoji} ${j.name} <span class="tag">${j.source||"本地"}</span></h4>
-        <p><b style="color:${color};font-size:20px">${v}</b> · 置信 ${o.confidence||0}%</p>
-        <p style="font-size:10px;color:#94a3b8">${o.confidence_derivation||''}</p>
-        <p style="font-size:13px;line-height:1.6">${o.thesis||""}</p>
-        <p style="font-size:11px;color:#64748b">模型：${(o.multidisciplinary_models||o.models_used||[]).join(' · ')||'—'}</p>
-        <details open><summary>证据链 (${(o.evidence_chain||[]).length} 条)</summary>
-          <ul>${chain}</ul></details>
-        <details><summary>证据审查：${audit.conflict_flag||'—'} · 来源 ${Math.round((audit.avg_source_credibility||0)*100)}% · 逻辑 ${Math.round((audit.avg_logic_strength||0)*100)}%</summary>
-          <p style="font-size:11px;color:#64748b">${audit.audit_summary||''}</p></details>
-        <details><summary>风险</summary>
-          <ul>${(o.risks||[]).map(e=>`<li>${e}</li>`).join("")}</ul></details>
-        ${(o.checklist_pass||[]).length?`<details><summary style="color:#16a34a">✓ 检查清单（${o.checklist_pass.length} 项通过）</summary>
-          <ul style="color:#16a34a">${o.checklist_pass.map(e=>`<li>${e}</li>`).join("")}</ul></details>`:""}
-        ${(o.checklist_fail||[]).length?`<details><summary style="color:#dc2626">✗ 未通过 (${o.checklist_fail.length})</summary>
-          <ul style="color:#dc2626">${o.checklist_fail.map(e=>`<li>${e}</li>`).join("")}</ul></details>`:""}
-        <details><summary>RAG 检索证据 (${(j.rag_hits||[]).length} 条)</summary>
-          <ul style="font-size:11px;color:#94a3b8">${(j.rag_hits||[]).map(h=>`<li>[${h.kind}/${h.expert}/${h.topic}] ${h.content}</li>`).join("")}</ul></details>
-        <p style="font-size:14px;color:#475569;margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:6px"><b>一句话：</b>${o.one_line||""}</p>
-      </div>`;
-  }catch(e){
+    if(requestId !== MASTER_REQUEST) return;
+    const o=j.output||{};
+    el('expSingleResult').innerHTML=`<div class="card" style="margin-top:12px">
+      <h4>${escapeHtml(j.name||'投资方法研究')} <span class="tag">${escapeHtml(j.source||'资料待核验')}</span></h4>
+      <p>此处使用公开投资方法作分析框架，不代表该人物本人意见。</p>
+      ${j.fallback_reason?'<p class="msg">'+escapeHtml(j.fallback_reason)+'</p>':''}
+      <p>研究状态：${escapeHtml(o.verdict||'待研究')}；已定位论证 ${(o.evidence_chain||[]).length} 条。</p>
+      <div class="markdown">${mdToHtml(o.thesis||'')}</div>
+      ${window.renderExpertChainHtml?.(o.evidence_chain,true)||''}
+      ${(o.missing_questions||[]).length?'<p>资料缺口：'+o.missing_questions.map(escapeHtml).join('；')+'</p>':''}
+      <p>${escapeHtml(o.one_line||'')}</p>
+    </div>`;  }catch(e){
+    if(requestId !== MASTER_REQUEST) return;
     el("expSingleResult").innerHTML = `<p class="msg err">✗ 失败：${e.message}</p>`;
   }
-}
-
-/* ---------------- 经济观测表 · 动态经济模型 ---------------- */
-async function loadEconomy(){
-  const btn=el("ecoLoadBtn");
-  el("econStatus").innerHTML='<p class="loading">拉取宏观数据并运行三模型集成预测（约10秒）…</p>';
-  if(btn) btn.disabled=true;
-  try{
-    const resp=await fetch(API+"/api/economy/dashboard");
-    if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"加载失败"); }
-    ECON=await resp.json();
-    window.__LAST_ECON__ = ECON;
-    renderEconomy(ECON);
-  }catch(e){
-    el("econStatus").innerHTML=`<p class="msg err">${e.message}</p>`;
-    if(btn) btn.disabled=false;
-    return;
-  }
-  el("econStatus").innerHTML="";
-  el("econLoadCard").style.display="none";
-  el("econBody").style.display="";
-  if(btn) btn.disabled=false;
-}
-
-function renderEconomy(j){
-  // 1) 实时宏观面板
-  const snap=j.snapshot||{};
-  let snapHtml="";
-  for(const region in snap){
-    const kpis=Object.keys(snap[region]).map(k=>{
-      const v=snap[region][k];
-      return `<div class="kpi"><div class="label">${k}</div><div class="val">${v==null?'—':fmt(v,2)}</div></div>`;
-    }).join("");
-    snapHtml+=`<div style="margin-bottom:6px"><b>${region}</b></div><div class="kpis">${kpis}</div>`;
-  }
-  el("econSnapshot").innerHTML=snapHtml+
-    `<p class="msg">数据源：${(j.source||[]).join("；")}　更新：${j.as_of||'—'}<br>${j.baseline_note||''}</p>`;
-  el("econAsOf").textContent="更新 "+(j.as_of||"");
-
-  // 2) 美林时钟
-  drawClockChart(j.clock||[]);
-  const clockRows=(j.clock||[]).map(c=>`
-    <div class="kpi"><div class="label">${c.region} · ${c.phase}</div>
-      <div class="val" style="font-size:18px">${c.phase}</div>
-      <div class="sub">增长 ${fmt(c.growth,1)}% (z ${fmt(c.growth_z,1)}) · 通胀 ${fmt(c.inflation,1)}% (z ${fmt(c.inflation_z,1)})</div>
-      <div class="sub">超配 <b style="color:#dc2626">${c.overweight}</b> / 低配 <b style="color:#16a34a">${c.underweight}</b></div>
-      <div class="sub" style="margin-top:6px;color:#475569;line-height:1.5">${c.phase_advice||c.logic}</div>
-    </div>`).join("");
-  el("econClockText").innerHTML=`<div class="kpis">${clockRows}</div>
-    <p class="msg">${(j.clock||[]).map(c=>`<b>${c.region} · ${c.phase}</b>：${c.phase_advice||c.logic}`).join("<br>")}</p>`;
-  const cn=(j.clock||[])[0]||{};
-  el("econPhaseTag").textContent="当前中国周期："+(cn.phase||"—")+" · 因子权重动态调整";
-
-  // 3) 预测表
-  const fr=(j.forecasts||[]).map(f=>{
-    const hasF=f.forecast!=null;
-    const dis=f.disagreement!=null? (f.disagreement*100).toFixed(1)+"%":"—";
-    const disCls=(f.disagreement||0)>0.3?"style='color:#b45309;font-weight:600'":"";
-    const w=f.weights? Object.entries(f.weights).map(([k,v])=>k+" "+Math.round(v*100)+"%").join(" · "):"—";
-    const target = f.target_date ? `<span class="tag" style="font-size:10px">${f.target_date}</span>` : '—';
-    return `<tr><td>${f.name} ${target}</td><td>${fmt(f.current,2)}</td>
-      <td><b>${hasF? fmt(f.forecast,2):'—'}</b></td>
-      <td>${hasF? "["+fmt(f.lo,2)+", "+fmt(f.hi,2)+"]":'—'}</td>
-      <td ${disCls}>${hasF? dis:'—'}</td><td>${w}</td><td>${f.note||f.family||''}</td></tr>`;
-  }).join("");
-  el("econForecast").innerHTML=`
-    <table class="mini-table"><thead><tr><th>指标·目标期</th><th>当前</th><th>预测</th><th>80%区间</th><th>分歧度</th><th>模型权重</th><th>说明</th></tr></thead><tbody>${fr}</tbody></table>
-    <p class="msg">目标期 = 以当前日期为起点、按指标频率（月/季度）推算的预测终点；分歧度 = 各模型预测的离散程度，越大代表未来不确定性越高。</p>`;
-
-  // 4) 因子暴露热力图 + 冲击映射
-  drawBetaHeat(j.betas||{});
-  const shocks=(j.shock_map||[]).map(s=>`
-    <tr><td><b>${s.event}</b></td><td style="color:#dc2626">${(s.good||[]).join("、")||"—"}</td>
-    <td style="color:#16a34a">${(s.bad||[]).join("、")||"—"}</td><td>${s.logic}</td></tr>`).join("");
-  el("econShock").innerHTML=`<table class="mini-table"><thead><tr><th>宏观事件</th><th>利好行业</th><th>利空行业</th><th>传导逻辑</th></tr></thead><tbody>${shocks}</tbody></table>`;
-
-  // 5) 预设情景按钮
-  const pr=Object.keys(j.presets||{}).map(k=>
-    `<button class="btn sm ghost" onclick="applyPreset('${k}')" title="${j.presets[k].desc}">${k}</button>`).join("");
-  el("econPresets").innerHTML="预设："+pr;
-}
-
-function drawClockChart(clock){
-  const dom=el("econClock"); if(!dom) return;
-  if(ECO_CHARTS.clock){ ECO_CHARTS.clock.dispose(); }
-  ECO_CHARTS.clock=echarts.init(dom,null,{renderer:"svg"});
-  const quads=[
-    {name:"滞胀（现金）", x:0, y:0, color:"#fde8e8"},
-    {name:"过热（商品）", x:1, y:0, color:"#fef3c7"},
-    {name:"衰退（债券）", x:0, y:1, color:"#e0f2fe"},
-    {name:"复苏（股票）", x:1, y:1, color:"#dcfce7"},
-  ];
-  // ECharts markArea: 每个区域是两个角点，name/样式放在第一个点
-  const areas=[
-    [{name:"滞胀 · 现金",xAxis:-3,yAxis:0,itemStyle:{color:"#fde8e8"},label:{show:true,fontSize:12,position:"inside"}},
-     {xAxis:0,yAxis:3}],
-    [{name:"过热 · 商品",xAxis:0,yAxis:0,itemStyle:{color:"#fef3c7"},label:{show:true,fontSize:12,position:"inside"}},
-     {xAxis:3,yAxis:3}],
-    [{name:"衰退 · 债券",xAxis:-3,yAxis:-3,itemStyle:{color:"#e0f2fe"},label:{show:true,fontSize:12,position:"inside"}},
-     {xAxis:0,yAxis:0}],
-    [{name:"复苏 · 股票",xAxis:0,yAxis:-3,itemStyle:{color:"#dcfce7"},label:{show:true,fontSize:12,position:"inside"}},
-     {xAxis:3,yAxis:0}],
-  ];
-  const pts=clock.map((c,i)=>({
-    value:[Math.max(-2.5,Math.min(2.5,c.growth_z)), Math.max(-2.5,Math.min(2.5,c.inflation_z)), c.region+" · "+c.phase],
-    name:c.region, symbolSize:18, itemStyle:{color:i===0?"#dc2626":"#2563eb"},
-    label:{show:true,formatter:c.region,position:"top",fontWeight:"bold",color:i===0?"#dc2626":"#2563eb"}
-  }));
-  ECO_CHARTS.clock.setOption({
-    grid:{left:50,right:20,top:30,bottom:40},
-    tooltip:{formatter:p=>p.data? p.data.value[2]:""},
-    xAxis:{min:-2.5,max:2.5,name:"增长动能 z",nameLocation:"middle",nameGap:25,axisLabel:{fontSize:11},splitLine:{show:false}},
-    yAxis:{min:-2.5,max:2.5,name:"通胀动能 z",axisLabel:{fontSize:11},splitLine:{show:false}},
-    series:[{type:"scatter",data:pts,markArea:{silent:true,data:areas}}]
-  });
-}
-
-function drawBetaHeat(betas){
-  const dom=el("econHeat"); if(!dom) return;
-  if(ECO_CHARTS.heat){ ECO_CHARTS.heat.dispose(); }
-  ECO_CHARTS.heat=echarts.init(dom,null,{renderer:"svg"});
-  const inds=Object.keys(betas), factors=["gdp","cpi","rate","fx"];
-  const fnames={gdp:"GDP",cpi:"CPI",rate:"利率(100bp)",fx:"汇率"};
-  const data=[];
-  inds.forEach((ind,y)=>factors.forEach((f,x)=>{
-    data.push([x,y,betas[ind][f]]);
-  }));
-  ECO_CHARTS.heat.setOption({
-    grid:{left:110,right:80,top:20,bottom:40},
-    tooltip:{position:"top",formatter:p=>{
-      const b=betas[inds[p.value[1]]];
-      return `${inds[p.value[1]]} · ${fnames[factors[p.value[0]]]}<br/>β = ${p.value[2]}　综合敏感性：${b.sens}`;
-    }},
-    xAxis:{type:"category",data:Object.values(fnames),axisLabel:{fontSize:11},splitArea:{show:true}},
-    yAxis:{type:"category",data:inds,axisLabel:{fontSize:11},inverse:true},
-    visualMap:{min:-1.5,max:1.5,calculable:true,orient:"vertical",right:0,top:"center",
-      inRange:{color:["#16a34a","#e2e8f0","#dc2626"]},  // 绿=受损 红=受益
-      textStyle:{fontSize:10}},
-    series:[{type:"heatmap",data:data,label:{show:true,fontSize:10,formatter:p=>p.value[2]},
-      itemStyle:{borderColor:"#fff",borderWidth:2}}]
-  });
-}
-
-function applyPreset(name){
-  const p=ECON && ECON.presets && ECON.presets[name];
-  if(!p) return;
-  const i=p.inputs||{};
-  el("eGdp").value=i.gdp_delta||0; el("eGdpV").textContent=(i.gdp_delta||0);
-  el("eCpi").value=i.cpi_delta||0; el("eCpiV").textContent=(i.cpi_delta||0);
-  el("eRate").value=i.rate_bp||0; el("eRateV").textContent=(i.rate_bp||0);
-  el("eFx").value=i.fx_pct||0; el("eFxV").textContent=(i.fx_pct||0);
-  runScenario(name);
-}
-
-function resetScenario(){
-  ["eGdp","eCpi","eRate","eFx"].forEach((id,i)=>{
-    el(id).value=0; el(id+"V").textContent=["0","0","0","0"][i];
-  });
-  el("econScenario").innerHTML="";
-}
-
-async function runScenario(preset){
-  if(!ECON){ toast("请先加载经济驾驶舱"); return; }
-  el("econScenario").innerHTML='<p class="loading">推演中：重算行业因子暴露与跨资产信号…</p>';
-  const body={
-    gdp_delta:parseFloat(el("eGdp").value)||0,
-    cpi_delta:parseFloat(el("eCpi").value)||0,
-    rate_bp:parseFloat(el("eRate").value)||0,
-    fx_pct:parseFloat(el("eFx").value)||0,
-  };
-  if(preset) body.preset=preset;
-  if(CURRENT && CURRENT.data){
-    body.sector=CURRENT.data.sector||"";
-    body.name=CURRENT.data.name||"";
-  }
-  try{
-    const resp=await fetch(API+"/api/economy/scenario",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"推演失败"); }
-    renderScenario(await resp.json());
-  }catch(e){ el("econScenario").innerHTML=`<p class="msg err">${e.message}</p>`; }
-}
-
-function renderScenario(s){
-  const inp=s.inputs||{};
-  window.__LAST_SCEN__ = s;
-  el("econPhaseTag").textContent="当前中国周期："+s.phase+" · 因子权重 "+Object.entries(s.phase_weights||{}).map(([k,v])=>k+"×"+v).join(" ");
-  // 行业影响横向条形图
-  let chartDom=el("econImpactChart");
-  if(!chartDom){
-    el("econScenario").innerHTML='<div id="econImpactChart" style="width:100%;height:420px"></div><div id="econScenarioText"></div>';
-    chartDom=el("econImpactChart");
-  }
-  if(ECO_CHARTS.impact){ ECO_CHARTS.impact.dispose(); }
-  ECO_CHARTS.impact=echarts.init(chartDom,null,{renderer:"svg"});
-  const rows=(s.industry_impacts||[]).slice().reverse();
-  ECO_CHARTS.impact.setOption({
-    grid:{left:110,right:50,top:20,bottom:40},
-    tooltip:{formatter:p=>`${p.name}<br/>影响 ${p.value>0?"+":""}${p.value} pp`},
-    xAxis:{type:"value",name:"12个月预期超额收益变化 (pp)",axisLabel:{fontSize:11}},
-    yAxis:{type:"category",data:rows.map(r=>r.industry),axisLabel:{fontSize:11}},
-    series:[{type:"bar",data:rows.map(r=>({
-      value:r.impact,
-      itemStyle:{color:r.impact>=0?"#dc2626":"#16a34a"}
-    })),label:{show:true,position:"right",fontSize:10,formatter:p=>(p.value>0?"+":"")+p.value}}]
-  });
-  const stock=s.stock;
-  const stockHtml=stock?`
-    <div class="card" style="border:1px solid var(--accent)">
-      <h3>🎯 当前标的映射：${stock.name||stock.sector} <span class="tag">${stock.matched}</span></h3>
-      <div class="kpis">
-        <div class="kpi"><div class="label">行业β综合影响</div><div class="val" style="color:${stock.impact_pct>=0?"#dc2626":"#16a34a"}">${stock.impact_pct>0?"+":""}${stock.impact_pct} pp</div><div class="sub">未来12个月预期超额收益</div></div>
-        <div class="kpi"><div class="label">折现率联动</div><div class="val">${stock.wacc_delta_pp>0?"+":""}${stock.wacc_delta_pp} pp</div><div class="sub">估值端（分母）影响</div></div>
-      </div>
-      <table class="mini-table"><thead><tr><th>因子</th><th>β</th><th>权重</th><th>贡献 (pp)</th></tr></thead><tbody>
-        ${Object.entries(stock.contribution).map(([k,v])=>{
-          const b=stock.betas[k]||"—";
-          const w=(s.phase_weights||{})[k]||1;
-          return `<tr><td>${k.toUpperCase()}</td><td>${b}</td><td>×${w}</td><td>${v>0?"+":""}${v}</td></tr>`;
-        }).join("")}
-      </tbody></table>
-      <p class="msg">${stock.interpret||''}</p>
-    </div>`:"";
-  const ca=(s.cross_asset||[]).map(a=>`
-    <div class="kpi"><div class="label">${a.asset}</div>
-      <div class="val" style="color:${a.delta>0.2?"#dc2626":(a.delta<-0.2?"#16a34a":"#64748b")}">${a.signal}</div>
-      <div class="sub">${a.delta>0?"+":""}${fmt(a.delta,2)} · ${a.logic}</div></div>`).join("");
-  el("econScenarioText").innerHTML=`
-    ${stockHtml}
-    <div class="section-title">跨资产信号</div>
-    <div class="kpis">${ca}</div>
-    <p class="msg">政策乘数解读：${(s.policy||{}).note||''}</p>
-    <p class="msg warn">输入：GDP ${inp.gdp_delta>0?"+":""}${inp.gdp_delta}pp · CPI ${inp.cpi_delta>0?"+":""}${inp.cpi_delta}pp · 利率 ${inp.rate_bp>0?"+":""}${inp.rate_bp}bp · 人民币 ${inp.fx_pct>0?"贬值":"升值"} ${Math.abs(inp.fx_pct)}%　（β为研究性映射，非投资建议）</p>`;
-}
-
-/* ---------------- 全市场主动观测 ---------------- */
-async function loadMarketScan(force){
-  const btn = el("msScanBtn");
-  if(btn){ btn.disabled=true; btn.textContent="扫描中…"; }
-  el("msList").innerHTML = `<p class="loading">🔭 正在扫描 A/港/美 观测宇宙（首次约 30-60 秒，结果缓存 6 小时）…</p>`;
-  try{
-    const r = await fetch(API+"/api/market/scan?force="+(force?1:0)+"&top_n=24");
-    const j = await r.json();
-    if(j.detail) throw new Error(j.detail);
-    renderMarketScan(j);
-  }catch(e){
-    el("msList").innerHTML = `<p class="msg err">扫描失败：${e.message}</p>`;
-  }finally{
-    if(btn){ btn.disabled=false; btn.textContent="🔭 扫描全市场买点"; }
-  }
-}
-
-function renderMarketScan(j){
-  const cs = j.candidates||[];
-  el("msMeta").textContent = `更新于 ${j.updated_at||''} · 扫描 ${j.scanned||0}/${j.universe_size||0} 只 · ${j.source_note||''}`;
-  if(!cs.length){ el("msList").innerHTML = `<p class="msg">未取到候选，请稍后重试。</p>`; return; }
-  const rows = cs.map((c,i)=>{
-    const mkt = c.market==='HK'?'港股':c.market==='US'?'美股':'A股';
-    const cur = c.currency|| (c.market==='HK'?'HKD':c.market==='US'?'USD':'CNY');
-    const scoreColor = c.score>=75?'#16a34a':c.score>=60?'#2563eb':c.score>=45?'#d97706':'#dc2626';
-    const sig = c.buy_signal ? `<span class="tag" style="background:#16a34a;color:#fff">🟢 买点信号</span>` : '';
-    const reasons = (c.reasons||[]).map(x=>`<li>${x}</li>`).join('');
-    const flags = (c.flags||[]).map(x=>`<li class="vwarn">${x}</li>`).join('');
-    const comp = c.components||{};
-    return `<div class="scan-card" onclick="pickScan('${c.code}')">
-      <div class="scan-rank">${i+1}</div>
-      <div class="scan-main">
-        <div class="scan-head"><b>${c.name}</b> <span class="badge gray">${c.code}</span> <span class="tag">${mkt}</span> <span class="tag" style="background:${scoreColor};color:#fff">评级 ${c.grade}</span> ${sig}</div>
-        <div class="scan-kpis">
-          <span>现价 <b>${fmt(c.price)} ${cur}</b></span>
-          <span>PE ${fmt(c.pe_ttm,1)}</span>
-          <span>PB ${fmt(c.pb,2)}</span>
-          <span>ROE ${fmt(c.roe,1)}%</span>
-          <span>股息率 ${fmt(c.dividend_yield,2)}%</span>
-          <span>近一日 ${fmt(c.change_pct,2)}%</span>
-        </div>
-        <div class="scan-score"><div class="scan-bar"><div class="scan-fill" style="width:${c.score}%;background:${scoreColor}"></div></div><span class="scan-score-num">${c.score} 分</span><span class="scan-comp">估值${comp.valuation??'-'} · 质量${comp.quality??'-'} · 时机${comp.timing??'-'}</span></div>
-        <ul class="scan-reasons">${reasons}</ul>
-        ${flags?`<ul class="scan-flags">${flags}</ul>`:''}
-      </div>
-    </div>`;
-  }).join("");
-  el("msList").innerHTML = `<div class="scan-list">${rows}</div>
-    <p class="msg">点击任意卡片 → 进入该标的完整 IDOS 分析（估值/辩论/压力测试）。评分越高代表「估值吸引力+质量+入场时机」综合越优，但仍需人工复核，且依赖免费数据源的实时性与完整性。</p>`;
-}
-
-async function pickScan(code){
-  el("codeInput").value = code;
-  el("modeSeg").dataset.mode = "full";
-  goStep(0);
-  toast("正在加载 "+code+" 的完整分析…");
-  await analyze();
 }
 
 /* ---------------- 初始化 ---------------- */
@@ -1605,5 +1271,6 @@ window.addEventListener("DOMContentLoaded",()=>{
   el("modeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ el("modeSeg").dataset.mode=b.dataset.v; el("modeSeg").querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); });
   el("fileInput").onchange=()=>{ el("uploadName").textContent = el("fileInput").files[0]? el("fileInput").files[0].name : "上传补充材料（财报/笔记）"; };
   buildWizard();
+  window.IDOSReportRoute?.init();
   window.addEventListener("resize",()=>{ if(MC_CHART) MC_CHART.resize(); });
 });

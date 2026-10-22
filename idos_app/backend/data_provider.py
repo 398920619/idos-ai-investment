@@ -8,6 +8,7 @@ A股财务：AKShare 新浪年报（利润表/现金流量表/资产负债表，
 所有数值计算在本地完成，AI 只做解读（符合 IDOS 防幻觉铁律）。
 """
 import os
+import math
 import re
 import logging
 import datetime
@@ -38,6 +39,14 @@ def normalize_code(raw: str):
         return None, None
     s = raw.strip().upper()
     market = None
+    suffix=re.fullmatch(r'(.+)\.(SH|SZ|BJ|HK)',s)
+    if suffix:
+        s=suffix[1]
+        market='HK' if suffix[2]=='HK' else 'A'
+        if not s.isdigit() or (market=='A' and len(s)!=6) or (market=='HK' and len(s)>5):
+            raise ValueError('证券代码与市场后缀不匹配')
+    if market is None and re.fullmatch(r'[A-Z]{1,5}[.-][A-Z]',s):
+        return s,'US'
     if s.startswith("SH"):
         market, s = "A", s[2:]
     elif s.startswith("SZ"):
@@ -73,7 +82,8 @@ def _to_float(x, default=None):
             x = x.replace(",", "").replace("%", "").replace("--", "").strip()
             if x in ("", "-", "None"):
                 return default
-        return float(x)
+        value = float(x)
+        return value if math.isfinite(value) else default
     except Exception:
         return default
 
@@ -213,30 +223,58 @@ def _lazy_akshare():
 
 
 def _col(df, *candidates):
+    # 先精确匹配，防止“负债合计”命中“流动负债合计”。
     for c in candidates:
-        hit = [x for x in df.columns if c in x]
-        if hit:
+        if c in df.columns:
+            return c
+    for c in candidates:
+        hit = [x for x in df.columns if c in str(x)]
+        if len(hit) == 1:
             return hit[0]
     return None
 
 
+def _annual_dates(df):
+    if df is None or df.empty:
+        return set()
+    dates = df.iloc[:, 0].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+    return {d for d in dates if len(d) == 8 and d.endswith("1231")}
+
+
 def _latest_annual(df, date_col):
-    df = df.copy()
-    df[date_col] = df[date_col].astype(str)
-    df = df.sort_values(date_col).drop_duplicates(date_col)
-    yr = df[df[date_col].str.endswith("1231")]
-    return yr.iloc[-1] if len(yr) else df.iloc[-1]
+    dates = df[date_col].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+    annual = df[dates.str.endswith("1231") & (dates.str.len() == 8)]
+    if annual.empty:
+        raise ValueError("缺少年度财报，不能用中报冒充全年数据")
+    return annual.loc[dates.loc[annual.index].idxmax()]
 
 
 def _gval(row, df, *cands):
-    """安全取值：列不存在返回 None（避免银行/保险等列名不同导致崩溃）。"""
     if row is None or df is None:
         return None
     for c in cands:
         col = _col(df, c)
         if col:
-            return _to_float(row[col])
+            value = _to_float(row[col])
+            if value is not None:
+                return value
     return None
+
+
+def fetch_a_share_count(code):
+    """独立股本结构源，字段单位为股；绝不以实收资本（元）代替股份数。"""
+    ak = _lazy_akshare()
+    suffix = {"sh": "SH", "sz": "SZ", "bj": "BJ"}[_a_prefix(code)]
+    frame = ak.stock_zh_a_gbjg_em(symbol=f"{code}.{suffix}")
+    frame = frame.sort_values("变更日期", ascending=False)
+    for _, row in frame.iterrows():
+        if str(row["变更日期"]) > datetime.date.today().isoformat():
+            continue
+        shares = _to_float(row["总股本"])
+        if shares and shares > 0:
+            return {"shares": shares, "shares_source": "东方财富股本结构（单位：股）",
+                    "shares_as_of": str(row["变更日期"])}
+    raise ValueError("无有效股份数量")
 
 
 def fetch_a_fundamentals(code: str):
@@ -261,49 +299,71 @@ def fetch_a_fundamentals(code: str):
         return None
 
     out = {}
-    p = c = b = None
-    if pl is not None:
-        dcol = pl.columns[0]
-        p = _latest_annual(pl, dcol)
-        out["report_year"] = str(p[dcol])[:4]
-    if cf is not None:
-        c = _latest_annual(cf, cf.columns[0])
-    if bs is not None:
-        b = _latest_annual(bs, bs.columns[0])
-
-    net_income = _gval(p, pl, "净利润", "归母净利润", "归属于母公司股东的净利润")
+    frames = [frame for frame in (pl, cf, bs) if frame is not None and not frame.empty]
+    from raw_evidence import capture
+    out['raw_reports']=capture(code,'AKShare / 新浪财报',{'利润表':pl,'现金流量表':cf,'资产负债表':bs})
+    common = set.intersection(*[_annual_dates(frame) for frame in frames]) if frames else set()
+    if not common:
+        raise ValueError("三张财报没有共同年度，停止混用不同报告期")
+    report_date = max(common)
+    def annual_row(frame):
+        if frame is None or frame.empty:
+            return None
+        dates = frame.iloc[:, 0].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+        return frame[dates == report_date].iloc[-1]
+    p, c, b = (annual_row(frame) for frame in (pl, cf, bs))
+    out.update(report_year=report_date[:4], report_date=report_date,
+               financial_currency="CNY", financial_units="元", roe_unit="percent")
+    net_income = _gval(p, pl, "归属于母公司所有者的净利润", "归属于母公司股东的净利润", "归属于母公司的净利润", "归母净利润")
     revenue = _gval(p, pl, "营业总收入", "营业收入", "已赚保费", "保费业务收入", "利息收入")
     cogs = _gval(p, pl, "营业成本", "营业总成本")
     eps = _gval(p, pl, "每股收益", "基本每股收益")
-    shares = _gval(b, bs, "股本", "实收资本", "普通股股本")
-    equity = _gval(b, bs, "归属于母公司", "股东权益合计", "所有者权益合计")
+    share_capital = _gval(b, bs, "实收资本(或股本)", "股本", "实收资本")
+    shares = None
+    try:
+        out.update(fetch_a_share_count(code))
+        shares = out["shares"]
+    except Exception as exc:
+        logger.warning("A share count unavailable %s: %s", code, type(exc).__name__)
+        out["data_warnings"] = ["股份数量未核实，不以股本金额代替股份数"]
+    equity = _gval(b, bs, "归属于母公司股东权益合计", "归属于母公司所有者权益合计", "归属于母公司股东的权益")
     total_assets = _gval(b, bs, "资产总计")
     total_liab = _gval(b, bs, "负债合计")
     cash = _gval(b, bs, "货币资金")
     ocf = _gval(c, cf, "经营活动产生的现金流量净额")
     capex = _gval(c, cf, "购建固定")
-    fcf = (ocf - capex) if (ocf is not None and capex is not None) else ocf
+    fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
 
+    if shares and net_income and eps and net_income > 0 and eps > 0:
+        eps_ratio = (net_income / shares) / eps
+        if not 0.2 <= eps_ratio <= 5:
+            shares = None
+            out.pop("shares", None)
+            out["data_warnings"] = ["股份数与披露 EPS 相差超过五倍，疑似单位或股本变动问题，停止每股 DCF 估值"]
     # 分红（最新年度）
     dps = None
     try:
         dv = ak.stock_dividend_cninfo(symbol=code)
-        dv = dv.sort_values("实施方案公告日期")
-        mask = (
-            dv["报告时间"].astype(str).str.contains("年报")
-            | dv["分红类型"].astype(str).str.contains("年度")
-        )
-        ann = dv[mask]
-        if len(ann):
-            last = ann.iloc[-1]
-            ps = _to_float(last["派息比例"])  # 每10股派X元
-            if ps is not None:
-                dps = ps / 10.0
+        # 按财报所属年度汇总中期、季度及年度分红，不能只取最后一次派息。
+        ann = dv[dv["报告时间"].astype(str).str.startswith(out["report_year"])]
+        ann = ann.drop_duplicates(subset=["报告时间", "除权日", "派息比例"])
+        amounts = [_to_float(value) for value in ann["派息比例"]]
+        if amounts and all(value is not None for value in amounts):
+            dps = sum(amounts) / 10.0  # 源字段为每 10 股派息金额。
+            out["dividend_basis"] = out["report_year"] + " 财年已披露实施分红合计（含中期/季度）"
     except Exception as e:
         logger.warning("A dividend fetch failed %s: %s", code, e)
 
     out.update({
         "net_income": net_income,
+        "net_income_consolidated": _gval(p, pl, "净利润"),
+        "income_tax_expense": _gval(p, pl, "所得税费用"),
+        "interest_expense": _gval(p, pl, "利息费用"),
+        "pretax_profit": _gval(p, pl, "利润总额"),
+        "eps_reported": eps,
+        "share_capital_cny": share_capital,
+        "ocf": ocf, "capex": abs(capex) if capex is not None else None,
+        "cash": cash, "total_liab": total_liab,
         "revenue": revenue,
         "eps": eps,
         "shares": shares,
@@ -312,6 +372,61 @@ def fetch_a_fundamentals(code: str):
         "fcf": fcf,
         "dps": dps,
     })
+    # Use the cash-flow supplement, not fixed asset balances, for period D&A.
+    # FA_IR_DEPR and OILGAS_BIOLOGY_DEPR may be aliases; never add both.
+    try:
+        extra = ak.stock_cash_flow_sheet_by_yearly_em(symbol=_a_prefix(code).upper()+code)
+        dates = extra['REPORT_DATE'].astype(str).str.replace(r'\D', '', regex=True).str[:8]
+        matched = extra[dates == report_date]
+        if matched.empty:
+            raise ValueError('现金流补充资料没有相同年度')
+        out['raw_reports'] += capture(code, 'AKShare / 东方财富现金流补充资料', {'现金流补充资料': matched})
+        row = matched.iloc[0]
+        depreciation = _gval(row, extra, 'FA_IR_DEPR', 'OILGAS_BIOLOGY_DEPR')
+        other_depreciation = _gval(row, extra, 'OILGAS_BIOLOGY_DEPR')
+        if depreciation is not None and other_depreciation is not None and abs(depreciation-other_depreciation)>max(1,abs(depreciation)*.000001):
+            depreciation=None
+            out.setdefault('data_warnings',[]).append('折旧合计与别名字段不一致，需查原文确认是否重叠，暂停自动相加')
+        components = {'折旧（合计别名只取一次）': depreciation,
+                      '无形资产摊销': _gval(row, extra, 'IA_AMORTIZE'),
+                      '长期待摊费用摊销': _gval(row, extra, 'LPE_AMORTIZE'),
+                      '使用权资产摊销': _gval(row, extra, 'USERIGHT_ASSET_AMORTIZE')}
+        out['da_components'] = components
+        # Missing lease amortization cannot silently become zero.
+        if all(v is not None for v in components.values()):
+            out['depreciation_amortization'] = sum(components.values())
+        comparisons = []
+        for field, original, alternate in [('合并净利润', out['net_income_consolidated'], _gval(row, extra, 'NETPROFIT')),
+                                            ('经营现金流', ocf, _gval(row, extra, 'NETCASH_OPERATE'))]:
+            diff = alternate-original if original is not None and alternate is not None else None
+            comparisons.append({'field': field, 'primary': original, 'secondary': alternate, 'difference': diff,
+                                'status': '接口一致，非独立审计' if diff is not None and abs(diff) <= max(1,abs(original)*.000001) else '待核对', 'period': report_date})
+        out['cross_checks'] = comparisons
+        out.update(inventory_decrease=_gval(row,extra,'INVENTORY_REDUCE'),
+                   operating_receivables_decrease=_gval(row,extra,'OPERATE_RECE_REDUCE'),
+                   operating_payables_increase=_gval(row,extra,'OPERATE_PAYABLE_ADD'))
+        if any(r['status']=='待核对' for r in comparisons):
+            out.pop('depreciation_amortization', None)
+            out.setdefault('data_warnings', []).append('现金流补充资料与主表尚未对齐，暂停混源 EBITDA 推导')
+    except Exception as exc:
+        out.setdefault('data_warnings', []).append('折旧摊销补充资料未完成：'+type(exc).__name__)
+    # Historical series uses the same three statements and actual annual dates.
+    history = []
+    for date in sorted(common, reverse=True)[:6]:
+        def at(frame):
+            if frame is None or frame.empty:return None
+            ds=frame.iloc[:,0].astype(str).str.replace(r'\D','',regex=True).str[:8]
+            matches=frame[ds==date]
+            return None if matches.empty else matches.iloc[-1]
+        hp,hc,hb=(at(f) for f in (pl,cf,bs))
+        ho=_gval(hc,cf,'经营活动产生的现金流量净额');hx=_gval(hc,cf,'购建固定')
+        history.append({'year':int(date[:4]),'report_date':date,'currency':'CNY','revenue':_gval(hp,pl,'营业总收入','营业收入'),
+                        'net_income':_gval(hp,pl,'归属于母公司所有者的净利润','归属于母公司股东的净利润','归属于母公司的净利润'),
+                        'ocf':ho,'capex':abs(hx) if hx is not None else None,'fcf':ho-abs(hx) if ho is not None and hx is not None else None,
+                        'equity':_gval(hb,bs,'归属于母公司股东权益合计','归属于母公司所有者权益合计','归属于母公司股东的权益')})
+    out['history']=history
+    from financial_derivation import derive
+    out=derive(out)
     if equity and net_income:
         out["roe"] = round(net_income / equity * 100, 2)
     if revenue and cogs and revenue > cogs:
@@ -322,8 +437,16 @@ def fetch_a_fundamentals(code: str):
         out["debt_ratio"] = round(total_liab / total_assets * 100, 2)
     if shares and dps and net_income:
         out["payout_ratio"] = round(dps * shares / net_income, 4)
-    if total_liab is not None and cash is not None:
-        out["net_debt"] = round(total_liab - cash, 2)
+    debt_names = ("短期借款", "长期借款", "应付债券", "租赁负债", "一年内到期的非流动负债", "应付短期债券")
+    components = {name: _gval(b, bs, name) for name in debt_names}
+    if any(value is not None for value in components.values()) and cash is not None:
+        debt = sum(value or 0 for value in components.values())
+        out.update(interest_bearing_debt=debt, net_debt=round(debt - cash, 2),
+                   debt_components=components,
+                   net_debt_basis="已披露借款、债券、租赁及一年内到期非流动负债合计减货币资金（近似口径）")
+        out['net_debt_unconfirmed_components']=[name for name,value in components.items() if value is None]
+    else:
+        out["dcf_blocked_reason"] = "缺少有息债务或货币资金，无法确认净负债"
     # A股行业
     try:
         info = ak.stock_individual_info_em(symbol=code)
@@ -462,7 +585,7 @@ def fetch_hk_financial_history(code: str, years: int = 8):
         if ind is not None and len(ind):
             row = ind.iloc[0]
             get = lambda k: _to_float(row[_col(ind, k)]) if _col(ind, k) else None
-            shares = get("已发行股本")
+            shares = get("已发行股本(股)")
             payout = _hk_safe_pct(get("派息比率"))
             if payout is not None and payout > 1:
                 payout = round(payout / 100, 4)   # 统一为小数口径
@@ -488,7 +611,16 @@ def fetch_hk_fundamentals(code: str):
         cf = ak.stock_financial_hk_report_em(stock=code, symbol="现金流量表", indicator="年度")
         bs = ak.stock_financial_hk_report_em(stock=code, symbol="资产负债表", indicator="年度")
         if pl is not None and len(pl) and cf is not None and len(cf):
-            report_date = str(pl["REPORT_DATE"].max())[:10]
+            from raw_evidence import capture
+            out['raw_reports']=capture(code,'AKShare / 东方财富港股年度财报',{'利润表':pl,'现金流量表':cf,'资产负债表':bs})
+            common=set(pl['REPORT_DATE'].astype(str)) & set(cf['REPORT_DATE'].astype(str))
+            if bs is not None and len(bs):common &= set(bs['REPORT_DATE'].astype(str))
+            if not common:raise ValueError('港股三表没有共同年度，不能混期估值')
+            selected=max(common)
+            pl=pl[pl['REPORT_DATE'].astype(str)==selected]
+            cf=cf[cf['REPORT_DATE'].astype(str)==selected]
+            if bs is not None:bs=bs[bs['REPORT_DATE'].astype(str)==selected]
+            report_date = selected[:10]
             report_year = report_date[:4]
 
             revenue = _hk_report_item(pl, ["营业额", "营业收入", "营业总收入", "营运收入"])
@@ -499,8 +631,8 @@ def fetch_hk_fundamentals(code: str):
             ocf = _hk_report_item(cf, ["经营业务现金净额", "经营活动产生的现金流量净额", "经营活动所得现金净额", "经营产生现金"])
             capex_ppe = _hk_report_item(cf, ["购建固定资产", "购买物业厂房及设备", "购买固定资产"])
             capex_int = _hk_report_item(cf, ["购建无形资产及其他资产", "购买无形资产", "购买其他资产"])
-            capex = (capex_ppe or 0) + (capex_int or 0)
-            fcf = (ocf - capex) if ocf is not None else None
+            capex = abs(capex_ppe)+abs(capex_int) if capex_ppe is not None and capex_int is not None else None
+            fcf = (ocf - capex) if ocf is not None and capex is not None else None
 
             cash = _hk_report_item(bs, ["现金及等价物", "现金及现金等价物", "货币资金"])
             total_assets = _hk_report_item(bs, ["总资产", "资产总额", "资产总计"])
@@ -522,6 +654,8 @@ def fetch_hk_fundamentals(code: str):
                 "total_liab": total_liab,
                 "equity": equity,
             })
+            from hk_financials import components
+            out.update(components(pl, cf, bs))
             # 毛利率（仅当毛利为金额且不大于营收时才可信，防止拿到的是比率字段）
             if gross_profit and revenue and 0 < gross_profit <= revenue:
                 out["gross_margin"] = round(gross_profit / revenue * 100, 2)
@@ -539,7 +673,7 @@ def fetch_hk_fundamentals(code: str):
         if ind is not None and len(ind):
             row = ind.iloc[0]
             get = lambda k: _to_float(row[_col(ind, k)]) if _col(ind, k) else None
-            shares = get("已发行股本")
+            shares = get("已发行股本(股)")
             dps = get("每股股息TTM")
             payout = get("派息比率")
             roe = get("股东权益回报率")
@@ -558,10 +692,8 @@ def fetch_hk_fundamentals(code: str):
                 out["payout_ratio"] = round(p / 100.0, 4)
             if roe is not None and out.get("roe") is None:
                 out["roe"] = _hk_safe_pct(roe)
-            # 若年报没拿到 FCF，用每股经营现金流×股本近似
-            if out.get("fcf") is None and ocf_ps and shares:
-                out["fcf"] = ocf_ps * shares
-                out["fcf_note"] = "TTM每股经营现金流×股本近似"
+            if out.get('fcf') is None:
+                out['fcf_note']='资本支出未完整取得时，不将经营现金流冒充自由现金流'
     except Exception as e:
         logger.warning("HK TTM indicator fetch failed %s: %s", code, e)
 
@@ -591,36 +723,35 @@ def fetch_hk_fundamentals(code: str):
     except Exception as e:
         logger.warning("HK company profile fetch failed %s: %s", code, e)
 
-    # ---- E. 币种换算：财报若为人民币，统一换算成港币（与股价一致） ----
-    if reporting_currency == "CNY" and out.get("net_income"):
-        rate = fetch_fx_rate_cny_hkd()
-        out["reporting_currency"] = "CNY"
-        out["financial_currency"] = "HKD"
-        out["fx_rate_cny_hkd"] = rate
-        # 保留原记账币种（人民币）数值，供用户直接核对年报原值（如泡泡玛特营收371亿/净利127亿）
-        out["report_ccy"] = "CNY"
-        out["revenue_report_ccy"] = out.get("revenue")
-        out["net_income_report_ccy"] = out.get("net_income")
-        out["equity_report_ccy"] = out.get("equity")
-        out["eps_report_ccy"] = out.get("eps")
-        for k in ["revenue", "net_income", "eps", "ocf", "capex", "fcf", "cash", "total_assets", "total_liab", "equity", "dps"]:
-            if out.get(k) is not None and isinstance(out[k], (int, float)):
-                out[k] = round(out[k] * rate, 4)
-        out["currency_note"] = "财报记账本位币为人民币，已按即期汇率 %.4f 换算为港币（原值见 *_report_ccy 字段，如营收%.1f亿/净利%.1f亿）" % (
-            rate,
-            (out.get("revenue_report_ccy") or 0) / 1e8,
-            (out.get("net_income_report_ccy") or 0) / 1e8,
-        )
-    else:
-        out["reporting_currency"] = "HKD"
-        out["financial_currency"] = "HKD"
-
+    # Dividend currency cannot establish the currency of financial statements.
+    out['financial_currency']='UNKNOWN'
+    out['valuation_currency']='UNKNOWN'
+    out['currency_note']='接口三表未提供可靠币种标识；不从股息币种推断，不进行自动换汇。请以原始披露核验。'
+    out['data_warnings']=[out['currency_note']]
+    try:
+        metadata=_dc_get({'reportName':'RPT_CUSTOM_HKSK_APPFN_CASHFLOW_SUMMARY','columns':'SECUCODE,SECURITY_CODE,SECURITY_NAME_ABBR,START_DATE,REPORT_DATE,FISCAL_YEAR,CURRENCY,ACCOUNT_STANDARD,REPORT_TYPE','filter':f'(SECUCODE="{code}.HK")','source':'F10'},retries=1)
+        report_rows=(metadata or [{}])[0].get('REPORT_LIST',[])
+        chosen=[r for r in report_rows if str(r.get('REPORT_DATE',''))[:10]==out.get('report_date')]
+        currencies={str(r.get('CURRENCY','')) for r in chosen}
+        mapping={'人民币':'CNY','人民币元':'CNY','港元':'HKD','港币':'HKD','美元':'USD','CNY':'CNY','HKD':'HKD','USD':'USD','RMB':'CNY'}
+        if len(currencies)==1 and next(iter(currencies)) in mapping:
+            ccy=mapping[next(iter(currencies))]
+            out.update(financial_currency=ccy,valuation_currency=ccy,reporting_currency=ccy,currency_note='财报币种来自同报告期元数据；保留原币，不自动换汇')
+            out['data_warnings']=[]
+            out.setdefault('raw_reports',[]).extend(capture(code,'东方财富同报告期币种元数据',{'报告列表':chosen}))
+            if out.get('dps_currency')!=ccy:
+                out['dps_quote_currency_value']=out.pop('dps',None)
+                out['dps_note']='股利与财报币种不一致，DDM待核验汇率与年度合计股息'
+    except Exception as exc:
+        logger.warning('HK reporting currency metadata unavailable: %s',type(exc).__name__)
     # ---- F. 衍生字段 ----
     if out.get("equity") and out.get("net_income") and out.get("roe") is None:
         out["roe"] = round(out["net_income"] / out["equity"] * 100, 2)
-    if out.get("total_liab") is not None and out.get("cash") is not None:
-        out["net_debt"] = round(out["total_liab"] - out["cash"], 2)
-
+    # Total liabilities include trade payables and cannot replace interest-bearing debt.
+    out.setdefault('net_debt_note','净债务需有息负债与现金；总负债不得替代有息负债')
+    from hk_disclosures import supplement as supplement_disclosure
+    from financial_derivation import derive
+    out = derive(supplement_disclosure(code, out))
     return {k: v for k, v in out.items() if v is not None}
 
 
@@ -845,8 +976,10 @@ def fetch_us_financials(code, years=6):
         return None
     latest = main_rows[0]
     report = latest.get("REPORT_TYPE") or ""
+    report_date = str(latest.get('REPORT_DATE') or '')[:10]
     # 2) 现金流量表（最新年报）：OCF/资本开支/股利/回购
     cf = {}
+    cf_rows = []
     if report:
         cf_rows = _dc_get({
             "reportName": "RPT_USSK_FN_CASHFLOW",
@@ -856,6 +989,7 @@ def fetch_us_financials(code, years=6):
             "pageNumber": 1, "pageSize": 400,
         })
         for r in cf_rows or []:
+            if str(r.get("REPORT_DATE") or "")[:10] != report_date:continue
             cf[r.get("STD_ITEM_CODE")] = _to_float(r.get("AMOUNT"))
     ocf = cf.get("003999")          # 经营现金流净额
     capex = cf.get("005002")        # 购买固定资产（负数）
@@ -874,25 +1008,32 @@ def fetch_us_financials(code, years=6):
             "pageNumber": 1, "pageSize": 400,
         }) or []
         for r in bs_rows:
+            if str(r.get("REPORT_DATE") or "")[:10] != report_date:continue
             bs[r.get("STD_ITEM_CODE")] = _to_float(r.get("AMOUNT"))
     cash = bs.get("004001001")
-    debt_short = abs(bs.get("004007007") or 0.0)
-    debt_long = 0.0
-    for r in bs_rows:   # 非流动债务类条目（名称不定，扫描 004009 段）
-        n = r.get("ITEM_NAME") or ""
-        if ("债务" in n or "借款" in n) and str(r.get("STD_ITEM_CODE") or "").startswith("004009"):
-            debt_long += abs(_to_float(r.get("AMOUNT")) or 0.0)
+    debt_short = bs.get('004007007')
+    debt_long = bs.get('004009005')
+    notes_payable = bs.get('004007003')
     equity_bv = bs.get("004013999") or bs.get("004017999")
-    debt_total = debt_short + debt_long
-    net_debt = (debt_total - cash) if cash is not None else None
+    debt_total = sum(abs(v) for v in (debt_short,debt_long,notes_payable)) if all(v is not None for v in (debt_short,debt_long,notes_payable)) else None
+    net_debt = (debt_total - cash) if cash is not None and debt_total is not None else None
+    # Profit statement is required: a headline FCF alone cannot support FCFF.
+    pl_rows = _dc_get({'reportName':'RPT_USF10_FN_INCOME','columns':'ALL',
+        'filter':'(SECUCODE="%s")(REPORT="%s")' % (sc, report),
+        'pageNumber':1,'pageSize':400}) if report else []
+    pl = {r.get('STD_ITEM_CODE'):_to_float(r.get('AMOUNT')) for r in pl_rows or []
+          if str(r.get('REPORT_DATE') or '')[:10]==report_date}
+    # Discard rows from any other fiscal period before deriving values.
+    cf = {r.get('STD_ITEM_CODE'):_to_float(r.get('AMOUNT')) for r in cf_rows or []
+          if str(r.get('REPORT_DATE') or '')[:10]==report_date}
     # 4) 标准化字段
     rev = _to_float(latest.get("OPERATE_INCOME"))
     ni = _to_float(latest.get("PARENT_HOLDER_NETPROFIT"))
     eps = _to_float(latest.get("BASIC_EPS"))
     roe = _to_float(latest.get("ROE_AVG"))          # 百分比
-    shares = (ni / eps) if (ni and eps) else None
-    dps = (abs(div_paid) / shares) if (div_paid and shares) else 0.0
-    payout = (abs(div_paid) / ni) if (div_paid and ni) else 0.0
+    shares = None  # NI/EPS is weighted-average shares, not current outstanding shares.
+    dps = None
+    payout = (abs(div_paid) / ni) if (div_paid is not None and ni and ni>0) else None
     res = {
         "name": latest.get("SECURITY_NAME_ABBR") or info.get("name") or code,
         "sector": info.get("industry") or "—",
@@ -901,16 +1042,21 @@ def fetch_us_financials(code, years=6):
         "fcf": fcf, "dps": dps,
         "net_income": ni, "revenue": rev,
         "roe": roe, "payout_ratio": payout,
-        "equity": equity_bv or ((ni / (roe / 100.0)) if (ni and roe) else None),
+        "equity": equity_bv,
         "net_debt": net_debt,
+        "net_debt_note":'东方财富标准项目：短期债务+长期负债+流动应付票据−现金；需核对票据性质与租赁范围。缺少项目不视为零。',
         "pe_ttm": None, "mcap": None,
         "buyback_amount": abs(buyback) if buyback else 0.0,
         "gross_margin": _to_float(latest.get("GROSS_PROFIT_RATIO")),
         "net_margin": _to_float(latest.get("NET_PROFIT_RATIO")),
-        "report_year": latest.get("REPORT_DATA_TYPE") or report,
+        "report_year": '财年截止 '+report_date,
+        "provider_report_label": latest.get("REPORT_DATA_TYPE") or report,
+        "report_date": str(latest.get('REPORT_DATE') or '')[:10],
+        "ocf":ocf,"capex":abs(capex) if capex is not None else None,
+        "financial_currency":"USD",
         "as_of": None, "currency": "USD",
         "history": [
-            {"year": (r.get("STD_REPORT_DATE") or r.get("REPORT_DATE") or "")[:4],
+            {"year": (r.get("REPORT_DATE") or "")[:4],
              "report": r.get("REPORT_TYPE"),
              "report_date": (r.get("REPORT_DATE") or "")[:10],   # 财报期末日（如 2026-01-25）
              "notice_date": (r.get("NOTICE_DATE") or "")[:10],
@@ -923,6 +1069,11 @@ def fetch_us_financials(code, years=6):
              } for r in main_rows
         ],
     }
+    res.update(operating_ebit=pl.get('004009999'),pretax_profit=pl.get('004011999'),
+        income_tax_expense=pl.get('004013001'),net_income_consolidated=pl.get('004013999'),
+        depreciation_amortization=cf.get('001002'),stock_compensation=cf.get('001003'))
+    from raw_evidence import capture
+    res['raw_reports']=capture(code,'东方财富 USF10',{'主要财务指标':main_rows,'利润表':pl_rows,'现金流量表':cf_rows,'资产负债表':bs_rows})
     res["is_financial"] = bool(any(
         k in (info.get("industry") or "") for k in ("银行", "保险", "证券", "金融", "信贷")))
     return res
@@ -935,19 +1086,24 @@ def fetch_us_fundamentals(code: str):
     tq = _fetch_us_tencent_quote(code) if not (em_q and em_q.get("price")) else None
     best_q = em_q or tq
     fin = fetch_us_financials(code)
-    if fin:
+    from us_disclosures import supplement as supplement_sec
+    fin = supplement_sec(fin or {}, code)
+    if fin.get('report_date'):
         if best_q and best_q.get("price"):
             fin["price"] = best_q["price"]
             fin["as_of"] = best_q.get("as_of")
+            fin['mcap']=best_q.get('mcap')
         if em_q:
             fin["pe_ttm"] = fin.get("pe_ttm") or em_q.get("pe_ttm")
             fin["mcap"] = fin.get("mcap") or em_q.get("mcap")
             fin["change_pct"] = em_q.get("change_pct")
         if not fin.get("name") or fin["name"] == code:
             fin["name"] = (best_q or {}).get("name") or fin.get("name") or code
-        if not fin.get("price"):     # 行情全挂时用样例兜底价由上层处理
-            return None
-        return fin
+        if fin.get('mcap') and fin.get('price'):
+            fin['shares']=fin['mcap']/fin['price']
+            fin['shares_source']='同次行情总市值÷股价（推导值，需核对股份类别）'
+        from financial_derivation import derive
+        return derive(fin)
     # ---- 兜底 1：yfinance ----
     # ---- 兜底 1：yfinance ----
     em_pe = em_q.get("pe_ttm") if em_q else None
@@ -976,7 +1132,7 @@ def fetch_us_fundamentals(code: str):
         bv = info.get("bookValue")
         equity = float(bv) * float(shares) if (bv and shares) else None
         td = info.get("totalDebt"); tc = info.get("totalCash")
-        net_debt = (float(td) - float(tc)) if (td is not None or tc is not None) else None
+        net_debt = (float(td) - float(tc)) if (td is not None and tc is not None) else None
         payout = None
         if dps and ni:
             payout = float(dps) * float(shares) / float(ni)
@@ -984,15 +1140,14 @@ def fetch_us_fundamentals(code: str):
             payout = info.get("payoutRatio")
         sector = info.get("sector") or info.get("industry") or "—"
         # 净利润兜底：若 yfinance 没拿到 NI 而东方财富有 PE/市值，则 NI ≈ mcap/PE
-        if ni is None and em_mcap and em_pe and em_pe > 0:
-            ni = em_mcap / em_pe
+        # Market cap / PE is not an independently reported net income.
         res = {
             "name": info.get("longName") or info.get("shortName") or (em_q or {}).get("name") or code,
             "sector": sector,
             "price": float(price) if price else None,
             "shares": float(shares) if shares else None,
             "fcf": float(fcf) if fcf else None,
-            "dps": float(dps) if dps else 0.0,
+            "dps": float(dps) if dps is not None else None,
             "net_income": float(ni) if ni else None,
             "revenue": float(rev) if rev else None,
             "roe": round(float(roe_f) * 100, 2) if roe_f else None,  # → 百分比
@@ -1041,7 +1196,7 @@ def fetch_us_fundamentals(code: str):
     best3 = em_q3 or tq3
     if best3:
         pe = best3.get("pe_ttm"); mcap = best3.get("mcap")
-        ni = (mcap / pe) if (mcap and pe and pe > 0) else None
+        ni = None  # A valuation multiple cannot independently verify reported earnings.
         return {
             "name": best3.get("name") or code, "sector": "—",
             "price": best3.get("price"),
@@ -1090,6 +1245,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     sample = get_sample(code)
 
     mode = force_mode or DATA_MODE
+    if mode not in ("auto", "live", "sample"):
+        raise ValueError("数据模式必须为 auto、live 或 sample")
     notes = []
     data = None
     live_price = False
@@ -1105,7 +1262,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
             notes.append("实时行情获取失败: %s" % str(e)[:60])
 
         fund = None
-        if live_price:
+        if mode != 'sample':
             try:
                 if market == "A":
                     fund = fetch_a_fundamentals(code)
@@ -1117,15 +1274,15 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
                 logger.warning("live fundamentals failed %s: %s", code, e)
                 notes.append("基本面拉取部分失败: %s" % str(e)[:60])
 
-        if live_price:
+        if live_price or fund:
             # 真实价 + 真实基本面；缺失字段不回退假样例（保持数据诚实）
-            data = dict(quote)
+            data = dict(quote or {})
             if fund:
                 data.update({k: v for k, v in fund.items() if v is not None})
             data["data_source"] = "live"
             data["market"] = market
-            data["currency"] = quote["currency"]
-            notes.append("实时价截至 %s" % (quote.get("as_of") or "now"))
+            data["currency"] = quote['currency'] if quote else ('CNY' if market=='A' else 'HKD' if market=='HK' else 'USD')
+            notes.append("实时价截至 %s" % (quote.get("as_of") or "时点未知") if quote else '行情缺失，保留实际取得的财务数据；不能计算相对现价指标')
             if fund and fund.get("report_year"):
                 notes.append("%s 年报/财报" % fund["report_year"])
             if fund and fund.get("currency_note"):
@@ -1134,6 +1291,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
                 notes.append("仅获实时价，基本面暂缺")
 
     if data is None:
+        if mode == "live":
+            raise ValueError("实时行情获取失败，live 模式不使用离线样例")
         if sample is None:
             raise ValueError("无可用数据（既无网络也无样例）：%s" % code)
         data = dict(sample)
@@ -1162,26 +1321,33 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     data.setdefault("net_debt", None)
     if data.get("is_financial"):
         data["fcf"] = None  # 金融机构自由现金流不适用，避免展示无意义大数
+    notes.extend(data.get("data_warnings") or [])
+    if data.get("shares_source"):
+        notes.append("股份数量来源：" + data["shares_source"] + "；股本金额不作为股份数")
     data["notes"] = notes
     data["fetched_at"] = datetime.datetime.now().isoformat(timespec="seconds")
 
     # 衍生指标
-    price = float(data["price"])
-    shares = float(data.get("shares") or 0)
+    price = _to_float(data.get('price'))
+    data['price']=price
+    shares = _to_float(data.get("shares"))
     fcf = data.get("fcf")
     dps = data.get("dps")
     data["shares"] = shares
-    data["market_cap"] = round(price * shares, 2) if shares else None
+    data["market_cap"] = round(price * shares, 2) if shares and price is not None else None
     if fcf and shares:
         data["fcf_per_share"] = round(fcf / shares, 4)
     else:
         data["fcf_per_share"] = None
-    if dps and price:
+    dividend_currency=data.get('dps_currency') or data.get('financial_currency') or data.get('currency')
+    if dps and price and dividend_currency == data.get('currency'):
         data["dividend_yield"] = round(dps / price * 100, 2)
     else:
         data["dividend_yield"] = None
+        if dps and price:notes.append('股利与报价币种不同，未换汇前不计算股息率')
     if data.get("net_income") and shares:
-        data["eps"] = round(data["net_income"] / shares, 4)
+        data["eps_current_shares"] = round(data["net_income"] / shares, 4)
+        data["eps"] = data.get("eps_reported") if data.get("eps_reported") is not None else data["eps_current_shares"]
     else:
         data["eps"] = data.get("eps")
     if data.get("revenue") and shares:
@@ -1191,7 +1357,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     if data.get("roe") is None and data.get("net_income") and data.get("equity"):
         data["roe"] = round(data["net_income"] / data["equity"] * 100, 2)
     # ROE 统一为百分比口径（22.23 表示 22.23%）；历史小数口径一律纠正
-    if data.get("roe") is not None and 0 < data["roe"] <= 1:
+    if data.get("roe_unit") == "fraction" and data.get("roe") is not None:
         data["roe"] = round(data["roe"] * 100, 2)
     # ---- ROE 口径校准：比率类指标常来自 TTM/中报，金额类来自年报，两者可差数倍 ----
     # 例：泡泡玛特 2026 中报 ROE=22.23%（半年单期），2025 年报期末净资产口径=57%。
@@ -1207,24 +1373,24 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
             if _r >= 1.35 or _r <= 0.74:
                 data["roe_basis"] = (
                     "披露口径 ROE %.2f%%（东财 TTM/最新报告期，可能为半年单期，年化约 %.1f%%）；"
-                    "按 %s 年报「净利/期末净资产」口径为 %.2f%%。两者口径不同，非数据错误。"
+                    "按 %s 年报「净利/期末净资产」口径为 %.2f%%。口径或来源可能不一致，需核验，不能据此宣称无误。"
                     % (data["roe"], data["roe"] * 2 if _r >= 1.35 else data["roe"],
                        data.get("report_year", ""), _roe_ann)
                 )
                 data["notes"].append("ROE 存在两种口径（TTM %.2f%% vs 年报期末 %.2f%%），已在指标旁标注"
                                      % (data["roe"], _roe_ann))
             else:
-                data["roe_basis"] = "披露口径 ROE %.2f%%，与年报期末口径 %.2f%% 基本一致" % (
+                data["roe_basis"] = "披露口径 ROE %.2f%%；年报净利/期末净资产为 %.2f%%。平均净资产、期间与归属口径可能不同，应分别核验" % (
                     data["roe"], _roe_ann)
 
     # ---- 估值与财务比率：能算就算，绝不显示"未知" ----
     mcap = data.get("market_cap")
     ni = data.get("net_income")
     eq = data.get("equity")
-    if data.get("pe_ttm") is None and mcap and ni and ni > 0:
+    if data.get("financial_currency",data.get("currency"))==data.get("currency") and data.get("pe_ttm") is None and mcap and ni and ni > 0:
         data["pe_ttm"] = round(mcap / ni, 2)
         data["pe_basis"] = "%s 年报归母净利 %.2f 亿" % (data.get("report_year", ""), ni / 1e8)
-    if data.get("pb") is None and mcap and eq and eq > 0:
+    if data.get("financial_currency",data.get("currency"))==data.get("currency") and data.get("pb") is None and mcap and eq and eq > 0:
         data["pb"] = round(mcap / eq, 2)
         data["pb_basis"] = "%s 年报归母净资产 %.2f 亿" % (data.get("report_year", ""), eq / 1e8)
     if data.get("debt_ratio") is None and data.get("total_liab") is not None and data.get("total_assets"):
@@ -1272,21 +1438,8 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
         "eps_report_ccy": data.get("eps_report_ccy"),
         "fx_rate_cny_hkd": data.get("fx_rate_cny_hkd"),
     }
-    # 管理层资本配置评分（0-10）：本地可算则算，避免永远显示默认 5.0
-    if data.get("capital_allocation_score") is None:
-        _cap = 5.0
-        _fcf, _ni = data.get("fcf"), data.get("net_income")
-        _pay, _dr, _roe = data.get("payout_ratio"), data.get("debt_ratio"), data.get("roe")
-        if _fcf and _fcf > 0:
-            _cap += 1.0
-        if _fcf and _ni and _ni > 0 and _fcf / _ni >= 0.7:
-            _cap += 1.0
-        if _pay is not None and 0.2 <= (_pay if _pay <= 1 else _pay / 100.0) <= 0.7:
-            _cap += 1.0
-        if _dr is not None and _dr > 60:
-            _cap -= 1.0
-        if _roe is not None and _roe > 15:
-            _cap += 1.0
-        data["capital_allocation_score"] = round(max(0.0, min(10.0, _cap)), 1)
-        data["financials"]["capital_allocation_score"] = data["capital_allocation_score"]
+    if data.get('data_source')=='live':
+        data['capital_allocation_score']=None
+        data['financials']['capital_allocation_score']=None
+        data['capital_allocation_note']='需要管理层任期、承诺兑现与投资回报证据，不用财务比率拼凑管理层评分'
     return data

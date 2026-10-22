@@ -5,10 +5,8 @@
    - 美股：东方财富 USF10（营收/净利/EPS/ROE）
    - 港股：AKShare 港股年度三大报表（东财数据中心）
 2. 拉取历史月K线（腾讯 ifzq 前复权，美股备用东方财富 push2his）
-3. 在每个年报「数据可知」时点（披露日，缺省=财年末+120天）重跑 IDOS 估值模型：
-   - FCF(t) ≈ NI(t) × 现金转化率（最新年报 FCF/NI，历年视为稳定）
-   - DPS(t) = EPS(t) × 派息率（最新年报）
-   - 股本统一用当前股本（等效前复权，自动消除拆股影响）
+3. 仅在实际披露日期、当年股数、现金流、币种及复权口径可核验时运行统一估值。
+   缺失年份明确列出，禁止以当前股数、派息率和现金转化率回填历史。
 4. 对比公允价值 P50(t) 与实际价格走势：
    - 方向命中率、年化超额收益、夏普比率、最大回撤
    - 策略：P50 ≥ 价格×(1+安全边际) 时持有，否则空仓；对比买入持有
@@ -163,12 +161,26 @@ def _max_drawdown(equity):
 
 
 def run_backtest(code: str, market: str = "US", years: int = 8,
-                 horizon_months: int = 12, margin: float = 0.15, mc_runs: int = 1500):
+                 horizon_months: int = 12, margin: float = 0.15, mc_runs: int = 1500,
+                 model: str = None):
     """回测主入口：按市场分发。margin=安全边际（P50 高出价格 15% 才建仓）。"""
     code = code.strip()
+    market=market.upper()
+    model=model or ('DCF' if market=='US' else 'DDM')
+    if model not in ('DCF','DDM'):raise ValueError('历史研究模型必须明确选择DCF或DDM')
+    if isinstance(years,bool) or not isinstance(years,int) or not 1<=years<=20:
+        raise ValueError('历史研究范围必须为1至20年的整数')
+    if market=='US':
+        if model!='DCF':raise ValueError('美股历史重建当前支持DCF；不能以其他模型替代')
+        from us_historical import reconstruct
+        return reconstruct(code.upper(),years=years)
+    if market=='HK' and code=='09992':
+        if model!='DDM':raise ValueError('泡泡玛特当前已核验历史材料支持DDM重建；历史DCF输入仍待补齐')
+        from historical_research import reconstruct
+        return reconstruct(code,years=years)
     if market == "HK":
-        return _backtest_hk(code, years, horizon_months, margin, mc_runs)
-    return _backtest_us(code.upper(), years, horizon_months, margin, mc_runs)
+        return _backtest_hk(code, years, horizon_months, margin, mc_runs,model=model)
+    raise ValueError('历史研究目前支持US或HK市场')
 
 
 def _backtest_us(code: str, years: int, horizon_months: int, margin: float, mc_runs: int):
@@ -195,7 +207,7 @@ def _backtest_us(code: str, years: int, horizon_months: int, margin: float, mc_r
         sector=fin.get("sector"), report_year=fin.get("report_year"))
 
 
-def _backtest_hk(code: str, years: int, horizon_months: int, margin: float, mc_runs: int):
+def _backtest_hk(code: str, years: int, horizon_months: int, margin: float, mc_runs: int,model='DDM'):
     fhist = fetch_hk_financial_history(code, years=max(4, years))
     if not fhist or not fhist.get("history"):
         return {"error": "未获取到港股 %s 的历史年报（AKShare 东财港股报表），无法回测" % code}
@@ -230,56 +242,55 @@ def _backtest_hk(code: str, years: int, horizon_months: int, margin: float, mc_r
         years=years, horizon_months=horizon_months, margin=margin, mc_runs=mc_runs,
         data_source="AKShare(东财)港股年报 + 腾讯港股月K(前复权)%s" % (
             "；人民币财报按即期汇率换算港币" if fhist.get("reporting_currency") == "CNY" else ""),
-        sector=_hk_sector, report_year=hist[-1]["year"])
+        sector=_hk_sector, report_year=hist[-1]["year"],model=model)
 
 
 def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
                    net_debt, is_fin, years, horizon_months, margin, mc_runs,
-                   data_source, sector=None, report_year=None):
+                   data_source, sector=None, report_year=None,model='DCF',
+                   transaction_cost_bps=10, annual_risk_free=0.0):
     """通用回测核心：在每个年报「数据可知」时点用当时财务重跑估值，对比实际走势。"""
-    fcf_conv = max(0.05, min(fcf_conv, 1.5))
-    hist = sorted([h for h in hist if h.get("net_income") and h.get("eps")],
-                  key=lambda h: h.get("year") or "")
-    override = {"dcf": {"mc_runs": mc_runs}, "ddm": {"mc_runs": mc_runs}}
-
-    points = []
-    for h in hist:
-        year = h.get("year")
-        if not year:
-            continue
-        # 「数据可知」时点：优先财报期末日+90天（法定披露窗口内）
-        rd = h.get("report_date")
-        if rd and len(rd) == 10:
-            know_date = (datetime.date.fromisoformat(rd) + datetime.timedelta(days=90)).isoformat()
-        else:
-            try:
-                know_date = (datetime.date(int(year), 12, 31) + datetime.timedelta(days=120)).isoformat()
-            except ValueError:
-                continue
-        got = _price_at_or_after(bars, know_date)
-        if not got:
-            continue
-        bar_date, price = got
-        ni_t = h["net_income"]
-        roe_t = h.get("roe")
-        # 拆股统一：每股量用 NI/当前股本（等效前复权），与前复权价格口径一致
-        eps_adj = ni_t / shares if (shares and ni_t) else h.get("eps")
-        data_t = {
-            "price": price, "currency": currency,
-            "shares": shares,
-            "fcf": ni_t * fcf_conv if not is_fin else None,
-            "dps": (ni_t / shares) * payout if (shares and payout) else 0.0,
-            "net_income": ni_t, "revenue": h.get("revenue"),
-            "roe": roe_t, "payout_ratio": payout,
-            "net_debt": net_debt, "is_financial": is_fin,
-        }
-        try:
-            val = valuation.run_valuation(data_t, override)
-        except Exception as e:
-            logger.warning("backtest valuation failed %s %s: %s", code, year, e)
-            continue
+    from unified_valuation import simulate
+    if model not in ('DCF','DDM'):raise ValueError('回测必须锁定DCF或DDM，不能自动替换估值方法')
+    if not 0<=transaction_cost_bps<=500 or not 0<=annual_risk_free<=.2:raise ValueError('交易成本或无风险利率假设超出范围')
+    bars=sorted((d,c) for d,c in bars if c and c>0)
+    if not bars:return {'status':'insufficient_point_in_time_data','error':'没有有效历史行情','model_points':[],'skipped_years':[]}
+    last_date=datetime.date.fromisoformat(bars[-1][0])
+    cutoff=last_date.replace(year=last_date.year-years,day=min(last_date.day,28)).isoformat()
+    points=[];skipped=[]
+    for h in sorted(hist,key=lambda h:str(h.get('year',''))):
+        required=['published_at','shares','valuation_currency','price_basis']
+        missing=[k for k in required if h.get(k) is None]
+        if h.get('valuation_currency')!=currency:missing.append('历史财报与行情同币种或当时汇率')
+        if h.get('price_basis')!='qfq_aligned':missing.append('财报每股量与前复权价格的调整核验')
+        if h.get('return_basis')!='total_return_verified':missing.append('含拆股与分红的总回报价格核验')
+        if h.get('execution_verified') is not True:missing.append('申报披露时间与可交易成交时间核验')
+        if model=='DCF' and h.get('fcff') is None:missing.append('当年规范FCFF')
+        if model=='DDM' and h.get('dps') is None:missing.append('当年年度每股股息')
+        if model=='DCF' and h.get('net_debt') is None:missing.append('当年净债务')
+        if missing:
+            skipped.append({'year':h.get('year'),'missing':list(dict.fromkeys(missing))});continue
+        know_date=str(h['published_at'])[:10]
+        try:datetime.date.fromisoformat(know_date)
+        except ValueError:
+            skipped.append({'year':h.get('year'),'missing':['有效的实际披露日期']});continue
+        if datetime.date.fromisoformat(know_date)<datetime.date.fromisoformat(cutoff)-datetime.timedelta(days=366):continue
+        if know_date>bars[-1][0]:continue
+        # With date-only announcements, never pretend an earlier same-day close was tradable.
+        next_day=(datetime.date.fromisoformat(know_date)+datetime.timedelta(days=1)).isoformat()
+        got=_price_at_or_after(bars,max(next_day,cutoff))
+        if not got:continue
+        bar_date,price=got;year=h.get('year');ni_t=h.get('net_income');roe_t=h.get('roe')
+        eps_adj=ni_t/h['shares'] if ni_t is not None and h['shares']>0 else None
+        data_t={**h,'code':code,'name':name,'price':price,'currency':currency,'is_financial':is_fin,'sector':sector or ''}
+        # Fixed declared research assumptions, never latest company financial ratios.
+        assumptions=h.get('historical_assumptions') or {'growth':.05,'years':5,'terminal_growth':.02,'wacc':.09,'cost_equity':.1,'cashflow_basis':'strict'}
+        try:val=simulate(data_t,assumptions,runs=min(mc_runs,10000),model=model)
+        except (ValueError,TypeError):continue
         scen = val.get("scenarios") or {}
         p50 = scen.get("p50")
+        if p50 is None:
+            skipped.append({'year':year,'missing':['统一模型没有有效分布：'+str(val.get('selection',{}).get('reasons',[]))]});continue
         points.append({
             "year": year, "report": h.get("report"), "date": bar_date,
             "price": round(price, 2),
@@ -291,8 +302,14 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
         })
 
     if not points:
-        return {"error": "%s 的历史年报均无法匹配到行情价格，回测中止" % code}
+        return {'error':code+' 缺少可核验的历史输入，暂停收益与胜率回测；不再使用最新参数回填过去。','skipped_years':skipped,'status':'insufficient_point_in_time_data','model_points':[]}
 
+    # Both accounts begin at the first usable signal inside the requested window.
+    points.sort(key=lambda p:(p['date'],str(p['year'])))
+    first_signal=points[0]['date']
+    bars=[(d,c) for d,c in bars if d>=max(first_signal,cutoff)]
+    if len(bars)<2:
+        return {'status':'insufficient_point_in_time_data','error':'指定范围内缺少至少两个可比较成交时点','model_points':points,'skipped_years':skipped}
     # ---- 方向命中率：P50>价 判断 vs 未来 horizon_months 实际涨跌 ----
     hits, n_eval = 0, 0
     fwd_all, fwd_cheap = [], []
@@ -328,7 +345,9 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
                 cur = p
         active.append(cur)
     strat_ret, bh_ret = [], []
+    cost=transaction_cost_bps/10000
     equity_s, equity_b = [1.0], [1.0]
+    previous_weight=0
     for i in range(1, len(dates)):
         r = closes[i] / closes[i - 1] - 1.0
         cur = active[i - 1]
@@ -336,13 +355,19 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
             under = cur["p50"] >= closes[i - 1] * (1.0 + margin)
         else:
             under = False
-        strat_ret.append(r if under else 0.0)
-        bh_ret.append(r)
-        equity_s.append(equity_s[-1] * (1.0 + (r if under else 0.0)))
-        equity_b.append(equity_b[-1] * (1.0 + r))
+        weight=1 if under else 0
+        sr=(1-cost*abs(weight-previous_weight))*(1+(r if under else 0.0))-1
+        br=(1-cost if i==1 else 1)*(1+r)-1
+        # Close both positions at the final observation; one-way cost applies on exit.
+        if i==len(dates)-1:
+            sr=(1+sr)*(1-cost*weight)-1
+            br=(1+br)*(1-cost)-1
+        strat_ret.append(sr);bh_ret.append(br)
+        equity_s.append(equity_s[-1]*(1+sr));equity_b.append(equity_b[-1]*(1+br))
+        previous_weight=weight
 
     n_months = len(strat_ret)
-    years_n = n_months / 12.0
+    years_n = (datetime.date.fromisoformat(dates[-1])-datetime.date.fromisoformat(dates[0])).days/365.25
 
     def _cagr(eq):
         return (eq[-1] ** (1.0 / years_n) - 1.0) if (years_n > 0 and eq[-1] > 0) else None
@@ -352,12 +377,15 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
     def _sharpe(rs):
         if len(rs) < 6:
             return None
+        months=[int(d[:4])*12+int(d[5:7]) for d in dates]
+        if any(b-a!=1 for a,b in zip(months,months[1:])):
+            return None
         m = sum(rs) / len(rs)
         var = sum((x - m) ** 2 for x in rs) / (len(rs) - 1)
         sd = var ** 0.5
         if sd < 1e-12:
             return None
-        rf_m = 0.04 / 12.0
+        rf_m = (1+annual_risk_free)**(1/12)-1
         return (m - rf_m) / sd * (12.0 ** 0.5)
 
     metrics = {
@@ -379,7 +407,7 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
     }
 
     # ---- 供 ECharts 的月度时间轴（最近 N 年） ----
-    start_idx = max(0, len(dates) - int(years * 12 + 12))
+    start_idx = 0
     timeline = {
         "dates": list(dates[start_idx:]),
         "price": [round(c, 2) for c in closes[start_idx:]],
@@ -395,7 +423,7 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
         "code": code, "name": name,
         "currency": currency, "sector": sector,
         "report_year": report_year,
-        "fcf_conversion": round(fcf_conv, 3),
+        "fcf_conversion": None, "skipped_years": skipped,
         "model_points": points,
         "timeline": timeline,
         "metrics": metrics,
@@ -406,12 +434,14 @@ def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
             for p in points
         ],
         "meta": {
-            "method": "每个年报披露时点用「当时可知」财务数据重跑 DCF/DDM（蒙特卡洛 %d 次），"
-                     "FCF≈NI×现金转化率(%.2f)、股本按当前口径前复权；策略= P50≥价格×(1+%.0f%%) 持有，否则空仓"
-                     % (mc_runs, fcf_conv, margin * 100),
+            "method": "统一估值计算器；只使用具备实际披露日、当年财务、股数及复权核验的历史记录。研究假设固定并明确，不声称还原当年投资者预测。",
             "data_source": data_source,
             "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-            "disclaimer": "历史回测仅供研究，不构成投资建议；简化假设（现金转化率恒定、股本不变）会引入偏差。",
+            "model":model,"requested_years":years,"comparison_start":dates[0],"comparison_end":dates[-1],
+            "transaction_cost_bps_one_way":transaction_cost_bps,"cash_return_assumption":0,
+            "annual_risk_free_assumption":annual_risk_free,
+            "assumption_note":"手续费和滑点合计按单边固定基点估计；现金收益为0，无风险利率为显式实验假设，不冒充历史利率。",
+            "disclaimer": "历史模拟不等于真实交易；缺资料年份排除，需检查样本选择及交易成本。",
         },
     }
 

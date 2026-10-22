@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
+<head><meta name="idos-build" content="20261021-visual-research-5">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>IDOS 投资决策助手 · 防御型基本面分析</title>
-<link rel="stylesheet" href="/static/styles.css"/>
-</head>
+<link rel="stylesheet" href="/static/styles.css?v=20261021-visual-5"/>
+<link rel="stylesheet" href="/static/business.css?v=20261021-visual-5"/>
+<link rel="stylesheet" href="/static/report-workspace.css?v=20261021-visual-5"/>
+<link rel="stylesheet" href="/static/report-charts.css?v=20261021-visual-5a"/>
+<link rel="stylesheet" href="/static/macro-charts.css?v=20261021-visual-5a"/>
+<link rel="stylesheet" href="/static/fresh.css?v=20261021-visual-5"/>
+<link rel="stylesheet" href="/static/research.css?v=20261021-visual-5"><script src="/static/research.js?v=20261021-visual-5"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20260921-final"></script><script src="/static/chat-context.js?v=20261021-visual-5"></script><script src="/static/chat.js?v=20261021-visual-5"></script></head>
 <body>
 <header class="topbar">
   <div class="inner">
-    <div class="logo"><span class="mark">ID</span> IDOS 投资决策助手</div>
+    <a class="logo" href="/"><span class="mark">ID</span> IDOS <small>研究工作台</small></a>
     <nav class="nav">
-      <a href="#analyze">分析</a>
-      <a href="#results">报告</a>
+      <a href="/">发现与估值</a><a href="#analyze">深度分析</a>
+      <a href="/economy">经济预测</a><a href="/policy">全球政策</a><a href="/studio#upgrades">巡检与升级</a>
       <a href="javascript:showPayment()">升级 / 支付</a>
     </nav>
     <div class="spacer"></div>
@@ -23,8 +28,8 @@
 <div class="container">
   <!-- Hero / 输入 -->
   <section class="hero" id="analyze">
-    <h1>用「防御型框架 + 蒙特卡洛 + 10 角辩论」给股票定价</h1>
-    <p>输入 A股/港股/美股代码，系统自动判断该用 DCF、DDM 还是两者都不适用，再用 1 万次蒙特卡洛（含肥尾）测算乐观/中性/悲观价值区间，并由 10 位专家分饰辩论庭 + 首席仲裁官做加权投票与预先失败推理。</p>
+    <h1>看清价值，也看清风险。</h1>
+    <p>输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。</p>
     <div class="analyze-box">
       <input type="text" id="codeInput" placeholder="输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）"/>
       <div class="seg" id="modeSeg" data-mode="full">
@@ -33,12 +38,13 @@
       </div>
       <label class="upload-pill">
         📎 <span id="uploadName">上传补充材料（财报/笔记）</span>
-        <input type="file" id="fileInput" accept=".txt,.csv,.md,.json,.docx"/>
-      </label>
+        <input type="file" id="fileInput" accept=".pdf,.txt,.csv,.md,.json,.docx"/>
+      </label><details class="msg"><summary>补充研报出处（可选）</summary><input id="researchInstitution" placeholder="机构／作者（用户提供，待核验）"><input id="researchDate" type="date" aria-label="研报发布日期"><input id="researchSource" placeholder="原始来源链接"><p>仅上传你有权使用的材料。完整分析会将提取的正文发送给已配置AI；只取得摘要时不能视为通读全文。</p></details>
       <button class="btn primary" id="analyzeBtn">开始分析</button>
-      <div class="hint">免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。当前为演示环境，无网络时自动使用离线样例。新增：向导式分步阅读 / 参数可编辑重算 / ECharts 矢量分布图 / 可关闭可滚动的行业测验。</div>
+      <div class="hint">免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。</div>
     </div>
     <div class="samples" id="samples"></div>
+    <p><a class="saved-report-entry" href="/analysis?tab=report">查看已保存的 IDOS 报告（不调用 AI） →</a></p>
   </section>
 
   <div class="loading hidden" id="loading">⏳ 正在拉取数据、运行蒙特卡洛并调用 AI，请稍候…</div>
@@ -60,6 +66,7 @@
         <div class="wizard-page active" data-step="0" id="pageOverview">
           <div class="page-title">① 股票概览 & 数据审计 <span class="tag">第零步 · 数据战争</span></div>
           <div id="overview"></div>
+          <div id="industryModels"></div>
           <div id="selection"></div>
           <div class="section-title" id="auditSection">⛨ 数据审计快照 <span class="tag" style="font-size:11px">来源 · 时间戳 · 指纹</span></div>
           <div id="audit"></div>
@@ -70,6 +77,7 @@
         <!-- 第 1 步：估值与蒙特卡洛 -->
         <div class="wizard-page" data-step="1" id="pageValuation">
           <div class="page-title">② 估值与蒙特卡洛分布 <span class="tag">模型参数透明 · 可即时纠偏</span></div>
+          <div id="industryValuationModels"></div>
           <div id="valSummary"></div>
           <div class="val-layout">
             <div class="val-left">
@@ -79,13 +87,13 @@
                   <p class="msg">参数面板会在分析完成后加载。</p>
                 </div>
                 <div class="row" style="margin-top:10px">
-                  <button class="btn primary" onclick="runRecompute()">♻ 用以上参数重算估值</button>
-                  <button class="btn" onclick="resetParams()">复位默认</button>
+                  <button class="btn primary" id="recomputeBtn" onclick="runRecompute()">♻ 用以上参数重算估值</button>
+                  <button class="btn" id="resetParamsBtn" onclick="resetParams()">复位默认</button>
                 </div>
                 <div id="recomputeResult" class="msg"></div>
               </div>
               <div class="card" id="scenarioTableWrap">
-                <h3>情景数值表</h3>
+                <h3>模拟分位数与确定性基准</h3>
                 <div id="scenarioTable"></div>
               </div>
             </div>
@@ -93,16 +101,16 @@
               <div class="card">
                 <h3>蒙特卡洛估值分布（矢量 · 可缩放）</h3>
                 <div id="mcChart" style="width:100%;height:420px"></div>
-                <p class="msg">红柱=估值高于现价（低估区），绿柱=低于现价。虚线对应 P5/P10/P50/P90/P95 与现价。</p>
+                <p class="msg">蓝色柱表示该估值区间的模拟次数。分位数见上表；参数模拟尚未校准，不代表投资胜率。报价与估值币种不同时不比较高低。</p>
               </div>
               <div id="scenarioCards"></div>
             </div>
           </div>
           <div class="card" id="backtestCard" style="display:none">
-            <h3>📈 历史回测 <span class="tag">每个年报时点重跑估值 vs 真实股价</span></h3>
+            <h3>📈 历史经营、估值重建与策略回测 <span class="tag">三类结果分别验证</span></h3>
             <div class="row">
               <button class="btn primary" id="btRunBtn" onclick="runBacktest()">运行历史回测</button>
-              <span class="msg">在每个年报「数据可知」时点用当时财务重跑 DCF/DDM，对照真实走势检验模型（约10-30秒）</span>
+              <span class="msg">仅使用披露日期、当年财务、股数及复权口径可核验的记录；资料不足的年份列出缺项，暂停收益回测。</span>
             </div>
             <div id="backtestResult"></div>
           </div>
@@ -143,6 +151,7 @@
           </div>
           <div class="section-title" id="decisionSection">🎯 决策触发地图</div>
           <div id="decisionMap"></div>
+          <div id="kellyPanel" class="card"></div>
           <div class="section-title" id="survivalSection">⏳ 生存时间线压力测试</div>
           <div id="survival"></div>
         </div>
@@ -151,13 +160,12 @@
         <div class="wizard-page" data-step="3" id="pageIndustry">
           <div class="page-title">④ 行业认知体系 + 认知护照 <span class="tag">能力圈映射</span></div>
           <div id="industry"></div>
-          <div id="chain"></div>
           <div class="card" id="quizPanel" style="display:none">
             <div class="quiz-header">
               <h3>行业认知护照 · 分层拷问 <span class="tag" id="quizIndustry"></span></h3>
               <button class="btn sm" onclick="closeQuiz()">✕ 关闭</button>
             </div>
-            <p class="msg">10 题入门级测试；低于 60 分将触发「能力圈拦截」，收紧仓位上限。</p>
+            <p class="msg">10 题入门级测试仅帮助发现知识缺口，分数不能换算成投资胜率或仓位。</p>
             <div class="quiz-scroll" id="quizBody"></div>
             <div class="quiz-footer">
               <button class="btn primary" onclick="gradeQuiz()">提交并评分</button>
@@ -169,7 +177,7 @@
 
         <!-- 第 4 步：专家辩论庭 -->
         <div class="wizard-page" data-step="4" id="pageDebate">
-          <div class="page-title">⑤ 10 角辩论庭 · 首席仲裁官 + 加权投票 <span class="tag">共识收敛</span></div>
+          <div class="page-title">⑤ 多角度研究讨论 <span class="tag">观点与反证</span></div>
           <div class="debate-layout">
             <div class="card" id="debateCard">
               <h3>专家观点 <span class="tag" id="prefailSrc"></span></h3>
@@ -181,32 +189,32 @@
             </div>
           </div>
           <div class="card" style="margin-top:16px">
-            <h3>🗳 加权投票（历史准确率校准权重）</h3>
+            <h3>研究观点汇总（未经历史准确率校准）</h3>
             <div id="weightedVote"></div>
           </div>
         </div>
 
         <!-- 第 5 步：自主学习 & 决策触发 -->
         <div class="wizard-page" data-step="5" id="pageLearning">
-          <div class="page-title">⑥ 自主学习闭环 & 行动输出 <span class="tag">季度重算 · 策略库 · Regime 自适应</span></div>
+          <div class="page-title">⑥ 研究跟踪与复盘 <span class="tag">快照对比 · 待核验策略 · 规则周期</span></div>
           <div id="learning"></div>
         </div>
 
         <!-- 第 6 步：IDOS 报告 -->
         <div class="wizard-page" data-step="6" id="pageReport">
-          <div class="page-title">⑦ IDOS 五步分析报告 <span class="tag" id="reportSrc"></span></div>
-          <div class="card markdown" id="report"></div>
+          <div class="page-title">⑦ IDOS 公司研究报告 <span class="tag" id="reportSrc"></span></div>
+          <div id="report"></div>
         </div>
 
         <!-- 第 7 步：专家流水线（新增） -->
         <div class="wizard-page" data-step="7" id="pageExperts">
-          <div class="page-title">⑧ 专家流水线 · 6 大师 + 7 步协作 <span class="tag">RAG · LLM · 首席仲裁官</span></div>
+          <div class="page-title">⑧ 多视角研究与投资流派 <span class="tag">共享证据 · 反对论点 · 待核验结论</span></div>
           <div class="card" id="expLoadCard">
             <div class="row">
               <button class="btn primary" id="expLoadBtn" onclick="loadExperts()">🧠 召集专家委员会</button>
-              <span class="msg">调用 6 位投资大师 + 行业/宏观专家独立判断 → 7 步流水线（并行分析师 → 多空辩论 → 交易员 → 风控三派 → 组合经理）</span>
+              <span class="msg">按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。</span>
             </div>
-            <div id="expStatus"></div>
+            <div id="expStatus"></div><button class="btn" id="expMaterialsBtn" onclick="refreshExpertMaterials()">补充公开原文资料（不调用 AI）</button><div id="expMaterialsResult"></div>
           </div>
           <div id="expBody" style="display:none">
             <!-- 大师清单 -->
@@ -224,97 +232,48 @@
             </div>
 
             <!-- 7 步流水线结果 -->
-            <div class="section-title">🎙 7 步流水线辩论结果</div>
+            <div class="section-title">🎙 多维研究、反对证据与决策约束</div>
             <div class="card">
-              <h3>👥 6 分析师并行（基本面/技术/情绪/产业链/宏观/事件）</h3>
+              <h3>五个研究职责 · 分工论证与交叉质询</h3>
               <div id="expAnalysts" class="debate-grid"></div>
             </div>
 
-            <div class="val-layout">
+            <div id="expPaired" class="research-debate" aria-live="polite"></div>
+            <div class="research-pipeline-layout">
               <div class="val-left">
                 <div class="card">
-                  <h3>📈 多头研究经理</h3>
+                  <h3>支持论点与成立条件</h3>
                   <div id="expBull"></div>
                 </div>
                 <div class="card">
-                  <h3>🎯 交易员 · 行动方案</h3>
+                  <h3>下一步验证任务</h3>
                   <div id="expTrader"></div>
                 </div>
               </div>
               <div class="val-right">
                 <div class="card">
-                  <h3>📉 空头研究经理</h3>
+                  <h3>针对论点的反方质询</h3>
                   <div id="expBear"></div>
                 </div>
                 <div class="card">
-                  <h3>⚖ 风控三派辩论</h3>
+                  <h3>分歧与资料缺口</h3>
                   <div id="expRisk"></div>
                 </div>
               </div>
             </div>
 
             <div class="card" style="background:linear-gradient(135deg,#1e3a8a,#1e40af);color:#fff">
-              <h3 style="color:#fff">⚖️ 组合经理 · 最终决策（首席仲裁官加权投票）</h3>
+              <h3 style="color:#fff">研究决策卡 · 依据、反证与下一步</h3>
               <div id="expDecision"></div>
             </div>
           </div>
         </div>
 
-        <!-- 第 8 步：经济观测表（动态经济模型） -->
+        <!-- The full economic forecast has one home: /economy. -->
         <div class="wizard-page" data-step="8" id="pageEconomy">
-          <div class="page-title">⑧ 经济观测表 · 动态经济模型 <span class="tag">数据 → 预测 → 传导 → 决策</span></div>
-          <div class="card" id="econLoadCard">
-            <div class="row">
-              <button class="btn primary" id="ecoLoadBtn" onclick="loadEconomy()">🌐 加载经济驾驶舱</button>
-              <span class="msg">宏观实时面板 + 美林时钟 + 三模型集成预测 + 因子暴露矩阵（首次约10秒，服务器6小时缓存）</span>
-            </div>
-            <div id="econStatus"></div>
-          </div>
-          <div id="econBody" style="display:none">
-            <div class="card"><h3>📊 实时宏观面板 <span class="tag" id="econAsOf"></span></h3><div id="econSnapshot"></div></div>
-            <div class="grid cols-2 eco-grid">
-              <div class="card econ-module">
-                <h3>🧭 美林时钟（增长 × 通胀）</h3>
-                <div class="econ-chart-box"><div id="econClock" style="width:100%;height:320px"></div></div>
-                <div id="econClockText"></div>
-              </div>
-              <div class="card econ-module">
-                <h3>🌡 宏观因子暴露矩阵 <span class="tag">行业 × 因子 β（红=受益 绿=受损）</span></h3>
-                <div class="econ-chart-box"><div id="econHeat" style="width:100%;height:320px"></div></div>
-              </div>
-              <div class="card econ-module">
-                <h3>🔮 核心指标预测 <span class="tag">ARIMA 基准 + RF/GBM 主力 · 加权投票</span></h3>
-                <div id="econForecast" class="econ-table-wrap"></div>
-              </div>
-              <div class="card econ-module">
-                <h3>⚡ 宏观冲击 → 资产映射</h3>
-                <div id="econShock" class="econ-table-wrap"></div>
-              </div>
-            </div>
-            <div class="card">
-              <h3>🎛 情景推演器 <span class="tag" id="econPhaseTag"></span></h3>
-              <div class="stress-controls compact">
-                <label class="slider-row">GDP 增速 (pp)<span><input type="range" id="eGdp" min="-2" max="2" value="0" step="0.1" oninput="syncVal('eGdp','eGdpV')"><b id="eGdpV">0</b></span></label>
-                <label class="slider-row">CPI 通胀 (pp)<span><input type="range" id="eCpi" min="-1" max="3" value="0" step="0.1" oninput="syncVal('eCpi','eCpiV')"><b id="eCpiV">0</b></span></label>
-                <label class="slider-row">政策利率 (bp)<span><input type="range" id="eRate" min="-100" max="100" value="0" step="25" oninput="syncVal('eRate','eRateV')"><b id="eRateV">0</b></span></label>
-                <label class="slider-row">人民币贬值 (%)<span><input type="range" id="eFx" min="-5" max="5" value="0" step="0.5" oninput="syncVal('eFx','eFxV')"><b id="eFxV">0</b></span></label>
-              </div>
-              <div class="row" style="flex-wrap:wrap">
-                <button class="btn primary" onclick="runScenario()">▶ 运行情景推演</button>
-                <button class="btn" onclick="resetScenario()">复位</button>
-                <span id="econPresets" class="row" style="gap:6px;flex-wrap:wrap"></span>
-              </div>
-              <div id="econScenario"></div>
-            </div>
-            <div class="card">
-              <h3>🧪 预测能力回测 <span class="tag">walk-forward · 只用当时已知数据</span></h3>
-              <div class="row" style="flex-wrap:wrap">
-                <button class="btn primary" id="btBtBtn" onclick="runEconBacktest()">▶ 跑预测回测</button>
-                <span class="msg">模型若跑不赢「下一期=本期」的朴素基线，就不该被相信</span>
-              </div>
-              <div id="econBt"></div>
-            </div>
-          </div>
+          <div class="page-title">⑨ 公司与宏观关联</div>
+          <div class="card"><p>完整宏观观察、未来年度预测、情景传导和历史检验已合并到研究工作台的经济预测栏目。</p><a class="btn" href="/economy">进入经济预测 →</a></div>
+          <div class="card" id="companyMacroSummary"></div>
         </div>
 
         <div class="wizard-page" data-step="9" id="pageDataHub">
@@ -382,19 +341,6 @@
             </div>
           </div>
         </div>
-        <!-- 第 10 步：全市场主动观测 -->
-        <div class="wizard-page" data-step="10" id="pageMarket">
-          <div class="page-title">⑪ 全市场主动观测 <span class="tag">扫描 A/港/美 · 主动提示买点候选</span></div>
-          <div class="card">
-            <div class="row" style="flex-wrap:wrap">
-              <button class="btn primary" id="msScanBtn" onclick="loadMarketScan(0)">🔭 扫描全市场买点</button>
-              <button class="btn" id="msForceBtn" onclick="loadMarketScan(1)">↻ 强制重扫</button>
-              <span class="msg" id="msMeta"></span>
-            </div>
-            <p class="msg">系统自动扫描约 60 只 A/港/美核心标的，用「估值吸引力 + 质量 + 入场时机」三维打分（0-100）排序，主动把当前或即将到达好买点的公司列出来。结果缓存 6 小时，命中「买点信号」的标的请再进入完整 IDOS 分析复核。<b>这是初筛提示，不是买卖指令。</b></p>
-          </div>
-          <div id="msList"></div>
-        </div>
       </div>
 
       <div class="wizard-footer">
@@ -405,7 +351,7 @@
     </div>
 
     <div class="disclaimer">
-      ⚠️ 免责声明：本工具仅为个人研究辅助，所有估值由模型推算、AI 仅做解读，不构成任何投资建议或买卖指令。投资有风险，决策须自主，并遵守所在地区法律法规。金融机构（银行/保险）等不适用 DCF/DDM 的标的，请改用专用框架。
+      研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
     </div>
   </div>
 </div>
@@ -443,6 +389,15 @@
 <div class="toast" id="toast"></div>
 
 <script src="/static/echarts.min.js"></script>
-<script src="/static/app.js"></script>
-</body>
+<script src="/static/historical-view.js?v=20261005"></script>
+<script src="/static/report-controls.js?v=20261021-visual-5"></script>
+<script src="/static/business-view.js?v=20261021-visual-5"></script>
+<script src="/static/report-charts.js?v=20261021-visual-5a"></script>
+<script src="/static/report-workspace.js?v=20261021-visual-5"></script>
+<script src="/static/report-route.js?v=20261021-visual-5"></script>
+<script src="/static/macro-dashboard.js?v=20261021-visual-5"></script><script src="/static/company-macro.js?v=20261021-visual-5"></script><script src="/static/expert-view.js?v=20261021-visual-5"></script><script src="/static/app.js?v=20261021-visual-5"></script>
+<script src="/static/integration.js?v=20261021-visual-5"></script>
+<script src="/static/position.js?v=20261021-visual-5"></script>
+<a class="studio-link" href="/studio">研究与升级中心 ↗</a>
+<script src="/static/site-shell.js?v=20261021-visual-5"></script></body>
 </html>

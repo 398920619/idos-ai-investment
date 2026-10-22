@@ -801,15 +801,25 @@ def node_trader(state: Dict) -> Dict:
     conf = min(bull.get("confidence", 60), bear.get("confidence", 60))
 
     if ratio >= 0.6 and upside > 0:
-        action, pos = "建仓", "5-10%"
+        action = "建仓"
         conf_adj = min(85, int(conf * (0.5 + 0.5 * ratio)))
     elif ratio >= 0.45:
-        action, pos = "观察", "0-3%"
+        action = "观察"
         conf_adj = int(conf * 0.9)
     else:
-        action, pos = "回避", "0%"
+        action = "回避"
         conf_adj = min(85, int(conf * (0.5 + 0.5 * (1 - ratio))))
 
+    # Voting confidence is not a calibrated probability of investment profit.
+    pos = "待填写凯利假设"
+    sizing = state["stock"].get("position_sizing") or {}
+    try:
+        from position_sizing import kelly_scenario
+        if sizing.get("input"):
+            sizing = kelly_scenario(sizing["input"])
+            pos = f"{sizing['position_pct']:.2f}%（凯利情景，未校准）"
+    except (ValueError, TypeError, AttributeError):
+        pos = "凯利输入无效，暂不计算"
     evidences = [
         _evidence("多空证据权重对比", "多头权重 / 空头权重", f"{bw:.1f} vs {br:.1f}", "多空研究经理", "多头占比高则行动偏激进，空头占比高则保守。"),
         _evidence("估值上行空间", "upside", f"{upside:+.1f}%", "估值模型", " upside 为正提供赔率，为负限制仓位。"),
@@ -823,7 +833,7 @@ def node_trader(state: Dict) -> Dict:
         "position_size": pos,
         "thesis": f"多空票数 {bw:.1f} vs {br:.1f}（多头占 {ratio*100:.0f}%），upside={upside:+.1f}%，建议{action}，仓位上限 {pos}",
         "evidence_chain": evidences,
-        "weight_derivation": "多头强度=bw/(bw+br)；仓位上限由强度与 upside 共同决定",
+        "weight_derivation": "多头强度仅解释研究信号；仓位单独按用户输入的凯利假设计算，缺输入不报数值",
         "stop_loss_pct": -8,
         "take_profit_pct": upside * 0.6 if upside > 0 else 10,
     }}
@@ -846,7 +856,7 @@ def node_risk_debate(state: Dict) -> Dict:
 
     # 激进派：上行空间大、负债低、无反对证据
     if upside > 30 and debt < 50 and not has_dissent:
-        aggr_v, aggr_t = "BUY", f"激进派：上行空间 {upside:.1f}%、杠杆低、无首席反对，接受 5-10% 仓位"
+        aggr_v, aggr_t = "BUY", f"激进派：上行空间 {upside:.1f}%、杠杆低、无首席反对，仍需核验凯利输入，不能从上行空间直接推导仓位"
     else:
         aggr_v, aggr_t = "HOLD", "激进派：条件不满足，放弃激进策略"
 
@@ -854,10 +864,10 @@ def node_risk_debate(state: Dict) -> Dict:
     if upside < 5 or debt > 70 or has_dissent:
         cons_v, cons_t = "SELL", f"保守派：上行有限 {upside:.1f}% / 负债 {debt:.1f}% / 反对点存在，建议观望"
     else:
-        cons_v, cons_t = "HOLD", "保守派：可小仓位参与，但需严格止损"
+        cons_v, cons_t = "HOLD", "保守派：复核亏损情景和凯利假设，止损价不保证实际成交"
 
     # 中性派：综合
-    mod_t = "中性派：分批建仓，单笔不超过 5%，等待催化"
+    mod_t = "中性派：复核组合相关性与损失预算，仓位统一参考凯利情景计算"
 
     return {"risk_debate": {
         "aggressive": {"verdict": aggr_v, "thesis": aggr_t, "evidence_chain": _risk_evidence(upside, debt, has_dissent, "激进派")},
@@ -932,68 +942,93 @@ def conservative_verdict(risk: Dict) -> str:
 
 # ------------------- 主入口 -------------------
 def run_council(stock: Dict) -> Dict:
-    """完整 7 步流水线入口"""
+    """Five research responsibilities and actual claim-targeted challenges."""
     t0 = time.time()
-    state = {"stock": stock, "scores": _score_metrics(stock), "started_at": t0}
-
-    state["analysts"] = node_analysts_parallel(state)
-    state.update(node_research_bull(state))
-    state.update(node_research_bear(state))
-    state.update(node_trader(state))
-    state.update(node_risk_debate(state))
-    state.update(node_portfolio_manager(state))
-
-    state["elapsed_ms"] = int((time.time() - t0) * 1000)
-    state["llm_used"] = False
+    from industry_jury import run as run_industry_jury
+    result=run_industry_jury(stock)
+    analysts=result.get('output')
+    neutral={'verdict':None,'confidence':None,'thesis':'研究意见按证据与质询展示；交易和仓位由组合风险预算单独计算。','evidence_chain':[]}
+    meta=result.get('jury_meta',{})
+    disagreements=meta.get('unresolved_disagreements',[])
+    subject_claims=[c for key,a in analysts.items() if key!='challenger' for c in a.get('evidence_chain',[])]
+    challenger=analysts.get('challenger') or {'evidence_chain':[],'thesis':'尚无有原文支持的反方质询'}
+    observations='\n'.join('- ['+c['claim_id']+'] '+c['claim'] for c in subject_claims) or '尚无通过来源检查的专项论点。'
+    tasks='\n\n'.join('观察：'+c['indicator']+'\n推翻条件：'+c['falsifier']+'\n依据：'+str(c.get('source') or '待补原始资料') for c in meta.get('next_checks',[])) or '先取得公司原始披露，补齐各研究职责列出的证据缺口。'
+    gap_text='\n'.join('- '+analysts[g['role']]['role']+'：'+g['question'] for g in meta.get('evidence_gaps',[])) or '角色未申报额外缺口；仍需人工核验推论，不能视为事实已全部确认。'
+    decision_text='## 尚未解决的关键分歧\n'+('\n\n'.join('论点：'+d['claim']+'\n质询：'+d['challenge']+'\n检验：'+d['test']+'\n观察：'+d['indicator'] for d in disagreements) or '尚未形成有原文支持的交叉质询；不能据此判定所有论点成立。')
+    decision_text+='\n\n## 下一步实践检验\n'+('\n'.join('- '+c['indicator']+'；推翻条件：'+c['falsifier'] for c in meta.get('next_checks',[])) or '先取得公司原始披露，再验证各研究职责的关键问题。')
+    state={'analysts':analysts,'research_bull':{**neutral,'role':'已提出的专项论点','thesis':observations,'evidence_chain':subject_claims},
+        'research_bear':{**neutral,**challenger,'role':'反方交叉质询'},
+        'trader':{**neutral,'action':'逐项开展实践检验','thesis':tasks,'next_checks':meta.get('next_checks',[]),
+                  'position_size':'请在仓位模块单独设置风险预算','stop_loss_pct':None,'take_profit_pct':None},
+        'risk_debate':{'moderate':{**neutral,'role':'分歧与证据缺口','thesis':decision_text+'\n\n证据缺口：\n'+gap_text,
+                                    'unresolved_disagreements':disagreements,'evidence_gaps':meta.get('evidence_gaps',[])}},
+        'decision':{**neutral,'verdict':None,'research_status':'待核验研究观点' if result.get('output') else '研究未完成','confidence':None,'thesis':decision_text,'position_size':'由组合风险预算单独计算'},'llm_used':result.get('output') is not None,
+        'fallback_reason':result.get('reason'),'elapsed_ms':int((time.time()-t0)*1000)}
+    from decision_card import build as build_decision_card
+    card=build_decision_card({**stock,'research_evidence':[]},analysts)
+    card['thesis']=decision_text
+    state['decision'].update(card)
+    state['decision']['unresolved_disagreements']=disagreements
+    state['decision']['next_checks']=meta.get('next_checks',[])
+    state['decision']['evidence_gaps']=meta.get('evidence_gaps',[])
+    state['jury_meta']=result.get('jury_meta',{})
+    state['llm_used']=bool(state['jury_meta'].get('calls'))
+    state['decision']['research_status']='待核验研究观点' if any(a.get('evidence_chain') for a in analysts.values()) else '研究未完成'
     return state
 
 
 # ------------------- 单大师独立咨询（RAG + 可选 LLM） -------------------
 def run_single_master(master_key: str, stock: Dict, use_llm: bool = True) -> Dict:
-    """单大师快速咨询：RAG + 可选 LLM；失败则本地规则化回退"""
+    """Single method label, with the same original-source checks as the jury."""
     if master_key not in ep.MASTER_PROMPTS:
         return {"error": f"未知大师：{master_key}", "available": list(ep.MASTER_PROMPTS.keys())}
 
     cfg = ep.MASTER_PROMPTS[master_key]
-    query = f"{stock.get('basic',{}).get('name','')} {stock.get('basic',{}).get('industry','')} {cfg['tagline']} {master_key}"
-    hits = er.search(query, k=4, kinds=["master", "industry", "finance"])
-    rag_text = "\n".join([f"  - [{d['topic']}] {d['content']}" for d in hits]) if hits else "（无相关知识）"
-
     prompt = ep.build_master_prompt(master_key, stock)
-    prompt = prompt.replace("{RAG_CONTEXT}", rag_text)
-
-    output = None
-    llm_used = False
-    if use_llm:
-        text = _llm_call(prompt, "请基于你的哲学给出 JSON 决策。",
-                          json_mode=True, max_tokens=1200, temperature=0.5)
-        if text:
-            parsed = _safe_json(text)
-            if parsed:
-                output = parsed
-                llm_used = True
-            else:
-                logger.warning("大师 %s LLM 返回 JSON 解析失败", master_key)
-
-    if not output:
-        output = _local_master_judgment(master_key, stock, hits)
-        return {
-            "master": master_key, "name": cfg["name"], "emoji": cfg["emoji"],
-            "rag_hits": hits, "llm_used": False, "output": output,
-            "source": "本地规则（LLM 未启用/失败）",
-            "prompt_excerpt": prompt[:300],
-            "models": cfg.get("models", []),
-        }
+    from industry_jury import run_framework
+    result=run_framework(master_key,stock,prompt,use_llm=use_llm)
+    output=result['output']
+    output['role']=cfg['name']+'相关方法研究（非本人意见）'
+    output['models_used']=cfg.get('models',[])
+    llm_used=bool(result.get('calls'))
+    has_evidence=bool(output['evidence_chain'])
     return {
         "master": master_key, "name": cfg["name"], "emoji": cfg["emoji"],
-        "rag_hits": hits, "llm_used": True, "output": output,
-        "source": "DeepSeek LLM",
-        "prompt_excerpt": prompt[:300],
-        "models": cfg.get("models", []),
+        "rag_hits": [], "llm_used": llm_used, "output": output,
+        "source": ("缓存中的原文支持研究" if result.get('cache_reused') else str(result.get('provider') or 'AI')+' · 原文支持研究') if has_evidence else "专项证据未完成",
+        "fallback_reason": result.get("reason"), "model": result.get("model"),
+        "prompt_excerpt": prompt[:300], "models": cfg.get("models", []),
+        "cache_reused":bool(result.get('cache_reused')),"source_report_version":result.get('source_report_version'),
+        "materials_record_id":result.get('materials_record_id'),"materials_collected_at":result.get('materials_collected_at'),
+        "materials_after_report_snapshot":bool(result.get('materials_after_report_snapshot')),
+        "research_status":"待核验研究观点" if has_evidence else "待补专项证据",
+        "schema":"expert-framework/3","public_person_note":"研究方法标签不代表任何真实人物本人意见。",
     }
 
 
+def _validate_master_output(text,materials=None):
+    """No trusted material pack means no acceptable company-specific claims."""
+    from industry_jury import validate_output
+    if not materials:return None
+    return validate_output(text,materials,'framework')
+
+
 def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Dict:
+    """A failed AI call yields an evidence summary, never invented expert votes."""
+    cfg=ep.MASTER_PROMPTS[master_key]
+    sections=stock.get('research_evidence') or []
+    rows=[e for section in sections if isinstance(section,dict) for e in section.get('evidence',[]) if isinstance(e,dict) and e.get('source')]
+    evidence=[_evidence(e.get('claim',''),e.get('indicator') or e.get('section','研究材料'),e.get('variable','待检验'),e['source'],e.get('mechanism') or '报告证据摘要；尚未形成独立专家论证',source_cred=.4,data_quality=.4,logic_strength=.3) for e in rows[:12]]
+    return {'verdict':'HOLD','confidence':0,'confidence_derivation':'未形成独立研究判断，不用默认数值计算置信度',
+        'thesis':'规则摘要：AI未完成分析；HOLD表示暂不形成行动判断，不是持有建议',
+        'evidence_chain':evidence,'evidence_audit':_audit_evidence(evidence),'models_used':cfg.get('models',[]),
+        'risks':['缺失指标保持未知，未以零代替','投资框架标签不代表相关人物本人意见'],
+        'checklist_pass':[], 'checklist_fail':['商业模式与产品竞争','管理层激励与兑现','未来经营驱动','反对证据与证伪条件'],
+        'one_line':'研究未完成，查看证据与待核验问题','mode':'evidence_summary'}
+
+
+def _retired_threshold_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Dict:
     """基于大师风格 + 数据 + RAG 的本地回退判断，输出 evidence_chain"""
     cfg = ep.MASTER_PROMPTS[master_key]
     fin = stock.get("financials") or {}
@@ -1011,7 +1046,6 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
     evidences = []
     verdict = "HOLD"
     thesis = "数据不足，建议补充"
-    custom_risks = ["证据时效性", "模型假设", "黑天鹅"]
 
     # 通用证据：估值
     evidences.append(_evidence(
@@ -1045,38 +1079,10 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
         upside_score = 35 if upside > 30 else 20 if upside > 10 else 5 if upside > 0 else -20
         roe_score = min(30, max(0, roe * 1.5))
         score = upside_score + roe_score
-        # 估值安全边际证据
-        if upside > 30:
-            evidences.append(_evidence("估值存在安全边际", "upside", f"{upside:+.1f}%", "估值模型", "价格相对内在价值有折扣，符合芒格「以合理价格买优秀公司」的取向。", data_quality=0.8, logic_strength=0.75))
-        elif upside > 0:
-            evidences.append(_evidence("估值空间温和", "upside", f"{upside:+.1f}%", "估值模型", "上涨空间有限，需等待更好的击球区。", data_quality=0.75, logic_strength=0.65))
-        else:
-            evidences.append(_evidence("估值缺乏安全边际", "upside", f"{upside:+.1f}%", "估值模型", "当前价格高于内在价值，易陷入「好公司但买贵了」的心理陷阱。", data_quality=0.8, logic_strength=0.8, conflict_risk=0.35))
-        # 资本回报质量证据
-        if roe >= 15:
-            evidences.append(_evidence("高资本回报", "ROE", f"{roe:.1f}%", "本地财报", "ROE>=15% 显示生意模式优秀，具备长期复利基础。", data_quality=0.85, logic_strength=0.8))
-        elif roe >= 8:
-            evidences.append(_evidence("资本回报合格", "ROE", f"{roe:.1f}%", "本地财报", "ROE 处于及格线，但非卓越生意。", data_quality=0.85, logic_strength=0.65))
-        else:
-            evidences.append(_evidence("资本回报平庸", "ROE", f"{roe:.1f}%", "本地财报", "ROE<8% 说明资本效率不足，难以形成长期复利。", data_quality=0.85, logic_strength=0.75, conflict_risk=0.3))
-        # 心理陷阱证据
         if upside > 50:
-            evidences.append(_evidence("警惕叙事溢价", "upside", f"{upside:+.1f}%", "行为金融推断", "上涨空间过大，需检查是否陷入群体性乐观与叙事自我强化。", conflict_risk=0.4))
-        elif upside < 0:
-            evidences.append(_evidence("避免追高热忱", "upside", f"{upside:+.1f}%", "行为金融推断", "市场可能过度悲观，但也可能真的在理性重估；需用清单抑制冲动。", conflict_risk=0.25))
+            evidences.append(_evidence("警惕叙事溢价", "upside", f"{upside:+.1f}%", "行为金融推断", "上涨空间过大，需检查是否陷入群体性乐观。", conflict_risk=0.4))
         verdict = "BUY" if score >= 50 else "HOLD" if score >= 20 else "SELL"
-        if verdict == "BUY":
-            thesis = f"芒格视角：ROE {roe:.1f}% 显示生意优秀，估值提供 {upside:+.1f}% 的安全边际，跨学科证据支持买入；但须用清单排除心理陷阱。"
-        elif verdict == "SELL":
-            thesis = f"芒格视角：ROE {roe:.1f}% 与估值 {upside:+.1f}% 的组合显示「好公司可能买贵了」或生意平庸，建议减仓/回避。"
-        else:
-            thesis = f"芒格视角：ROE {roe:.1f}% 与估值 {upside:+.1f}% 处于模糊区，既不够便宜也不够优秀，持币等待更清晰的击球区。"
-        custom_risks = [
-            "证据时效性：财务数据为历史，未来 ROE 可能因竞争/周期变化",
-            "模型假设：DCF/DDM 增速假设若错，内在价值会大幅偏移",
-            "心理陷阱：好公司≠好价格，需克制追逐热门叙事的冲动",
-            "能力圈：若看不懂该生意的 10 年后状态，应直接排除"
-        ]
+        thesis = f"芒格视角：跨学科证据（ROE/估值/心理陷阱）综合，{verdict}"
 
     elif master_key == "graham":
         cp, cf = [], []
@@ -1178,10 +1184,10 @@ def _local_master_judgment(master_key: str, stock: Dict, hits: List[Dict]) -> Di
         "evidence_chain": evidences,
         "evidence_audit": audit,
         "models_used": cfg.get("models", []),
-        "risks": custom_risks + (["LLM 未启用，本地规则可能偏保守"] if not hits else []),
+        "risks": ["证据时效性", "模型假设", "黑天鹅"] + (["LLM 未启用，本地规则可能偏保守"] if not hits else []),
         "checklist_pass": [e["claim"] for e in evidences if e["conflict_risk"] < 0.3][:4],
         "checklist_fail": [e["claim"] for e in evidences if e["conflict_risk"] >= 0.3][:4],
-        "one_line": f"{cfg['name']}：{verdict}，{thesis[:60]}",
+        "one_line": f"{cfg['name']}：{verdict}，{thesis[:40]}",
     }
 
 

@@ -17,7 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-    HRFlowable, KeepTogether,
+    HRFlowable, KeepTogether, PageBreak,
 )
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
@@ -31,8 +31,8 @@ except Exception:
 # ---------- 颜色 ----------
 NAVY = colors.HexColor("#0f172a")
 SLATE = colors.HexColor("#475569")
-RED = colors.HexColor("#dc2626")
-GREEN = colors.HexColor("#16a34a")
+RED = colors.HexColor("#4169d8")
+GREEN = colors.HexColor("#8b78b9")
 LINE = colors.HexColor("#cbd5e1")
 BG = colors.HexColor("#f1f5f9")
 
@@ -72,6 +72,8 @@ def _rich(text):
     text = _esc(text)
     # 替换 **bold** -> <b>bold</b>
     import re
+    # Only HTTP(S) references become links; other schemes remain plain text.
+    text = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)', lambda m: '<link href="'+m[2].replace('"','&quot;')+'" color="#4169d8">'+m[1]+'</link>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = text.replace("`", "")
     return text
@@ -80,8 +82,23 @@ def _rich(text):
 def _md_to_flowables(md, S):
     """极简 Markdown -> reportlab flowables（标题/引用/列表/段落/分割线）。"""
     flow = []
-    for raw in (md or "").split("\n"):
+    import re
+    lines=(md or "").split("\n")
+    skip=0
+    for idx,raw in enumerate(lines):
+        if idx<skip:continue
         line = raw.rstrip()
+        if '|' in line and idx+1<len(lines) and re.fullmatch(r'[\s|:\-]+',lines[idx+1]) and '-' in lines[idx+1]:
+            cells=lambda x:[Paragraph(_rich(t.strip()),S['CJKCell']) for t in x.strip().strip('|').split('|')]
+            rows=[cells(line)];end=idx+2
+            while end<len(lines) and lines[end].strip().startswith('|'):
+                row=cells(lines[end])
+                if len(row)==len(rows[0]):rows.append(row)
+                end+=1
+            table=Table(rows,colWidths=[460/len(rows[0])]*len(rows[0]),repeatRows=1,hAlign='LEFT')
+            table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),BG),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),.4,LINE),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+            flow.extend([table,Spacer(1,6)]);skip=end
+            continue
         if line.startswith("### "):
             flow.append(Paragraph(_rich(line[4:]), S["CJKBody"]))
             flow.append(Spacer(1, 2))
@@ -143,7 +160,7 @@ def _hist_drawing(hist, price, cur):
     d.add(String(padL, 4, _fmt(x0), fontName=CJK, fontSize=7, fillColor=SLATE))
     d.add(String(W - padR, 4, _fmt(x1), fontName=CJK, fontSize=7,
                  fillColor=SLATE, textAnchor="end"))
-    d.add(String(W / 2, H - 12, f"估值分布（{cur}）·红=高于现价(低估) 绿=低于现价",
+    d.add(String(W / 2, H - 12, f"估值分布（{cur}）·蓝=高于现价 浅紫=低于现价",
                  fontName=CJK, fontSize=7.5, fillColor=SLATE, textAnchor="middle"))
     return d
 
@@ -190,7 +207,7 @@ def build_pdf(result):
     # 标题
     story.append(Paragraph(f"{_esc(data.get('name','—'))}（{_esc(data.get('code','—'))}）IDOS 投资决策分析报告", S["CJKTitle"]))
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    src_txt = "实时数据" if data.get("data_source") == "live" else "离线样例"
+    src_txt = {'live':'接口数据，时点见来源','sample':'离线样例','official_reference':'官方年报参考'}.get(data.get('data_source'),'来源待核验')
     story.append(Paragraph(
         f"生成时间：{now}　|　数据来源：{src_txt}　|　估值模型：{_esc(val.get('model','—'))}"
         f"{('　|　年报年份：'+str(data.get('report_year'))) if data.get('report_year') else ''}",
@@ -205,12 +222,19 @@ def build_pdf(result):
     if _up is None and _p50 and _price:
         _up = (_p50 / _price - 1) * 100
     _grade = (val.get("upside_grade") or val.get("grade") or "—")
-    _pos = (((result.get("decision_map") or {}).get("suggested_position_pct"))
-            if isinstance(result.get("decision_map"), dict) else None)
+    sizing = None
+    try:
+        from position_sizing import kelly_scenario
+        raw_sizing = result.get("position_sizing") or {}
+        if raw_sizing.get("input"):
+            sizing = kelly_scenario(raw_sizing["input"])
+    except (ValueError, TypeError, AttributeError):
+        pass
+    _pos = sizing["position_pct"] if sizing else None
     kpi = [["估值模型", _esc(val.get("model", "—")),
             "上行空间", f"{_fmt(_up, 1)}%" if _up is not None else "—"],
            ["评级", _esc(str(_grade)),
-            "建议仓位", f"{_fmt(_pos, 0)}%" if _pos is not None else "—"],
+            "凯利情景仓位", f"{_fmt(_pos, 2)}%（未校准）" if _pos is not None else "待填写假设"],
            ["现价", f"{_fmt(_price)} {cur}",
             "模型 P50", f"{_fmt(_p50)} {cur}"],
            ["行业", _esc(data.get("sector", "—") or "—"),
@@ -311,13 +335,40 @@ def build_pdf(result):
 
     # —— 估值与蒙特卡洛 ——
     story.append(Paragraph("三、估值与蒙特卡洛情景", S["CJKH2"]))
+    iv = result.get("industry_valuation") or val.get("industry_valuation") or {}
+    if iv.get("models"):
+        story.append(Paragraph("行业专用模型（独立参数情景）", S["CJKH2"]))
+        for model in iv["models"]:
+            text = (f"{model.get('model')}: {_fmt(model.get('value'))} {iv.get('currency', '')}/股"
+                    if model.get("status") == "ok" else f"{model.get('model')}: {model.get('reason', '待补数据')}")
+            story.append(Paragraph(_esc(text), S["CJKBody"]))
+            for scenario in model.get("scenarios", []):
+                story.append(Paragraph(_esc(f"{scenario['label']}: {_fmt(scenario.get('value'))} {iv.get('currency', '')}/股；概率 {scenario.get('probability') if scenario.get('probability') is not None else '未提供'}"), S["CJKSmall"]))
+            for e in model.get("evidence", []):
+                story.append(Paragraph(_esc(f"{e['key']} = {e.get('value')}；{e.get('kind')}；{e.get('source')}；{e.get('reason')}"), S["CJKSmall"]))
+            story.append(Paragraph(_esc(model.get("distribution", {}).get("note", "")), S["CJKSmall"]))
+        story.append(Paragraph(_esc(iv.get("scenario_note", "")), S["CJKSmall"]))
+        story.append(Paragraph(_esc(iv.get("probability_basis", "")), S["CJKSmall"]))
+        for warning in iv.get("warnings", []):
+            story.append(Paragraph(_esc(warning), S["CJKSmall"]))
+        provenance = iv.get("provenance") or {}
+        if provenance.get("bank_model_note"):
+            story.append(Paragraph(_esc(provenance["bank_model_note"]), S["CJKSmall"]))
+    if sizing:
+        story.append(Paragraph("凯利仓位推导（用户假设，未经校准）", S["CJKH2"]))
+        sin = sizing["input"]
+        for text in [sizing["formula"], sizing["constraint"],
+                     f"共同持有期 {sin['horizon_months']:.0f} 个月；胜率 {sin['win_probability']*100:.2f}%；盈利 {sin['gain']*100:.2f}%；亏损 {sin['loss']*100:.2f}%（正数损失幅度）。",
+                     f"凯利系数 {sin['kelly_fraction']}；单标的上限 {sin['position_cap']*100:.2f}%；组合损失预算 {sin['loss_budget']*100:.2f}%；约束后情景仓位 {sizing['position_pct']:.2f}%。",
+                     "依据：" + sin["basis"], *sizing["warnings"]]:
+            story.append(Paragraph(_esc(text), S["CJKSmall"]))
     sel = val.get("selection", {}) or {}
     story.append(Paragraph(f"模型选型：<b>{_esc(val.get('model','—'))}</b>　选型理由：{_rich('；'.join(sel.get('reasons', []) or []))}", S["CJKBody"]))
     if val.get("model") == "NONE":
-        story.append(Paragraph("该股票（金融机构）不适用 DCF/DDM 贴现估值，请参考 PB-ROE / EV 等专用框架。", S["CJKBody"]))
+        story.append(Paragraph("本次未启用原版通用 DCF/DDM；请查看上方路由原因与行业专用模型，缺失条件不能用默认数补齐。", S["CJKBody"]))
     else:
         sc = val.get("scenarios") or {}
-        sc_rows = [["情景", "估值(乐观 P90)", "中性(P50)", "悲观(P10)", "肥尾(P5)"],
+        sc_rows = [["情景", "假设分布P90", "假设分布中位数(P50)", "假设分布P10", "假设分布P5"],
                    ["价值区间", _fmt(sc.get("optimistic_p90")), _fmt(sc.get("neutral_p50")),
                     _fmt(sc.get("pessimistic_p10")), _fmt(sc.get("fat_tail_p5"))]]
         t3 = Table(sc_rows, colWidths=[26 * mm, 36 * mm, 36 * mm, 36 * mm, 36 * mm])
@@ -345,6 +396,10 @@ def build_pdf(result):
             story.append(d)
 
     # —— IDOS 五步分析报告 ——
+    structured = result.get('research_report') or {}
+    if structured.get('markdown'):
+        story.append(PageBreak())
+        story += _md_to_flowables(structured['markdown'], S)
     if idos.get("report"):
         story.append(Paragraph("四、IDOS 五步分析报告", S["CJKH2"]))
         if idos.get("source"):

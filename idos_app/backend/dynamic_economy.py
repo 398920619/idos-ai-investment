@@ -131,7 +131,13 @@ def fetch_macro(force=False):
     if (not force) and _CACHE["data"] and (now - _CACHE["at"]) < _CACHE_TTL:
         return _CACHE["data"]
 
-    snap = {"china": {}, "usa": {}, "fx": {}, "source": []}
+    snap = {"china": {}, "usa": {}, "fx": {}, "source": [], 'dated_china': {}}
+    provenance={}
+    def marked(country,key,source,period=None):
+        provenance[country+'.'+key]={'source':source,'status':'retrieved_unverified','observation_period':period,'published_at':None,'fetched_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    def last_date(df,column):
+        # Keep the provider label; never substitute today's retrieval date.
+        return str(df[column].dropna().astype(str).sort_values().iloc[-1]) if column in df and not df[column].dropna().empty else None
     ak = None
     try:
         import akshare
@@ -143,17 +149,25 @@ def fetch_macro(force=False):
     c = dict(_BASELINE["china"])
     if ak:
         try:
-            hist = _fetch_china_gdp(ak)
+            from dated_macro import china
+            dated=china('GDP');hist=[r['value'] for r in dated['rows']]
+            snap['dated_china']['GDP']=dated
             if len(hist) >= 4:
                 c["gdp_hist"], c["gdp_yoy"] = hist, hist[-1]
+                c['gdp_periods']=[r['period'] for r in dated['rows']]
+                marked('china','gdp_yoy',dated['source'],c['gdp_periods'][-1])
                 snap["source"].append("中国GDP:AKShare/统计局")
         except Exception as e:
             logger.warning("china gdp fail: %s", e)
         try:
-            df = ak.macro_china_cpi()
-            hist = _tail_vals(df, "全国-同比增长", 96, date_col="月份")
+            from dated_macro import china
+            dated = china("CPI")
+            snap['dated_china']['CPI']=dated
+            hist = [r["value"] for r in dated["rows"]]
             if len(hist) >= 6:
                 c["cpi_hist"], c["cpi_yoy"] = hist, hist[-1]
+                c['cpi_periods']=[r['period'] for r in dated['rows']]
+                marked('china','cpi_yoy',dated['source'],c['cpi_periods'][-1])
                 snap["source"].append("中国CPI:AKShare")
         except Exception as e:
             logger.warning("china cpi fail: %s", e)
@@ -162,6 +176,7 @@ def fetch_macro(force=False):
             hist = _tail_vals(df, "今值", 96, date_col="日期")
             if len(hist) >= 6:
                 c["pmi_hist"], c["pmi"] = hist, hist[-1]
+                marked('china','pmi','AKShare macro_china_pmi_yearly',last_date(df,'日期'))
                 snap["source"].append("中国PMI:AKShare")
         except Exception as e:
             logger.warning("china pmi fail: %s", e)
@@ -170,6 +185,7 @@ def fetch_macro(force=False):
             hist = _tail_vals(df, "LPR1Y", 48, date_col="TRADE_DATE")
             if hist:
                 c["lpr"] = hist[-1]
+                marked('china','lpr','AKShare macro_china_lpr',last_date(df,'TRADE_DATE'))
         except Exception as e:
             logger.warning("lpr fail: %s", e)
         # 中美国债收益率（同源日频，含 10Y-2Y 期限利差）
@@ -180,33 +196,16 @@ def fetch_macro(force=False):
             if cn10:
                 c["bond10y_hist"] = cn10[-120:]
                 c["bond10y"] = cn10[-1]
+                marked('china','bond10y','AKShare bond_zh_us_rate',last_date(df,'日期'))
             if us10:
                 snap["usa"].setdefault("bond10y_hist", us10[-120:])
                 snap["usa"]["bond10y"] = us10[-1]
+                marked('usa','bond10y','AKShare bond_zh_us_rate',last_date(df,'日期'))
                 snap["source"].append("中美国债:AKShare")
         except Exception as e:
             logger.warning("bond rate fail: %s", e)
     # --- 美国 ---
     u = dict(_BASELINE["usa"])
-    if u.get("bond10y") and "bond10y" not in u:
-        pass
-    if ak:
-        try:
-            df = ak.macro_usa_gdp_monthly()
-            hist = _tail_vals(df, "今值", 40, date_col="日期")
-            if len(hist) >= 4:
-                u["gdp_hist"], u["gdp"] = hist, hist[-1]
-                snap["source"].append("美国GDP:AKShare")
-        except Exception as e:
-            logger.warning("usa gdp fail: %s", e)
-        try:
-            df = ak.macro_usa_cpi_yoy()
-            hist = _tail_vals(df, "现值", 96, date_col="发布日期")
-            if len(hist) >= 6:
-                u["cpi_hist"], u["cpi_yoy"] = hist, hist[-1]
-                snap["source"].append("美国CPI:AKShare")
-        except Exception as e:
-            logger.warning("usa cpi fail: %s", e)
     if "bond10y_hist" in snap["usa"]:
         u["bond10y_hist"] = snap["usa"]["bond10y_hist"]
         u["bond10y"] = snap["usa"]["bond10y"]
@@ -218,12 +217,46 @@ def fetch_macro(force=False):
         fx = _fetch_fx()
         if fx:
             snap["fx"]["usdcny"] = fx
+            marked('fx','usdcny','腾讯汇率；报价时间未保留')
             snap["source"].append("USDCNY:腾讯")
     except Exception as e:
         logger.warning("fx fail: %s", e)
     if "usdcny" not in snap["fx"]:
         snap["fx"]["usdcny"] = _BASELINE["fx"]["usdcny"]
 
+    # Observation periods, not individual GDP release events. Independent
+    # fixed public series are fetched concurrently to bound network waiting.
+    from dated_macro import fred, FRED, FRED_LEVELS
+    from concurrent.futures import ThreadPoolExecutor
+    snap['dated_us']={}
+    all_specs={**FRED, **FRED_LEVELS}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        pending={label:pool.submit(fred,*spec) for label,spec in all_specs.items()}
+        for label,future in pending.items():
+            prefix='gdp' if label=='美国实际GDP（季调环比折年率）' else 'cpi' if label=='美国总体CPI（未季调同比）' else None
+            try:
+                series=future.result()
+                if not series['rows']:raise ValueError('观察值为空')
+                snap['dated_us'][label]=series
+                if prefix:
+                    u[prefix+'_hist']=[r['value'] for r in series['rows']]
+                    u['gdp' if prefix=='gdp' else 'cpi_yoy']=series['rows'][-1]['value']
+                    u[prefix+'_periods']=[r['period'] for r in series['rows']]
+                    marked('usa','gdp' if prefix=='gdp' else 'cpi_yoy',series['source'],u[prefix+'_periods'][-1])
+                    provenance['usa.'+('gdp' if prefix=='gdp' else 'cpi_yoy')].update(status=series.get('status','live'),fetched_at=series.get('fetched_at'),warning=series.get('warning'),fetch_failures=series.get('fetch_failures',[]))
+                snap['source'].append(label+':'+series['source']+' ['+series.get('status','live')+']')
+            except Exception as exc:
+                snap['dated_us'][label]={'rows':[],'error':type(exc).__name__,'source':'FRED/BEA/BLS','frequency':all_specs[label][1]}
+                if prefix:
+                    u[prefix+'_hist']=[]
+                    u['gdp' if prefix=='gdp' else 'cpi_yoy']=None
+    snap['field_provenance']={}
+    for country, values in [('china',c),('usa',u),('fx',snap['fx'])]:
+        baseline_values=_BASELINE.get(country,{})
+        for key,value in values.items():
+            if key.endswith(('_hist','_periods')):continue
+            record=provenance.get(country+'.'+key,{'source':'内置参考，未核验原始发布日期','status':'fallback' if value is not None else 'unavailable','observation_period':None,'published_at':None,'fetched_at':None})
+            snap['field_provenance'][country+'.'+key]={**record,'value':value}
     snap["china"] = c
     snap["usa"] = u
     snap["as_of"] = datetime.date.today().isoformat()
@@ -243,14 +276,6 @@ _CLOCK_ASSETS = {
     "衰退": ("债券", "周期股/商品", "增长通胀双落 → 宽松预期升温，长久期债券受益"),
 }
 
-# 阶段 → 对投资者的明确建议（解决"周期判断滞胀但文案说环境利好"的矛盾）
-_PHASE_ADVICE = {
-    "复苏": "当前处于复苏象限：增长回升、通胀回落，企业盈利分子端改善，风险资产（股票）相对有利；但需确认增长动能持续。",
-    "过热": "当前处于过热象限：增长与通胀双升，商品/实物资产占优，长久期债券受压，高估值成长股估值承压。",
-    "滞胀": "当前处于滞胀象限：增长回落、通胀高企，股债双杀风险最大，应优先现金/短债防御，等待通胀回落或增长见底。",
-    "衰退": "当前处于衰退象限：增长与通胀双落，宽松预期升温，长久期债券受益，股票需等待盈利拐点确认。",
-}
-
 
 def _zscore(latest, hist):
     if not hist or len(hist) < 6:
@@ -263,32 +288,8 @@ def _zscore(latest, hist):
 
 
 def clock_position(snap, region="CN"):
-    """美林时钟：以 增长z×通胀z 定位四象限（阈值0）"""
-    if region == "US":
-        g, g_hist = snap["usa"]["gdp"], snap["usa"].get("gdp_hist") or []
-        i, i_hist = snap["usa"]["cpi_yoy"], snap["usa"].get("cpi_hist") or []
-    else:
-        g, g_hist = snap["china"]["gdp_yoy"], snap["china"].get("gdp_hist") or []
-        i, i_hist = snap["china"]["cpi_yoy"], snap["china"].get("cpi_hist") or []
-    gz = _zscore(g, g_hist)
-    iz = _zscore(i, i_hist)
-    if gz >= 0 and iz < 0:
-        phase = "复苏"
-    elif gz >= 0 and iz >= 0:
-        phase = "过热"
-    elif gz < 0 and iz >= 0:
-        phase = "滞胀"
-    else:
-        phase = "衰退"
-    over, under, logic = _CLOCK_ASSETS[phase]
-    return {
-        "region": "美国" if region == "US" else "中国",
-        "growth": g, "growth_z": round(gz, 2),
-        "inflation": i, "inflation_z": round(iz, 2),
-        "phase": phase,
-        "overweight": over, "underweight": under, "logic": logic,
-        "phase_advice": _PHASE_ADVICE.get(phase, ""),
-    }
+    from macro_trend import clock
+    return clock(snap, region)
 
 
 # =====================================================================
@@ -446,7 +447,7 @@ def forecast_indicator(series, horizon=12, name=""):
         "models": {k: round(v[0], 2) for k, v in alive.items()},
         "weights": {k: round(weights.get(k, 0.0) / wsum, 3) for k in alive},
         "disagreement": disagreement,  # 分歧越大 → 不确定性越高
-        "horizon": horizon,
+        "horizon": horizon, "interval_note":"模型区间包络，未校准覆盖率；不是统计置信区间",
     }
 
 
@@ -470,54 +471,57 @@ def _fx_forecast(snap, horizon=12):
             "note": "基于中美10Y利差动量的简化利率平价；极端波动期汇率近乎不可预测（文档结论）"}
 
 
-def _forecast_target_date(as_of, freq, horizon):
-    """由 as_of 日期和预测步长推算目标期（季度→2028-Q3，月度→2027-09）"""
-    if not as_of:
-        return None
-    try:
-        d = datetime.datetime.strptime(as_of, "%Y-%m-%d").date()
-    except Exception:
-        return None
-    if freq == "季度":
-        q = (d.month - 1) // 3 + 1
-        total_q = d.year * 4 + q - 1 + horizon
-        ty, tq = total_q // 4, total_q % 4 + 1
-        return f"{ty}-Q{tq}"
-    else:
-        total_m = d.year * 12 + d.month - 1 + horizon
-        ty, tm = total_m // 12, total_m % 12 + 1
-        return f"{ty}-{tm:02d}"
-
-
-def build_forecasts(snap):
-    """经济观测表：核心指标预测（Table 6 规格）"""
-    out = []
-    as_of = snap.get("as_of")
-    specs = [
-        ("中国 GDP 同比%", snap["china"].get("gdp_hist") or [], 8, "季度", "RandomForest/ARIMA 集成"),
-        ("中国 CPI 同比%", snap["china"].get("cpi_hist") or [], 12, "月", "RF+GBM 集成"),
-        ("中国 PMI", snap["china"].get("pmi_hist") or [], 12, "月", "SARIMA 类(ARIMA)"),
-        ("中国 10Y 国债%", snap["china"].get("bond10y_hist") or [], 12, "月", "RF+GBM 集成"),
-        ("美国 GDP%", snap["usa"].get("gdp_hist") or [], 8, "季度", "RandomForest/ARIMA 集成"),
-        ("美国 CPI 同比%", snap["usa"].get("cpi_hist") or [], 12, "月", "XGBoost 类(GBM)+RF 集成"),
-        ("美国 10Y 国债%", snap["usa"].get("bond10y_hist") or [], 12, "月", "RF+GBM 集成"),
-    ]
-    for name, hist, h, freq, fam in specs:
-        if len(hist) >= 10:
-            r = forecast_indicator(hist, h, name)
-            if r:
-                r.update({"name": name, "freq": freq, "family": fam, "current": hist[-1],
-                          "target_date": _forecast_target_date(as_of, freq, h)})
-                out.append(r)
-        else:
-            cur = hist[-1] if hist else None
-            out.append({"name": name, "freq": freq, "family": fam, "current": cur,
-                        "target_date": _forecast_target_date(as_of, freq, h),
-                        "forecast": None, "note": "历史序列不足，等待数据补齐"})
-    fxr = _fx_forecast(snap)
-    fxr.update({"name": "USDCNY", "freq": "月", "family": "LSTM-XGBoost 类(利差替代)",
-                "current": snap["fx"]["usdcny"],
-                "target_date": _forecast_target_date(as_of, "月", 12)})
+def build_forecasts(snap, rolling=None):
+    """Dated forecasts; fallback snapshots cannot impersonate current forecasts."""
+    from dated_macro import next_period, FRED
+    out=[]
+    # Compatibility summary now points to the NEXT period of the new saved
+    # path. Auxiliary old models also use a one-period horizon matching their
+    # weighting validation, rather than an unexplained 12-period endpoint.
+    if rolling is None:
+        from rolling_forecast import build
+        rolling=build(snap)
+    for series in rolling.get('series',[]):
+        point=next(iter(series.get('path',[])),{})
+        out.append({'name':series['name'],'current':series['input_rows'][-1]['value'] if series.get('input_rows') else None,
+            'observation_period':series.get('last_observation'),'target_period':point.get('period'),
+            'forecast':point.get('value'),'lo':point.get('lo'),'hi':point.get('hi'),
+            'horizon':1,'freq':'季度' if series['frequency']=='quarterly' else '月','basis':series['basis'],
+            'source':series.get('source'),'data_status':series.get('data_status'),
+            'family':'固定阻尼AR(1)；完整期限路径见年度预测','note':'；'.join(series.get('limitations',[])[:1]),
+            'interval_note':point.get('interval_note','同期限误差样本不足时不显示范围')})
+    specs=[('中国 PMI','china','pmi','pmi_hist',1,'monthly'),
+           ('中国 10Y 国债%','china','bond10y','bond10y_hist',1,'trading_day'),
+           ('美国 10Y 国债%','usa','bond10y','bond10y_hist',1,'trading_day')]
+    def append(name,hist,h,freq,period,source,status,error=None):
+        if freq=='monthly' and period:
+            date_parts=re.match(r'(\d{4})\D+(\d{1,2})',period)
+            if date_parts:
+                observed=datetime.date(int(date_parts[1]),int(date_parts[2]),1)
+                if (datetime.date.today()-observed).days>120:
+                    status='stale_cache';error='最新取得的月度观察值已超过120天，保留历史值，暂停当前预测'
+        row={'name':name,'current':hist[-1] if hist else None,'horizon':h,'freq':{'quarterly':'季度','monthly':'月','trading_day':'交易日'}[freq],
+             'observation_period':period,'target_period':next_period(period,h,freq),'source':source,'data_status':status,'forecast':None}
+        if status=='retrieved_unverified' and len(hist)>=10:
+            predicted=forecast_indicator(hist,h,name)
+            if predicted:row.update(predicted)
+            else:row['note']='模型失败，未伪装降级成功'
+        else:row['note']=error or '数据不足或使用内置回退值，停止当前预测'
+        row['family']='本次实际模型：'+('、'.join(row.get('models',{})) or '无')
+        out.append(row)
+    for name,country,key,history,h,freq in specs:
+        p=snap.get('field_provenance',{}).get(country+'.'+key,{})
+        append(name,snap[country].get(history) or [],h,freq,p.get('observation_period'),p.get('source'),p.get('status'))
+    for name,spec in FRED.items():
+        if name in ('美国实际GDP（季调环比折年率）','美国总体CPI（未季调同比）'):continue
+        d=snap.get('dated_us',{}).get(name,{});rows=d.get('rows',[])
+        status='stale_cache' if d.get('status')=='stale_cache' else 'retrieved_unverified' if rows else 'unavailable'
+        append(name+'%', [r['value'] for r in rows],1,spec[1],rows[-1]['period'] if rows else None,d.get('source','FRED/BEA/BLS'),status,d.get('warning') or d.get('error'))
+    fxp=snap.get('field_provenance',{}).get('fx.usdcny',{})
+    if all(snap.get('field_provenance',{}).get(k,{}).get('status')=='retrieved_unverified' for k in ('fx.usdcny','china.bond10y','usa.bond10y')):
+        fxr=_fx_forecast(snap)
+    else:fxr={'forecast':None,'note':'汇率或利差包含回退数据，不计算当前预测'}
+    fxr.update(name='USDCNY',freq='月',family='利差情景规则（非LSTM/XGBoost）',current=snap['fx']['usdcny'],observation_period=fxp.get('observation_period'),target_period=None,interval_note='人为波动假设，未经概率校准')
     out.append(fxr)
     return out
 
@@ -656,7 +660,8 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
         "preset": preset,
         "inputs": {"gdp_delta": gdp_delta, "cpi_delta": cpi_delta,
                    "rate_bp": rate_bp, "fx_pct": fx_pct},
-        "phase": phase, "phase_weights": _phase_weights(phase),
+        "phase": phase,
+        "phase_label":{"复苏":"增长升／通胀降","过热":"增长升／通胀升","滞胀":"增长降／通胀升","衰退":"增长降／通胀降"}.get(phase,phase), "phase_weights": _phase_weights(phase),
         "industry_impacts": impacts,
         "winners": winners, "losers": losers,
         "cross_asset": _cross_asset(gdp_delta, cpi_delta, rate_bp, fx_pct, phase),
@@ -702,8 +707,7 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
     return res
 
 
-
-def forecast_backtest(n_test=12, min_train=16):
+def _legacy_forecast_backtest(n_test=12, min_train=16):
     """
     经济预测历史回测（诚实评估预测能力）
 
@@ -711,7 +715,7 @@ def forecast_backtest(n_test=12, min_train=16):
     逐点滚动预测下一期，再与真实值对比。任何用未来数据回看的做法都是自欺欺人。
 
     输出：每个指标的实际值序列 / 集成预测序列 / 基线(朴素: 上一期不变)序列
-          + 日期标签 + RMSE / MAE / 方向命中率 / 是否优于朴素基线。
+          + RMSE / MAE / 方向命中率 / 是否优于朴素基线。
     """
     snap = fetch_macro()
     # 从宏观数据源中挑出有历史序列的指标
@@ -721,7 +725,7 @@ def forecast_backtest(n_test=12, min_train=16):
         raw = {}
 
         def _event_series(fn, label, n=160):
-            """事件型宏观数据（商品/日期/今值）：按日期升序取最近 n 期的「今值」与对应日期"""
+            """事件型宏观数据（商品/日期/今值）：按日期升序取最近 n 期的「今值」"""
             try:
                 df = getattr(ak, fn)()
             except Exception as e:
@@ -734,32 +738,19 @@ def forecast_backtest(n_test=12, min_train=16):
             if "日期" in d.columns:
                 d["_d"] = d["日期"].astype(str)
                 d = d.sort_values("_d")
-            # 标准化日期标签：季度→YYYY-QN，月度/日度→YYYY-MM
-            labels = []
-            for ds in d["_d"].tolist():
-                ds = str(ds)
-                qm = re.search(r"(\d{4}).*第(\d)[^季]*季度", ds)
-                if qm:
-                    labels.append(f"{qm.group(1)}-Q{qm.group(2)}")
-                    continue
-                mm = re.search(r"(\d{4})[-/\.\s](\d{2})", ds)
-                if mm:
-                    labels.append(f"{mm.group(1)}-{mm.group(2)}")
-                    continue
-                labels.append(ds[:10])
-            rows = [(labels[idx], _num(v)) for idx, v in enumerate(d["_v"].tolist())
-                    if _num(v) is not None]
-            if len(rows) >= min_train + 4:
-                rows = rows[-n:]
-                raw[label] = ([r[0] for r in rows], [r[1] for r in rows])
+            # 同时剔除 None 与 NaN（宏观历史常含空档，NaN 会让 RMSE 变成 nan）
+            vals = [x for x in d["_v"].tolist()
+                    if x is not None and not (isinstance(x, float) and math.isnan(x))]
+            if len(vals) >= min_train + 4:
+                raw[label] = vals[-n:]
 
         _event_series("macro_china_gdp_yearly", "中国GDP同比")
         _event_series("macro_china_cpi_monthly", "中国CPI同比")
         _event_series("macro_china_pmi_yearly", "中国PMI")
-        for k, (dates, vals) in raw.items():
-            s = [float(v) for v in vals if v is not None]
+        for k, v in raw.items():
+            s = [x for x in (v or []) if x is not None]
             if len(s) >= min_train + 4:
-                cands.append((k, dates, s))
+                cands.append((k, s))
     except Exception as e:
         logger.warning("forecast backtest data fail: %s", e)
 
@@ -768,13 +759,12 @@ def forecast_backtest(n_test=12, min_train=16):
         out["note"] = "未取到足够长的宏观历史序列，无法做预测回测。"
         return out
 
-    for name, dates, series in cands:
+    for name, series in cands:
         y = [float(v) for v in series]
         n = len(y)
         k = min(n_test, n - min_train)
         if k <= 2:
             continue
-        test_dates = dates[-k:]
         actual, pred, naive = [], [], []
         for i in range(n - k, n):
             train = y[:i]
@@ -817,7 +807,6 @@ def forecast_backtest(n_test=12, min_train=16):
             return (hit / tot) if tot else None
         out["indicators"].append({
             "name": name,
-            "dates": test_dates,
             "points": len(a),
             "actual": [round(float(x), 3) for x in a],
             "pred": [round(float(x), 3) for x in p],
@@ -845,9 +834,15 @@ def forecast_backtest(n_test=12, min_train=16):
 def dashboard():
     """经济观测表总入口：实时面板 + 周期时钟 + 预测 + 暴露矩阵 + 冲击映射"""
     snap = fetch_macro()
+    from policy_context import current
+    policy=current()
+    from rolling_forecast import build as rolling_build, scheduler_status
+    rolling=rolling_build(snap)
     return {
         "as_of": snap["as_of"],
         "source": snap["source"],
+        "field_provenance":snap.get("field_provenance",{}),
+        "us_policy":policy,
         # 官方来源链接（用户可自行点开查证，防"舆论糊弄"）
         "source_urls": {
             "中国GDP(国家统计局)": "https://data.stats.gov.cn/easyquery.htm?cn=B01",
@@ -868,19 +863,21 @@ def dashboard():
                 "10Y 国债%": snap["china"].get("bond10y"),
             },
             "美国": {
-                "GDP%": snap["usa"]["gdp"],
+                "实际GDP 季调环比折年率%": snap["usa"]["gdp"],
                 "CPI 同比%": snap["usa"]["cpi_yoy"],
                 "10Y 国债%": snap["usa"].get("bond10y"),
             },
             "汇率": {"USDCNY": snap["fx"]["usdcny"]},
         },
         "clock": [clock_position(snap, "CN"), clock_position(snap, "US")],
-        "forecasts": build_forecasts(snap),
+        "forecasts": build_forecasts(snap, rolling),
+        "rolling_forecast":rolling,
+        "forecast_refresh":scheduler_status(),
         "betas": INDUSTRY_BETAS,
         "shock_map": SHOCK_MAP,
         "presets": {k: {"desc": v["desc"], "inputs": {kk: vv for kk, vv in v.items() if kk != "desc"}}
                     for k, v in PRESETS.items()},
-        "baseline_note": "宏观β为研究性映射（文档Table 7 扩展），非统计回归值；预测为三模型集成（权重按 walk-forward 回测动态调整）。",
+        "baseline_note": "宏观β为研究性映射，非统计回归值；GDP/CPI采用固定阻尼AR(1)完整期限路径及同期限验证，辅助指标保留一步集成研究预测。",
     }
 
 
@@ -888,3 +885,8 @@ if __name__ == "__main__":
     import json
     d = dashboard()
     print(json.dumps(d, ensure_ascii=False, indent=1)[:4000])
+
+
+def forecast_backtest(n_test=8, min_train=24):
+    from dated_macro import backtest
+    return backtest(n_test, min_train)

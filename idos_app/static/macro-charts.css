@@ -1,0 +1,32 @@
+/* Shared, scoped chart styles. Safe to reuse on the company macro summary. */
+.macro-clock-figure{margin:0;padding:16px;border:1px solid #dce5f4;border-radius:14px;background:#fff;min-width:0;color:#29415f}
+.macro-clock-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.macro-clock-figure figcaption b{font-size:20px}.macro-clock-figure figcaption span{font-size:13px;color:#59708b}
+.macro-clock-y-label,.macro-clock-x-label{font-size:12px;color:#5c718b;line-height:1.6}
+.macro-clock-y-label{margin-bottom:6px}.macro-clock-x-label{text-align:center;margin-top:7px}
+.macro-clock-plot{position:relative;aspect-ratio:1.8;background:#fbfcff;border:1px solid #d5dfed;overflow:hidden;min-height:180px}
+.macro-clock-axis{position:absolute;background:#a4b4cc;z-index:2}.macro-clock-axis.axis-x{left:0;right:0;top:50%;height:1px}.macro-clock-axis.axis-y{top:0;bottom:0;left:50%;width:1px}
+.macro-clock-band{position:absolute;background:#e7ebf3;opacity:.8;z-index:1}.macro-clock-band-x{top:0;bottom:0}.macro-clock-band-y{left:0;right:0}
+.macro-quadrant{position:absolute;font-size:12px;line-height:1.65;color:#6b8199;z-index:2;white-space:nowrap}
+.q-top-left{left:10px;top:10px}.q-top-right{right:10px;top:10px;text-align:right}.q-bottom-left{left:10px;bottom:10px}.q-bottom-right{right:10px;bottom:10px;text-align:right}
+.macro-clock-limit{position:absolute;left:calc(50% + 5px);font-size:11px;color:#8494a8;z-index:3}.limit-positive{top:2px}.limit-negative{bottom:2px}
+.macro-clock-origin{position:absolute;left:calc(50% + 5px);top:calc(50% + 2px);font-size:11px;color:#708299;z-index:3}
+.macro-clock-point{position:absolute;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#416bd2;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #416bd255;z-index:4}
+.macro-clock-point>span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:#244fbc;background:#ffffffed;padding:1px 5px;border-radius:4px;white-space:nowrap}
+.macro-clock-point[data-clock-label-position=below]>span{bottom:auto;top:16px}
+.macro-clock-unavailable{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 14px;border-radius:6px;background:#f3f5f9;color:#64768d;z-index:4;font-size:14px}
+.macro-clock-values{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:10px}.macro-clock-values b{font-size:17px;color:#315ab6}
+.macro-clock-levels{display:grid;gap:3px;margin-top:8px;font-size:12px;line-height:1.6;color:#5c718b;overflow-wrap:anywhere}.macro-clock-levels b{font-weight:650;color:#29415f}
+.macro-viz-caption{font-size:12px;line-height:1.6;color:#6b7c92;margin:7px 0}
+.macro-clock-evidence{font-size:12px;margin-top:6px}.macro-clock-evidence p{font-size:12px}
+.macro-clock-compact{padding:12px}.macro-clock-compact .macro-clock-plot{min-height:160px}
+.macro-viz{margin:12px 0 18px;min-width:0}.macro-viz h3{font-size:17px;margin:0 0 8px}.macro-viz svg{display:block;width:100%;height:auto;overflow:visible;max-height:420px}
+.macro-chart-grid{stroke:#e4eaf3;stroke-width:1}.macro-chart-axis{stroke:#a8b7cc;stroke-width:1}.macro-chart-label{fill:#61758d;font-size:14px}.macro-chart-title{fill:#35516e;font-size:14px}
+.macro-chart-actual{stroke:#4268ca;stroke-width:3;fill:none}.macro-chart-forecast{stroke:#8b62ad;stroke-width:3;stroke-dasharray:7 5;fill:none}
+.macro-chart-point{fill:#4268ca}.macro-chart-forecast-point{fill:#fff;stroke:#8b62ad;stroke-width:2}.macro-chart-boundary{stroke:#94a2b6;stroke-dasharray:4 4}
+.macro-chart-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#5a6d84;margin:6px 0}.macro-chart-legend span{display:flex;align-items:center;gap:6px}.macro-chart-swatch{display:inline-block;width:20px;height:0;border-top:3px solid #4268ca}.macro-chart-swatch.forecast{border-top-color:#8b62ad;border-top-style:dashed}.macro-chart-swatch.reference{border-top-color:#4268ca;border-top-style:dotted}.macro-chart-swatch.baseline{border-top-color:#8b98ac}
+.macro-reference-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%}
+.macro-reference-chart{background:#f8faff;border-radius:12px;padding:14px 16px}.macro-reference-chart .macro-reference-footnote{font-size:12px;color:#6e8095;margin:4px 0}
+.macro-error-bars{display:grid;gap:13px;margin:14px 0}.macro-error-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;font-size:12px}.macro-error-pair{display:grid;gap:4px}.macro-error-line{display:flex;align-items:center;gap:8px;min-width:0}.macro-error-track{height:13px;background:#f0f3f8;flex:1;min-width:30px}.macro-error-fill{height:100%;background:#4268ca}.macro-error-fill.naive{background:#a1aec2}.macro-error-value{width:48px;text-align:right}.macro-error-name{align-self:center;color:#516780}
+.macro-beta td.macro-positive{background:rgba(72,111,205,var(--beta-strength,.2));color:#173d8b}.macro-beta td.macro-negative{background:rgba(139,98,173,var(--beta-strength,.2));color:#50346d}.macro-beta td.macro-zero{background:#eef1f6;color:#66788e}.macro-beta td:nth-child(n+2){font-weight:650;min-width:88px}
+@media(max-width:600px){.macro-clock-figure{padding:12px}.macro-clock-figure figcaption b{font-size:18px}.macro-clock-plot{min-height:175px}.macro-clock-figure figcaption span{font-size:12px}.macro-clock-values b{font-size:16px}.macro-viz svg{min-height:190px}.macro-error-row{grid-template-columns:55px minmax(0,1fr);gap:7px}.macro-reference-chart{padding:12px 8px}.macro-clock-x-label{font-size:11px}}

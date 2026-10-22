@@ -9,3 +9,7 @@ pyjwt
 segno
 python-dotenv
 python-docx
+pypdf
+
+reportlab
+yfinance==1.7.0

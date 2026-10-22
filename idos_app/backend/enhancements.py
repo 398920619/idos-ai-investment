@@ -36,15 +36,15 @@ def data_audit(data: dict) -> dict:
     ocf = _safe(data.get("ocf"))
     fcf = _safe(data.get("fcf"))
     roe_reported = _safe(data.get("roe"))
-    eps = _safe(data.get("eps"))
+    eps = _safe(data.get("eps_reported") if data.get("eps_reported") is not None else data.get("eps"))
     dps = _safe(data.get("dps"))
 
     # 交叉验算 1：ROE = 净利润 / 净资产
     if net_income and equity:
-        roe_calc = net_income / equity
+        roe_calc = net_income / equity * 100
         if roe_reported is not None:
             diff = abs(roe_calc - roe_reported)
-            ok = diff <= 0.005
+            ok = diff <= 0.5
             logs.append({
                 "check": "ROE 验算",
                 "formula": "净利润 / 净资产",
@@ -98,6 +98,10 @@ def data_audit(data: dict) -> dict:
         "raw_fields": {
             "price": price,
             "shares": shares,
+            "share_capital_cny": data.get("share_capital_cny"),
+            "capex": data.get("capex"),
+            "interest_bearing_debt": data.get("interest_bearing_debt"),
+            "net_debt": data.get("net_debt"),
             "total_assets": total_assets,
             "net_income": net_income,
             "equity": equity,
@@ -109,7 +113,7 @@ def data_audit(data: dict) -> dict:
             "roe": roe_reported,
             "fcf_per_share": round(fcf / shares, 4) if (fcf and shares) else None,
         },
-        "units_note": "金额单位：人民币/港元（与股价币种一致）；股本单位：股",
+        "units_note": "财报金额："+str(data.get('financial_currency') or data.get('currency') or '待核验')+"；股价："+str(data.get('currency') or '待核验')+"；股数单位：股。币种不同不能直接比较。",
         "verification_log": logs,
     }
     # —— 数据快照版本控制（防篡改指纹）——
@@ -313,27 +317,15 @@ def decision_map(valuation: dict, data: dict) -> dict:
     # 阈值：买入线=悲观价(P10)，卖出线=乐观价(P90)
     buy_line = p10
     sell_line = p90
-    mos = _safe(sc.get("margin_of_safety_p50"))  # 中性安全边际 %
-
     if price < buy_line:
-        zone = "green"
-        zone_cn = "绿色买入区"
-        action = f"当前价低于悲观情景价 {buy_line:.2f}，安全边际充足 → 建议建仓"
-        # 仓位：安全边际越高仓位越高，封顶 80%
-        position = min(0.8, max(0.2, (mos or 0) / 100.0)) if mos else 0.4
-        action += f" {int(position*100)}% 仓位"
+        zone, zone_cn = "green", "低于悲观情景价"
+        action = "当前估值假设下价格较低；不能据此推导真实胜率或仓位"
     elif price > sell_line:
-        zone = "red"
-        zone_cn = "红色卖出区"
-        action = f"当前价高于乐观情景价 {sell_line:.2f}，估值透支 → 建议减仓"
-        position = 0.1
-        action += f" 保留 {int(position*100)}% 观察仓"
+        zone, zone_cn = "red", "高于乐观情景价"
+        action = "当前估值假设下价格较高；需核验增长和折现率"
     else:
-        zone = "yellow"
-        zone_cn = "黄色持有区"
-        action = f"当前价处于悲观~乐观区间（{buy_line:.2f}~{sell_line:.2f}）→ 持有并监控"
-        position = 0.3
-        action += f" 维持 {int(position*100)}% 仓位"
+        zone, zone_cn = "yellow", "位于情景区间"
+        action = "估值区间不构成持有或仓位指令"
 
     return {
         "available": True,
@@ -342,8 +334,9 @@ def decision_map(valuation: dict, data: dict) -> dict:
         "zone": zone,
         "zone_cn": zone_cn,
         "action": action,
-        "suggested_position_pct": int(position * 100),
-        "rebalance_rule": "若组合内该标的因上涨致仓位超限，自动触发卖出部分持仓再平衡。",
+        "suggested_position_pct": None,
+        "position_method": "凯利情景计算；需用户提供同一持有期下的胜率及盈亏依据",
+        "rebalance_rule": "达到自设上限后提示人工复核；系统不会自动交易。",
     }
 
 

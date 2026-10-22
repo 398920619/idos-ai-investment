@@ -1,0 +1,211 @@
+/* One frozen company-report reader for the analysis page and compatible saved links. */
+(function(global){
+ 'use strict';
+ let instanceCount=0;
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=String(text);return e;};
+ const safeLink=(source,label='原始来源')=>{const a=make('a',label);if(/^https?:\/\//i.test(String(source))){a.href=source;a.target='_blank';a.rel='noopener noreferrer';}return a;};
+ const markdown=(host,text)=>{if(global.renderChatMarkdown)global.renderChatMarkdown(host,text||'本版本未保存这部分原始记录。');else host.append(make('pre',text||'本版本未保存这部分原始记录。'));};
+ const field=(host,label,value)=>{if(value==null||value==='')return;const p=make('p');p.append(make('strong',label+'：'),make('span',value));host.append(p);};
+ const brief=(value,limit=120)=>{const s=String(value||'').trim();return s.length<=limit?s:s.slice(0,limit)+'…';};
+ const strategyNames={S:'优势',W:'劣势',O:'机会',T:'威胁',SO:'优势 × 机会',WO:'劣势 × 机会',ST:'优势 × 威胁',WT:'劣势 × 威胁'};
+ const stateNames={available:'已有可审阅观点',needs_materials:'需要补充材料',citation_failed:'引文或出处核对未通过',semantic_rejected:'论点与证据不符',needs_review:'候选等待复核',not_run:'尚未完成此项研究',call_failed:'模型调用失败'};
+ function strategyReference(item,key,index,report={}){
+  const originals=(report.sections||[]).flatMap(s=>s.evidence||[]).filter(e=>e.swot_type===key&&e.claim===item.claim);
+  const explicit=item.strategy_ref||(originals.length===1?originals[0].strategy_ref:null);
+  return new RegExp('^'+key+'[1-9][0-9]*$').test(String(explicit||''))?explicit:key+(index+1);
+ }
+ function strategyEntries(view,report){
+  const matrix=view?.strategy||{},diagnostics=report?.strategy_diagnostics?.quadrants||{};
+  return Object.keys(strategyNames).map(key=>{
+   const items=Array.isArray(matrix[key])?matrix[key]:[],diagnostic=diagnostics[key]||{};
+   const status=items.length?'available':diagnostic.status==='available'?'needs_review':diagnostic.status||'not_run';
+   return {key,title:strategyNames[key],items,status,reason:diagnostic.reason||(!items.length?'本保存版本没有形成可展示的'+key+'观点；不能据此认定公司没有此类因素。':''),evidence_count:diagnostic.evidence_count??items.length};
+  });
+ }
+ function selectionQuery(selection,format,scope='main'){
+  if(!selection?.code||!selection?.version)throw Error('请先选择一份已保存的公司报告');
+  const query=new URLSearchParams({code:selection.code,version:selection.version,format,scope});
+  if(selection.businessVersion)query.set('business_version',selection.businessVersion);
+  return query;
+ }
+ function sectionName(value){return String(value||'').replace(/^#/,'').replace(/[^a-zA-Z0-9_-]/g,'');}
+ const template=`
+  <div class="rw-intro"><p>同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。</p></div>
+  <section class="rw-selector" aria-label="选择已保存的公司研究"><label>已研究的公司<select data-rw="company"><option>正在读取本地目录…</option></select></label><label>报告版本<select data-rw="version" disabled></select></label><button data-rw="reload" type="button">刷新目录</button></section>
+  <p class="rw-status" data-rw="status" role="status" aria-live="polite"></p>
+  <section class="rw-empty" data-rw="empty" hidden><h3>当前没有可读取的保存报告</h3><p>可以先在公司分析中生成研究；已有报告请选择公司及版本。不会自动生成或切换到其他公司。</p></section>
+  <div data-rw="workspace" hidden>
+   <section class="rw-overview"><h2 data-rw="report-title"></h2><p class="rw-muted" data-rw="identity"></p><p class="rw-notice" data-rw="notice"></p><details class="rw-meta"><summary>日期、币种与报告版本</summary><p data-rw="identity-detail"></p><p class="rw-muted" data-rw="method"></p></details>
+    <div class="rw-export"><label>导出范围<select data-rw="export-scope"><option value="main">主报告 · 八个关键问题</option><option value="full">完整报告 · 含核验附录</option></select></label><button data-rw-format="html" type="button">下载 HTML</button><button data-rw-format="pdf" type="button">下载 PDF</button><button data-rw-format="docx" type="button">下载 Word</button></div>
+    <p class="rw-muted">Word 可以编辑；分页尚未完成视觉验收，正式分享前请检查表格与分页。</p>
+    <details><summary>研究审阅条件与执行状态</summary><div data-rw="gate"></div><div data-rw="stages"></div></details><div data-rw="resume"></div><details class="rw-material-tools" data-rw-section="materials"><summary>补充公开资料与采集状态</summary><div data-rw="materials"></div></details>
+   </section>
+   <section class="rw-focus" data-rw="focus" aria-label="三个决定性问题"></section>
+   <details data-rw="businessWorkspace" data-rw-section="businessWorkspace" hidden></details>
+   <nav class="rw-contents" data-rw="contents" aria-label="公司报告目录"></nav>
+   <article class="rw-chapters" data-rw="chapters"></article>
+   <section class="rw-strategy" data-rw="strategy-section" data-rw-section="strategy"><h2>SWOT / TOWS · 论点与行动条件</h2><p>先看四类判断，再点开策略，核对它引用的前提与失效条件。</p><div class="rw-strategy-overview" data-rw="strategy-overview"></div><div class="rw-strategy-grid" data-rw="strategy"></div><details><summary>补全未完成策略（调用 AI）</summary><div data-rw="strategy-repair"></div></details><details><summary>策略候选的审核与退回记录</summary><div data-rw="strategy-audit"></div></details></section>
+   <section class="rw-appendix" data-rw-section="appendix"><h2>来源与核验附录</h2><details><summary>来源目录与全文提取状态</summary><div data-rw="sources"></div></details><details><summary>原始计算与证据记录</summary><div class="rw-markdown" data-rw="audit"></div></details><p class="rw-muted" data-rw="view-identity"></p></section>
+  </div>`;
+
+ function argument(item){
+  const card=make('div');card.className='rw-argument';const tag=make('span',item.classification||'研究观点');tag.className='rw-tag';card.append(tag,make('h3',item.claim));
+  if(item.mechanism)field(card,'传导要点',brief(item.mechanism));
+  if(item.alternative){const p=make('div');p.className='rw-counterpoint';field(p,'反方要点',brief(item.alternative));card.append(p);}
+  if(item.indicator||item.falsifier)field(card,'下一观察',brief(item.indicator||item.falsifier));
+  const why=make('details');why.className='rw-reasoning';why.append(make('summary','为什么成立／什么会推翻'));
+  for(const [label,key] of [['分析与传导','mechanism'],['对经营或估值的影响','impact'],['反对意见或替代解释','alternative'],['改变判断的条件','falsifier'],['跟踪指标','indicator']])field(why,label,item[key]);
+  if(why.children.length===1)why.append(make('p','本版本未保存完整机制与反证，需要补充研究。'));card.append(why);
+  const source=make('p');source.className='rw-muted';source.append(make('span','依据：'));const parts=item.source_parts||[{text:item.source||'未记录'}];
+  for(const [index,part] of parts.entries()){if(index)source.append(make('span',' · '));source.append(part.url?safeLink(part.url,part.text):make('span',part.text));}
+  source.append(make('span',' · 期间：'+(item.period||'未记录')));card.append(source);
+  if(item.observation){const d=make('details');d.append(make('summary','原文摘录与定位'),make('blockquote',item.observation));if(item.page_anchors?.length)d.append(make('p','原页定位：'+JSON.stringify(item.page_anchors)));d.append(make('p','摘录可定位不代表研究推论已经验证。'));card.append(d);}
+  if(item.strategy_refs?.length)field(card,'交叉依据',item.strategy_refs.join(' × '));return card;
+ }
+ function models(host,valuation={}){
+  const labels={growth:['预测期增长率','%'],years:['预测年数','年'],wacc:['加权资本成本','%'],terminal_growth:['永续增长率','%'],cost_equity:['股权资本成本','%'],peer_pe:['参考市盈率','倍'],target_peg:['参考 PEG',''],earnings_growth:['盈利增长率','%'],peer_ps:['参考市销率','倍'],peer_pb:['参考市净率','倍'],sustainable_roe:['可持续 ROE','%'],peer_ev_ebitda:['参考 EV/EBITDA','倍']};
+  const keys={DCF:['growth','years','wacc','terminal_growth'],DDM:['growth','years','cost_equity','terminal_growth'],PE:['peer_pe'],PEG:['target_peg','earnings_growth'],PS:['peer_ps'],PB:['peer_pb'],'PB-ROE':['sustainable_roe','cost_equity','terminal_growth'],'EV/EBITDA':['peer_ev_ebitda']};
+  const value=(v,u)=>typeof v==='number'?(u==='比例'||u==='%'?(v*100).toLocaleString('zh-CN',{maximumFractionDigits:2})+'%':v.toLocaleString('zh-CN',{maximumFractionDigits:2})+' '+(u||'')):String(v)+' '+(u||'');
+  const details=make('details');details.className='rw-model-details';details.append(make('summary','逐模型：条件估值、隐含预期与固定假设'));
+  for(const row of valuation.models||[]){const card=make('section');card.className='rw-model';card.append(make('h3',row.model));field(card,'条件估值',row.value!=null?value(row.value,valuation.currency)+'/股':row.reason||'未能计算');field(card,'适用性',row.suitability_reason||row.role||row.basis||'须核对业务与参数条件');const reverse=row.reverse_valuation||{};field(card,'股价隐含条件',reverse.explanation||reverse.note);if(reverse.label&&reverse.value!=null)field(card,reverse.label,value(reverse.value,reverse.unit));field(card,'求解状态',({solved:'已代回同一正向模型核对',missing:'条件不足',no_root:'给定区间无有效解',out_of_domain:'超出适用域',not_supported:'尚未实现'})[reverse.status]||'历史记录未标注');if(reverse.forward_price!=null)field(card,'代回核对',value(reverse.forward_price,valuation.currency)+'/股，目标 '+value(reverse.target_price,valuation.currency)+'/股；相对误差 '+value(reverse.relative_error,'比例'));const fixed=reverse.fixed_assumptions||row.assumptions||{},d=make('details');d.append(make('summary','固定假设与适用条件'));for(const key of keys[row.model]||[]){if(fixed[key]!=null){const [label,unit]=labels[key]||[key,''];field(d,label,value(fixed[key],unit));}}field(d,'财务期间',reverse.financial_period);field(d,'数据时点',reverse.observed_at);field(d,'说明',reverse.note||'参数是研究假设，参考倍数不自动等于行业平均。');card.append(d);details.append(card);}
+  host.append(details);
+  if(!valuation.models?.length)host.append(make('p','本版本没有保存模型结果，不能补造估值。'));
+ }
+
+ function mount(container,options={}){
+  if(!container)throw Error('缺少公司报告容器');
+  container.classList.add('idos-report-workspace');container.innerHTML=template;
+  const id='idos-rw-'+(++instanceCount),$=key=>container.querySelector('[data-rw="'+key+'"]');
+  let companies=[],selected=null,sequence=0,catalogSequence=0,destroyed=false,section=sectionName(options.section),businessVersion=options.businessVersion||null;
+  const chartControllers=[];
+  const clearCharts=()=>{for(const chart of chartControllers.splice(0))chart.destroy?.();};
+  const status=text=>{$('status').textContent=text;};
+  const clearSelection=()=>{selected=null;businessVersion=null;clearCharts();options.onClear?.();};
+  const current=request=>!destroyed&&request===sequence;
+  const notify=()=>{if(selected)options.onSelect?.({...getSelection(),report:selected.report,view:selected.view});};
+  const getSelection=()=>selected?{code:selected.view.company.code,version:selected.view.report_version,businessVersion,section}:null;
+  const business=global.IDOSBusinessWorkspace?.mount($('businessWorkspace'),{exportScope:()=>$('export-scope').value,onSelect:value=>{businessVersion=value;notify();}});
+  function navigate(value,scroll=true){
+   section=sectionName(value);let target=container.querySelector('[data-rw-section="'+section+'"]');
+   if(section==='report-swot'||section==='report-tows'||section==='appendix')target=section==='appendix'?container.querySelector('[data-rw-section="appendix"]'):$('strategy-section');
+   if(target?.tagName==='DETAILS')target.open=true;
+   if(scroll&&target)target.scrollIntoView({block:'start',behavior:'smooth'});notify();return Boolean(target);
+  }
+  function directoryLink(label,target){const link=make('a',label);link.href='#'+target;link.onclick=event=>{event.preventDefault();navigate(target);};return link;}
+  function renderMaterials(report){
+   const host=$('materials');host.replaceChildren();const button=make('button','补充公开研究资料（不调用 AI）');button.type='button';
+   const message=make('p','按需收集当前公司的公开材料并保存。不会修改当前历史报告；随后补全 SWOT / TOWS 时，可使用本公司新增的可提取正文。仅目录或读取失败的材料不能当作已读证据。'),out=make('div');host.append(button,message,out);
+   function coverage(result){
+    out.replaceChildren();const info=result.source_coverage;
+    if(!info){out.append(make('p','接口未提供资料覆盖状态，请查看采集记录。'));return;}
+    const items=info.items||[],readable=items.filter(x=>x.status==='已提取部分正文').length,news=items.filter(x=>x.status==='新闻接口摘录，非研报正文').length;out.append(make('p','资料记录 '+items.length+' 项 · 部分正文 '+readable+' 项 · 新闻摘录 '+news+' 项 · 目录或其他状态 '+(items.length-readable-news)+' 项 · 未完成 '+(info.failures?.length||0)+' 项'+(result.collected_at?' · 采集 '+result.collected_at:'')));
+    if(info.note)out.append(make('p',info.note));
+    if(global.renderEvidenceCards){for(const failure of (info.failures||[]).slice(0,3))out.append(make('p','未完成：'+(failure.source||'来源未记录')+' · '+(failure.reason||'未提供失败原因')));global.renderEvidenceCards(out,result);}
+    else {for(const row of items){const p=make('p',(row.provider||'来源机构待核对')+' · '+(row.published_at||'日期未记录')+' · '+(row.title||'材料')+'：'+(row.status||'状态未记录'));if(row.source)p.append(safeLink(row.source,' 查看出处'));out.append(p);}for(const failure of info.failures||[])out.append(make('p','未完成：'+(failure.source||'来源未记录')+' · '+(failure.reason||'未提供失败原因')));}
+   }
+   if(report.source_coverage){const previous=make('details');previous.append(make('summary','当前保存版本的资料覆盖'));const box=make('div');if(global.renderEvidenceCards)global.renderEvidenceCards(box,{source_coverage:report.source_coverage});else box.append(make('p',report.source_coverage.note||'来源状态见报告附录'));previous.append(box);host.append(previous);}
+   button.onclick=async()=>{if(!selected)return;const request=sequence,code=selected.view.company.code;button.disabled=true;out.replaceChildren(make('p','正在采集 '+code+' 的公开材料，不调用 AI；来源网站响应可能较慢…'));try{const response=await fetch('/api/research/free-materials',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})}),result=await response.json();if(!current(request))return;if(!response.ok)throw Error(result.detail||'公开资料采集未完成');if(String(result.code).toUpperCase()!==String(code).toUpperCase())throw Error('采集结果的公司不匹配，未应用');coverage(result);out.prepend(make('p','已保存本公司补充材料，当前历史报告没有改写。请根据读取状态决定是否补全策略；目录数量不等于有效证据数量。'));}catch(error){if(current(request))out.replaceChildren(make('p','采集未完成：'+error.message));}finally{if(current(request))button.disabled=false;}};
+  }
+  function renderStrategy(view,report){
+   $('strategy').replaceChildren();const entries=strategyEntries(view,report);
+   const overview=$('strategy-overview');overview.replaceChildren();const refs=new Map();
+   for(const group of entries){
+    const card=make('section');card.className='rw-strategy-card';card.dataset.strategyKind=group.key.length===1?'swot':'tows';card.id=id+'-strategy-'+group.key;
+    card.append(make('h3',group.key+' · '+group.title),make('p',(stateNames[group.status]||group.status)+' · '+group.items.length+' 条'));
+    const jump=make('button',group.key+' · '+group.items.length+'条');jump.type='button';jump.setAttribute('aria-label',group.key+' '+(stateNames[group.status]||group.status)+' '+group.items.length+'条');jump.onclick=()=>card.scrollIntoView({block:'start',behavior:'smooth'});overview.append(jump);
+    if(!group.items.length){if(group.reason){card.append(make('p',brief(group.reason,130)));if(group.reason.length>130){const more=make('details');more.append(make('summary','查看完整缺口或退回原因'),make('p',group.reason));card.append(more);}}}
+    else if(group.key.length===1){
+     const list=make('ul');list.className='rw-swot-points';group.items.slice(0,2).forEach((item,index)=>{const li=make('li');li.append(make('strong',strategyReference(item,group.key,index,report)+' '),make('span',brief(item.claim,140)));list.append(li);});card.append(list);
+     const more=make('details');more.append(make('summary','查看 '+group.items.length+' 条完整论证与证据'));
+     group.items.forEach((item,index)=>{const node=argument(item),ref=strategyReference(item,group.key,index,report);node.id=id+'-claim-'+ref;refs.set(ref,{node,details:more});more.append(node);});card.append(more);
+    }else{
+     for(const item of group.items){const action=make('details');action.className='rw-tows-action';action.append(make('summary',brief(item.claim,130)));const links=make('div');links.className='rw-cross-links';links.append(make('span','引用前提：'));
+      for(const ref of item.strategy_refs||[]){const button=make('button',ref);button.type='button';const target=refs.get(ref);button.disabled=!target;button.setAttribute('aria-label',target?'查看 '+ref+' 的原始论证':'未找到 '+ref+' 前提');button.onclick=()=>{if(!target)return;target.details.open=true;target.node.scrollIntoView({block:'start',behavior:'smooth'});};links.append(button);}
+      if(!item.strategy_refs?.length)links.append(make('span','本版本未保存交叉引用，关联仍待核对'));action.append(links,argument(item));card.append(action);
+     }
+    }
+    $('strategy').append(card);
+   }
+   if(view.legacy_strategy){const legacy=make('details');legacy.append(make('summary','旧版策略原文（未标注结构化审核结果）'));const body=make('div');markdown(body,view.legacy_strategy);legacy.append(body);$('strategy').append(legacy);}
+   const repair=$('strategy-repair');repair.replaceChildren();const missing=entries.filter(x=>!x.items.length);
+   const checks=make('fieldset');checks.className='rw-repair-fields';checks.append(make('legend','本次补全范围'));
+   const inputs=[];for(const key of ['S','W','O','T']){const label=make('label'),input=make('input');input.type='checkbox';input.value=key;input.checked=missing.some(x=>x.key===key);label.append(input,make('span',key+' '+strategyNames[key]));checks.append(label);inputs.push(input);}
+   const button=make('button',report.strategy_diagnostics?.can_resume?'继续 SWOT / TOWS（调用 AI）':'补全 SWOT / TOWS（调用 AI）');button.type='button';
+   repair.append(make('p','仅使用此保存报告的资料补全策略，最多 4 次 AI 请求；结果保存成新候选，原版本保留。缺乏材料或核验失败会具体列明原因。'),checks,make('p','默认选择当前缺失的 SWOT 类别；不勾选时只按已有观点补充 TOWS，不重新研究已有章节。'),button);
+   const diagnostics=report.strategy_diagnostics||{};if(diagnostics.ai_requests_this_run!=null)repair.append(make('p','此版本策略请求 '+diagnostics.ai_requests_this_run+' / '+(diagnostics.budget_limit??4)+' 次'+(diagnostics.budget_exhausted?'；已达到本轮上限，请查看保留结果与失败原因。':'')));
+   button.onclick=async()=>{if(!selected)return;const request=sequence,code=view.company.code,version=view.report_version,quadrants=inputs.filter(x=>x.checked).map(x=>x.value);button.disabled=true;status('正在补全所选策略并复核，会调用 AI；原报告版本保持不变…');try{const body={code,version,quadrants},resumeId=report.strategy_diagnostics?.resume_run_id;if(resumeId)body.resume_run_id=resumeId;const response=await fetch('/api/report-center/strategy-repair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),payload=await response.json();if(!current(request))return;if(!response.ok)throw Error(payload.detail||'策略补全没有完成');const next=payload.report?.version||payload.version;if(!next)throw Error('服务未返回可读取的新报告版本，原版仍保留');await refresh({code,version:next,section:'strategy'});}catch(error){if(current(request))status('策略未完成：'+error.message);}finally{if(current(request))button.disabled=false;}};
+   const audit=$('strategy-audit');audit.replaceChildren();for(const row of report.strategy_audit||[]){const item=make('div');item.className='rw-model';item.append(make('h4',(row.swot_type?row.swot_type+' · ':'')+(row.claim||'策略候选')));field(item,'处置',({accepted:'接受，观点仍须审阅',revise:'退回修改',reject:'拒绝',pending:'待审核'})[row.decision]||row.decision);field(item,'原因',row.reason);if(row.supporting_quote)item.append(make('blockquote',row.supporting_quote));field(item,'来源',row.source);field(item,'期间',row.as_of);field(item,'候选与证据卡',(row.candidate_id||'')+' · '+(row.evidence_card_ids?.join('、')||'未记录'));audit.append(item);}if(!audit.children.length){audit.append(make('p','旧版本未保存逐条审核记录。'));for(const row of report.ai?.excluded_claims||[])audit.append(make('p',typeof row==='string'?row:JSON.stringify(row)));}
+   if(report.strategy_source_cards?.length){const sourceCards=make('details');sourceCards.append(make('summary','本次策略可用的原文证据卡'));for(const row of report.strategy_source_cards){const item=make('div');item.append(make('h4',row.title||row.id||'证据卡'),make('blockquote',row.quote||'未保存引文'));if(row.source)item.append(safeLink(row.source,'查看来源'));field(item,'期间与页码',(row.as_of||'日期未记录')+' · '+(row.page||'页码未记录'));field(item,'限制',row.source_notice);sourceCards.append(item);}audit.append(sourceCards);}
+  }
+  async function render(view,report,selection={}){
+   selected={view,report};businessVersion=null;$('workspace').hidden=false;$('empty').hidden=true;
+   container.querySelectorAll('[data-rw-format]').forEach(button=>button.disabled=false);
+   $('report-title').textContent=(view.company.name||view.company.code)+'（'+view.company.code+'）';const context=view.context||{};
+   $('identity').textContent='财务期间 '+(context.financial_period_display||'未知')+' · 行情 '+(context.quote_currency||'未知')+' / 估值 '+(context.valuation_currency||'未知')+' · 版本 '+String(view.report_version||'未记录').slice(0,10);
+   $('identity-detail').textContent='数据时点 '+(context.as_of_display||'未知')+' · 财务币种 '+(context.financial_currency||'未记录')+' · 生成 '+(context.created_at_display||'未知')+' · 完整版本 '+view.report_version;
+   $('notice').textContent=view.notice||'保存的历史研究，观点仍须审阅。';$('method').textContent=(view.method_note||'')+' 财务币种依据：'+(context.financial_currency_basis||'未记录')+'。'+(context.currency_note||'');
+   const gate=view.quality_gate||report.quality_gate||{},gateNames={ready:'达到结构审阅条件，观点仍须核验',incomplete:'仍有缺口',complete:'结构完整，观点仍须核验'};$('gate').replaceChildren();field($('gate'),'正文状态',gate.core_status?(gateNames[gate.core_status]||gate.core_status):'旧版本未区分正文与策略完整性，请核对各章材料');field($('gate'),'策略状态',gateNames[gate.strategy_status]||gate.strategy_status||'按下方八类实际内容核对，旧版标签不代表完整');for(const check of gate.checks||[])$('gate').append(make('p',(check.passed?'已有基础材料':'待补')+'：'+check.name));if(gate.note)$('gate').append(make('p',gate.note));
+   $('resume').replaceChildren();$('stages').replaceChildren();const names={running:'上次执行中或已中断',complete:'执行完成，观点待审阅',failed:'执行失败，可继续',pending:'待执行',blocked:'前置步骤未完成'};for(const stage of report.ai?.stages||[])$('stages').append(make('p',(stage.label||stage.key)+'：'+(names[stage.status]||stage.status)+(stage.reason?' · '+stage.reason:'')+(stage.reused?'（已复用）':'')));
+   if(view.resume?.available&&view.resume.run_id){const button=make('button','继续报告的失败步骤（调用 AI）');button.type='button';button.onclick=()=>resume(button,view.company.code,view.resume.run_id);$('resume').append(button,make('p','已完成步骤将复用，继续后保存为新的报告版本。'));}
+   $('chapters').replaceChildren();$('contents').replaceChildren();$('focus').replaceChildren();
+   const chapters=view.chapters||[];
+   if(!view.legacy_reader&&chapters.length){
+    $('focus').append(make('h2','先看三个决定性问题'));const grid=make('div');grid.className='rw-focus-grid';
+    for(const [key,label] of [['business','增长来自哪里？'],['competition','优势能否维持？'],['risk','什么会推翻判断？']]){
+     const chapter=chapters.find(c=>c.key===key);if(!chapter)continue;
+     const card=make('section');card.append(make('h3',label),make('p',brief(chapter.items?.[0]?.claim||chapter.gaps?.[0]||'本版本尚无可引用判断。',150)),directoryLink('查看依据与反方','report-'+key));grid.append(card);
+    }
+    $('focus').append(grid);$('focus').hidden=!grid.children.length;
+   }else $('focus').hidden=true;
+   if(view.legacy_reader){const card=make('section');card.className='rw-chapter rw-markdown';markdown(card,view.legacy_reader);$('chapters').append(card);}
+   else for(const [index,chapter] of (view.chapters||[]).entries()){
+    const target='report-'+chapter.key,card=make('section');card.className='rw-chapter';card.id=id+'-'+target;card.dataset.rwSection=target;card.append(make('h2',(index+1)+' '+chapter.title),make('p',chapter.question),make('p',chapter.status));$('contents').append(directoryLink((index+1)+'. '+chapter.title,target));
+    const items=chapter.items||[];if(items.length)card.append(argument(items[0]));
+    if(items.length>1){const more=make('details');more.className='rw-other-arguments';more.dataset.rwMoreArguments=chapter.key;more.append(make('summary','其余 '+(items.length-1)+' 条研究观点与反证'));for(const item of items.slice(1))more.append(argument(item));card.append(more);}
+    if(chapter.key==='finance'){
+     if(global.IDOSReportCharts?.mountFinancial){const chart=make('div');chart.dataset.rwChart='finance';card.append(chart);chartControllers.push(global.IDOSReportCharts.mountFinancial(chart,view.financial_quality||{}));}
+     const facts=make('details');facts.append(make('summary','财务计算数值、公式与解读'));
+     for(const fact of (view.financial_quality?.cards||[]).slice(0,5)){const d=make('div');d.className='rw-model';d.append(make('h3','计算 · '+fact.title));field(d,'数值',fact.display_value);field(d,'期间与币种',(fact.period||'未记录')+' · '+(fact.currency||'未记录'));field(d,'解读',fact.interpretation);facts.append(d);}if(facts.children.length>1)card.append(facts);
+    }
+    if(chapter.key==='valuation'){
+     if(global.IDOSReportCharts?.mountValuation){const chart=make('div');chart.dataset.rwChart='valuation';card.append(chart);chartControllers.push(global.IDOSReportCharts.mountValuation(chart,view.valuation||{}));}
+     models(card,view.valuation);
+    }
+    const gap=make('details');gap.open=!chapter.items?.length;gap.className='rw-gap';gap.append(make('summary','下一步研究问题'));for(const text of chapter.gaps||[])gap.append(make('p',text));card.append(gap);if(chapter.available_count>(chapter.items?.length||0))card.append(make('p','其余 '+(chapter.available_count-chapter.items.length)+' 条材料见原始核验附录。'));$('chapters').append(card);
+   }
+   $('contents').append(directoryLink('经营模型','businessWorkspace'),directoryLink('SWOT / TOWS','strategy'),directoryLink('补充公开资料','materials'),directoryLink('来源与核验','appendix'));renderStrategy(view,report);renderMaterials(report);
+   $('sources').replaceChildren();for(const source of view.sources||[]){const d=make('div');d.className='rw-source';const h=make('h3');h.append(safeLink(source.url,source.title||source.id||'来源'));d.append(h,make('p',(source.published_at||'日期未标注')+' · '+(source.kind||'性质未标注')+(source.metadata_only?' · 仅目录，未取得正文':'')));if(source.pages_total)d.append(make('p','原文 '+source.pages_total+' 页 · 文字提取 '+(source.pages_parsed??'未记录')+' 页；提取不代表已经研究全文。'));$('sources').append(d);}if(!$('sources').children.length)$('sources').append(make('p','历史版本未保存来源目录，请核对各论点与附录。'));
+   $('audit').replaceChildren();markdown($('audit'),view.audit_markdown);$('view-identity').textContent='基础报告阅读视图 '+view.schema+' · 内容摘要 '+view.view_hash+'；经营研究另按所选版本保存与组合导出。';
+   status('已读取所选保存版本，没有调用 AI。');notify();navigate(selection.section??section,false);
+   if(business)await business.load(view.company.code,view.report_version,{businessVersion:selection.businessVersion});
+   if(!destroyed&&selected?.view===view&&selection.section)navigate(selection.section,true);
+  }
+  async function load(code,version,selection={}){
+   const request=++sequence;clearSelection();$('workspace').hidden=true;$('empty').hidden=true;status('正在读取保存报告…');
+   try{const query=new URLSearchParams({code});if(version)query.set('version',version);const response=await fetch('/api/report-center/report?'+query,{cache:'no-store'}),payload=await response.json();if(!current(request))return;if(!response.ok)throw Error(payload.detail||'报告读取失败');if(String(payload.view?.company?.code).toUpperCase()!==String(code).toUpperCase()||(version&&payload.view?.report_version!==version))throw Error('服务返回的公司或版本与所选报告不一致，未应用');await render(payload.view,payload.report,selection);return getSelection();}catch(error){if(current(request)){clearSelection();$('workspace').hidden=true;status(error.message);$('empty').hidden=false;}}
+  }
+  async function versions(code,preferred,selection={}){
+   const company=companies.find(c=>c.code===code);$('version').replaceChildren();$('version').disabled=!company;
+   if(!company){sequence++;clearSelection();$('workspace').hidden=true;$('empty').hidden=false;status('该公司尚无本地保存报告。');return;}
+   for(const row of company.versions){const o=make('option',(row.created_at_display||row.created_at||'日期未知')+' · '+(row.reviewable?'达到正文审阅条件':'仍有缺口')+' · '+row.version.slice(0,10)+(row.can_resume?' · 可继续':''));o.value=row.version;$('version').append(o);}
+   if(preferred&&!company.versions.some(row=>row.version===preferred)){sequence++;clearSelection();$('workspace').hidden=true;$('empty').hidden=false;const option=make('option','请求的版本不存在，请明确选择其他保存版本');option.value='';option.disabled=true;$('version').prepend(option);$('version').value='';status('没有找到指定保存版本，未自动切换至最新版本。');return;}
+   if(preferred)$('version').value=preferred;return load(code,$('version').value,selection);
+  }
+  async function refresh(preferred={}){
+   const request=++catalogSequence;sequence++;clearSelection();$('workspace').hidden=true;status('正在读取本地报告目录…');
+   try{const response=await fetch('/api/report-center',{cache:'no-store'}),payload=await response.json();if(request!==catalogSequence||destroyed)return;if(!response.ok)throw Error(payload.detail||'目录读取失败');companies=payload.companies||[];$('company').replaceChildren();
+    if(!companies.length){$('empty').hidden=false;$('version').replaceChildren();status('本机尚无保存的公司研究。');return;}
+    for(const c of companies){const o=make('option',(c.name||c.code)+' · '+c.code+' · '+c.version_count+' 个版本');o.value=c.code;$('company').append(o);}
+    const code=String(preferred.code||companies[0].code).toUpperCase();if(!companies.some(c=>c.code===code)){const option=make('option','请选择已有公司');option.value='';option.disabled=true;$('company').prepend(option);$('company').value='';$('version').replaceChildren();$('empty').hidden=false;status('代码 '+code+' 尚无保存报告，未自动切换到其他公司。');return;}
+    $('company').value=code;section=sectionName(preferred.section??section);return versions(code,preferred.version,preferred);
+   }catch(error){if(request===catalogSequence&&!destroyed)status(error.message);}
+  }
+  async function resume(button,code,runId){const request=sequence;button.disabled=true;status('正在继续失败步骤，会调用 AI；已完成步骤复用。');try{const response=await fetch('/api/research/company-report/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,run_id:runId})}),payload=await response.json();if(!current(request))return;if(!response.ok)throw Error(payload.detail||'研究步骤没有完成');await refresh({code,version:payload.version,section});}catch(error){if(current(request))status(error.message);}finally{if(current(request))button.disabled=false;}}
+  container.querySelectorAll('[data-rw-format]').forEach(button=>button.onclick=async()=>{if(!selected)return;const selection=getSelection(),request=sequence,format=button.dataset.rwFormat,scope=$('export-scope').value;button.disabled=true;try{const response=await fetch('/api/report-center/export?'+selectionQuery(selection,format,scope));if(!response.ok){const payload=await response.json();throw Error(payload.detail||'导出失败');}const blob=await response.blob();if(!current(request))return;const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='IDOS_'+selection.code+'_'+selection.version.slice(0,12)+'_'+scope+'.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status('已导出当前选择的冻结报告'+(selection.businessVersion?'及所选经营版本':'')+'，没有重新生成观点。');}catch(error){if(current(request))status(error.message);}finally{if(current(request))button.disabled=false;}});
+  $('company').onchange=()=>{section='';return versions($('company').value);};$('version').onchange=()=>load($('company').value,$('version').value);$('reload').onclick=()=>refresh(getSelection()||{});
+  const ready=refresh(options);
+  return {ready,open(selection={}){return refresh(selection);},refresh(){return refresh(getSelection()||{});},navigate,getSelection,destroy(){destroyed=true;sequence++;catalogSequence++;clearSelection();business?.destroy();container.replaceChildren();}};
+ }
+ global.IDOSReportWorkspace={mount,strategyEntries,selectionQuery,sectionName,strategyReference};
+ if(typeof module!=='undefined'&&module.exports)module.exports=global.IDOSReportWorkspace;
+})(typeof window!=='undefined'?window:globalThis);

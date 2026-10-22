@@ -1,11 +1,6 @@
-"""自主学习闭环（纯本地，SQLite 持久化）。
-
-对应文档第一篇「模型自主学习」三层次：
-  L1 数据驱动参数微调（被动学习）：每季度重算 DCF/DDM + 预警阈值（如毛利率连续两季下滑）。
-  L2 基于结果反馈的策略优化（主动学习）：动态「策略库」，按牛/熊/震荡选策略；记录决策反馈。
-  L3 宏观环境自适应（环境感知）：感知 Regime（美林时钟/利率方向），切换分析框架与风险权重。
-
-不依赖任何外部 AI Key；全部计算与存储本地完成。
+"""本地研究跟踪与人工反馈记录。
+策略展示次数与已结算反馈分开；未实现季度调度、自动参数学习或样本外投资业绩评价。
+独立 research_ops 负责主动巡检与冻结预测复核。
 """
 import os
 import json
@@ -60,6 +55,19 @@ def init_db():
             payload TEXT,                      -- 完整 valuation JSON
             created_at TEXT DEFAULT (datetime('now'))
         )""")
+        columns={r[1] for r in conn.execute('PRAGMA table_info(strategies)')}
+        if 'settled_count' not in columns:
+            from pathlib import Path
+            backup=Path(str(DB_PATH)+'.pre-research-v2.sqlite3')
+            if not backup.exists():
+                source=sqlite3.connect(DB_PATH)
+                try:
+                    target=sqlite3.connect(backup)
+                    try: source.backup(target)
+                    finally: target.close()
+                finally: source.close()
+        for name in ('settled_count','correct_count'):
+            if name not in columns: conn.execute('ALTER TABLE strategies ADD COLUMN '+name+' INTEGER DEFAULT 0')
         # 种子策略库（仅在为空时插入）
         n = conn.execute("SELECT COUNT(*) AS c FROM strategies").fetchone()["c"]
         if n == 0:
@@ -113,13 +121,8 @@ def detect_regime(inputs: dict = None, data: dict = None):
     infl = (inputs.get("inflation") or "mid").lower()
     credit = (inputs.get("credit") or "mid").lower()
 
-    if rates == "up" or (rates == "up" and infl in ("high",)):
-        key = "bear"            # 加息 + 高通胀 → 类滞胀/防御
-    elif rates == "down":
-        key = "bull"            # 降息 → 复苏倾向
-    elif credit == "tight":
-        key = "bear"
-    elif inputs.get("volatility") == "high":
+    # 利率方向本身不能区分需求复苏、衰退应对和供给冲击，更不能推出牛熊。
+    if inputs.get("volatility") == "high":
         key = "volatile"
     else:
         key = "neutral"
@@ -128,7 +131,7 @@ def detect_regime(inputs: dict = None, data: dict = None):
     # 个股杠杆自适应：高权益乘数在加息/熊市下风险权重上调
     equity_mult = data.get("equity_multiplier") if data else None
     leverage_risk_boost = False
-    if equity_mult and key in ("bear", "volatile"):
+    if equity_mult and (key == "volatile" or rates == 'up' or credit == 'tight'):
         if equity_mult >= 2.5:
             leverage_risk_boost = True
     return {
@@ -138,6 +141,7 @@ def detect_regime(inputs: dict = None, data: dict = None):
         "risk_note": prof["risk_note"],
         "leverage_risk_boost": leverage_risk_boost,
         "inputs": {"rates": rates, "inflation": infl, "credit": credit},
+        "interpretation": "利率与信用条件仅为观察输入；缺少增长、通胀成因和市场定价证据时，不自动判断牛熊。",
     }
 
 
@@ -149,11 +153,11 @@ def list_strategies(regime: str = None):
     try:
         if regime and regime != "any":
             rows = conn.execute(
-                "SELECT * FROM strategies WHERE regime_tag=? OR regime_tag='any' ORDER BY win_rate DESC",
+                "SELECT * FROM strategies WHERE regime_tag=? OR regime_tag='any' ORDER BY id ASC",
                 (regime,)).fetchall()
         else:
-            rows = conn.execute("SELECT * FROM strategies ORDER BY win_rate DESC").fetchall()
-        return [dict(r) for r in rows]
+            rows = conn.execute("SELECT * FROM strategies ORDER BY id ASC").fetchall()
+        return [{**dict(r), "legacy_unverified_win_rate":r["win_rate"], "win_rate":r["correct_count"]/r["settled_count"] if r["settled_count"] else None, "calibration":"人工反馈命中率，非投资胜率；旧预设值仅存档"} for r in rows]
     finally:
         conn.close()
 
@@ -188,14 +192,7 @@ def recommend_strategy(regime: str):
 def record_outcome(strategy_id, correct: bool):
     conn = _conn()
     try:
-        row = conn.execute("SELECT win_rate, use_count FROM strategies WHERE id=?", (strategy_id,)).fetchone()
-        if not row:
-            return
-        w = row["win_rate"]; n = max(1, row["use_count"])
-        # 贝叶斯式平滑更新
-        new_w = (w * n + (1.0 if correct else 0.0)) / (n + 1)
-        conn.execute("UPDATE strategies SET win_rate=?, use_count=? WHERE id=?",
-                     (round(new_w, 4), n + 1, strategy_id))
+        conn.execute("UPDATE strategies SET settled_count=settled_count+1, correct_count=correct_count+? WHERE id=?", (int(bool(correct)), strategy_id))
         conn.commit()
     finally:
         conn.close()
@@ -265,7 +262,7 @@ def threshold_monitor(data: dict, valuation: dict):
     # 自由现金流为负（非金融）
     if not data.get("is_financial") and data.get("fcf") is not None and data.get("fcf") <= 0:
         alerts.append({"level": "warn", "metric": "自由现金流",
-                       "msg": "FCF≤0，DCF 赖以生存的现金创造能力缺失，估值可信度下降。"})
+                       "msg": "本期 FCF≤0；需分解经营现金流、扩张资本开支和营运资本变化，不能直接判定现金创造能力缺失。固定正增长 DCF 不宜硬推转正，应核查逐年现金流及融资需求。"})
     # 分红率 > 100%（不可持续）
     pr = data.get("payout_ratio")
     if pr is not None and pr > 1.0:
@@ -303,7 +300,7 @@ def quarterly_recompute(code, data, valuation, prev_snapshot=None):
                 "prev_price": prev.get("price"),
                 "cur_price": data.get("price"),
             }
-    return {"diff": diff, "note": "季度重算已完成；若 P50 下修 >10% 或毛利率连续两季下滑，应重新审视投资逻辑。"}
+    return {"diff": diff, "note": "本次快照对比；未建立季度自动重算任务。模拟中位数下修或毛利率下降是复核线索，不是交易指令。"}
 
 
 # ---------------------------------------------------------------------------

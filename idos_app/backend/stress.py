@@ -8,6 +8,7 @@
 不依赖任何外部 AI Key。
 """
 import logging
+import math
 
 import valuation as V
 
@@ -24,6 +25,12 @@ SHOCK_WEIGHTS = {
 def run_stress(data: dict, baseline_val: dict, overrides: dict):
     """overrides: {growth, wacc, terminal, fcf_mult, dps_mult}（百分比或倍数，可缺省）。
     返回 {baseline, stressed, delta, changed_inputs}。"""
+    for key, value in overrides.items():
+        if value is not None and (isinstance(value, bool) or not math.isfinite(float(value))):
+            raise ValueError(f"{key} 必须为有限数值")
+    for key in ("fcf_mult", "dps_mult"):
+        if overrides.get(key) is not None and float(overrides[key]) < 0:
+            raise ValueError(f"{key} 不能为负数")
     d2 = dict(data)
     if overrides.get("fcf_mult") is not None and data.get("fcf") is not None:
         d2["fcf"] = float(data["fcf"]) * float(overrides["fcf_mult"])
@@ -33,17 +40,18 @@ def run_stress(data: dict, baseline_val: dict, overrides: dict):
     ov = {"dcf": {}, "ddm": {}, "_force_growth": False}
     changed = []
     if overrides.get("growth") is not None:
-        g = float(overrides["growth"]) / 100.0 if abs(float(overrides["growth"])) > 1 else float(overrides["growth"])
+        g = float(overrides["growth"]) / 100.0
         ov["dcf"]["base_growth_mean"] = g
         ov["ddm"]["base_growth_mean"] = g
         ov["_force_growth"] = True
-        changed.append(f"永续增速 g={g*100:.1f}%")
+        changed.append(f"阶段一增速 g={g*100:.1f}%")
     if overrides.get("wacc") is not None:
-        w = float(overrides["wacc"]) / 100.0 if float(overrides["wacc"]) > 1 else float(overrides["wacc"])
+        w = float(overrides["wacc"]) / 100.0
         ov["dcf"]["wacc_mean"] = w
+        ov["ddm"]["cost_equity_mean"] = w
         changed.append(f"WACC={w*100:.1f}%")
     if overrides.get("terminal") is not None:
-        t = float(overrides["terminal"]) / 100.0 if float(overrides["terminal"]) > 1 else float(overrides["terminal"])
+        t = float(overrides["terminal"]) / 100.0
         ov["dcf"]["terminal_growth_low"] = t
         ov["dcf"]["terminal_growth_high"] = t
         ov["ddm"]["terminal_growth_low"] = t
