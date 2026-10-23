@@ -1,0 +1,116 @@
+/* Shared blue/lavender palette: readable text and visible controls on every page. */
+:root {
+  --idos-ink: #273954;
+  --idos-muted: #53647d;
+  --idos-link: #3155ad;
+  --idos-primary: #355bbf;
+  --idos-focus: #294b9e;
+  --idos-control-border: #8192ad;
+  --idos-pale: #edf2fc;
+}
+body.idos-readable { color: var(--idos-ink); }
+.idos-readable .idos-shell-header { background: #fff; border-bottom: 1px solid #dce4f1; }
+.idos-readable .idos-shell-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.idos-readable .idos-site-nav {
+  flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column;
+  align-items: stretch; gap: 5px; margin: 0; padding: 0; font-size: 14px;
+}
+.idos-nav-primary, .idos-nav-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.idos-readable .idos-site-nav a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+  margin: 0; padding: 8px 12px; border: 1px solid transparent; border-radius: 9px;
+  color: var(--idos-muted); text-decoration: none; line-height: 1.5; white-space: normal;
+  font-size: 14px; overflow-wrap: anywhere;
+}
+.idos-readable .idos-nav-primary a { font-weight: 650; }
+.idos-readable .idos-nav-primary a[aria-current] {
+  color: #fff; background: var(--idos-primary); border-color: var(--idos-primary);
+}
+.idos-readable .idos-nav-secondary { gap: 2px 6px; }
+.idos-readable .idos-nav-secondary a { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.idos-readable .idos-nav-secondary a[aria-current] {
+  color: #294b9e; background: var(--idos-pale); text-decoration: underline;
+  text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+.idos-readable .idos-site-nav a:hover { color: var(--idos-link); background: #edf2fc; border-color: #cedaf0; }
+.idos-readable .idos-nav-primary a[aria-current]:hover { color: #fff; background: #294b9e; }
+.idos-readable .idos-shell-header .brand, .idos-readable .idos-shell-header .logo { flex-shrink: 0; }
+.idos-readable .idos-shell-header > span { color: var(--idos-muted); font-size: 13px; }
+
+.idos-readable :is(.muted, .hint, .sub, .toolbar-tip, .research-note, .notice, .advice-state,
+  .macro-version, .macro-gap, .macro-baseline span, .kpi .label, .scenario-card .name) {
+  color: var(--idos-muted); font-size: 13px; line-height: 1.7;
+}
+.idos-readable :is(.fields label, .controls > label, .searchbar label, .kelly-fields label, .kelly-basis,
+  .source-card p, .source-card a, .model p, .model small, .value-tile small, footer) {
+  color: var(--idos-muted); font-size: 13px; line-height: 1.7;
+}
+.idos-readable :is(.eyebrow, .logo small, .brand span) { color: #536b93; }
+.idos-readable :is(.inputs, .research-table, .mini-table) { font-size: 13px; }
+.idos-readable .value-tile small { opacity: 1; }
+.idos-readable .value-tile:nth-child(even), .idos-readable .value-tile:nth-child(even) strong { color: #735698; }
+.idos-readable :is(.source-card a, .saved-report-entry, .research-note a, .research-detail a,
+  .report-entry, #reportHistory a, #reportHistory button) { color: var(--idos-link); }
+.idos-readable .saved-report-entry {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;
+  font-weight: 650; text-decoration: underline; text-underline-offset: 4px;
+}
+.idos-readable main a:not([role="button"]):hover { text-decoration: underline; text-underline-offset: 3px; }
+.idos-readable summary { color: #3d5681; line-height: 1.65; cursor: pointer; }
+.idos-readable :is(button, .btn) {
+  min-height: 40px; max-width: 100%; font-size: 14px; line-height: 1.5;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.idos-readable :is(button.primary, .btn.primary) { color: #fff; background: var(--idos-primary); border-color: var(--idos-primary); }
+.idos-readable :is(button.primary, .btn.primary):hover { color: #fff; background: #294b9e; border-color: #294b9e; }
+.idos-readable :is(button, .btn):disabled { color: #617086; background: #edf0f5; border-color: #ccd5e1; opacity: 1; cursor: not-allowed; }
+.idos-readable :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select, textarea) {
+  box-sizing: border-box; max-width: 100%; min-height: 42px; font-size: 14px;
+  color: var(--idos-ink); border-color: var(--idos-control-border);
+}
+.idos-readable :is(input, textarea)::placeholder { color: #63738b; opacity: 1; }
+.idos-readable :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--idos-focus); outline-offset: 3px;
+}
+.idos-readable :is(section[id], h2[id], h3[id], details[id], #feedback) { scroll-margin-top: 160px; }
+.idos-readable .feedback-form { border-top: 1px solid #dce4f1; margin-top: 28px; padding-top: 12px; }
+.idos-readable .studio-jumps { gap: 8px; }
+.idos-readable .studio-jumps a {
+  padding: 9px 13px; border: 1px solid #cdd9ed; background: #fff; border-radius: 9px;
+  color: var(--idos-link); font-size: 14px; min-height: 42px; display: inline-flex; align-items: center;
+}
+.idos-readable .idos-update-notice {
+  position: fixed; inset: auto 20px 20px; z-index: 9000; height: auto;
+  background: #fff; padding: 18px 22px; border: 1px solid #bdcce5; border-radius: 14px;
+  box-shadow: 0 5px 25px #24344b22; color: var(--idos-ink); line-height: 1.7;
+}
+.idos-update-notice p { margin: 0 0 8px; }
+.idos-readable .idos-update-notice a { color: var(--idos-link); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .idos-readable .idos-site-nav { flex-basis: 100%; order: 3; }
+  .idos-readable .idos-shell-row { gap: 10px 16px; }
+  .idos-readable .idos-shell-header .spacer { display: none; }
+  .idos-readable #authArea { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .idos-readable .idos-shell-header { position: static; }
+  .idos-readable .idos-shell-row { padding: 14px; }
+  .idos-readable .idos-shell-header > .idos-shell-row { padding: 0; }
+  .idos-readable .topbar.idos-shell-header { padding: 14px; }
+  .idos-readable .idos-nav-primary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .idos-readable .idos-nav-primary a { min-height: 44px; padding: 7px 4px; font-size: 13px; }
+  .idos-readable .idos-nav-secondary { gap: 3px; }
+  .idos-readable .idos-nav-secondary a { min-height: 40px; padding: 6px 8px; }
+  .idos-readable :is(button, .btn) { min-height: 44px; }
+  .idos-readable :is(.row, .actions, .filters) { gap: 8px; flex-wrap: wrap; }
+  .idos-readable :is(.row, .actions) > * { min-width: 0; max-width: 100%; }
+  .idos-readable :is(section[id], h2[id], h3[id], details[id], #feedback) { scroll-margin-top: 18px; }
+  .idos-readable .idos-update-notice { inset: auto 12px 12px; padding: 14px 16px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idos-readable *, .idos-readable *::before, .idos-readable *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+@media print {
+  .idos-shell-header, .idos-update-notice, .studio-jumps { display: none !important; }
+}

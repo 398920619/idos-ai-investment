@@ -14,7 +14,8 @@ def attach(result,s,a,channel,calculate):
     a={**a,**center.get('assumptions',{})}
     result.update(schema_version='idos-valuation/2',valuation_date=s.get('as_of'),target_horizon_years=a.get('forward_years',a.get('years')),unit='每股',snapshot_hash=hashlib.sha256(json.dumps(snapshot,sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest())
     def numeric(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
-    price=s.get('price');shares=s.get('shares');aligned=s.get('valuation_currency',s.get('currency'))==s.get('currency')
+    from backend.valuation_currency import currency_context
+    price=s.get('price');shares=s.get('shares');aligned=currency_context(s, result)['price_comparable']
     def ratio(top,bottom):return top/bottom if numeric(top) and numeric(bottom) and bottom>0 else None
     cap=price*shares if numeric(price) and numeric(shares) and aligned else None
     bridge=s.get('equity_bridge_adjustment',0)

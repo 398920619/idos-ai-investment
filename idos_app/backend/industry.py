@@ -180,10 +180,14 @@ def industry_card(data: dict, valuation: dict):
     # 估值带对照：优先用 EPS 算 PE；EPS 缺失则用东方财富的 pe_ttm 兜底
     price = data.get("price")
     eps = data.get("eps")
-    pe = round(price / eps, 1) if (eps and price) else data.get("pe_ttm")
+    from valuation_currency import currency_context
+    comparison = currency_context(data)
+    pe = round(price / eps, 1) if (eps and price and comparison['price_comparable']) else data.get("pe_ttm")
     p50 = (valuation.get("scenarios") or {}).get("neutral_p50")
     pe_band = prof["pe_band"]
     band_note = ""
+    if pe is None and not comparison['price_comparable']:
+        band_note = comparison['comparison_reason']
     if pe and pe_band:
         if pe < pe_band[0]:
             band_note = f"当前 PE≈{pe} 低于行业中枢 {pe_band}（可能低估或隐含悲观）"

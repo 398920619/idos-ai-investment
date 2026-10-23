@@ -4,8 +4,10 @@ AI 用 DeepSeek；无 Key 时由本地数据驱动模板兜底，保证可用。
 import os
 import json
 import logging
+import math
 import config
 import ai_client
+from valuation_currency import currency_context
 
 logger = logging.getLogger("idos.prefailure")
 
@@ -33,18 +35,22 @@ IDOS_SYSTEM_PROMPT = """你是严格遵循《IDOS 2.0 投资决策操作系统�
 
 
 def build_data_brief(data, valuation):
-    cur = data.get("currency", "CNY")
+    context = currency_context(data, valuation)
+    cur = context['currency']
     brief = []
-    brief.append(f"股票：{data.get('name')}({data.get('code')}) 市场:{data.get('market')} 现价:{data.get('price')} {cur}")
+    brief.append(f"股票：{data.get('name')}({data.get('code')}) 市场:{data.get('market')} 现价:{data.get('price')} {context['quote_currency']}")
     brief.append(f"行业：{data.get('sector')} 是否金融:{data.get('is_financial')}")
     brief.append(f"ROE:{_roepct(data.get('roe'))} 分红率:{_pct(data.get('payout_ratio'))} 每股股利:{data.get('dps')} 股息率:{data.get('dividend_yield')}%")
-    brief.append(f"自由现金流FCF:{data.get('fcf')} 总股本:{data.get('shares')} 净负债:{data.get('net_debt')}")
+    brief.append(f"自由现金流FCF:{data.get('fcf')} 总股本:{data.get('shares')} 净负债:{data.get('net_debt')} 财报币种:{data.get('financial_currency') or cur}")
     sel = valuation.get("selection", {})
     brief.append(f"估值模型选型：{valuation.get('model')}；选型理由：{'；'.join(sel.get('reasons', []))}")
     sc = valuation.get("scenarios")
     if sc:
         brief.append(f"蒙特卡洛情景(单位{cur})：假设分布P90={sc['optimistic_p90']} 假设分布中位数P50={sc['neutral_p50']} 假设分布P10={sc['pessimistic_p10']} 假设分布P5（非最坏情况）={sc['fat_tail_p5']}")
-        brief.append(f"当前价={sc['current_price']} 中性安全边际={sc['margin_of_safety_p50']}% 概率价值高于现价={sc['prob_value_above_price']}%")
+        if context['price_comparable']:
+            brief.append(f"当前价={data.get('price')} {context['quote_currency']} 中性安全边际={_percent_points(sc.get('margin_of_safety_p50'))} 假设样本价值高于现价占比={_percent_points(sc.get('prob_value_above_price'))}")
+    if not context['price_comparable']:
+        brief.append("现价比较已暂停：" + context['comparison_reason'] + " 不得推导高低估、安全边际或投资胜率。")
     if valuation.get("dcf") and valuation["dcf"].get("stats"):
         d = valuation["dcf"]["stats"]
         brief.append(f"DCF分布：P10={d['p10']} P50={d['p50']} P90={d['p90']} P5（非最坏情况）={d['p5']}")
@@ -88,6 +94,14 @@ def _b(x, digits=2):
         return str(x)
 
 
+def _finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _percent_points(value):
+    return f"{value:g}%" if _finite_number(value) else "待核验"
+
+
 def generate_idos_report(data, valuation, extra_context=""):
     brief = build_data_brief(data, valuation)
     user = f"以下是已核算的数据与估值结果，请按 IDOS 五步框架输出结构化分析报告（Markdown）：\n\n{brief}"
@@ -102,7 +116,8 @@ def generate_idos_report(data, valuation, extra_context=""):
 
 
 def _local_idos_report(data, valuation):
-    cur = data.get("currency", "CNY")
+    context = currency_context(data, valuation)
+    cur = context['currency']
     sel = valuation.get("selection", {})
     sc = valuation.get("scenarios")
     lines = []
@@ -120,9 +135,9 @@ def _local_idos_report(data, valuation):
     # 第一步
     lines.append("## 第一步 战略筛选漏斗（看什么）")
     lines.append(f"- 行业属性：{data.get('sector') or '—'}；是否金融机构：{data.get('is_financial')}")
-    lines.append(f"- 致命负债筛查：净负债 {_b(data.get('net_debt'))} {cur}（负值代表净现金，安全性高）。")
+    lines.append(f"- 致命负债筛查：净负债 {_b(data.get('net_debt'))} {data.get('financial_currency') or cur}（负值代表净现金，仍须核验负债与资金口径）。")
     lines.append("- 初筛颠覆风险：①行业需求永久性下滑；②政策/监管重创；③技术路线被颠覆。")
-    lines.append(f"- 第一版主要矛盾：市场担忧的 vs 实际基本面（ROE {_roepct(data.get("roe"))}、分红率 {_pct(data.get('payout_ratio'))}）。")
+    lines.append(f"- 第一版主要矛盾：市场担忧的 vs 实际基本面（ROE {_roepct(data.get('roe'))}、分红率 {_pct(data.get('payout_ratio'))}）。")
     concl = "通过（可进入深度解剖）" if not data.get("is_financial") else "暂缓（金融机构需专用框架）"
     lines.append(f"- **防御检查点结论：{concl}**")
     lines.append("")
@@ -137,21 +152,23 @@ def _local_idos_report(data, valuation):
     lines.append("## 第三步 估值定价与肥尾压测（值多少）")
     lines.append("选型理由：" + "；".join(sel.get("reasons", [])))
     if sc:
-        lines.append(f"- 蒙特卡洛 1 万次（含 Student-t 肥尾 + 极端崩溃情景注入）：")
+        lines.append("- 参数模拟情景（分位数不代表投资胜率或损失上限）：")
         lines.append(f"  - 乐观(P90)：**{sc['optimistic_p90']}** {cur}")
         lines.append(f"  - 假设分布中位数(P50)：**{sc['neutral_p50']}** {cur}")
         lines.append(f"  - 假设分布P10：**{sc['pessimistic_p10']}** {cur}")
         lines.append(f"  - 假设分布左尾分位(P5)：**{sc['fat_tail_p5']}** {cur}（给定分布的分位值，不是损失上限）")
-        lines.append(f"- 当前价 {sc['current_price']} {cur}；中性安全边际 {sc['margin_of_safety_p50']}%；概率价值高于现价 {sc['prob_value_above_price']}%。")
-        lines.append(f"- 建议观察价（50% 安全边际参考）：**{round(sc['neutral_p50']*0.5,2)}** {cur}。")
-    lines.append("- **防御检查点结论：估值区间已给出，肥尾左尾须作为仓位上限约束。**")
+        if context['price_comparable']:
+            lines.append(f"- 当前价 {data.get('price')} {context['quote_currency']}；中性安全边际 {_percent_points(sc.get('margin_of_safety_p50'))}；假设样本价值高于现价占比 {_percent_points(sc.get('prob_value_above_price'))}。")
+    if not context['price_comparable']:
+        lines.append("- 现价比较暂停：" + context['comparison_reason'])
+    lines.append("- **防御检查点结论：核验模拟参数、数据完整性和币种后再比较现价。**")
     lines.append("")
     # 第四步
     lines.append("## 第四步 终极多维审判（买不买）")
-    if sc and sc.get("margin_of_safety_p50") is not None and sc["margin_of_safety_p50"] > 30:
+    if context['price_comparable'] and sc and _finite_number(sc.get("margin_of_safety_p50")) and sc["margin_of_safety_p50"] > 30:
         verdict = "通过（安全边际充足，但仅作研究参考）"
     else:
-        verdict = "未通过/暂缓（安全边际不足或数据有限）"
+        verdict = "暂缓（安全边际待核验）"
     lines.append(f"- 主次矛盾校验：当前以次要矛盾（短期情绪）驱动时需触发最高警告。")
     lines.append(f"- 通关结论：**{verdict}**")
     lines.append("- 强制看空报告：①若行业需求证伪，估值中枢下移 30%+；②若分红不可持续，DDM 失效；③若宏观利率上行，贴现率抬升压缩估值。12 个月腰斩推演：现价腰斩需估值与情绪双杀，概率中等偏低但非零。量化止损：单仓≤15%、行业≤30%。跟踪指标：FCF、分红率、ROE、毛利率、负债率。")
@@ -274,36 +291,44 @@ def generate_prefailure(data, valuation):
 
 
 def _local_debate(data, valuation):
-    cur = data.get("currency", "CNY")
+    context = currency_context(data, valuation)
+    cur = context['currency']
     sc = valuation.get("scenarios") or {}
     price = data.get("price")
-    mos = sc.get("margin_of_safety_p50")
-    prob_up = sc.get("prob_value_above_price")
-    if prob_up is None and sc.get("neutral_p50"):
-        prob_up = max(0, min(100, 50 + (sc["neutral_p50"] - price) / max(price, 1e-9) * 100))
-    prob_up = int(prob_up or 0)
+    mos = sc.get("margin_of_safety_p50") if context['price_comparable'] else None
+    prob_up = sc.get("prob_value_above_price") if context['price_comparable'] else None
+    if not _finite_number(prob_up) or not 0 <= prob_up <= 100:
+        prob_up = None
 
     name = data.get("name"); sector = data.get("sector") or "该行业"
     roe = _roepct(data.get("roe")); payout = _pct(data.get("payout_ratio"))
     fcf = _b(data.get("fcf")); net_debt = _b(data.get("net_debt"))
     p50 = sc.get("neutral_p50"); p10 = sc.get("pessimistic_p10"); p5 = sc.get("fat_tail_p5")
-    upside = sc.get("implied_upside_p50")
+    upside = sc.get("implied_upside_p50") if context['price_comparable'] else None
+    comparison = (f"现价 {price} {context['quote_currency']}，假设分布中位数 {p50} {cur}，相对现价偏差 {_percent_points(upside)}。"
+                  if context['price_comparable'] and _finite_number(p50)
+                  else "现价比较暂停：" + (context['comparison_reason'] or '缺少有效估值分布。'))
+    tail = (f"假设分布 P5 {p5} {cur}，较分布中位数低 {(1 - p5 / p50) * 100:.0f}%；此分位数不是损失上限。"
+            if _finite_number(p5) and _finite_number(p50) and p50 > 0
+            else "缺少有效估值分布，暂不能计算左尾情景。")
+    verdict = ("通过（研究参考）" if _finite_number(mos) and mos > 30 else
+               "暂缓（安全边际不足）" if _finite_number(mos) else "暂缓（安全边际待核验）")
 
     roles = [
         {"key": "bull", "name": ROLE_DEFS[0]["name"], "stance": "看涨",
-         "argument": f"核心逻辑：{name} 所处 {sector} 具备持续盈利能力（ROE {roe}）。若中性估值 {p50} {cur} 计，较现价 {price} 有 {upside}% 上行空间；分红率 {payout}、自由现金流 {fcf} 提供安全垫。"},
+         "argument": f"核心逻辑待核验：{name} 所处 {sector}，ROE {roe}。{comparison}分红率 {payout}、自由现金流 {fcf}，须核验持续性。"},
         {"key": "bear", "name": ROLE_DEFS[1]["name"], "stance": "看空",
          "argument": f"①若行业需求永久放缓，当前增速假设失效；②若 {sector} 竞争加剧，毛利率与 ROE 双降；③若分红/现金流不可持续，DDM/DCF 基数崩塌。逻辑链：需求证伪→利润下修→估值与情绪双杀。"},
         {"key": "redteam", "name": ROLE_DEFS[2]["name"], "stance": "看空",
          "argument": f"假设漏洞：蒙特卡洛中性增长 {config.DEFAULT_PARAMS['dcf']['base_growth_mean']} 可能高估；WACC {config.DEFAULT_PARAMS['dcf']['wacc_mean']} 未充分计入宏观利率上行；金融/周期股用 DCF/DDM 本身存在口径风险。"},
         {"key": "risk", "name": ROLE_DEFS[3]["name"], "stance": "风控",
-         "argument": f"极端情景：肥尾左尾价 {p5} {cur} 提示下行可达 {(1 - p5 / max(p50 or 1, 1e-9)) * 100:.0f}%。建议单仓≤15%、行业≤30%；仅限个人研究，禁止对外商业化。"},
+         "argument": tail},
         {"key": "judge", "name": ROLE_DEFS[4]["name"], "stance": "中性",
-         "argument": f"综合裁决：**{'通过（研究参考）' if (mos or 0) > 30 else '暂缓（安全边际不足）'}**。预先失败推演：若 12 个月后失败，最可能是「增长假设证伪 + 宏观贴现率抬升」叠加，使中性估值跌向肥尾区间。须以实时财报复核后再决策。"},
+         "argument": f"综合裁决：**{verdict}**。预先失败推演：须检验「增长假设证伪 + 宏观贴现率抬升」对估值的影响，并以实时财报复核。"},
         {"key": "cycle", "name": ROLE_DEFS[5]["name"], "stance": "中性",
-         "argument": f"宏观位置：若处加息/过热期，高权益乘数（{_pct(data.get('equity_multiplier'))}）个股风险权重应上调；若处衰退期，确定性分红资产相对占优。当前净负债 {net_debt} {cur} 决定对利率的敏感度。"},
+         "argument": f"宏观位置：若处加息/过热期，高权益乘数（{_pct(data.get('equity_multiplier'))}）个股风险权重应上调；若处衰退期，确定性分红资产相对占优。当前净负债 {net_debt} {data.get('financial_currency') or cur} 决定对利率的敏感度。"},
         {"key": "quant", "name": ROLE_DEFS[6]["name"], "stance": "中性",
-         "argument": f"安全边际视角：现价 {price} 相对假设分布中位数 P50 {p50} 的偏差为 {upside}%，相对悲观 P10 {p10} 的安全垫厚度决定建仓节奏；估值结论应服从「模糊正确」而非精确错误。"},
+         "argument": "安全边际视角：" + comparison + "估值结论须保留数据与参数限制。"},
         {"key": "industry", "name": ROLE_DEFS[7]["name"], "stance": "看涨",
          "argument": f"产业链视角：{name} 在 {sector} 的护城河（技术/渠道/牌照/网络效应）是否随时间加深？若份额与议价能力稳定，短期估值波动不改长期复利。"},
         {"key": "behavior", "name": ROLE_DEFS[8]["name"], "stance": "中性",
@@ -312,20 +337,20 @@ def _local_debate(data, valuation):
          "argument": f"机会成本：同等风险预算下，这笔配置 vs 现金/债券/实业，是否预期回报与能力圈最匹配？若对该行业认知深度不足，应主动降低仓位上限（见能力圈映射）。"},
     ]
 
-    verdict = "通过（研究参考）" if (mos or 0) > 30 else "暂缓（安全边际不足）"
     consensus = {
         "verdict": verdict,
         "summary": "本地模板生成的 10 角辩论（未调用 AI）。接入 DeepSeek 后将获得更有依据的多视角推理与仲裁官共识分布。",
         "prefailure_if_failed": "增长证伪 + 贴现率上行 + 分红不可持续，三者任一兑现即可能失败。",
     }
     arbitrator = {
-        "summary": f"10 位专家中乐观与悲观并存；核心分歧集中在「增长假设可持续性」与「宏观贴现率方向」。基于蒙特卡洛，估值高于现价概率约 {prob_up}%，仲裁官给出共识分布。",
+        "summary": (f"核心分歧为增长假设可持续性与宏观贴现率方向。假设样本价值高于现价占比 {_percent_points(prob_up)}；这不是投资胜率或专家共识概率。"
+                    if prob_up is not None else "缺少可比估值依据，暂停现价概率判断。" + comparison),
         "key_divergences": [
             "增长假设是否被当前价格透支（乐观派 vs 红队）",
             "宏观利率走向对贴现率的冲击方向（周期派 vs 估值派）",
             "护城河能否抵御竞争加剧（产业派 vs 做空派）",
         ],
-        "consensus_distribution": {"bullish_pct": prob_up, "bearish_pct": 100 - prob_up},
+        "consensus_distribution": {"bullish_pct": prob_up, "bearish_pct": 100 - prob_up if prob_up is not None else None},
     }
     # 加权投票：历史准确率高的专家权重高
     weights = get_role_weights()

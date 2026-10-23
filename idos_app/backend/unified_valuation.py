@@ -1,9 +1,16 @@
 """Simulation and point valuation call the same industry calculator."""
 import math
 import random
+import copy
+import hashlib
+import json
 import numpy as np
-from upgrade.engine import evaluate_base
+from upgrade.engine import evaluate_base, preferred_route
 from upgrade.data_bridge import supplement
+
+
+def snapshot_hash(stock):
+    return hashlib.sha256(json.dumps(stock, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
 
 def simulate(stock, assumptions=None, channel=None, runs=1000, seed=20260928, dispersion=1, model=None):
@@ -11,22 +18,28 @@ def simulate(stock, assumptions=None, channel=None, runs=1000, seed=20260928, di
         raise ValueError('模拟次数必须为1至10000的整数')
     if isinstance(dispersion,bool) or not isinstance(dispersion,(int,float)) or not math.isfinite(dispersion) or not 0<=dispersion<=3:
         raise ValueError('扰动幅度必须为0至3')
+    if isinstance(seed, bool) or not isinstance(seed, int) or not -(2**63) <= seed < 2**63:
+        raise ValueError('模拟种子必须为64位整数')
     supported={'路径DCF','DCF','PB-ROE','RIM','DDM','PE'}
     if model is not None and model not in supported:
         raise ValueError('指定模拟模型不受支持')
     s=supplement(stock);a={**s['default_assumptions'],**(assumptions or {})}
     center=a.get('scenarios',{}).get('base',{})
     s={**s,**center.get('stock',{})};a={**a,**center.get('assumptions',{})}
-    base=evaluate_base(s,a,channel,locked_route=('指定研究模型',[model]) if model else None)
+    category = preferred_route(s, a)[0]
+    base=evaluate_base(s,a,channel,locked_route=(category,[model]) if model else None)
     candidates=[m for m in base['models'] if m['status']=='ok']
     preferred=next((m for m in candidates if m['model'] in supported and m.get('role')=='主要方法候选'),None)
     if preferred is None:preferred=next((m for m in candidates if m['model'] in supported),None)
     out={'model':preferred['model'] if preferred else (model or 'NONE'),'requested_model':model,'currency':base['currency'],'price':s.get('price'),
          'quote_currency':s.get('currency'),'price_comparable':base['price_comparable'],
+         'comparison_reason':base['comparison_reason'],
          'selection':{'model':preferred['model'] if preferred else 'NONE','applicable':[m['model'] for m in base['models']],
                       'reasons':['统一计算器；分布为未校准的参数实验，不是投资胜率']},
          'dcf':None,'ddm':None,'scenarios':None,'histogram':{'bins':[],'counts':[]},'unified':True,
          'assumptions':a,'deterministic_value':preferred['value'] if preferred else None,
+         'channel':copy.deepcopy(channel or {}),'source_snapshot_hash':snapshot_hash(stock),
+         'simulation':{'runs':runs,'valid':0,'invalid':0,'seed':seed,'dispersion':dispersion},
          'simulation_note':'固定种子；增长/ROE标准差2个百分点，折现率1个百分点，倍数相对标准差10%；独立正态参数扰动，未经校准。未假装为肥尾分布。'}
     if not preferred:
         out['selection']['reasons']=[m.get('reason','缺计算条件') for m in base['models']]

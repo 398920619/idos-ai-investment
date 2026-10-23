@@ -21,9 +21,11 @@ class EdgeTests(unittest.TestCase):
         self.assertEqual(valuation.run_valuation(s)['model'],'DCF')
 
     def test_stress_percent_units(self):
-        s=get_sample('600519');v=valuation.run_valuation(s)
+        from unified_valuation import simulate
+        s=get_sample('600519');v=simulate(s,model='DDM')
         r=stress.run_stress(s,v,{'growth':1,'terminal':.5,'wacc':8})
-        expected=valuation.run_valuation(s,{'_force_growth':True,'dcf':{'base_growth_mean':.01,'terminal_growth_low':.005,'terminal_growth_high':.005,'wacc_mean':.08},'ddm':{'base_growth_mean':.01,'terminal_growth_low':.005,'terminal_growth_high':.005,'cost_equity_mean':.08}})
+        expected=simulate(s,{**v['assumptions'],'growth':.01,'terminal_growth':.005,
+                             'wacc':.08,'cost_equity':.08},model=v['model'])
         self.assertEqual(r['stressed_scenarios'],expected['scenarios'])
 
     def test_invalid_price(self):

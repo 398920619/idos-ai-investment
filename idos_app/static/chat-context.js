@@ -27,12 +27,14 @@
           sections:(report.sections||[]).map(section=>({title:section.title,evidence:(section.evidence||[]).slice(0,3).map(e=>({claim:e.claim,source:e.source,as_of:e.as_of,mechanism:e.mechanism,falsifier:e.falsifier}))}))}};
     }
     if(typeof CURRENT!=='undefined'&&CURRENT?.data){
+      const editor=typeof VALUATION_EDITOR!=='undefined'?VALUATION_EDITOR?.getContext?.():null;
+      if(editor?.dirty||editor?.error)return {surface:'analysis',stock:pick(CURRENT.data),assumptions:editor.assumptions||{},channel:editor.channel||{},dirty:true,revision:JSON.stringify([CURRENT.research_pack_id,editor.assumptions,editor.channel]),captured_at:new Date().toISOString(),error:editor.error||'估值假设已编辑，尚未重算；当前显示的结果仍属于上次参数。请先应用假设。'};
       const iv=CURRENT.industry_valuation||CURRENT.valuation?.industry_valuation;
       // Legacy parameter edits are marked dirty by comparing each rendered input's initial value.
       const changed=[...document.querySelectorAll('#paramForms input')].some(el=>el.value!==el.defaultValue);
       const v=CURRENT.valuation||{};const legacy={model:v.model,selection:v.selection,scenarios:v.scenarios,dcf_inputs:v.dcf?.inputs,ddm_inputs:v.ddm?.inputs};
       const pending=Object.fromEntries([...document.querySelectorAll('#paramForms input')].map(el=>[el.id,el.value]));
-      return{surface:"analysis",legacy:changed?null:legacy,legacy_pending:changed?pending:null,stock:pick(CURRENT.data),assumptions:iv?.assumptions||{},channel:iv?.input_channel||{},dirty:changed||!iv,revision:JSON.stringify([CURRENT.data.code,CURRENT.data.as_of,iv?.assumptions,changed]),captured_at:new Date().toISOString(),error:changed?'原版蒙特卡洛参数已编辑，尚未重算；请先点击页面重算，聊天不能把这些参数当成行业模型参数。':null};
+      return{surface:"analysis",legacy:changed?null:legacy,legacy_pending:changed?pending:null,stock:pick(CURRENT.data),assumptions:CURRENT.valuation?.assumptions||iv?.assumptions||{},channel:CURRENT.valuation?.channel||iv?.input_channel||{},dirty:changed||!iv,revision:JSON.stringify([CURRENT.data.code,CURRENT.data.as_of,iv?.assumptions,changed]),captured_at:new Date().toISOString(),error:changed?'原版蒙特卡洛参数已编辑，尚未重算；请先点击页面重算，聊天不能把这些参数当成行业模型参数。':null};
     }
     return null;
   };

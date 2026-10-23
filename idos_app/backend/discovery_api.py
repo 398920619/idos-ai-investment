@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 
 APP_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP_DIR))
+from service_config import local_origins
 from upgrade.data_bridge import load_stock, stock_list, supplement, resolve
 from upgrade.engine import evaluate, radar
 from sample_data import SAMPLE_STOCKS
@@ -118,9 +119,26 @@ def legacy_valuation(data, override=None, industry_overrides=None):
     return simulate(data,assumptions,options.get('channel',{}),runs=runs)
 
 
-def require_local_origin(request):
+def parse_industry_params(raw):
+    """Shared bounded form parser for analysis and snapshot-bound stress runs."""
+    if not raw:
+        return None
+    if len(raw) > 65536:
+        raise ValueError("行业参数过长")
+    import json
+    options = json.loads(raw)
+    if not isinstance(options, dict) or any(not isinstance(options.get(key, {}), dict) for key in ("assumptions", "channel")):
+        raise ValueError("行业参数格式错误")
+    return options
+
+
+def require_local_origin(request: Request):
+    """Allow the local UI and existing CLI clients without an Origin header."""
     origin = request.headers.get("origin")
-    if origin and origin not in {"http://127.0.0.1:8011", "http://localhost:8011", "http://127.0.0.1:8000", "http://localhost:8000"}:
+    # Browser image/navigation requests may omit Origin despite crossing sites.
+    # Fetch metadata distinguishes those from existing headerless CLI clients.
+    cross_site_without_origin = origin is None and request.headers.get('sec-fetch-site') == 'cross-site'
+    if (origin is not None and origin not in local_origins()) or cross_site_without_origin:
         raise HTTPException(403, detail="研究请求必须来自本地 IDOS 页面")
 
 
@@ -177,7 +195,7 @@ async def market_scan(request:Request):
     def run():
         import subprocess,json
         from research_pack import scan
-        result=subprocess.run([str(APP_DIR/'upgrade/.venv/Scripts/python.exe'),str(APP_DIR/'upgrade/market_pool_worker.py'),str(limit)],capture_output=True,text=True,encoding='utf-8',timeout=70)
+        result=subprocess.run([sys.executable,str(APP_DIR/'upgrade/market_pool_worker.py'),str(limit)],capture_output=True,text=True,encoding='utf-8',timeout=70)
         pool=json.loads(result.stdout)
         if result.returncode or not pool.get('codes'):raise ValueError(pool.get('error') or '市场初筛没有候选')
         report=scan(pool['codes']);report.update(pool)

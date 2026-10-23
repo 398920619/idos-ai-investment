@@ -65,14 +65,13 @@
 - 铁律：**所有估值数值由代码计算，AI 仅做解读**，杜绝大模型幻觉导致估值错误。
 
 ## 运行
+完整安装与跨平台启动方式见 [SETUP_HOMEBOY.md](SETUP_HOMEBOY.md)。Windows 双击 `idos_app/start_idos.cmd`，macOS 双击 `idos_app/start_idos.command`。已安装依赖时也可从仓库根目录启动：
+
 ```bash
-cd idos_app/backend
-pip install -r requirements.txt          # 或已装入隔离 venv
-cp .env.example .env                     # 填 DEEPSEEK_API_KEY（可留空走本地模板）
-# DATA_MODE 默认 auto（先实时 AKShare/腾讯，失败回退样例）；可改 live / sample
-python main.py                           # 默认 http://127.0.0.1:8000
+python3 idos_app/start_background.py --open
 ```
-浏览器打开 `http://127.0.0.1:8000`。
+
+使用已安装依赖的 Python。默认端口 8011 被占用时会自动选择 8012–8020，并显示实际访问地址；请以启动结果为准。用 `--port 8012` 可指定端口。前台调试入口为 `python3 idos_app/run_idos.py --port 8012`。
 
 ## 数据时效说明（重要）
 - 当前系统时间 2026-08，**2025 年报（2026-04 发布）已可正常拉取**；**2026 年报在现实里要到 2027 年才发布**，因此"最新年报"指 2025 年报 + 2026 中报（如有）。

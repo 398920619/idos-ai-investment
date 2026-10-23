@@ -17,7 +17,7 @@ from research_quality import latest
 
 SCHEMA = 'industry-jury/3'
 PROMPT_VERSION = 'specialist-cross-examination/20261014.1'
-MATERIAL_VERSION = 'role-windows/2'
+MATERIAL_VERSION = 'role-windows/3'
 _LOCK = threading.RLock()
 
 ROLES = {
@@ -85,18 +85,19 @@ def profile(stock):
 
 def _saved_context(stock):
     """Client research_evidence is not accepted as citation proof."""
-    code = str((stock.get('basic') or {}).get('code') or stock.get('code') or '')
+    code = str((stock.get('basic') or {}).get('code') or stock.get('code') or '').strip().upper()
     report = latest(code, 'latest_attempt') if code else None
-    if report and str((report.get('company') or {}).get('code') or code) != code:
+    if report and str((report.get('company') or {}).get('code') or code).strip().upper() != code:
         report = None
-    documents = substantive_documents((report or {}).get('collection', {}).get('documents', []))
+    base = substantive_documents((report or {}).get('collection', {}).get('documents', []))
     context = {'origin': '报告版本中的原始资料', 'materials_record_id': None,
                'materials_collected_at': (report or {}).get('collection', {}).get('collected_at'),
                'materials_after_report_snapshot': False}
-    if not documents and code:
+    originals = []; archive = None
+    if code:
         for record in store.records('free_materials'):
             payload = record.get('payload') or {}
-            if str(payload.get('code') or '') != code:
+            if str(payload.get('code') or '').strip().upper() != code:
                 continue
             collection = payload.get('collection')
             if not isinstance(collection, dict):
@@ -105,12 +106,45 @@ def _saved_context(stock):
                          if not any(term in str(d.get('kind') or '') for term in ('新闻', '目录', '评级', '索引'))]
             if not originals:
                 continue
-            documents = originals
-            context = {'origin': '服务端追加的免费原始资料档案', 'materials_record_id': record.get('id'),
-                       'materials_collected_at': collection.get('collected_at') or record.get('created_at'),
-                       'materials_after_report_snapshot': True,
-                       'note': '资料档案独立于旧报告快照，未修改旧报告或替换其财务数据；引文匹配不等于语义核验。'}
+            archive = record
             break
+
+    # Deduplicate actual original text, not a URL or caller-supplied content hash.
+    # Keep report identifiers first; a supplemental ID must never shadow a
+    # different source in the validator's ID -> document lookup.
+    documents = []; sources = []; contents = set(); identifiers = set()
+    for origin, candidates in (('report', base), ('supplement', originals)):
+        for original in candidates:
+            text = re.sub(r'\s+', ' ', full_text(original)).strip()
+            digest = hashlib.sha256(text.encode()).hexdigest()
+            if not text or digest in contents:
+                continue
+            document = copy.deepcopy(original)
+            original_id = document.get('id')
+            identifier = original_id if isinstance(original_id, str) and re.fullmatch(r'[A-Za-z0-9_.:-]{1,160}', original_id) else None
+            if not identifier or identifier in identifiers:
+                identifier = 'expert-' + digest
+                suffix = 1
+                while identifier in identifiers:
+                    identifier = 'expert-' + digest + '-' + str(suffix); suffix += 1
+            document['id'] = identifier
+            documents.append(document); contents.add(digest); identifiers.add(identifier)
+            sources.append({'id': identifier, 'original_id': original_id, 'origin': origin,
+                            'record_id': archive.get('id') if origin == 'supplement' and archive else None,
+                            'content_fingerprint': digest, 'title': document.get('title'),
+                            'url': document.get('url'), 'published_at': document.get('published_at')})
+    added = sum(source['origin'] == 'supplement' for source in sources)
+    if archive and added:
+        collection = archive['payload']['collection']
+        context.update(origin='报告原始资料与服务端追加原文' if base else '服务端追加的免费原始资料档案',
+                       materials_record_id=archive.get('id'),
+                       materials_collected_at=collection.get('collected_at') or archive.get('created_at'),
+                       materials_after_report_snapshot=True,
+                       note='合并原报告与最新同公司有效追加原文；旧报告和财务快照未修改。各引文保留自身来源与期间，定位不等于语义核验。')
+    signature = [{k: source[k] for k in ('id', 'content_fingerprint', 'url', 'published_at')} for source in sources]
+    context.update(materials_added_count=added, report_document_count=len(documents)-added,
+                   material_document_count=len(documents), material_sources=sources,
+                   materials_fingerprint=hashlib.sha256(json.dumps(signature, ensure_ascii=False, sort_keys=True).encode()).hexdigest())
     if report or documents:
         report = copy.deepcopy(report or {'company': {'code': code}, 'version': None})
         report['_expert_material_context'] = context
@@ -397,12 +431,13 @@ def research_prompt(role_key):
             '\n任何数字必须来自同一引用摘录，不能补写记忆数据；引用定位不证明因果关系。')
 
 
-def _fingerprint(code, role, materials, prior, report_version, extra=''):
+def _fingerprint(code, role, materials, prior, report_version, extra='', materials_fingerprint=''):
     return hashlib.sha256(json.dumps({'code': code, 'role': role,
                                      'prompt': research_prompt(role) if role in ROLES else extra,
                                      'prompt_version': PROMPT_VERSION, 'material_version': MATERIAL_VERSION,
                                      'schema': SCHEMA, 'materials': materials, 'prior_claims': prior,
-                                     'report_version': report_version, 'extra': extra}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+                                     'report_version': report_version, 'extra': extra,
+                                     'materials_fingerprint': materials_fingerprint}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
 def _cached(key, materials, role, prior, originals):
@@ -418,7 +453,9 @@ def _cached(key, materials, role, prior, originals):
 
 def _stage(stock, code, report, documents, role, materials, prior, prompt=None, extra=''):
     import ai_client
-    key = _fingerprint(code, role, materials, prior, (report or {}).get('version'), extra)
+    material_context = (report or {}).get('_expert_material_context', {})
+    key = _fingerprint(code, role, materials, prior, (report or {}).get('version'), extra,
+                       material_context.get('materials_fingerprint', ''))
     cached, provider, model = _cached(key, materials, role, prior, documents)
     if cached is not None:
         return cached, {'calls': 0, 'cache_reused': True, 'provider': provider, 'model': model, 'fingerprint': key}

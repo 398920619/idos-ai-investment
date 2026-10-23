@@ -6,20 +6,37 @@ let CURRENT = null;
 let DISPLAYED_REPORT = null;
 let ANALYZE_REQUEST = 0;
 let RECOMPUTE_REQUEST = 0;
+let RESULT_REVISION = 0;
+let STRESS_REQUEST = 0;
+let SHOCK_REQUEST = 0;
+let EXPERT_REQUEST = 0;
+let DATA_HUB_REQUEST = 0;
+let DATA_COLLECT_REQUEST = 0;
+let DATA_NOTE_REQUEST = 0;
+let DATA_METRIC_REQUEST = 0;
+let MATERIALS_REQUEST = 0;
 let MC_CHART = null;
 let BT_CHART = null;
 let ECON = null;
 let EXP = null;
+let EXPERT_CATALOG = null;
+let EXPERT_CATALOG_PENDING = null;
+let EXPERT_BUSY = false;
+let MASTER_BUSY = false;
+let CURRENT_DISPLAYED_AT = "";
 let EXPAND_ALL = false;
+let VALUATION_EDITOR = null;
+let ANALYSIS_CLOCK = null;
+const ANALYSIS_PENDING = new Map();
 const STEPS = [
-  {label:"① 概览审计", tip:"先看数据源头与反脆弱指标"},
+  {label:"① 概览审计", tip:"先看当前结果，再核对数据与财务质量"},
   {label:"② 估值分布", tip:"检查参数与蒙特卡洛分位"},
   {label:"③ 压力生存", tip:"反向推演失败路径与行动触发"},
   {label:"④ 行业认知", tip:"能力圈映射与认知护照"},
-  {label:"⑤ 专家辩论", tip:"10 角观点 + 仲裁官共识"},
-  {label:"⑥ 学习决策", tip:"Regime、策略库与再平衡"},
+  {label:"⑤ 专家辩论", tip:"多角度观点、分歧与待核验结论"},
+  {label:"⑥ 研究复盘", tip:"市场环境、研究记录与复盘"},
   {label:"⑦ IDOS 报告", tip:"八个关键问题、经营模型、证据与版本"},
-  {label:"⑧ 专家流水线", tip:"共享证据的多维研究，流派观点不代表真人评价"},
+  {label:"⑧ 独立专家研究", tip:"共享证据的多维研究，流派观点不代表真人评价"},
   {label:"⑨ 宏观关联", tip:"查看本公司需要核验的宏观问题；完整预测统一在经济预测栏目"},
   {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"}
 ];
@@ -29,6 +46,42 @@ function el(id){ return document.getElementById(id); }
 function toast(msg){ const t=el("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
 function fmt(v, c){ if(v==null||isNaN(v)) return "—"; return Number(v).toLocaleString("zh-CN",{maximumFractionDigits:c??2}); }
 function pct(v){ if(v==null||isNaN(v)) return "—"; return (v*100).toFixed(2)+"%"; }
+
+function analysisContext(){
+  // Pending analyses retain the displayed snapshot. Its tasks remain valid until
+  // a successful render/recompute replaces that snapshot, even if a new analysis fails.
+  const result=CURRENT, revision=RESULT_REVISION;
+  return {result, isCurrent:()=>CURRENT===result && RESULT_REVISION===revision};
+}
+
+function clearDependentResults(){
+  RESULT_REVISION++;
+  MASTER_REQUEST++; EXPERT_REQUEST++; BACKTEST_REQUEST++; DATA_HUB_REQUEST++;
+  DATA_COLLECT_REQUEST++; DATA_NOTE_REQUEST++; DATA_METRIC_REQUEST++; MATERIALS_REQUEST++;
+  EXP=null; EXPERT_BUSY=false; MASTER_BUSY=false;
+  resetStress(); resetShock();
+  if(BT_CHART){ BT_CHART.dispose(); BT_CHART=null; }
+  for(const id of ['backtestResult','expSingleResult','expMaterialsResult','expAnalysts','expMasters','expMasterBtns','expDecision','expRisk','expTrader','expPaired','expBull','expBear','dhList','dhMetrics','dhStatus']){
+    if(el(id)) el(id).textContent='';
+  }
+  if(el('expBody')) el('expBody').style.display='none';
+  if(el('expStatus')) el('expStatus').textContent='当前公司尚未运行专家研究。';
+  if(el('expKbTag')) el('expKbTag').textContent='';
+  if(el('dhCount')) el('dhCount').textContent='';
+  for(const [id,label] of [['btRunBtn','运行历史回测'],['expLoadBtn','🧠 运行专家研究（AI）'],['expMaterialsBtn','补充公开原文资料（不调用 AI）'],['dhCollectBtn','📥 采集新闻/研报']]){
+    if(el(id)){el(id).disabled=false;el(id).textContent=label;}
+  }
+  if(EXPERT_CATALOG) renderExpertCatalog(EXPERT_CATALOG);
+  delete window.__LAST_DS__;
+}
+
+function priceComparison(r){
+  const v=r.valuation||{}, d=r.data||{};
+  const currency=v.currency||d.financial_currency||d.currency;
+  const known=c=>typeof c==='string' && /^[A-Z]{3}$/.test(c);
+  const comparable=v.price_comparable!==false && known(currency) && known(d.currency) && currency===d.currency && Number.isFinite(d.price) && d.price>0;
+  return {comparable,currency,reason:v.comparison_reason||v.price_comparison_reason||'估值与报价的币种或有效价格尚未核对，暂不计算相对现价。'};
+}
 
 /* ---------------- 迷你 Markdown 渲染 ---------------- */
 // 仅把带分隔行的 Markdown 识别为表格，避免将正文中的竖线误判。
@@ -115,7 +168,7 @@ function goStep(idx){
   el("stepHint").textContent = STEPS[idx].tip;
   if(idx===1 && MC_CHART){ MC_CHART.resize(); }
   if(idx===7){
-    if(!EXP){ loadExperts(); }
+    loadExpertCatalog();
   }
   if(idx===6) window.IDOSReportRoute?.activate();
   if(idx===8) window.IDOSCompanyMacro?.load();
@@ -162,17 +215,20 @@ function drawMCChart(hist, scenarios, price, cur){
 /* ---------------- 渲染结果（总入口） ---------------- */
 function renderResult(r){
   CURRENT=r;
+  CURRENT_DISPLAYED_AT=new Date().toLocaleString("zh-CN");
+  rememberValuationContext(r);
+  setAnalysisNotice("");
+  clearDependentResults();
   window.IDOSReportRoute?.leaveReadonly();
-  MASTER_REQUEST++;
-  EXP=null;
-  if(el("expSingleResult")) el("expSingleResult").innerHTML="";
   el("results").classList.remove("hidden");
   buildWizard();
+  renderAnalysisSummary(r);
   renderOverview(r);
   if(typeof renderIndustryModels === "function") renderIndustryModels(r.industry_valuation);
   renderAudit(r);
   renderDupont(r);
-  renderValuation(r);
+  renderFragility(r);
+  renderValuation(r,{force:true});
   renderDecisionMap(r);
   if(typeof renderKellyPanel === "function") renderKellyPanel(r);
   renderSurvival(r);
@@ -182,6 +238,53 @@ function renderResult(r){
   renderReport(r);
   goStep(0);
   if(TOKEN){ saveHistory(r.data.code, r.valuation.model, r); }
+  el("analysisSummary")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+}
+
+function rememberValuationContext(r){
+  if(!r?.research_pack_id||!r?.data?.code)return;
+  try{sessionStorage.setItem('idos-industry-handoff',JSON.stringify({code:r.data.code,research_pack_id:r.research_pack_id,assumptions:r.valuation?.assumptions||{},channel:r.valuation?.channel||{},model:r.valuation?.requested_model||null,simulation:r.valuation?.simulation||{}}));}catch(_){}
+}
+function displayMoney(value,currency,perShare=false){
+  return window.IDOSDisplay?.money(value,currency,{perShare}) ?? (value==null?'—':fmt(value)+' '+(currency||'币种待核验')+(perShare?'/股':''));
+}
+function renderAnalysisSummary(r){
+  const box=el('analysisSummary');if(!box)return;
+  const d=r.data||{},v=r.valuation||{},models=r.industry_valuation?.models||v.industry_valuation?.models||[];
+  const available=models.filter(m=>m.status==='ok'),missing=models.filter(m=>!['ok','not_applicable'].includes(m.status));
+  const computed=!!v.scenarios,status=computed?(d.data_status==='partial'?'部分数据可用 · 已完成可算部分':'估值已完成'):'估值条件待补';
+  const comparison=priceComparison(r),currency=v.currency||d.financial_currency;
+  const p50=v.scenarios?.p50??v.scenarios?.neutral_p50;
+  box.innerHTML=`<div class="summary-heading"><div><p class="summary-eyebrow">本次分析 · ${escapeHtml(CURRENT_DISPLAYED_AT)}</p><h2>${escapeHtml(d.name||d.code)} <span class="badge gray">${escapeHtml(d.code)}</span></h2></div><span class="summary-state">${status}</span></div>
+    <p class="summary-context">财务期间 ${escapeHtml(d.report_date||d.report_year||'未取得')} · 行情时点 ${escapeHtml(d.as_of||'未取得')} · ${d.data_source==='sample'?'离线样例':d.data_source==='live'?'接口数据，来源仍需核验':'来源待核验'}</p>
+    <div class="summary-values"><div class="summary-value"><span class="label">当前报价</span><strong>${escapeHtml(displayMoney(d.price,d.currency,true))}</strong><small>以报价时点为准</small></div>
+    <div class="summary-value"><span class="label">${escapeHtml(v.model||'未选模型')} · 确定性基准</span><strong>${escapeHtml(displayMoney(v.deterministic_value,currency,true))}</strong><small>当前假设下的模型结果</small></div>
+    <div class="summary-value"><span class="label">模拟中位数 P50</span><strong>${escapeHtml(displayMoney(p50,currency,true))}</strong><small>参数模拟，未经收益概率校准</small></div></div>
+    <p class="summary-context">${available.length?'可计算模型：'+available.map(m=>escapeHtml(m.model)).join('、'):'模型状态与缺口见下方。'}${comparison.comparable?'': ' '+escapeHtml(comparison.reason)}</p>
+    ${missing.length||!computed?'<p class="summary-gap">'+escapeHtml(missing.length?'待补条件：'+missing.map(m=>m.model).join('、')+'。可展开模型说明，按来源补充缺失字段。':(v.selection?.reasons||['请核对数据来源和模型所需条件。']).join('；'))+'</p>':''}
+    <div class="summary-actions"><button class="btn primary" onclick="openValuationEditor()">调整估值假设</button><button class="btn" onclick="showDataSources()">核对数据与来源</button><button class="btn" onclick="goStep(6)">阅读公司报告</button></div>`;
+}
+function showDataSources(){
+  goStep(0);const details=el('auditDetails');if(details){details.open=true;details.scrollIntoView?.({behavior:'smooth',block:'start'});}
+}
+function openValuationEditor(model,section='assumptions'){
+  goStep(1);VALUATION_EDITOR?.focus?.({model,section});el('valuationEditorCard')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+function applyValuationResult(payload){
+  if(!CURRENT||payload.data?.code!==CURRENT.data.code)return;
+  const previous=CURRENT;
+  CURRENT={...previous,...payload};rememberValuationContext(CURRENT);CURRENT_DISPLAYED_AT=new Date().toLocaleString('zh-CN');
+  clearDependentResults();
+  for(const key of ['learning','prefailure','research_report','research_report_state','idos_report'])delete CURRENT[key];
+  CURRENT.research_report_error='估值假设已更新。历史报告保留原版本；可查看已保存报告，或按新假设重新生成研究。';
+  window.IDOSReportRoute?.clear(CURRENT.research_report_error);
+  window.IDOSReportRoute?.leaveReadonly();
+  if(el('reportSrc'))el('reportSrc').textContent='假设已更新';
+  renderAnalysisSummary(CURRENT);renderOverview(CURRENT);renderAudit(CURRENT);renderDupont(CURRENT);renderFragility(CURRENT);
+  if(typeof renderIndustryModels==='function')renderIndustryModels(CURRENT.industry_valuation);
+  renderValuation(CURRENT);renderDecisionMap(CURRENT);renderSurvival(CURRENT);renderIndustry(CURRENT);renderLearning(CURRENT);renderDebate(CURRENT);
+  if(typeof renderKellyPanel==='function')renderKellyPanel(CURRENT);
+  goStep(1);
 }
 
 function renderOverview(r){
@@ -192,24 +295,29 @@ function renderOverview(r){
       <h3>${d.name||''} <span class="tag">${d.market==='HK'?'港股':d.market==='US'?'美股':'A股'}</span> <span class="badge gray">${d.code}</span></h3>
       <div class="kpis">
         <div class="kpi"><div class="label">现价</div><div class="val">${fmt(d.price)} ${cur}</div></div>
-        <div class="kpi"><div class="label">总市值</div><div class="val">${d.market_cap? (d.market_cap/1e9).toFixed(1)+'B': '—'}</div></div>
-        <div class="kpi"><div class="label">ROE</div><div class="val">${fmt(d.roe,1)}%</div></div>
-        <div class="kpi"><div class="label">分红率</div><div class="val">${fmt(d.payout_ratio!=null?d.payout_ratio*100:null,1)}%</div></div>
+        <div class="kpi"><div class="label">总市值</div><div class="val">${escapeHtml(displayMoney(d.market_cap,cur))}</div></div>
+        <div class="kpi"><div class="label">ROE</div><div class="val">${d.roe==null?'—':fmt(d.roe,1)+'%'}</div></div>
+        <div class="kpi"><div class="label">分红率</div><div class="val">${d.payout_ratio==null?'—':pct(d.payout_ratio)}</div></div>
         <div class="kpi"><div class="label">股息率</div><div class="val">${d.dividend_yield==null?'未计算':fmt(d.dividend_yield,2)+'%'}</div></div>
         <div class="kpi"><div class="label">每股FCF · ${finCur}</div><div class="val">${fmt(d.fcf_per_share,2)}</div></div>
-        <div class="kpi"><div class="label">营收 · ${finCur}</div><div class="val">${fmt(d.revenue!=null?d.revenue/1e8:null,1)}亿</div></div>
-        <div class="kpi"><div class="label">净利 · ${finCur}</div><div class="val">${fmt(d.net_income!=null?d.net_income/1e8:null,1)}亿</div></div>
+        <div class="kpi"><div class="label">营收 · ${finCur}</div><div class="val">${escapeHtml(displayMoney(d.revenue,finCur))}</div></div>
+        <div class="kpi"><div class="label">净利 · ${finCur}</div><div class="val">${escapeHtml(displayMoney(d.net_income,finCur))}</div></div>
       </div>
+      <details><summary>数据来源、股息与财务口径</summary>
       ${d.report_ccy && d.report_ccy!==cur ? `<p class="msg" style="margin-top:2px">💱 <b>财报原值（${d.report_ccy}，可直接核对年报）：</b>营收 ${fmt(d.revenue_report_ccy/1e8,1)}亿　净利 ${fmt(d.net_income_report_ccy/1e8,1)}亿　净资产 ${fmt(d.equity_report_ccy/1e8,1)}亿；已按即期汇率 ${d.fx_rate_cny_hkd?d.fx_rate_cny_hkd.toFixed(4):'—'} 换算为 ${cur} 用于估值。</p>`:''}
+      ${d.data_status==='partial'?'<p class="msg warn"><b>部分数据可用：</b>'+escapeHtml(d.data_availability?.quote?'已取得行情，财务数据仍待补齐；仅展示当前可计算的结果。':'已取得部分财务数据，行情尚不可用；不计算相对现价指标。')+'</p>':''}
+      ${d.dividend_basis?'<p class="msg"><b>股息口径：</b>'+escapeHtml(d.dividend_basis)+'</p>':''}
       ${d.roe_basis?`<p class="msg" style="margin-top:6px">📐 <b>ROE 口径：</b>${d.roe_basis}</p>`:''}
       ${d.pe_basis||d.pb_basis?`<p class="msg" style="margin-top:2px">📐 <b>估值口径：</b>${d.pe_basis||''}${d.pe_basis&&d.pb_basis?'　':''}${d.pb_basis||''}</p>`:''}
-      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${d.sector||'—'}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).join('；') }</span></p>
+      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${d.sector||'—'}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).map(escapeHtml).join('；') }</span></p></details>
     </div>`;
 
-  const sel=v.selection;
+  const sel=v.selection||{};
   let selHtml=`<div class="card"><h3>估值模型选型 <span class="tag">${v.model}</span></h3><ul class="reasons">`;
   (sel.reasons||[]).forEach(x=>selHtml+=`<li>${x}</li>`);
-  if(sel.applicable) selHtml+=`<li>建议改用框架：<b>${sel.applicable.join(" / ")}</b></li>`;
+  const assessedModels=r.industry_valuation?.models||v.industry_valuation?.models;
+  const applicable=assessedModels?assessedModels.filter(m=>m.status!=='not_applicable').map(m=>m.model):(sel.applicable||[]);
+  if(applicable.length)selHtml+=`<li>适用模型（部分仍需补齐数据）：<b>${applicable.map(escapeHtml).join(" / ")}</b></li>`;
   selHtml+=`</ul></div>`;
   el("selection").innerHTML=selHtml;
 
@@ -226,7 +334,12 @@ function renderAudit(r){
   if(!a){ el("auditSection").classList.add("hidden"); el("audit").innerHTML=""; return; }
   el("auditSection").classList.remove("hidden");
   const rf=a.raw_fields||{};
-  const rows=Object.keys(rf).map(k=>`<tr><td>${k}</td><td>${rf[k]==null?'—':fmt(rf[k])}</td></tr>`).join("");
+  const rows=Object.keys(rf).map(k=>{
+    const c=k==='price'?r.data?.currency:r.data?.financial_currency;
+    const value=window.IDOSDisplay?.field(k,rf[k],c)??fmt(rf[k]);
+    const proof=r.data?.field_provenance?.[k]||{};
+    return `<tr><td>${escapeHtml(window.IDOSDisplay?.labels[k]||k)}</td><td>${escapeHtml(value)}</td><td>${escapeHtml(rf[k]??'—')}</td><td>${escapeHtml(proof.source||'接口来源，字段证据待核验')}</td></tr>`;
+  }).join('');
   const logs=(a.verification_log||[]).map(l=>{
     const cls=l.status==='pass'?'vok':l.status==='warn'?'vwarn':'vinfo';
     return `<li class="${cls}"><b>${l.check}</b>（${l.formula}）：计算 ${l.computed==null?'—':fmt(l.computed)} / 原始 ${l.reported==null?'—':fmt(l.reported)} — ${l.msg}</li>`;
@@ -240,8 +353,9 @@ function renderAudit(r){
         <span>拉取时间戳：${a.fetched_at||'—'}</span>
         <span>数据指纹：${fp.data_hash||'—'} / ${a.report_year||'—'}</span>
       </div>
-      <table class="mini-table"><tbody>${rows}</tbody></table>
+      <div class="audit-table-wrap"><table class="mini-table"><thead><tr><th>字段</th><th>显示值与单位</th><th>原始数值</th><th>来源</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="msg">单位：${a.units_note||''}</p>
+      ${(r.data?.raw_reports||[]).filter(x=>x.id).map(x=>`<p><a target="_blank" rel="noopener" href="/api/research/raw/${encodeURIComponent(x.id)}">${escapeHtml(x.provider||'原始来源')} · ${escapeHtml(x.table||'接口记录')}</a></p>`).join('')}
       <details><summary>🔍 交叉验算日志（${ (a.verification_log||[]).length } 项）</summary><ul class="vlog-list">${logs}</ul></details>
     </div>`;
 }
@@ -250,7 +364,7 @@ function renderDupont(r){
   const d=r.dupont;
   if(!d||!d.available){ el("dupontSection").classList.add("hidden"); el("dupont").innerHTML=""; return; }
   el("dupontSection").classList.remove("hidden");
-  const items=(d.items||[]).map(i=>`<div class="kpi"><div class="label">${i.name}</div><div class="val">${fmt(i.value,3)}</div><div class="sub">${i.interpret}</div></div>`).join("");
+  const items=(d.items||[]).map(i=>`<div class="kpi"><div class="label">${i.name}</div><div class="val">${i.name==='净利率'?pct(i.value):fmt(i.value,2)+' 倍'}</div><div class="sub">${i.interpret}</div></div>`).join("");
   const pa=d.profit_autopsy||{};
   const cc=d.cash_conversion;
   el("dupont").innerHTML=`
@@ -258,16 +372,29 @@ function renderDupont(r){
       <div class="kpis">${items}</div>
       <p class="msg">杜邦重建 ROE = ${fmt(d.roe_rebuilt,2)}%（系统原始 ${d.roe_reported!=null?fmt(d.roe_reported,2)+'%':'—'}）${pa.warning?'　⚠️ '+pa.warning:''}</p>
       <div class="grid cols-2" style="margin-top:10px">
-        <div class="scenario-card neu"><div class="name">现金转化率（经营现金流/净利润）</div><div class="price">${cc==null?'—':fmt(cc,2)}</div><div class="name">${cc!=null&&cc<0.7?'偏低，利润兑现弱':'正常'}</div></div>
-        <div class="scenario-card neu"><div class="name">利润真实性验尸</div><div class="price" style="font-size:16px">${pa.primary_driver||'—'}</div><div class="name">权益乘数 ${fmt(pa.equity_multiplier,2)}</div></div>
+        <div class="scenario-card neu"><div class="name">现金转化率（经营现金流/净利润）</div><div class="price">${cc==null?'—':fmt(cc,2)}</div><div class="name">${cc==null?'数据缺失，暂不判断':cc<0.7?'偏低，需核对回款':'未低于当前检查阈值'}</div></div>
+        <div class="scenario-card neu"><div class="name">利润与现金流质量</div><div class="price" style="font-size:16px">${pa.primary_driver||'—'}</div><div class="name">权益乘数 ${fmt(pa.equity_multiplier,2)}</div></div>
       </div>
       ${(d.notes||[]).map(n=>`<p class="msg warn">${n}</p>`).join("")}
     </div>`;
 }
 
+function renderFragility(r){
+  const m=r.mfi, box=el('modelFragility');if(!box)return;
+  if(!m?.available){box.innerHTML='<div class="card"><h3>折现率敏感性</h3><p class="msg">'+escapeHtml(m?.reason||'本次尚无可用的敏感性结果；重新分析可按当前快照检查。')+'</p></div>';return;}
+  box.innerHTML=`<div class="card"><h3>折现率敏感性 <span class="tag">${escapeHtml(m.model)} · ${escapeHtml(m.currency)}</span></h3>
+    <table class="mini-table"><thead><tr><th>情景</th><th>折现率</th><th>每股估值中位数</th></tr></thead><tbody>
+    <tr><td>当前基准</td><td>${pct(m.base_wacc)}</td><td>${fmt(m.base_median_value)}</td></tr>
+    <tr><td>折现率提高 1 个百分点</td><td>${pct(m.base_wacc+.01)}</td><td>${fmt(m.wacc_plus_1pct_value)}</td></tr>
+    <tr><td>折现率降低 1 个百分点</td><td>${pct(m.base_wacc-.01)}</td><td>${fmt(m.wacc_minus_1pct_value)}</td></tr>
+    </tbody></table><p>相对基准的最大变化：${fmt(m.sensitivity_pct)}%</p><p class="msg">${escapeHtml(m.note)}</p></div>`;
+}
+
 /* ---------------- 估值与蒙特卡洛 ---------------- */
-function renderValuation(r){
-  if(r.valuation?.unified){renderUnifiedSimulation(r);return;}
+function renderValuation(r,settings={}){
+  if(r.valuation?.unified){renderUnifiedSimulation(r,settings);return;}
+  if(VALUATION_EDITOR){VALUATION_EDITOR.destroy();VALUATION_EDITOR=null;}
+  if(el('recomputeBtn')?.parentElement)el('recomputeBtn').parentElement.hidden=false;
   const v=r.valuation, d=r.data, cur=d.currency||"CNY";
   const available = v.model !== "NONE" && !!v.scenarios;
   if(el("recomputeBtn")) el("recomputeBtn").disabled = !available;
@@ -325,24 +452,28 @@ function renderValuation(r){
   drawMCChart(v.histogram, sc, d.price, cur);
 }
 
-function renderUnifiedSimulation(r){
+function renderUnifiedSimulation(r,settings={}){
   const v=r.valuation,sc=v.scenarios;
   el('recomputeBtn').disabled=true;el('resetParamsBtn').disabled=true;
   el('recomputeBtn').parentElement.hidden=true;
-  el('recomputeResult').replaceChildren();el('paramPanel').replaceChildren();
-  el('paramModelTag').textContent='统一模型：在工作台调整假设';
-  el('valSummary').textContent=`${v.model} · 确定性基准 ${fmt(v.deterministic_value)} ${v.currency}/股。${v.simulation_note||''} ${v.price_comparable?'':'财报与报价币种不同，分布保留财报币种，不计算相对现价。'}`;
+  el('recomputeResult').replaceChildren();
+  el('paramModelTag').textContent='当前快照 · 本地重算';
+  if(window.IDOSValuationEditor){
+    if(!VALUATION_EDITOR)VALUATION_EDITOR=window.IDOSValuationEditor.mount(el('paramPanel'),{onResult:applyValuationResult,onSources:showDataSources,onModels:()=>el('industryValuationModels')?.scrollIntoView?.({behavior:'smooth',block:'start'})});
+    VALUATION_EDITOR.update(r,settings);
+  }else el('paramPanel').textContent='参数编辑器尚未载入，请刷新页面。';
+  el('valSummary').textContent=`${v.model} · 确定性基准 ${fmt(v.deterministic_value)} ${v.currency}/股。${v.simulation_note||''} ${priceComparison(r).comparable?'':priceComparison(r).reason}`;
   el('scenarioTable').replaceChildren();el('scenarioCards').replaceChildren();
   if(MC_CHART){MC_CHART.dispose();MC_CHART=null;}
   el('mcChart').replaceChildren();
   if(!sc){el('mcChart').textContent=(v.selection?.reasons||[]).join('；');return;}
   const table=document.createElement('table');table.className='quantile-table';
   for(const row of [['结果',`每股值（${v.currency}）`],['确定性基准',v.deterministic_value],['模拟P5',sc.p5],['模拟P10',sc.p10],['模拟P50',sc.p50],['模拟P90',sc.p90],['模拟P95',sc.p95]]){
-    const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=typeof value==='number'?fmt(value):value;tr.append(td);}table.append(tr);
+    const tr=document.createElement('tr');for(const value of row){const td=document.createElement(row[0]==='结果'?'th':'td');td.textContent=typeof value==='number'?fmt(value):value;tr.append(td);}table.append(tr);
   }
   el('scenarioTable').append(table);
   el('scenarioCards').textContent=`四种参数情景见行业模型；模拟分位数与情景是不同实验。有效样本 ${v.simulation.valid}/${v.simulation.runs}。`;
-  if(window.echarts){MC_CHART=echarts.init(el('mcChart'),'idos-fresh',{renderer:'svg'});MC_CHART.setOption({tooltip:{trigger:'axis'},xAxis:{type:'category',data:v.histogram.bins.map(x=>Number(x).toFixed(2)),name:v.currency},yAxis:{type:'value',name:'样本数'},series:[{type:'bar',data:v.histogram.counts,itemStyle:{color:'#5378d9'}}]});}
+  if(window.echarts){MC_CHART=echarts.init(el('mcChart'),'idos-fresh',{renderer:'svg'});MC_CHART.setOption({grid:{left:55,right:35,top:35,bottom:80},dataZoom:[{type:'inside',xAxisIndex:0},{type:'slider',xAxisIndex:0,bottom:15,height:22}],tooltip:{trigger:'axis'},xAxis:{type:'category',data:v.histogram.bins.map(x=>Number(x).toFixed(2)),name:v.currency},yAxis:{type:'value',name:'样本数'},series:[{type:'bar',data:v.histogram.counts,itemStyle:{color:'#5378d9'}}]});}
 }
 
 function buildParamPanel(v){
@@ -435,6 +566,10 @@ async function runRecompute(){
     CURRENT.data = j.data;
     CURRENT.research_pack_id = j.research_pack_id;
     CURRENT.valuation = j.valuation;
+    CURRENT.mfi=j.mfi;renderFragility(CURRENT);
+    clearDependentResults();
+    for(const key of ['decision_map','survival_timeline','learning','prefailure']) delete CURRENT[key];
+    renderDecisionMap(CURRENT); renderSurvival(CURRENT); renderLearning(CURRENT); renderDebate(CURRENT);
     // Old prose must not be exported under the recomputed input snapshot.
     delete CURRENT.research_report;
     delete CURRENT.industry_valuation;
@@ -451,16 +586,22 @@ function resetParams(){ if(CURRENT){ renderValuation(CURRENT); el("recomputeResu
 /* ---------------- 压力测试与生存 ---------------- */
 function renderDecisionMap(r){
   const m=r.decision_map;
-  if(!m||!m.available){ el("decisionSection").classList.add("hidden"); el("decisionMap").innerHTML=""; return; }
+  const comparison=priceComparison(r);
+  if(!m||!m.available||!comparison.comparable){
+    el("decisionSection").classList.remove("hidden");
+    const note=document.createElement('p');note.className='card msg';
+    note.textContent=m?.reason||(!comparison.comparable?comparison.reason:'当前快照尚无决策区间，请重新分析后查看。');
+    el('decisionMap').replaceChildren(note);return;
+  }
   el("decisionSection").classList.remove("hidden");
   const zc=m.zone==='green'?'opt':m.zone==='red'?'pes':'neu';
   el("decisionMap").innerHTML=`
     <div class="card">
       <div class="decision-banner ${zc}">${m.zone_cn}　|　${m.action}</div>
       <div class="grid cols-3" style="margin-top:12px">
-        <div class="scenario-card pes"><div class="name">悲观情景价 (P10)</div><div class="price">${fmt(m.buy_line)}</div><div class="name">研究参考</div></div>
+        <div class="scenario-card pes"><div class="name">悲观情景价 (P10)</div><div class="price">${fmt(m.buy_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 研究参考</div></div>
         <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(r.data.price)}</div><div class="name">${r.data.currency||''}</div></div>
-        <div class="scenario-card opt"><div class="name">乐观情景价 (P90)</div><div class="price">${fmt(m.sell_line)}</div><div class="name">研究参考</div></div>
+        <div class="scenario-card opt"><div class="name">乐观情景价 (P90)</div><div class="price">${fmt(m.sell_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 研究参考</div></div>
       </div>
       <p class="msg">仓位：<b>${m.suggested_position_pct==null?"待填写下方凯利假设":fmt(m.suggested_position_pct,2)+"%（未校准情景）"}</b>　再平衡：${m.rebalance_rule}</p>
     </div>`;
@@ -475,7 +616,7 @@ function renderSurvival(r){
   const cb=(s.circuit_breakers||[]).map(c=>`<li class="vwarn">${c}</li>`).join("");
   el("survival").innerHTML=`
     <div class="card">
-      <p class="msg">${s.summary}　基线估值 ${fmt(s.base_value)} ${s.currency}</p>
+      <p class="msg">${escapeHtml(s.summary)}　${s.base_kind==='quote'?'基线现价':'基线估值'} ${fmt(s.base_value)} ${escapeHtml(s.currency||r.valuation?.currency||'币种待核验')}</p>
       <table class="mini-table"><thead><tr><th>时间</th><th>触发</th><th>连锁反应</th><th>估值影响</th><th>累计下修 / 测算价</th></tr></thead><tbody>${tl}</tbody></table>
       <p class="msg warn"><b>防跌闸（Circuit Breakers）：</b></p>
       <ul class="vlog-list">${cb}</ul>
@@ -487,7 +628,20 @@ function syncVal(id, vid){ el(vid).textContent = el(id).value; }
 
 async function runStress(){
   const code=curCode(); if(!code){ toast("请先分析一只股票"); return; }
+  const context=analysisContext(), requestId=++STRESS_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===STRESS_REQUEST;
+  const valuation=context.result.valuation||{};
+  if(!valuation.scenarios || valuation.model==='NONE'){
+    el('stressResult').textContent='基准估值不可用：'+(valuation.selection?.reasons||['请先完成有效估值']).join('；');return;
+  }
   const fd=new FormData(); fd.append("code",code);
+  if(!context.result.research_pack_id){el('stressResult').textContent='当前结果缺少数据快照，请重新分析后再运行压力测试。';return;}
+  fd.append('research_pack_id',context.result.research_pack_id);
+  fd.append('industry_params',JSON.stringify({assumptions:valuation.assumptions||{},channel:valuation.channel||{}}));
+  fd.append('valuation_model',valuation.model||'NONE');
+  for(const key of ['runs','seed','dispersion']){
+    if(valuation.simulation?.[key]!=null) fd.append(key==='runs'?'mc_runs':key,valuation.simulation[key]);
+  }
   const g=parseFloat(el("sGrowth").value); if(g!==0) fd.append("growth",g);
   const w=parseFloat(el("sWacc").value); if(w!==0) fd.append("wacc",w);
   const t=parseFloat(el("sTerminal").value); if(t!==0) fd.append("terminal",t);
@@ -496,14 +650,20 @@ async function runStress(){
   el("stressResult").innerHTML='<p class="loading">重算中…</p>';
   try{
     const resp=await fetch(API+"/api/stock/stress",{method:"POST",body:fd});
+    if(!isCurrent()) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"失败"); }
-    renderStressResult(await resp.json());
-  }catch(e){ el("stressResult").innerHTML=`<p class="msg err">${e.message}</p>`; }
+    const result=await resp.json();
+    if(isCurrent()) renderStressResult(result);
+  }catch(e){ if(isCurrent()) el("stressResult").textContent='压力测试未完成：'+e.message; }
 }
 function renderStressResult(j){
+  if(j.available===false || !j.stressed_scenarios){
+    el('stressResult').textContent=j.reason||(j.stressed?.selection?.reasons||[]).join('；')||'当前模型无法完成压力计算，请检查数据与参数。';return;
+  }
   const bs=j.baseline_scenarios||{}, d=j.delta||{};
   const changed=(j.changed_inputs||[]).join("；")||"无（沿用模型）";
   el("stressResult").innerHTML=`
+    <p class="msg">${escapeHtml(CURRENT?.data?.name||'')} ${escapeHtml(CURRENT?.data?.code||'')} · ${escapeHtml(j.model||CURRENT?.valuation?.model||'')} · ${escapeHtml(j.currency||CURRENT?.valuation?.currency||'币种待核验')}/股</p>
     <div class="grid cols-3">
       <div class="scenario-card opt"><div class="name">基线 P90</div><div class="price">${fmt(bs.optimistic_p90)}</div></div>
       <div class="scenario-card neu"><div class="name">基线 P50</div><div class="price">${fmt(bs.neutral_p50)}</div></div>
@@ -514,15 +674,16 @@ function renderStressResult(j){
       <div class="scenario-card neu"><div class="name">压力 P50 Δ</div><div class="price">${d.p50_delta_pct!=null?d.p50_delta_pct+'%':'—'}</div></div>
       <div class="scenario-card pes"><div class="name">压力 P10 Δ</div><div class="price">${d.p10_delta_pct!=null?d.p10_delta_pct+'%':'—'}</div></div>
     </div>
-    <p class="msg">已调整输入：${changed}</p>`;
+    <p class="msg">已调整输入：${escapeHtml(changed)}</p>`;
 }
 function resetStress(){
+  STRESS_REQUEST++;
   el("sGrowth").value=0; el("sGrowthV").textContent="0";
   el("sWacc").value=0; el("sWaccV").textContent="0";
   el("sTerminal").value=0; el("sTerminalV").textContent="0";
   el("sFcf").value=1; el("sFcfV").textContent="1.0";
   el("sDps").value=1; el("sDpsV").textContent="1.0";
-  el("stressResult").innerHTML="";
+  el("stressResult").textContent="当前快照尚未运行压力测试。";
 }
 
 /* ---------------- 历史回测（美股/港股） ---------------- */
@@ -620,6 +781,8 @@ function drawBtChart(j, cur){
 }
 async function runShock(){
   const code=curCode(); if(!code){ toast("请先分析一只股票"); return; }
+  const context=analysisContext(), requestId=++SHOCK_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===SHOCK_REQUEST;
   const fd=new FormData(); fd.append("code",code);
   fd.append("military",parseInt(el("kMilitary").value,10));
   fd.append("climate",parseInt(el("kClimate").value,10));
@@ -627,8 +790,10 @@ async function runShock(){
   el("shockResult").innerHTML='<p class="loading">推演中…</p>';
   try{
     const resp=await fetch(API+"/api/stock/shock",{method:"POST",body:fd});
+    if(!isCurrent()) return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"失败"); }
     const j=await resp.json();
+    if(!isCurrent()) return;
     const rows=(j.rows||[]).map(r=>`<tr><td>${r.label}</td><td>L${r.level}</td><td>-${r.discount_pct}%</td><td>${r.hedge}</td></tr>`).join("");
     const hedges=(j.hedge_suggestions||[]).map(h=>`<span class="chip">${h}</span>`).join("")||"—";
     el("shockResult").innerHTML=`
@@ -639,11 +804,12 @@ async function runShock(){
         <div class="scenario-card pes"><div class="name">冲击后参考价</div><div class="price">${fmt(j.stressed_price)}</div></div>
       </div>
       <p class="msg">对冲组合：${hedges}</p>`;
-  }catch(e){ el("shockResult").innerHTML=`<p class="msg err">${e.message}</p>`; }
+  }catch(e){ if(isCurrent()) el("shockResult").textContent='冲击推演未完成：'+e.message; }
 }
 function resetShock(){
+  SHOCK_REQUEST++;
   ["kMilitary","kClimate","kEconomy"].forEach(id=>{ el(id).value=0; el(id+"V").textContent="0"; });
-  el("shockResult").innerHTML="";
+  el("shockResult").textContent="当前快照尚未运行冲击推演。";
 }
 
 /* ---------------- 行业认知 ---------------- */
@@ -766,6 +932,8 @@ function setDhExamples(){
 
 async function loadDataHub(){
   setDhExamples();
+  const context=analysisContext(), requestId=++DATA_HUB_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===DATA_HUB_REQUEST;
   const code = curCode();
   if(!code){ el("dhList").innerHTML = "<p class='msg'>请先分析一只股票</p>"; return; }
   try{
@@ -774,45 +942,62 @@ async function loadDataHub(){
     const r = await fetch(`${API}/api/data/records?code=${encodeURIComponent(code)}&kind=${kind}&days=${days}`);
     if(!r.ok) throw new Error("读取失败");
     const j = await r.json();
+    if(!isCurrent()) return;
     el("dhCount").textContent = `${j.count} 条`;
     renderDhList(j);
-  }catch(e){ el("dhList").innerHTML = `<p class='msg err'>${e.message}</p>`; }
+  }catch(e){ if(isCurrent()) el("dhList").textContent='读取失败：'+e.message; }
+}
+
+function externalSourceUrl(value){
+  try{const url=new URL(String(value));return ['http:','https:'].includes(url.protocol)?url.href:null;}catch(_){return null;}
 }
 
 function renderDhList(j){
+  const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(className)n.className=className;return n;};
+  const list=el('dhList'), metrics=el('dhMetrics');
+  list.replaceChildren();metrics.replaceChildren();
   const notes = j.notes||[];
-  if(!notes.length){ el("dhList").innerHTML = "<p class='msg'>暂无记录，点上方「采集新闻/研报」拉取，或手动录入一手观察。</p>"; }
+  if(!notes.length){list.append(node('p','暂无记录，点上方「采集新闻/研报」拉取，或手动录入一手观察。','msg'));}
   else{
     const KIND_ICON = {news:"📰", report:"📄", manual:"✍️", metric:"📈"};
-    el("dhList").innerHTML = notes.map(n=>{
-      const c = SENT_COLOR[n.sentiment] || "#64748b";
-      const link = n.url ? ` <a href="${n.url}" target="_blank" rel="noopener">原文 ↗</a>` : "";
-      const tagTxt = n.tag ? `<span class="tag" style="font-size:10px">${n.tag}</span>` : "";
-      return `<div class="dh-item" style="border-left:3px solid ${c};padding:6px 10px;margin-bottom:8px;background:#f8fafc;border-radius:6px">
-        <div style="font-size:13px;font-weight:600">${KIND_ICON[n.kind]||"•"} ${n.title||"(无标题)"} ${tagTxt}</div>
-        <div style="font-size:11px;color:#64748b;margin-top:2px">
-          ${n.date||""}　来源：${n.source||"—"}　可信度：${n.credibility||"—"}
-          　情绪：<b style="color:${c}">${n.sentiment||"中性"}</b>${link}
-        </div>
-        ${n.content?`<div style="font-size:12px;color:#475569;margin-top:4px">${n.content.slice(0,160)}${n.content.length>160?"…":""}</div>`:""}
-      </div>`;
-    }).join("");
+    for(const n of notes){
+      const c=Object.hasOwn(SENT_COLOR,n.sentiment)?SENT_COLOR[n.sentiment]:'#64748b';
+      const item=node('div',null,'dh-item');
+      item.style.cssText=`border-left:3px solid ${c};padding:6px 10px;margin-bottom:8px;background:#f8fafc;border-radius:6px`;
+      const title=node('div',`${Object.hasOwn(KIND_ICON,n.kind)?KIND_ICON[n.kind]:'•'} ${n.title||'(无标题)'} `);
+      title.style.cssText='font-size:13px;font-weight:600';
+      if(n.tag){const tag=node('span',n.tag,'tag');tag.style.fontSize='10px';title.append(tag);}
+      const meta=node('div',`${n.date||''}　来源：${n.source||'—'}　可信度：${n.credibility??'—'}　情绪：`);
+      meta.style.cssText='font-size:11px;color:#64748b;margin-top:2px';
+      const sentiment=node('b',n.sentiment||'中性');sentiment.style.color=c;meta.append(sentiment);
+      const url=externalSourceUrl(n.url);
+      if(url){const link=node('a',' 原文 ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';meta.append(link);}
+      item.append(title,meta);
+      if(n.content){const text=String(n.content);const content=node('div',text.slice(0,160)+(text.length>160?'…':''));content.style.cssText='font-size:12px;color:#475569;margin-top:4px';item.append(content);}
+      list.append(item);
+    }
   }
   const mets = j.metrics||[];
   if(mets.length){
-    const byM = {};
-    mets.forEach(m=>{ (byM[m.metric]=byM[m.metric]||[]).push(m); });
-    el("dhMetrics").innerHTML = Object.keys(byM).map(k=>{
-      const arr = byM[k].slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
-      const spark = arr.map(m=>`<span class="chip">${m.date.slice(5)} ${m.value}${m.unit||""}</span>`).join(" → ");
-      return `<div style="margin-bottom:6px"><b>${k}</b><div class="chips" style="margin-top:3px">${spark}</div></div>`;
-    }).join("");
+    const byM=new Map();
+    for(const m of mets){const key=String(m.metric??'未命名指标');if(!byM.has(key))byM.set(key,[]);byM.get(key).push(m);}
+    for(const [key,values] of byM){
+      const row=node('div');row.style.marginBottom='6px';row.append(node('b',key));
+      const chips=node('div',null,'chips');chips.style.marginTop='3px';
+      values.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).forEach((m,i)=>{
+        if(i)chips.append(document.createTextNode(' → '));
+        chips.append(node('span',`${String(m.date||'').slice(5)} ${m.value??'—'}${m.unit||''}`,'chip'));
+      });
+      row.append(chips);metrics.append(row);
+    }
   }
 }
 
 async function collectData(){
   const code = curCode();
   if(!code){ toast("请先分析一只股票"); return; }
+  const context=analysisContext(), requestId=++DATA_COLLECT_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===DATA_COLLECT_REQUEST;
   const btn = el("dhCollectBtn"); if(btn){ btn.disabled=true; btn.textContent="采集中…"; }
   el("dhStatus").innerHTML = "<p class='loading'>正在抓取东方财富新闻与研报…</p>";
   try{
@@ -822,11 +1007,12 @@ async function collectData(){
                             name:(CURRENT&&CURRENT.data&&CURRENT.data.name)||""})
     });
     const j = await r.json();
-    if(j.detail) throw new Error(j.detail);
-    el("dhStatus").innerHTML = `<p class="msg" style="color:#8b78b9">✓ 抓取 ${j.fetched} 条，新增入库 ${j.inserted} 条（重复自动跳过）${j.message?"　"+j.message:""}</p>`;
+    if(!isCurrent()) return;
+    if(!r.ok||j.detail) throw new Error(j.detail||'采集失败');
+    el("dhStatus").textContent = `✓ 抓取 ${j.fetched} 条，新增入库 ${j.inserted} 条（重复自动跳过）${j.message?"　"+j.message:""}`;
     loadDataHub();
-  }catch(e){ el("dhStatus").innerHTML = `<p class='msg err'>✗ ${e.message}</p>`; }
-  finally{ if(btn){ btn.disabled=false; btn.textContent="📥 采集新闻/研报"; } }
+  }catch(e){ if(isCurrent()) el("dhStatus").textContent = '✗ '+e.message; }
+  finally{ if(btn&&isCurrent()){ btn.disabled=false; btn.textContent="📥 采集新闻/研报"; } }
 }
 
 async function addDataNote(){
@@ -834,16 +1020,19 @@ async function addDataNote(){
   const title = el("dhTitle").value.trim(), content = el("dhContent").value.trim();
   if(!code){ toast("请先分析一只股票"); return; }
   if(!title && !content){ toast("请填写标题或内容"); return; }
+  const context=analysisContext(), requestId=++DATA_NOTE_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===DATA_NOTE_REQUEST;
   try{
     const r = await fetch(API+"/api/data/note", {method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({code:code, title:title, content:content, date:el("dhDate").value,
                            source:el("dhSource").value.trim(), url:el("dhUrl").value.trim()})});
     const j = await r.json();
-    if(j.detail) throw new Error(j.detail);
+    if(!isCurrent()) return;
+    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
     toast("已存入证据库（情绪：" + (j.sentiment||"中性") + "）");
     el("dhTitle").value=""; el("dhContent").value=""; el("dhUrl").value="";
     loadDataHub();
-  }catch(e){ toast("保存失败："+e.message); }
+  }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
 }
 
 async function addDataMetric(){
@@ -851,24 +1040,33 @@ async function addDataMetric(){
   const metric = el("dhMetric").value.trim(), value = el("dhValue").value;
   if(!code){ toast("请先分析一只股票"); return; }
   if(!metric || value===""){ toast("请填写指标名与数值"); return; }
+  const context=analysisContext(), requestId=++DATA_METRIC_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===DATA_METRIC_REQUEST;
   try{
     const r = await fetch(API+"/api/data/metric", {method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({code:code, metric:metric, value:parseFloat(value),
                            unit:el("dhUnit").value.trim(), date:el("dhMDate").value})});
     const j = await r.json();
-    if(j.detail) throw new Error(j.detail);
+    if(!isCurrent()) return;
+    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
     toast("已记录指标");
     el("dhValue").value=""; el("dhMetric").value="";
     loadDataHub();
-  }catch(e){ toast("保存失败："+e.message); }
+  }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
 }
 
 /* ---------------- 10 角辩论庭 ---------------- */
 function renderDebate(r){
   const p = r.prefailure;
-  if(!p){ el("prefailSection")?.classList.add("hidden"); el("debate").innerHTML=""; el("arbitrator").innerHTML=""; el("weightedVote").innerHTML=""; return; }
-  el("prefailSection")?.classList.remove("hidden");
-  el("prefailSrc").textContent = p.source==='deepseek'?'由 DeepSeek 分饰 10 角（含仲裁官）':'本地模板 10 角（DeepSeek 暂不可用：未配置 Key 或账户余额不足）';
+  const available=!!p?.roles?.length;
+  for(const id of ['debateContent','debateSummary']) el(id)?.classList[available?'remove':'add']('hidden');
+  el('debateState')?.classList[available?'add':'remove']('hidden');
+  if(!available){
+    el('debateStateText').textContent=p?'本次专家讨论未返回有效观点，可前往专家研究重试或补充材料。':'尚未运行专家讨论。快速分析只计算估值；浏览本页不会调用 AI。';
+    for(const id of ['debate','arbitrator','weightedVote','prefailSrc']) el(id).textContent='';
+    return;
+  }
+  el("prefailSrc").textContent = p.source==='deepseek'?'AI 研究观点，仍需核验':'本地框架参考，AI 讨论未完成';
   let grid="";
   (p.roles||[]).forEach(role=>{
     const sb = role.stance==='看涨'?'<span class="badge red">看涨</span>': role.stance==='看空'?'<span class="badge green">看空</span>': role.stance==='风控'?'<span class="badge gray">风控</span>':'<span class="badge gray">中性</span>';
@@ -947,25 +1145,69 @@ function renderReport(r){
 }
 
 /* ---------------- 操作 ---------------- */
+function validAnalysisCode(code){
+  // Accept the market prefixes/suffixes and Chinese company aliases supported by the server.
+  return /^(?:\d{1,6}|(?:SH|SZ|BJ)\d{6}|HK\d{1,5}|\d{6}\.(?:SH|SZ|BJ)|\d{1,5}\.HK|[A-Z]{1,5}(?:[.-][A-Z])?(?:\.?US)?|[\u3400-\u9fff·（）()A-Za-z]{2,30})$/i.test(code);
+}
+function previousAnalysisLabel(){
+  return CURRENT?.data ? `当前仍显示 ${CURRENT.data.name||''}（${CURRENT.data.code}）的上次结果${CURRENT_DISPLAYED_AT?'，完成于 '+CURRENT_DISPLAYED_AT:''}。` : '';
+}
+function setAnalysisNotice(message,error=false){
+  const box=el('analysisNotice'); if(!box)return;
+  box.className='card'+(message?'':' hidden');
+  el('analysisNoticeText').textContent=message;
+  el('analysisNoticeText').className=error?'msg err':'msg';
+  el('analysisRetry').classList[error?'remove':'add']('hidden');
+  el('analysisPrevious').classList[CURRENT?'remove':'add']('hidden');
+}
+function showPreviousAnalysis(){
+  (el('analysisSummary')||el('results'))?.scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+function operationClock(target,label,isCurrent){
+  const started=Date.now();let timer=null;
+  const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};
+  const tick=()=>{if(!isCurrent()){stop();return;}const seconds=Math.floor((Date.now()-started)/1000);target.textContent=label+` · 已等待 ${seconds} 秒。`+(seconds>=45?'服务仍未返回，可继续等待或浏览其他内容；不要重复提交。':'');};
+  tick();if(typeof setInterval==='function')timer=setInterval(tick,1000);return stop;
+}
+function finishAnalysisProgress(){
+  if(ANALYSIS_CLOCK!==null){clearInterval(ANALYSIS_CLOCK);ANALYSIS_CLOCK=null;}
+  el('analysisProgress')?.classList.add('hidden');el('loading')?.classList.add('hidden');
+  if(el('analyzeBtn')){el('analyzeBtn').disabled=false;el('analyzeBtn').textContent='开始分析';}
+}
+function startAnalysisProgress(requestId,code,mode){
+  if(ANALYSIS_CLOCK!==null){clearInterval(ANALYSIS_CLOCK);ANALYSIS_CLOCK=null;}
+  const started=Date.now();
+  el('analysisProgress')?.classList.remove('hidden');el('loading')?.classList.add('hidden');
+  el('analysisProgressLabel').textContent=mode==='quick'?`已提交 ${code}：读取财报并计算估值，不调用 AI。`:`已提交 ${code}：读取财报、计算估值及生成研究；会使用已配置 AI。`;
+  el('analysisSlow').classList.add('hidden');el('analysisPreviousWhileLoading').classList[CURRENT?'remove':'add']('hidden');
+  el('analyzeBtn').disabled=true;el('analyzeBtn').textContent='分析进行中…';
+  const tick=()=>{if(requestId!==ANALYZE_REQUEST)return;const seconds=Math.floor((Date.now()-started)/1000);el('analysisElapsed').textContent=`已等待 ${seconds} 秒 · 等待服务返回，暂无分阶段进度。`;if(seconds>=45)el('analysisSlow').classList.remove('hidden');};
+  tick();if(typeof setInterval==='function')ANALYSIS_CLOCK=setInterval(tick,1000);
+}
 async function analyze(){
   const code=el("codeInput").value.trim();
-  if(!code){ toast("请输入股票代码"); return; }
+  if(!validAnalysisCode(code)){ setAnalysisNotice("请输入有效的股票代码，如 600519、00700 或 AAPL。"+previousAnalysisLabel(),true); return; }
+  const mode = el("modeSeg").dataset.mode || "full";
+  const file=el('fileInput').files[0],pendingKey=JSON.stringify([code.toUpperCase(),mode,file?.name,file?.size,file?.lastModified]);
+  if(ANALYSIS_PENDING.has(pendingKey)){setAnalysisNotice('相同分析仍在进行，请等待本次返回，避免重复生成。'+previousAnalysisLabel());return;}
   const requestId = ++ANALYZE_REQUEST;
+  ANALYSIS_PENDING.set(pendingKey,requestId);
   RECOMPUTE_REQUEST++;
   MASTER_REQUEST++;
-  const mode = el("modeSeg").dataset.mode || "full";
+  if(EXPERT_BUSY){EXPERT_REQUEST++;EXPERT_BUSY=false;el('expLoadBtn').disabled=false;el('expLoadBtn').textContent='🧠 运行专家研究（AI）';el('expStatus').textContent='已开始新的分析，先前进行中的专家结果不会采用。';}
+  if(MASTER_BUSY){MASTER_BUSY=false;el('expSingleResult').textContent='已开始新的分析，先前进行中的咨询结果不会采用。';if(EXPERT_CATALOG)renderExpertCatalog(EXPERT_CATALOG);}
   const fd=new FormData();
   fd.append("code",code); fd.append("mode",mode);
   fd.append("include_ai",String(mode==="full")); fd.append("include_prefailure",String(mode==="full"));
   try {
     const handoff=JSON.parse(sessionStorage.getItem("idos-industry-handoff")||"null");
-    if(handoff && handoff.code===code) {fd.append("industry_params",JSON.stringify({assumptions:handoff.assumptions,channel:handoff.channel}));if(handoff.research_pack_id)fd.append('research_pack_id',handoff.research_pack_id);}
+    // Explicit analysis rereads provider data. Frozen-pack reuse belongs to the
+    // editor and page restore, so an expired snapshot cannot trap this action.
+    if(handoff && handoff.code===code) fd.append("industry_params",JSON.stringify({assumptions:handoff.assumptions,channel:handoff.channel}));
   } catch (_) {}
   const f=el("fileInput").files[0]; if(f){fd.append("file",f);fd.append("research_metadata",JSON.stringify({institution:el("researchInstitution")?.value||"",published_at:el("researchDate")?.value||"",source:el("researchSource")?.value||"",title:f.name}));}
-  el("loading").textContent=mode==="quick"?"正在读取财报并计算估值，请稍候…":"正在读取财报、计算估值并生成研究报告，请稍候…";
-  el("loading").classList.remove("hidden");
-  el("results").classList.add("hidden");
-  if(MC_CHART){ MC_CHART.dispose(); MC_CHART=null; }
+  startAnalysisProgress(requestId,code,mode);
+  setAnalysisNotice(`正在分析 ${code}。`+previousAnalysisLabel());
   try{
     const resp=await fetch(API+"/api/stock/analyze",{method:"POST",body:fd});
     if(requestId !== ANALYZE_REQUEST) return;
@@ -973,8 +1215,9 @@ async function analyze(){
     const r=await resp.json();
     if(requestId !== ANALYZE_REQUEST) return;
     el("loading").classList.add("hidden");
-    renderResult(r);
-  }catch(e){ if(requestId !== ANALYZE_REQUEST) return; el("loading").classList.add("hidden"); toast("错误："+e.message); }
+    r.analysis_mode=mode;renderResult(r);
+  }catch(e){ if(requestId !== ANALYZE_REQUEST) return; el("loading").classList.add("hidden"); setAnalysisNotice(`未能完成 ${code} 的分析：${e.message}。`+previousAnalysisLabel()+"可重试或修改代码后重新分析。",true); }
+  finally{ANALYSIS_PENDING.delete(pendingKey);if(requestId===ANALYZE_REQUEST)finishAnalysisProgress();}
 }
 
 async function saveHistory(code,model,payload){
@@ -1066,11 +1309,13 @@ async function ensureEconomy(){
 
 async function ensureDataSummary(){
   /* 让产业链分析师能引用真实新闻/研报/一手观察，而不是只给框架性假设 */
+  const context=analysisContext();
   try{
     const code = curCode(); if(!code) return {};
     const r = await fetch(`${API}/api/data/summary?code=${encodeURIComponent(code)}&days=180`);
     if(r.ok){
       const j = await r.json();
+      if(!context.isCurrent()) return {};
       window.__LAST_DS__ = j;
       return j;
     }
@@ -1078,63 +1323,79 @@ async function ensureDataSummary(){
   return {};
 }
 
+function renderExpertCatalog(j){
+  el('expCatalogRetry').classList.add('hidden');
+  const masters=j.masters||[], stats=j.kb_stats||{};
+  el('expKbTag').textContent=`投资方法 ${masters.length} 位 · 知识条目 ${stats.total??0} 条`;
+  el('expMasters').innerHTML='<div class="debate-grid">'+masters.map(m=>`<div class="debate-card"><h4>${escapeHtml(m.emoji)} ${escapeHtml(m.name)}</h4><p class="msg">${escapeHtml(m.tagline)}</p></div>`).join('')+'</div>';
+  el('expMasterBtns').replaceChildren();
+  for(const m of masters){
+    const button=document.createElement('button');button.className='btn sm';
+    button.textContent=`${m.emoji||''} ${m.name}`;button.disabled=MASTER_BUSY;
+    button.onclick=()=>runSingleMaster(m.key);el('expMasterBtns').append(button);
+  }
+  el('expCatalogStatus').textContent='选择一位投资方法研究者即可独立咨询；执行时会尝试调用 AI。';
+}
+async function loadExpertCatalog(){
+  if(EXPERT_CATALOG){renderExpertCatalog(EXPERT_CATALOG);return;}
+  if(EXPERT_CATALOG_PENDING)return EXPERT_CATALOG_PENDING;
+  el('expCatalogStatus').textContent='正在读取投资方法清单，不调用 AI…';
+  el('expCatalogRetry').classList.add('hidden');
+  EXPERT_CATALOG_PENDING=(async()=>{
+    try{
+      const r=await fetch(API+'/api/experts/masters'), j=await r.json();
+      if(!r.ok||j.error||!Array.isArray(j.masters))throw Error(j.error||j.detail||'清单读取失败');
+      EXPERT_CATALOG=j;renderExpertCatalog(j);
+    }catch(error){
+      el('expCatalogStatus').textContent='清单加载失败：'+error.message;
+      el('expCatalogRetry').classList.remove('hidden');
+    }finally{EXPERT_CATALOG_PENDING=null;}
+  })();
+  return EXPERT_CATALOG_PENDING;
+}
 async function loadExperts(){
-  const stockSnapshot=CURRENT;
+  if(!CURRENT||EXPERT_BUSY) return;
+  EXPERT_BUSY=true;
+  const context=analysisContext(), requestId=++EXPERT_REQUEST;
   const sizingRevision=typeof KELLY_REVISION==="undefined"?0:KELLY_REVISION;
+  const isCurrent=()=>context.isCurrent() && requestId===EXPERT_REQUEST && sizingRevision===(typeof KELLY_REVISION==="undefined"?0:KELLY_REVISION);
   const btn=el("expLoadBtn");
-  btn.disabled=true; btn.textContent="⏳ 召集专家…";
-  el("expStatus").textContent="";
+  btn.disabled=true; btn.textContent="⏳ 研究进行中…";
+  const stopClock=operationClock(el("expStatus"),"已提交专家研究，等待资料与研究服务返回",isCurrent);
   try{
-    // 0. 保证宏观快照已加载（专家证据链依赖真实 GDP/CPI/PMI）
     await ensureEconomy();
-    // 1. 拉大师清单
-    const r = await fetch(API+"/api/experts/masters");
-    const j = await r.json();
-    if(j.error){ throw new Error(j.error); }
-    EXP = { masters: j.masters, kb_stats: j.kb_stats };
-    el("expKbTag").textContent = `RAG 知识库 ${j.kb_stats.total} 条 / 大师 ${Object.keys(j.kb_stats.masters).length} 位`;
-    // 大师卡片
-    el("expMasters").innerHTML = `<div class="debate-grid">${j.masters.map(m=>`
-      <div class="debate-card">
-        <h4>${m.emoji} ${m.name}</h4>
-        <p class="msg">${m.tagline}</p>
-        <p style="font-size:11px;color:#94a3b8">📚 ${m.quotes} 条语录</p>
-      </div>`).join("")}</div>`;
-    // 单大师按钮
-    el("expMasterBtns").innerHTML = j.masters.map(m=>
-      `<button class="btn sm" onclick="runSingleMaster('${m.key}')">${m.emoji} ${m.name}</button>`
-    ).join("");
-
-    // 2. 拉 7 步流水线结果
+    if(!isCurrent()) return;
     const eco = window.__LAST_ECON__ || {};
-    const stock = {...expertStockContext(eco), data_summary: await ensureDataSummary()};
-
+    const dataSummary=await ensureDataSummary();
+    if(!isCurrent()) return;
+    const stock = {...expertStockContext(eco), data_summary:dataSummary};
     const cr = await fetch(API+"/api/experts/council", {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify(stock)
+      method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(stock)
     });
     const cj = await cr.json();
-    if(cj.detail){ throw new Error(cj.detail); }
-    if(CURRENT!==stockSnapshot || sizingRevision!==(typeof KELLY_REVISION==="undefined"?0:KELLY_REVISION)){
-      EXP=null;
-      el("expStatus").textContent="研究标的或凯利假设已改变，旧流水线结果未应用；请重新召集专家。";
-      return;
-    }
-    renderExperts(cj);
+    if(!isCurrent()) return;
+    if(!cr.ok||cj.detail||cj.error) throw new Error(cj.detail||cj.error||'专家研究失败');
+    EXP=cj;renderExperts(cj);
     el("expBody").style.display="";
     const hasResearch=Object.values(cj.analysts||{}).some(a=>a.evidence_chain?.length);
     el("expStatus").textContent = hasResearch ? `${cj.llm_used?'专项研究已返回':'已读取保存的专项研究，本次未调用 AI'}；推论仍须核验 · 耗时 ${cj.elapsed_ms} ms` : `尚无通过原文检查的专项论证：${cj.fallback_reason||'查看各职责的资料缺口，补充原文后再研究'}。`;
   }catch(e){
-    el("expStatus").innerHTML = `<span style="color:#4169d8">✗ 加载失败：${e.message}</span>`;
+    if(isCurrent()) el("expStatus").textContent='研究未完成：'+e.message+'。可重试；单大师咨询仍可独立使用。'+(EXP?'下方保留上次研究结果。':'');
   }finally{
-    btn.disabled=false; btn.textContent="🧠 重新召集专家";
+    stopClock();
+    if(context.isCurrent() && requestId===EXPERT_REQUEST){
+      EXPERT_BUSY=false;btn.disabled=false;btn.textContent=EXP?"🧠 重新运行专家研究":"🧠 运行专家研究（AI）";
+      if(!isCurrent())el('expStatus').textContent='参数已变化，刚才的研究结果未采用，请重新运行。';
+    }
   }
 }
 
 async function refreshExpertMaterials(){
   if(!CURRENT){toast('请先分析股票');return;}
+  const context=analysisContext(), requestId=++MATERIALS_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===MATERIALS_REQUEST;
   const code=curCode(),button=el('expMaterialsBtn'),out=el('expMaterialsResult');button.disabled=true;out.textContent='正在采集官方披露与公开材料，不调用 AI…';
-  try{const response=await fetch(API+'/api/research/free-materials',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const result=await response.json();if(curCode()!==code)return;if(!response.ok)throw Error(result.detail||'采集未完成');out.replaceChildren();const note=document.createElement('p');note.textContent='已保存补充原文档案。旧报告与财务快照保持原版本；可重新召集专家读取这些材料，研究调用会耗用 AI。';out.append(note);window.renderEvidenceCards?.(out,result);}catch(error){out.textContent=error.message;}finally{button.disabled=false;}
+  try{const response=await fetch(API+'/api/research/free-materials',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const result=await response.json();if(!isCurrent())return;if(!response.ok)throw Error(result.detail||'采集未完成');out.replaceChildren();const note=document.createElement('p');note.textContent='已保存补充原文档案。旧报告与财务快照保持原版本；可重新召集专家读取这些材料，研究调用会耗用 AI。';out.append(note);window.renderEvidenceCards?.(out,result);}catch(error){if(isCurrent())out.textContent=error.message;}finally{if(isCurrent())button.disabled=false;}
 }
 
 function renderExperts(j){
@@ -1237,17 +1498,21 @@ function expertStockContext(eco = {}) {
 let MASTER_REQUEST = 0;
 async function runSingleMaster(key){
   if(!CURRENT){toast("请先分析股票");return;}
-  const requestId = ++MASTER_REQUEST;
+  if(MASTER_BUSY)return;
+  MASTER_BUSY=true;
+  const context=analysisContext(),requestId = ++MASTER_REQUEST;
+  const isCurrent=()=>context.isCurrent() && requestId===MASTER_REQUEST;
+  if(EXPERT_CATALOG)renderExpertCatalog(EXPERT_CATALOG);
   const stock = expertStockContext(window.__LAST_ECON__ || {});
-  el("expSingleResult").innerHTML = `<p class="msg">⏳ 调用 ${key} 思考中…</p>`;
+  const stopClock=operationClock(el("expSingleResult"),"正在运行独立咨询，等待研究服务返回",isCurrent);
   try{
     const r = await fetch(API+`/api/experts/master/${key}`, {
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({...stock, use_llm:true})
     });
     const j = await r.json();
-    if(j.detail){ throw new Error(j.detail); }
-    if(requestId !== MASTER_REQUEST) return;
+    if(!r.ok||j.detail||j.error){ throw new Error(j.detail||j.error||"咨询失败"); }
+    if(!isCurrent()) return;
     const o=j.output||{};
     el('expSingleResult').innerHTML=`<div class="card" style="margin-top:12px">
       <h4>${escapeHtml(j.name||'投资方法研究')} <span class="tag">${escapeHtml(j.source||'资料待核验')}</span></h4>
@@ -1259,8 +1524,11 @@ async function runSingleMaster(key){
       ${(o.missing_questions||[]).length?'<p>资料缺口：'+o.missing_questions.map(escapeHtml).join('；')+'</p>':''}
       <p>${escapeHtml(o.one_line||'')}</p>
     </div>`;  }catch(e){
-    if(requestId !== MASTER_REQUEST) return;
-    el("expSingleResult").innerHTML = `<p class="msg err">✗ 失败：${e.message}</p>`;
+    if(!isCurrent()) return;
+    el("expSingleResult").textContent = "咨询未完成："+e.message+"。可重新选择该研究者重试。";
+  }finally{
+    stopClock();
+    if(context.isCurrent() && requestId===MASTER_REQUEST){MASTER_BUSY=false;if(EXPERT_CATALOG)renderExpertCatalog(EXPERT_CATALOG);}
   }
 }
 

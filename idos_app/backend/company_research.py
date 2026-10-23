@@ -175,10 +175,13 @@ def assemble_report(pack,p,collection,evidence,ai):
 
 
 def resume_report(run_id,code):
-    from research_stages import restore_run
+    from research_stages import restore_run,research_task_kind
     from research_claims import draft
     saved=restore_run(run_id)
     if saved['code']!=code:raise ValueError('研究任务与公司不一致')
+    if research_task_kind(saved)=='strategy_repair':
+        from strategy_research import repair_strategy_report
+        return repair_strategy_report(code,saved['strategy_source_version'],resume_run_id=run_id)
     pack,collection=saved['pack'],saved['collection']
     evidence,ai=draft(pack,collection,resume_run_id=run_id)
     return assemble_report(pack,collection.get('_request',{}),collection,evidence,ai)

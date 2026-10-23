@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from backend.valuation_currency import currency_context
 
 LABELS = {"equity": "归母净资产", "shares": "总股数", "net_income": "归母净利润", "revenue": "收入", "ebitda": "EBITDA", "net_debt": "净债务", "dps": "每股股利", "fcff": "规范 FCFF", "years": "预测年数", "growth": "预测期增长", "terminal_growth": "永续增长", "wacc": "WACC", "cost_equity": "权益成本", "sustainable_roe": "可持续 ROE", "terminal_roe": "期末 ROE", "peer_pe": "参考 PE", "peer_ps": "参考 PS", "peer_pb": "参考 PB", "target_peg": "目标 PEG", "earnings_growth": "盈利增长", "peer_ev_ebitda": "参考 EV/EBITDA", "cashflow_factor": "现金流比例", "wholesale_price": "同规格批价", "factory_price": "同规格出厂价", "inventory_days": "渠道库存天数", "contract_liability_yoy": "合同负债同比", "source": "渠道数据来源", "observed_at": "核验日期"}
 
@@ -118,6 +119,9 @@ def channel_check(channel):
 
 def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
     a = dict(assumptions or {})
+    currency = currency_context(stock)
+    if currency['currency'] != 'UNKNOWN':
+        stock = {**stock, 'valuation_currency': currency['currency']}
     category, models = locked_route or route(stock, a)
     try:
         check = channel_check(channel or {}) if category == "白酒" else None
@@ -136,6 +140,10 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
     for model in models:
         role, rationale = suitability(model, stock, a)
         item = {"model": model, "status": "missing", "value": None, 'role':role, 'suitability_reason':rationale}
+        if not currency['valuation_ready']:
+            item['reason'] = currency['comparison_reason']
+            results.append(item)
+            continue
         if role == '不适用':
             item.update(status='not_applicable',reason=rationale)
             results.append(item)
@@ -237,6 +245,9 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                         missing=[input_labels.get(k,k) for k in missing]
                         raise ValueError("FCFF待补："+('、'.join(missing) or '经营EBIT、税率及营运资本变动')+"。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。")
                 else:
+                    from backend.valuation_currency import currency_code
+                    if stock.get('dps_currency') is not None and currency_code(stock['dps_currency']) != currency['currency']:
+                        raise ValueError('股息与估值币种不同，DDM 需先核验年度股息币种与换汇。')
                     base = s("dps", .000001)
                     item["basis"] = stock.get("dividend_basis") or "数据接口提供的每股股利"
                 factor = p("cashflow_factor", 0, 1) if "cashflow_factor" in a else 1
@@ -289,8 +300,9 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
         warnings.append("DCF 沿用原数据接口的 FCF 近似口径，可与旧流程对照；它不等同于已核验的 FCFF。严格口径可手动录入 FCFF。")
     if any((item.get("terminal_share") or 0) > .8 for item in results):
         warnings.append("终值占比超过 80%，结果对长期假设高度敏感")
-    currency = stock.get("valuation_currency", stock.get("currency", "未提供"))
-    return {"category": category, "models": results, "channel": check, "divergence": divergence, "warnings": warnings, "assumptions": a, "currency": currency, "note": "每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。", "quote_currency": stock.get("currency"), "price": stock.get("price"), "price_comparable": currency == stock.get("currency") and bool(stock.get("price"))}
+    if not currency['valuation_ready']:
+        warnings.append(currency['comparison_reason'])
+    return {"category": category, "models": results, "channel": check, "divergence": divergence, "warnings": warnings, "assumptions": a, **currency, "note": "每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。", "price": stock.get("price")}
 
 
 def radar(stocks, sector="", limit=10):
@@ -321,12 +333,4 @@ def radar(stocks, sector="", limit=10):
 def evaluate(stock, assumptions=None, channel=None):
     from upgrade.research import enrich
     from upgrade.output_contract import attach
-    if stock.get('valuation_currency')=='UNKNOWN':
-        # Retain model routing and missing-field explanations without pricing in a guessed currency.
-        import copy
-        stock=copy.deepcopy(stock)
-        for key in ('net_income','revenue','equity','fcf','net_debt','dps','ebitda'):stock[key]=None
-        result=attach(enrich(stock, assumptions or {}, channel, evaluate_base),stock,assumptions or {},channel,evaluate_base)
-        result['warnings'].append('财报币种未核验，暂停依赖金额的估值；原始财务值仍保存在研究快照。')
-        return result
     return attach(enrich(stock, assumptions or {}, channel, evaluate_base), stock, assumptions or {}, channel, evaluate_base)

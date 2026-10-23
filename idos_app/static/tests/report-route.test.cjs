@@ -3,11 +3,12 @@ const source=fs.readFileSync(path.join(__dirname,'../report-route.js'),'utf8');
 function harness(){
  const nodes={},moves=[],mounts=[],urls=[];let analyzeCalls=0;
  const classes=()=>({add(){},remove(){},contains(){return true;}});
- for(const name of ['report','results','pageReport','codeInput','reportSrc'])nodes[name]={classList:classes(),replaceChildren(){},querySelector(){return true;},textContent:''};
+ const element=tag=>({tagName:String(tag||'div').toUpperCase(),children:[],classList:classes(),replaceChildren(...items){this.children=items;},append(...items){this.children.push(...items);},querySelector(){return true;},textContent:''});
+ for(const name of ['report','results','pageReport','codeInput','reportSrc'])nodes[name]=element();
  const selection={code:'09992',version:'base-1',section:'report-risk',report:{company:{code:'09992'},version:'base-1'}};
  const window={location:{href:'http://127.0.0.1:8011/analysis?tab=report&code=09992&version=base-1#report-risk'},
   IDOSReportWorkspace:{mount(root,options){mounts.push(options);return {ready:Promise.resolve().then(()=>options.onSelect(selection)),getSelection:()=>selection,destroy(){},open:()=>Promise.resolve()};}}};
- const context={window,URL,document:{getElementById:id=>nodes[id],body:{classList:classes()}},history:{replaceState(...args){urls.push(args[2]);}},
+ const context={window,URL,document:{getElementById:id=>nodes[id],createElement:element,body:{classList:classes()}},history:{replaceState(...args){urls.push(args[2]);}},
   CURRENT:null,DISPLAYED_REPORT:null,goStep:index=>moves.push(index),analyze:()=>analyzeCalls++};
  vm.runInNewContext(source,context);
  return {api:window.IDOSReportRoute,mounts,moves,urls,nodes,get displayedReport(){return context.DISPLAYED_REPORT;},get analyzeCalls(){return analyzeCalls;}};
@@ -27,4 +28,22 @@ test('direct history route opens only reader and never stock analysis or AI',asy
  assert.equal(h.mounts[0].code,'09992');assert.equal(h.mounts[0].version,'base-1');
  assert.equal(h.nodes.codeInput.value,'09992');assert.match(h.urls.at(-1),/version=base-1/);assert.match(h.urls.at(-1),/#report-risk$/);
  assert.equal(h.displayedReport.company.code,'09992');h.mounts[0].onClear();assert.equal(h.displayedReport,null);
+});
+
+test('quick unsaved summary never requests its content hash as a saved version and opens history only on explicit action',async()=>{
+ const h=harness();await h.api.show({research_report_state:'preview',data:{code:'09992'},research_report:{company:{code:'09992',name:'公司'},version:'unsaved-hash',reader_markdown:'本次快速摘要'}});
+ assert.equal(h.mounts.length,0);assert.equal(h.displayedReport,null);assert.match(h.nodes.reportSrc.textContent,/尚未保存/);
+ const all=node=>[node,...(node.children||[]).flatMap(all)],nodes=all(h.nodes.report);assert.ok(nodes.some(node=>node.textContent.includes('没有生成并保存完整公司研究')));
+ const button=nodes.find(node=>node.tagName==='BUTTON');await button.onclick();
+ assert.equal(h.mounts.length,1);assert.equal(h.mounts[0].code,'09992');assert.equal(h.mounts[0].version,undefined);assert.equal(h.analyzeCalls,0);
+});
+
+test('saved report state takes precedence over quick wording and keeps exact version binding',async()=>{
+ const h=harness();await h.api.show({research_report_state:'saved',research_report:{company:{code:'09992'},version:'saved-quick',reader_markdown:'> 快速财务摘要：历史保存内容'}});
+ assert.equal(h.mounts.length,1);assert.equal(h.mounts[0].version,'saved-quick');assert.equal(h.analyzeCalls,0);
+});
+
+test('older quick responses without an explicit state are still labelled unsaved and do not open another report',async()=>{
+ const h=harness();await h.api.show({research_report:{company:{code:'09992'},version:'unsaved',reader_markdown:'> 快速财务摘要：本次没有生成完整研究。'}});
+ assert.equal(h.mounts.length,0);assert.match(h.nodes.reportSrc.textContent,/尚未保存/);assert.equal(h.displayedReport,null);
 });

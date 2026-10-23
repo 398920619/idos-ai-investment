@@ -52,10 +52,14 @@
  let destroyed=false;
  host.classList.add('business-workspace');
  host.innerHTML='<summary>经营模型 · 商业画布、市场规模与三个 UE 状态</summary>\n <p data-business-control="businessStatus" role="status"></p>\n <div class="business-actions"><label>经营研究版本<select data-business-control="businessVersions"><option value="">新建经营研究</option></select></label></div>\n <section data-business-control="businessEmpty" class="business-empty"><h3>先建立单位经营假设，再看盈亏与市场约束</h3><p>本报告尚未选择已保存的经营模型。展开下方“修改研究假设”，填写同期间的交易量、收入、成本与来源；集团财务仅作参考，不代替单店或单客户输入。</p></section>\n <div data-business-control="businessResult" class="markdown"></div>\n <details data-business-control="businessEditorPanel" class="business-editor-panel"><summary>修改研究假设 · 商业画布、三个 UE 与市场规模</summary><div data-business-control="businessEditor"></div><div class="business-actions"><button data-business-control="businessCalculate" type="button">计算并检查假设</button><button data-business-control="businessSave" type="button">计算并保存经营版本</button></div></details>\n <p class="muted">主报告导出经营摘要；完整报告包含画布、输入、公式与来源。</p>\n <div class="business-actions"><button data-business-export="html" disabled>导出含经营模型 HTML</button><button data-business-export="pdf" disabled>导出含经营模型 PDF</button><button data-business-export="docx" disabled>导出含经营模型 Word</button></div>';
- let state=null,sequence=0,lastResult=null,saved=null,references=[],editRevision=0;
+ let state=null,sequence=0,lastResult=null,saved=null,references=[],editRevision=0,busy=null,operation=0;
  let plotObservers=[];
  const root=()=>host;
  const $=id=>host.querySelector('[data-business-control="'+id+'"]');
+ const syncBusy=()=>{if(destroyed)return;for(const id of ['businessCalculate','businessSave'])$(id).disabled=!state||busy!==null;};
+ const beginBusy=()=>{busy=++operation;syncBusy();return busy;};
+ const finishBusy=token=>{if(busy===token){busy=null;syncBusy();}};
+ syncBusy();
  async function api(path,p){const response=await fetch('/api/business'+path,p===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const result=await response.json();if(!response.ok)throw Error(result.detail||'经营模型未能完成');return result;}
  function releasePlots(){for(const observer of plotObservers)observer.disconnect();plotObservers=[];}
  function showEmpty(message){$('businessEmpty').hidden=false;if(message)$('businessEmpty').replaceChildren(make('h3','经营模型待计算'),make('p',message));}
@@ -122,11 +126,27 @@
   if(saved)host.prepend(make('p','已保存独立经营研究版本 '+saved+'；基于公司报告 '+state.company.report_version+'。所选历史报告没有被改写。'));
  }
  async function versions(preferred){const current=sequence,code=state.company.code,list=$('businessVersions'),response=await api('/history?code='+encodeURIComponent(code));if(current!==sequence||state?.company.code!==code)return;list.replaceChildren();const fresh=make('option','新建经营研究（未保存）');fresh.value='';list.append(fresh);for(const row of response.records||response.versions||response||[]){const p=row.payload||row;if(p.company?.report_version!==state.company.report_version)continue;const o=make('option',(p.created_at||row.created_at||'保存版本')+' · '+String(p.version||row.id||'').slice(0,12)+(p.company?.report_version===state.company.report_version?'':' · 不同基础报告'));o.value=row.id||p.id;list.append(o);}if(preferred)list.value=preferred;}
- async function calculate(save){if(!state)return;const inputRevision=editRevision,current=sequence,button=$(save?'businessSave':'businessCalculate');button.disabled=true;$('businessStatus').textContent='正在本地计算…';try{const payload=await api('/calculate',{input:state,save});if(current!==sequence||destroyed)return;if(inputRevision!==editRevision){$('businessStatus').textContent='输入已改变，旧计算结果未应用，请重新计算。';return;}const result=payload.result||payload.model||payload;if(!matchesReport(result,state.company.code,state.company.report_version))throw Error('计算返回的公司或报告版本不匹配，未应用。');saved=save?(payload.id||result.id||payload.record_id):null;output(result);if(save){options.onSelect?.(saved);await versions(saved);if(current!==sequence||destroyed)return;host.querySelectorAll('[data-business-export]').forEach(b=>b.disabled=!saved);}$('businessStatus').textContent=save?'计算与来源已保存为独立版本；未调用 AI。':'本地计算完成；缺失输入和研究假设在结果中列明，未调用 AI。';$('businessResult').scrollIntoView?.({block:'start',behavior:'smooth'});}catch(error){if(current===sequence&&!destroyed)$('businessStatus').textContent=error.message;}finally{if(current===sequence&&!destroyed)button.disabled=false;}}
+ async function calculate(save){
+  if(!state||busy!==null||destroyed)return;
+  const inputRevision=editRevision,current=sequence,token=beginBusy();
+  const active=()=>current===sequence&&busy===token&&!destroyed;
+  $('businessStatus').textContent='正在本地计算…';
+  try{
+   const payload=await api('/calculate',{input:state,save});if(!active())return;
+   if(inputRevision!==editRevision){$('businessStatus').textContent='输入已改变，旧计算结果未应用，请重新计算。';return;}
+   const result=payload.result||payload.model||payload;
+   if(!matchesReport(result,state.company.code,state.company.report_version))throw Error('计算返回的公司或报告版本不匹配，未应用。');
+   saved=save?(payload.id||result.id||payload.record_id):null;output(result);
+   if(save){options.onSelect?.(saved);await versions(saved);if(!active())return;host.querySelectorAll('[data-business-export]').forEach(b=>b.disabled=!saved);}
+   $('businessStatus').textContent=save?'计算与来源已保存为独立版本；未调用 AI。':'本地计算完成；缺失输入和研究假设在结果中列明，未调用 AI。';
+   $('businessResult').scrollIntoView?.({block:'start',behavior:'smooth'});
+  }catch(error){if(active())$('businessStatus').textContent=error.message;}
+  finally{finishBusy(token);}
+ }
 
  async function openVersion(id){
   if(!state)return;
-  const baseState=state,code=state.company.code,version=state.company.report_version,current=++sequence;
+  const baseState=state,code=state.company.code,version=state.company.report_version,current=++sequence,token=beginBusy();
   saved=null;lastResult=null;options.onSelect?.(null);
   releasePlots();showEmpty('正在读取已保存的经营条件和计算结果…');$('businessEditorPanel').open=false;
   host.querySelectorAll('[data-business-export]').forEach(b=>b.disabled=true);
@@ -142,9 +162,10 @@
    $('businessVersions').value=id;options.onSelect?.(saved);
    $('businessStatus').textContent='已读取冻结的经营输入和结果，没有调用 AI。';
   }catch(error){if(current===sequence&&!destroyed){state=baseState;editor();showEmpty('所选经营版本未能读取。可重新选择保存版本，或展开“修改研究假设”继续填写。');$('businessVersions').value='';$('businessStatus').textContent=error.message;}}
+  finally{finishBusy(token);}
  }
  async function load(code,reportVersion,selection={}){
-  const current=++sequence;state=null;editRevision++;host.hidden=false;saved=null;lastResult=null;
+  const current=++sequence;state=null;editRevision++;host.hidden=false;saved=null;lastResult=null;const token=beginBusy();
   releasePlots();showEmpty('正在读取本公司、本报告版本的经营线索…');$('businessEditorPanel').open=false;
   options.onSelect?.(null);$('businessStatus').textContent='正在读取所选报告可用的经营线索…';
   host.querySelectorAll('[data-business-export]').forEach(b=>b.disabled=true);
@@ -159,6 +180,7 @@
    showEmpty(state.company.template==='financial'?'本公司为金融机构。订单式 UE 与普通产品市场测算不适用；可展开“修改研究假设”研究商业画布，量化需净息差、信用成本和资本占用模型。':'尚未选择保存的经营结果。展开“修改研究假设”，填写同期间的单位收入、变动成本、固定费和交易量，再点击本地计算；集团财务仅作参考。');
    $('businessStatus').textContent='已绑定所选公司与报告版本。资料线索与研究假设须核对；打开不调用 AI。';
   }catch(error){if(current===sequence&&!destroyed)$('businessStatus').textContent=error.message;}
+  finally{finishBusy(token);}
  }
  $('businessCalculate').addEventListener('click',()=>calculate(false));
  $('businessSave').addEventListener('click',()=>calculate(true));
@@ -180,7 +202,7 @@
   }catch(error){if(current===sequence&&!destroyed)$('businessStatus').textContent=error.message;}
   finally{if(current===sequence&&!destroyed)button.disabled=!saved;}
  });
- return {load,destroy(){destroyed=true;sequence++;state=null;saved=null;releasePlots();host.replaceChildren();},getSelection(){return saved;}};
+ return {load,destroy(){destroyed=true;sequence++;busy=null;operation++;state=null;saved=null;releasePlots();host.replaceChildren();},getSelection(){return saved;}};
  }
  function matchesReport(result,code,version){const c=result?.input?.company;return Boolean(c&&String(c.code).toUpperCase()===String(code).toUpperCase()&&c.report_version===version);}
  global.IDOSBusinessWorkspace={mount,matchesReport,profitAt,profitCurve,marketBars};

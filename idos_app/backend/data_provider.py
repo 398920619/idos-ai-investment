@@ -26,8 +26,8 @@ except Exception:
 
 # 金融机构代码（DCF/DDM 不适用），用于模型选型提示
 FINANCIAL_CODES = {
-    "600036", "601318", "601398", "601166", "600000", "600016", "600028",
-    "601628", "601088", "600030", "600837", "000001", "002142", "601169",
+    "600036", "601318", "601398", "601166", "600000", "600016",
+    "601628", "600030", "600837", "000001", "002142", "601169",
     "00939", "01398", "03988", "00998", "06818", "02318", "03968", "02628",
 }
 FINANCIAL_KW = ("银行", "保险", "证券", "信托", "期货", "租赁", "财富", "金控", "资管")
@@ -86,6 +86,25 @@ def _to_float(x, default=None):
         return value if math.isfinite(value) else default
     except Exception:
         return default
+
+
+def snapshot_availability(data):
+    """Source availability, not a claim that every valuation input is complete."""
+    if not isinstance(data, dict):
+        return {'usable': False, 'quote': False, 'financials': False, 'financial_fields': []}
+    def numeric(key):
+        value = data.get(key)
+        return not isinstance(value, bool) and _to_float(value) is not None
+    price = _to_float(data.get('price'))
+    quote = numeric('price') and price > 0
+    fields = [key for key in ('shares', 'net_income', 'net_income_consolidated', 'revenue',
+              'eps', 'eps_reported', 'equity', 'book_value_per_share', 'total_assets',
+              'total_liab', 'cash', 'ocf', 'capex', 'fcf', 'fcff', 'fcff_estimate',
+              'net_debt', 'ebitda', 'dps', 'roe', 'payout_ratio') if numeric(key)]
+    if 'shares' in fields and _to_float(data['shares']) <= 0:
+        fields.remove('shares')
+    return {'usable': bool(quote or fields), 'quote': bool(quote),
+            'financials': bool(fields), 'financial_fields': fields}
 
 
 def fetch_fx_rate_cny_hkd():
@@ -598,6 +617,91 @@ def fetch_hk_financial_history(code: str, years: int = 8):
     }
 
 
+def _hk_dividend_summary(frame, fiscal_year, as_of=None):
+    """Aggregate dated, paid regular events; preserve ambiguous/special events separately."""
+    from valuation_currency import currency_code
+    today = as_of or datetime.date.today()
+    year = str(fiscal_year or '')
+    result = {'fiscal_year': year, 'status': 'incomplete', 'amount': None,
+              'currency': None, 'events': [], 'special_events': [], 'issues': []}
+    if frame is None or frame.empty or not re.fullmatch(r'\d{4}', year):
+        result['issues'].append('缺少同财年的分红记录，不能推断全年股息为零')
+        return result
+    def date_value(value):
+        try:
+            return datetime.date.fromisoformat(str(value)[:10])
+        except (TypeError, ValueError):
+            return None
+    currency_pattern = r'人民币|港币|港元|美元|美金|港仙|美仙|RMB|CNY|HKD|USD|HK\$|US\$'
+    def parse_cash(text):
+        aliases = {'HK$': 'HKD', 'US$': 'USD', '港仙': 'HKD', '美仙': 'USD', '美金': 'USD'}
+        tokens = re.findall(currency_pattern, text, flags=re.I)
+        currencies = {currency_code(aliases.get(t.upper(), t)) for t in tokens}
+        if len(currencies) != 1 or None in currencies:
+            return None, None
+        number = r'([\d,]+(?:\.\d+)?)'
+        before = re.findall(r'每股(?:派息|派发|分派|派)?\s*(' + currency_pattern + r')\s*' + number + r'\s*(元|仙|分)?', text, flags=re.I)
+        after = re.findall(r'每股(?:派息|派发|分派|派)?\s*' + number + r'\s*(' + currency_pattern + r')\s*(元|仙|分)?', text, flags=re.I)
+        matches = [(c, n, u) for c, n, u in before] + [(c, n, u) for n, c, u in after]
+        if len(matches) != 1:
+            return None, None
+        c, n, unit = matches[0]
+        amount = _to_float(n)
+        if amount is None or amount < 0:
+            return None, None
+        if c in ('港仙', '美仙') or unit in ('仙', '分'):
+            amount /= 100
+        return amount, next(iter(currencies))
+    events = {}
+    for row in frame.to_dict('records'):
+        fiscal = re.fullmatch(r'(\d{4})(?:年|年度|财年)?', str(row.get('财政年度', '')).strip())
+        if not fiscal or fiscal[1] != year:
+            continue
+        text = str(row.get('分红方案') or '')
+        kind = str(row.get('分配类型') or '')
+        paid, ex_date = date_value(row.get('发放日')), date_value(row.get('除净日'))
+        announced = date_value(row.get('最新公告日期'))
+        amount, currency = parse_cash(text)
+        event = {'fiscal_year': year, 'type': kind, 'plan': text, 'amount': amount,
+                 'currency': currency, 'paid_at': str(paid) if paid else None,
+                 'ex_date': str(ex_date) if ex_date else None,
+                 'announced_at': str(announced) if announced else None}
+        # Same event may be re-published; conflicting undated revisions cannot be added.
+        key = (kind, event['ex_date'], event['paid_at'])
+        previous = events.get(key)
+        if previous and (previous['amount'], previous['currency']) != (amount, currency):
+            if not previous['announced_at'] or not announced or previous['announced_at'] == str(announced):
+                result['issues'].append('同一分红事件存在无法判定先后的金额冲突')
+            elif previous['announced_at'] > str(announced):
+                continue
+        elif previous and previous['announced_at'] and (not announced or previous['announced_at'] > str(announced)):
+            continue
+        events[key] = event
+    regular = []
+    for event in events.values():
+        if '特别' in event['type'] + event['plan'] or '特殊' in event['type'] + event['plan']:
+            result['special_events'].append(event)
+            continue
+        result['events'].append(event)
+        paid = date_value(event['paid_at'])
+        announced = date_value(event['announced_at'])
+        if paid is None or paid > today or (announced and announced > today):
+            result['issues'].append('同财年存在尚未实施或日期未核验的普通分红')
+        elif event['amount'] is None or not event['currency']:
+            result['issues'].append('同财年普通分红金额或币种未核验')
+        else:
+            regular.append(event)
+    if not regular or not any(any(k in e['type'] for k in ('末期', '年度', '全年')) for e in regular):
+        result['issues'].append('未确认该财年的末期/全年分红，不能将中期股息当全年')
+    currencies = {e['currency'] for e in regular}
+    if len(currencies) > 1:
+        result['issues'].append('同财年普通分红币种不一致，未自动换汇合计')
+    if regular and not result['issues']:
+        result.update(status='available', amount=sum(e['amount'] for e in regular), currency=next(iter(currencies)))
+    result['issues'] = list(dict.fromkeys(result['issues']))
+    return result
+
+
 def fetch_hk_fundamentals(code: str):
     ak = _lazy_akshare()
     if ak is None:
@@ -682,8 +786,16 @@ def fetch_hk_fundamentals(code: str):
 
             if shares and out.get("shares") is None:
                 out["shares"] = shares
-            if dps and out.get("dps") is None:
-                out["dps"] = dps
+            if dps is not None and dps >= 0:
+                column = _col(ind, '每股股息TTM') or ''
+                ttm_currency = 'HKD' if any(unit in column for unit in ('港元', '港币')) else 'UNKNOWN'
+                out.update(dps_ttm=dps, dps_ttm_currency=ttm_currency)
+                if ttm_currency != 'UNKNOWN':
+                    out.update(dps=dps, dps_currency=ttm_currency, dps_period='TTM',
+                               dividend_basis='接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息')
+                    out.setdefault('field_provenance', {})['dps'] = {
+                        'source': '东方财富港股指标：' + column, 'kind': 'RETRIEVED_UNVERIFIED',
+                        'observation_period': 'TTM', 'currency': ttm_currency, 'value': dps}
             if bvps:
                 out["book_value_per_share"] = bvps
             if payout is not None and out.get("payout_ratio") is None:
@@ -697,19 +809,10 @@ def fetch_hk_fundamentals(code: str):
     except Exception as e:
         logger.warning("HK TTM indicator fetch failed %s: %s", code, e)
 
-    # ---- C. 分红（年度每股）覆盖 dps ----
-    reporting_currency = "HKD"
+    # ---- C. 同财年普通分红汇总；最新单次派息不能替代全年/TTM ----
     try:
         dv = ak.stock_hk_dividend_payout_em(symbol=code)
-        if dv is not None and len(dv):
-            latest = dv.iloc[0]
-            div_text = str(latest.get("分红方案", ""))
-            reporting_currency = _detect_reporting_currency(div_text)
-            # 提取每股派息数字（默认取第一个币种数字）
-            m = re.search(r"每股派[港币RMB]*([\d.]+)元", div_text)
-            if m:
-                out["dps"] = _to_float(m.group(1))
-                out["dps_currency"] = reporting_currency
+        out['dividend_annual'] = _hk_dividend_summary(dv, out.get('report_year'))
     except Exception as e:
         logger.warning("HK dividend fetch failed: %s", e)
 
@@ -739,11 +842,18 @@ def fetch_hk_fundamentals(code: str):
             out.update(financial_currency=ccy,valuation_currency=ccy,reporting_currency=ccy,currency_note='财报币种来自同报告期元数据；保留原币，不自动换汇')
             out['data_warnings']=[]
             out.setdefault('raw_reports',[]).extend(capture(code,'东方财富同报告期币种元数据',{'报告列表':chosen}))
-            if out.get('dps_currency')!=ccy:
-                out['dps_quote_currency_value']=out.pop('dps',None)
-                out['dps_note']='股利与财报币种不一致，DDM待核验汇率与年度合计股息'
     except Exception as exc:
         logger.warning('HK reporting currency metadata unavailable: %s',type(exc).__name__)
+    annual = out.get('dividend_annual') or {}
+    if annual.get('status') == 'available' and (annual['currency'] == out['financial_currency'] or out.get('dps') is None):
+        out.update(dps=annual['amount'], dps_currency=annual['currency'], dps_period=annual['fiscal_year'],
+                   dividend_basis=annual['fiscal_year'] + ' 财年已取得的普通分红实施记录合计（已去重，不含特别股息；完整性仍需原文核验）')
+        out.setdefault('field_provenance', {})['dps'] = {
+            'source': '东方财富港股分红派息记录', 'kind': 'DERIVED_UNVERIFIED',
+            'observation_period': annual['fiscal_year'], 'currency': annual['currency'],
+            'value': annual['amount'], 'events': annual['events']}
+    if out.get('dps') is not None and out.get('dps_currency') != out['financial_currency']:
+        out['dps_note'] = '股息按其原币单列；与财报币种不一致时，DDM需先核验年度口径和换汇。'
     # ---- F. 衍生字段 ----
     if out.get("equity") and out.get("net_income") and out.get("roe") is None:
         out["roe"] = round(out["net_income"] / out["equity"] * 100, 2)
@@ -1034,6 +1144,8 @@ def fetch_us_financials(code, years=6):
     shares = None  # NI/EPS is weighted-average shares, not current outstanding shares.
     dps = None
     payout = (abs(div_paid) / ni) if (div_paid is not None and ni and ni>0) else None
+    from valuation_currency import currency_code
+    report_currency = currency_code(latest.get('CURRENCY') or latest.get('CURRENCY_CODE')) or 'UNKNOWN'
     res = {
         "name": latest.get("SECURITY_NAME_ABBR") or info.get("name") or code,
         "sector": info.get("industry") or "—",
@@ -1053,7 +1165,7 @@ def fetch_us_financials(code, years=6):
         "provider_report_label": latest.get("REPORT_DATA_TYPE") or report,
         "report_date": str(latest.get('REPORT_DATE') or '')[:10],
         "ocf":ocf,"capex":abs(capex) if capex is not None else None,
-        "financial_currency":"USD",
+        "financial_currency": report_currency,
         "as_of": None, "currency": "USD",
         "history": [
             {"year": (r.get("REPORT_DATE") or "")[:4],
@@ -1099,9 +1211,30 @@ def fetch_us_fundamentals(code: str):
             fin["change_pct"] = em_q.get("change_pct")
         if not fin.get("name") or fin["name"] == code:
             fin["name"] = (best_q or {}).get("name") or fin.get("name") or code
-        if fin.get('mcap') and fin.get('price'):
-            fin['shares']=fin['mcap']/fin['price']
-            fin['shares_source']='同次行情总市值÷股价（推导值，需核对股份类别）'
+        # A current market-cap/price ratio is not necessarily the same share class
+        # as the annual ordinary shares (notably ADRs and multi-class issuers).
+        reported_shares = _to_float(fin.get('shares'))
+        if reported_shares is not None and reported_shares > 0:
+            fin['shares_reported'] = fin['shares']
+            fin['shares_reported_as_of'] = fin.get('shares_as_of') or fin.get('report_date')
+            provenance = dict(fin.get('field_provenance') or {})
+            if 'shares' in provenance:
+                provenance['shares_reported'] = dict(provenance['shares'])
+            fin['field_provenance'] = provenance
+        if best_q:
+            from valuation_currency import currency_code
+            quote_ccy = currency_code(best_q.get('currency'))
+            cap_ccy = currency_code(best_q.get('mcap_currency', best_q.get('currency')))
+            quote_cap, quote_price = _to_float(best_q.get('mcap')), _to_float(best_q.get('price'))
+            if quote_cap and quote_cap > 0 and quote_price and quote_price > 0 and quote_ccy and cap_ccy == quote_ccy:
+                fin['shares_quote_candidate'] = {
+                    'value': quote_cap / quote_price, 'formula': '同次行情总市值 ÷ 股价',
+                    'market_cap': quote_cap, 'price': quote_price, 'currency': quote_ccy,
+                    'observed_at': best_q.get('as_of'), 'status': 'unverified_not_selected',
+                    'source': '东方财富行情' if best_q is em_q else '腾讯行情',
+                    'note': '股份类别、ADR比例及总市值覆盖范围未核验，未替换财报股数，也未用于估值。'}
+        fin['shares_note'] = '优先保留已取得的财报期末股数及其证据；未核验行情股份类别时，不用市值/价格覆盖或填补。'
+        fin['valuation_currency'] = fin.get('financial_currency') or 'UNKNOWN'
         from financial_derivation import derive
         return derive(fin)
     # ---- 兜底 1：yfinance ----
@@ -1124,6 +1257,9 @@ def fetch_us_fundamentals(code: str):
         # 关键：用东方财富实时价覆盖 yfinance 延迟价（解决 TSLA 价不对的问题）
         if em_q and em_q.get("price"):
             price = em_q["price"]
+        from valuation_currency import currency_code
+        financial_currency = currency_code(info.get('financialCurrency')) or 'UNKNOWN'
+        quote_currency = currency_code(info.get('currency')) or 'USD'
         fcf = info.get("freeCashflow")
         dps = info.get("dividendRate")
         ni = info.get("netIncomeToCommon")
@@ -1134,7 +1270,7 @@ def fetch_us_fundamentals(code: str):
         td = info.get("totalDebt"); tc = info.get("totalCash")
         net_debt = (float(td) - float(tc)) if (td is not None and tc is not None) else None
         payout = None
-        if dps and ni:
+        if dps and ni and shares and financial_currency == quote_currency:
             payout = float(dps) * float(shares) / float(ni)
         elif info.get("payoutRatio"):
             payout = info.get("payoutRatio")
@@ -1158,7 +1294,11 @@ def fetch_us_fundamentals(code: str):
             "net_debt": net_debt,
             "report_year": "最近财年(TTM)",
             "as_of": (em_q.get("as_of") if em_q else None) or datetime.date.today().isoformat(),
-            "currency": "USD",
+            "currency": quote_currency,
+            "financial_currency": financial_currency,
+            "valuation_currency": financial_currency,
+            "dps_currency": quote_currency,
+            "currency_note": "保留财报原币与报价币种；未自动换汇，币种不同不能直接比较。",
         }
         res["is_financial"] = bool(sector and any(
             k in sector for k in ("Financial", "Insurance", "Bank", "Banking", "Credit")))
@@ -1256,7 +1396,9 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
         quote = None
         try:
             quote = fetch_quote(code, market)
-            live_price = True
+            live_price = snapshot_availability(quote)['quote']
+            if not live_price:
+                notes.append('实时行情未返回有效价格')
         except Exception as e:
             logger.warning("live quote failed %s: %s", code, e)
             notes.append("实时行情获取失败: %s" % str(e)[:60])
@@ -1274,29 +1416,38 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
                 logger.warning("live fundamentals failed %s: %s", code, e)
                 notes.append("基本面拉取部分失败: %s" % str(e)[:60])
 
-        if live_price or fund:
+        candidate = dict(quote) if isinstance(quote, dict) else {}
+        if isinstance(fund, dict):
+            candidate.update({k: v for k, v in fund.items() if v is not None})
+        if live_price:
+            candidate.update(price=quote['price'], as_of=quote.get('as_of'))
+        availability = snapshot_availability(candidate)
+        if availability['usable']:
             # 真实价 + 真实基本面；缺失字段不回退假样例（保持数据诚实）
-            data = dict(quote or {})
-            if fund:
-                data.update({k: v for k, v in fund.items() if v is not None})
+            data = candidate
             data["data_source"] = "live"
+            data['data_status'] = 'available' if availability['quote'] and availability['financials'] else 'partial'
+            data['data_availability'] = availability
             data["market"] = market
-            data["currency"] = quote['currency'] if quote else ('CNY' if market=='A' else 'HKD' if market=='HK' else 'USD')
-            notes.append("实时价截至 %s" % (quote.get("as_of") or "时点未知") if quote else '行情缺失，保留实际取得的财务数据；不能计算相对现价指标')
+            data["currency"] = quote.get('currency') if live_price and quote.get('currency') else data.get('currency') or ('CNY' if market=='A' else 'HKD' if market=='HK' else 'USD')
+            if not availability['quote']:
+                data['price'] = None
+            notes.append("实时价截至 %s" % (data.get("as_of") or "时点未知") if availability['quote'] else '行情缺失，保留实际取得的财务数据；不能计算相对现价指标')
             if fund and fund.get("report_year"):
                 notes.append("%s 年报/财报" % fund["report_year"])
             if fund and fund.get("currency_note"):
                 notes.append(fund["currency_note"])
-            if not fund:
+            if not availability['financials']:
                 notes.append("仅获实时价，基本面暂缺")
 
     if data is None:
         if mode == "live":
-            raise ValueError("实时行情获取失败，live 模式不使用离线样例")
+            raise ValueError("实时行情与有效财务数据均未取得，live 模式不使用离线样例")
         if sample is None:
             raise ValueError("无可用数据（既无网络也无样例）：%s" % code)
         data = dict(sample)
         data["data_source"] = "sample"
+        data['data_status'] = 'sample'
         notes.append("离线样例数据（非实时）")
 
     data["code"] = code
@@ -1340,7 +1491,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     else:
         data["fcf_per_share"] = None
     dividend_currency=data.get('dps_currency') or data.get('financial_currency') or data.get('currency')
-    if dps and price and dividend_currency == data.get('currency'):
+    if dps is not None and dps >= 0 and price and dividend_currency == data.get('currency'):
         data["dividend_yield"] = round(dps / price * 100, 2)
     else:
         data["dividend_yield"] = None
@@ -1352,7 +1503,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
         data["eps"] = data.get("eps")
     if data.get("revenue") and shares:
         data["revenue_per_share"] = round(data["revenue"] / shares, 4)
-    if data.get("payout_ratio") is None and dps and data.get("eps"):
+    if data.get("payout_ratio") is None and dps and data.get("eps") and dividend_currency == data.get('financial_currency', data.get('currency')):
         data["payout_ratio"] = round(dps / data["eps"], 4)
     if data.get("roe") is None and data.get("net_income") and data.get("equity"):
         data["roe"] = round(data["net_income"] / data["equity"] * 100, 2)

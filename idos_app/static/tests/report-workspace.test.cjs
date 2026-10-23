@@ -107,3 +107,89 @@ test('TOWS links open the actual stored premise and missing references stay disa
  const premise=nodes.find(e=>e.id?.endsWith('-claim-S3'));assert.ok(premise);assert.notEqual(premise.parent.open,true);buttons[0].onclick();assert.equal(premise.parent.open,true);assert.equal(premise.scrolled,true);
  assert.equal(reader.getSelection().version,'old');assert.ok(env.calls.every(call=>!call.options.method));
 });
+
+for(const legacy of [false,true])test('strategy continue uses the real run id and frozen scope'+(legacy?' for legacy candidates':''),async()=>{
+ const payload=detail('09992','candidate');payload.report.source_report_version='base';payload.report.ai={research_run_id:'original-run',can_resume:true,strategy_version:'strategy/6',...(legacy?{}:{task_kind:'strategy_repair'})};payload.report.strategy_diagnostics.can_resume=true;payload.report.strategy_diagnostics.requested_quadrants=['O'];
+ const env=setup((url,options)=>response(url==='/api/report-center'?catalog(['09992',['candidate']]):options.method==='POST'?{version:'candidate'}:payload));
+ const reader=env.api.mount(env.host,{code:'09992',version:'candidate'});await reader.ready;
+ const repair=env.host.querySelector('[data-rw="strategy-repair"]'),action=repair.querySelector('[data-rw-strategy-action]'),mode=repair.querySelector('[data-rw-strategy-mode]');
+ assert.equal(mode.value,'continue');assert.match(action.textContent,/继续上次策略任务/);assert.match(repair.textContent,/冻结的资料与范围/);assert.equal(repair.children.find(x=>x.tagName==='FIELDSET').hidden,true);
+ await action.onclick();const sent=JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body);
+ assert.deepEqual(sent,{code:'09992',version:'candidate',resume_run_id:'original-run'});
+});
+
+test('explicitly starting a new strategy task does not send the old run id',async()=>{
+ const payload=detail('09992','candidate');payload.report.ai={task_kind:'strategy_repair',research_run_id:'original-run',can_resume:true};payload.report.strategy_diagnostics.can_resume=true;
+ const env=setup((url,options)=>response(url==='/api/report-center'?catalog(['09992',['candidate']]):options.method==='POST'?{version:'candidate'}:payload));
+ const reader=env.api.mount(env.host,{code:'09992',version:'candidate'});await reader.ready;
+ const repair=env.host.querySelector('[data-rw="strategy-repair"]'),mode=repair.querySelector('[data-rw-strategy-mode]');mode.value='new';mode.onchange();
+ assert.equal(repair.children.find(x=>x.tagName==='FIELDSET').hidden,false);const action=repair.querySelector('[data-rw-strategy-action]');assert.match(action.textContent,/新建策略任务/);
+ await action.onclick();assert.deepEqual(JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body),{code:'09992',version:'candidate',quadrants:['W','O','T']});
+});
+
+test('a company report incomplete strategy does not misroute its full-report task to strategy repair',async()=>{
+ const payload=detail('09992','old');payload.report.ai={task_kind:'company_report',research_run_id:'company-run',can_resume:true};payload.report.strategy_diagnostics.can_resume=true;
+ const env=setup((url,options)=>response(url==='/api/report-center'?catalog(['09992',['old']]):options.method==='POST'?{version:'old'}:payload));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;
+ const repair=env.host.querySelector('[data-rw="strategy-repair"]');assert.equal(repair.querySelector('[data-rw-strategy-mode]'),null);
+ await repair.querySelector('[data-rw-strategy-action]').onclick();assert.equal(JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body).resume_run_id,undefined);
+});
+
+test('top-level resume uses actual AI task id and identifies a strategy task',async()=>{
+ const payload=detail('09992','candidate');payload.report.ai={task_kind:'strategy_repair',research_run_id:'original-run',can_resume:true};payload.view.resume={available:true,run_id:'stale-view-id'};
+ const env=setup((url,options)=>response(url==='/api/report-center'?catalog(['09992',['candidate']]):options.method==='POST'?{version:'candidate'}:payload));
+ const reader=env.api.mount(env.host,{code:'09992',version:'candidate'});await reader.ready;
+ const button=env.host.querySelector('[data-rw="resume"]').children[0];assert.match(button.textContent,/继续上次策略任务/);await button.onclick();
+ const post=env.calls.find(x=>x.options.method==='POST');assert.equal(post.url,'/api/research/company-report/resume');assert.deepEqual(JSON.parse(post.options.body),{code:'09992',run_id:'original-run'});
+});
+
+function timers(env){let now=0,id=0;const active=new Map();env.context.Date=class extends Date{static now(){return now;}};env.context.setInterval=fn=>{active.set(++id,fn);return id;};env.context.clearInterval=id=>active.delete(id);return {active,tick(ms){now+=ms;for(const fn of active.values())fn();}};}
+
+test('report first screen retains date, currencies, status and key gaps while export and audit stay folded',async()=>{
+ const d=detail('09992','old');d.view.context={financial_period_display:'2025年',created_at_display:'2026-10-22',quote_currency:'HKD',valuation_currency:'CNY'};d.view.quality_gate={core_status:'incomplete',missing:['核对现金流期间','补充客户复购记录','核对竞争来源','补充董事激励']};
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):d));const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;
+ assert.match(env.host.querySelector('[data-rw="identity"]').textContent,/2025年.*2026-10-22.*HKD.*CNY/);
+ const summary=env.host.querySelector('[data-rw="readiness"]');assert.match(summary.textContent,/正文仍有缺口.*1\/8/);assert.match(summary.textContent,/核对现金流期间/);assert.doesNotMatch(summary.textContent,/补充董事激励/);
+ const all=node=>[node,...node.children.flatMap(all)];const exports=all(env.host).find(node=>node.attributes.class==='rw-downloads');assert.equal(exports.tagName,'DETAILS');assert.notEqual(exports.open,true);
+ assert.notEqual(env.host.querySelector('[data-rw="audit"]').parent.open,true);reader.destroy();
+});
+
+test('long material request shows honest elapsed time, blocks duplicates and lets the user leave waiting',async()=>{
+ const pending=deferred();const env=setup((url,options)=>options.method==='POST'?pending.promise:response(url==='/api/report-center'?catalog(['09992',['old']]):detail('09992','old'))),clock=timers(env);
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;
+ const button=env.host.querySelector('[data-rw="materials"]').children[0],request=button.onclick();await new Promise(setImmediate);
+ assert.equal(button.disabled,true);assert.equal(env.host.querySelector('[data-rw="wait"]').hidden,false);
+ clock.tick(31000);assert.match(env.host.querySelector('[data-rw="wait-elapsed"]').textContent,/31 秒/);assert.equal(env.host.querySelector('[data-rw="wait-choices"]').hidden,false);
+ assert.match(env.host.querySelector('[data-rw="wait-stage"]').textContent,/未提供逐阶段进度/);
+ env.host.querySelector('[data-rw="wait-continue"]').onclick();assert.equal(env.host.querySelector('[data-rw="wait-choices"]').hidden,true);
+ env.host.querySelector('[data-rw="wait-leave"]').onclick();assert.equal(clock.active.size,0);assert.equal(env.host.querySelector('[data-rw="wait"]').hidden,true);assert.match(env.host.querySelector('[data-rw="status"]').textContent,/没有取消/);
+ await button.onclick();assert.equal(env.calls.filter(call=>call.options.method==='POST').length,1);
+ pending.resolve(response({code:'09992',source_coverage:{items:[]}}));await request;assert.equal(button.disabled,false);assert.equal(reader.getSelection().version,'old');reader.destroy();
+});
+
+test('resuming through one control blocks the alternate strategy action and leaving does not switch the report on completion',async()=>{
+ const pending=deferred(),d=detail('09992','old');d.report.ai={task_kind:'strategy_repair',research_run_id:'run',can_resume:true};d.view.resume={available:true,run_id:'run'};
+ const env=setup((url,options)=>options.method==='POST'?pending.promise:response(url==='/api/report-center'?catalog(['09992',['old']]):d)),clock=timers(env);
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;
+ const request=env.host.querySelector('[data-rw="resume"]').children[0].onclick();await new Promise(setImmediate);
+ const alternate=env.host.querySelector('[data-rw-strategy-action]');assert.equal(alternate.disabled,true);await alternate.onclick();
+ clock.tick(31000);env.host.querySelector('[data-rw="wait-leave"]').onclick();pending.resolve(response({version:'new'}));await request;
+ assert.equal(env.calls.filter(call=>call.options.method==='POST').length,1);assert.equal(reader.getSelection().version,'old');assert.match(env.host.querySelector('[data-rw="status"]').textContent,/刷新目录/);reader.destroy();
+});
+
+test('pending job remains deduplicated after leaving and reopening its company and stale completion cannot replace another company',async()=>{
+ const pending=deferred();const env=setup((url,options)=>options.method==='POST'?pending.promise:response(url==='/api/report-center'?catalog(['A',['a']],['B',['b']]):url.includes('code=B')?detail('B','b'):detail('A','a'))),clock=timers(env);
+ const reader=env.api.mount(env.host,{code:'A',version:'a'});await reader.ready;const request=env.host.querySelector('[data-rw="materials"]').children[0].onclick();await new Promise(setImmediate);
+ await reader.open({code:'B',version:'b'});assert.equal(clock.active.size,0);
+ await reader.open({code:'A',version:'a'});const button=env.host.querySelector('[data-rw="materials"]').children[0];assert.equal(button.disabled,true);assert.equal(clock.active.size,1);
+ await button.onclick();assert.equal(env.calls.filter(call=>call.options.method==='POST').length,1);
+ await reader.open({code:'B',version:'b'});pending.resolve(response({code:'A',source_coverage:{items:[]}}));await request;
+ assert.equal(reader.getSelection().code,'B');assert.doesNotMatch(env.host.querySelector('[data-rw="materials"]').textContent,/已保存本公司补充材料/);reader.destroy();assert.equal(clock.active.size,0);
+});
+
+test('destroy cleans the elapsed timer and an uncertain network outcome never auto-retries',async()=>{
+ let reject;const pending=new Promise((resolve,fail)=>reject=fail);const env=setup((url,options)=>options.method==='POST'?pending:response(url==='/api/report-center'?catalog(['A',['a']]):detail('A','a'))),clock=timers(env);
+ const reader=env.api.mount(env.host,{code:'A',version:'a'});await reader.ready;const request=env.host.querySelector('[data-rw="materials"]').children[0].onclick();await new Promise(setImmediate);
+ assert.equal(clock.active.size,1);reader.destroy();assert.equal(clock.active.size,0);reject(Error('连接中断'));await request;
+ assert.equal(env.host.children.length,0);assert.equal(env.calls.filter(call=>call.options.method==='POST').length,1);
+});

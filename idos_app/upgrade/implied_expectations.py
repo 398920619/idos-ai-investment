@@ -10,8 +10,10 @@ def solve(model, stock, assumptions, channel, category, calculate):
     result = {'status': 'missing', 'note': note, 'fixed_assumptions': dict(assumptions),
               'financial_period': stock.get('report_date'), 'observed_at': stock.get('as_of')}
     price, shares = stock.get('price'), stock.get('shares')
-    if stock.get('valuation_currency', stock.get('currency')) != stock.get('currency'):
-        return {**result, 'explanation': '财务与股价币种不一致，需先核验汇率与转换日期。'}
+    from backend.valuation_currency import currency_context
+    comparison = currency_context(stock)
+    if not comparison['price_comparable']:
+        return {**result, 'explanation': comparison['comparison_reason']}
     if not number(price) or price <= 0 or not number(shares) or shares <= 0:
         return {**result, 'explanation': '缺少有效股价或股数，不能反解。'}
 
@@ -27,7 +29,7 @@ def solve(model, stock, assumptions, channel, category, calculate):
         return {**result, 'explanation': '正向模型条件未满足；先补齐来源、输入或适用性条件。'}
     s, a = dict(stock), dict(assumptions)
     cap = price * shares
-    currency = stock.get('valuation_currency', stock.get('currency', '财务币种'))
+    currency = comparison['currency']
     unit = currency + '（与输入财务数据同一金额单位）'
     if model == 'PE':
         value = cap / a['peer_pe']; s['net_income'] = value

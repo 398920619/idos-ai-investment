@@ -10,7 +10,8 @@
 import logging
 import math
 
-import valuation as V
+import copy
+from unified_valuation import simulate, snapshot_hash
 
 logger = logging.getLogger("idos.stress")
 
@@ -23,67 +24,88 @@ SHOCK_WEIGHTS = {
 
 
 def run_stress(data: dict, baseline_val: dict, overrides: dict):
-    """overrides: {growth, wacc, terminal, fcf_mult, dps_mult}（百分比或倍数，可缺省）。
-    返回 {baseline, stressed, delta, changed_inputs}。"""
+    """Replay one immutable baseline through the shared calculator, then apply shocks."""
+    allowed = {'growth', 'wacc', 'terminal', 'fcf_mult', 'dps_mult'}
+    if not isinstance(overrides, dict) or set(overrides) - allowed:
+        raise ValueError('压力参数仅接受增速、折现率、永续增长和现金流/股息倍数')
     for key, value in overrides.items():
         if value is not None and (isinstance(value, bool) or not math.isfinite(float(value))):
-            raise ValueError(f"{key} 必须为有限数值")
-    for key in ("fcf_mult", "dps_mult"):
+            raise ValueError(f'{key} 必须为有限数值')
+    for key in ('fcf_mult', 'dps_mult'):
         if overrides.get(key) is not None and float(overrides[key]) < 0:
-            raise ValueError(f"{key} 不能为负数")
-    d2 = dict(data)
-    if overrides.get("fcf_mult") is not None and data.get("fcf") is not None:
-        d2["fcf"] = float(data["fcf"]) * float(overrides["fcf_mult"])
-    if overrides.get("dps_mult") is not None and data.get("dps") is not None:
-        d2["dps"] = float(data["dps"]) * float(overrides["dps_mult"])
-
-    ov = {"dcf": {}, "ddm": {}, "_force_growth": False}
-    changed = []
-    if overrides.get("growth") is not None:
-        g = float(overrides["growth"]) / 100.0
-        ov["dcf"]["base_growth_mean"] = g
-        ov["ddm"]["base_growth_mean"] = g
-        ov["_force_growth"] = True
-        changed.append(f"阶段一增速 g={g*100:.1f}%")
-    if overrides.get("wacc") is not None:
-        w = float(overrides["wacc"]) / 100.0
-        ov["dcf"]["wacc_mean"] = w
-        ov["ddm"]["cost_equity_mean"] = w
-        changed.append(f"WACC={w*100:.1f}%")
-    if overrides.get("terminal") is not None:
-        t = float(overrides["terminal"]) / 100.0
-        ov["dcf"]["terminal_growth_low"] = t
-        ov["dcf"]["terminal_growth_high"] = t
-        ov["ddm"]["terminal_growth_low"] = t
-        ov["ddm"]["terminal_growth_high"] = t
-        changed.append(f"永续增长 TT={t*100:.1f}%")
-    if overrides.get("fcf_mult") is not None:
-        changed.append(f"FCF 折损×{overrides['fcf_mult']}")
-    if overrides.get("dps_mult") is not None:
-        changed.append(f"分红折损×{overrides['dps_mult']}")
-
-    stressed = V.run_valuation(d2, override_params=ov)
-    bs = baseline_val.get("scenarios") or {}
-    ss = stressed.get("scenarios") or {}
-
-    def _g(d, k):
-        return (d or {}).get(k)
-
-    delta = None
-    if bs and ss:
-        delta = {
-            "p10_delta_pct": _pct_change(_g(bs, "pessimistic_p10"), _g(ss, "pessimistic_p10")),
-            "p50_delta_pct": _pct_change(_g(bs, "neutral_p50"), _g(ss, "neutral_p50")),
-            "p90_delta_pct": _pct_change(_g(bs, "optimistic_p90"), _g(ss, "optimistic_p90")),
-            "mos_delta_pct": _delta(_g(bs, "margin_of_safety_p50"), _g(ss, "margin_of_safety_p50")),
-        }
-    return {
-        "baseline_scenarios": bs,
-        "stressed_scenarios": ss,
-        "stressed_model": stressed.get("model"),
-        "delta": delta,
-        "changed_inputs": changed,
+            raise ValueError(f'{key} 不能为负数')
+    # Older callers may still supply the retired result shape. Both sides must
+    # nevertheless be rebuilt with the current engine, never compared across engines.
+    baseline = baseline_val if baseline_val.get('unified') else simulate(data)
+    if baseline.get('source_snapshot_hash') != snapshot_hash(data):
+        raise ValueError('压力测试与基准研究快照不一致，请使用同一快照重算')
+    model = baseline.get('model')
+    result = {'available': False, 'reason': '', 'model': model, 'stressed_model': model,
+              'currency': baseline.get('currency'), 'quote_currency': data.get('currency'),
+              'price_comparable': baseline.get('price_comparable', False),
+              'source_snapshot_hash': baseline['source_snapshot_hash'],
+              'baseline_scenarios': baseline.get('scenarios') or {},
+              'stressed_scenarios': {}, 'delta': None, 'changed_inputs': []}
+    if not baseline.get('scenarios') or model == 'NONE':
+        result['reason'] = '基准估值不可用：' + '；'.join(baseline.get('selection', {}).get('reasons', []))
+        return result
+    a = copy.deepcopy(baseline['assumptions'])
+    d2 = copy.deepcopy(data)
+    center = a.pop('scenarios', {}).get('base', {})
+    d2.update(copy.deepcopy(center.get('stock', {})))
+    # assumptions in the result already include the effective base scenario.
+    changed = result['changed_inputs']
+    support = {'growth': {'DCF', 'DDM'},
+               'wacc': {'DCF', 'DDM', '路径DCF', 'PB-ROE', 'RIM'},
+               'terminal': {'DCF', 'DDM', '路径DCF', 'PB-ROE', 'RIM'}}
+    for key, target, label in [('growth', 'growth', '预测期增长'),
+                                ('wacc', 'wacc' if model in ('DCF', '路径DCF') else 'cost_equity', '折现率'),
+                                ('terminal', 'terminal_growth', '永续增长')]:
+        if overrides.get(key) is None:
+            continue
+        value = float(overrides[key]) / 100
+        if value == a.get(target):
+            continue
+        if model not in support[key]:
+            raise ValueError(f'{model} 不使用{label}参数，不能用该参数模拟压力')
+        a[target] = value
+        changed.append(f'{label}={value*100:g}%')
+    for key, label in [('fcf_mult', '现金流'), ('dps_mult', '股息')]:
+        factor = float(overrides.get(key) if overrides.get(key) is not None else 1)
+        if factor == 1:
+            continue
+        if key == 'dps_mult' and model == 'DDM':
+            d2['dps'] *= factor
+        elif key == 'fcf_mult' and model == '路径DCF':
+            for row in a['fcff_path']:
+                row['fcff'] *= factor
+        elif key == 'fcf_mult' and model == 'DCF':
+            if a.get('fcff') is not None:
+                a['fcff'] *= factor
+            else:
+                field = 'fcff' if d2.get('fcff') is not None else 'fcff_estimate' if a.get('cashflow_basis') == 'derived' else 'fcf'
+                d2[field] *= factor
+        else:
+            raise ValueError(f'{model} 不使用{label}作为基数，不能应用该折损')
+        changed.append(f'{label}折损×{factor:g}')
+    cfg = baseline['simulation']
+    stressed = simulate(d2, a, baseline.get('channel'), runs=cfg['runs'],
+                        seed=cfg['seed'], dispersion=cfg['dispersion'], model=model)
+    ss = stressed.get('scenarios') or {}
+    result['stressed_scenarios'] = ss
+    result['simulation'] = stressed['simulation']
+    if not ss:
+        result['reason'] = '受压后模型不可用：' + '；'.join(stressed.get('selection', {}).get('reasons', []))
+        return result
+    bs = result['baseline_scenarios']
+    result['available'] = True
+    result['delta'] = {
+        'p10_delta_pct': _pct_change(bs.get('pessimistic_p10'), ss.get('pessimistic_p10')),
+        'p50_delta_pct': _pct_change(bs.get('neutral_p50'), ss.get('neutral_p50')),
+        'p90_delta_pct': _pct_change(bs.get('optimistic_p90'), ss.get('optimistic_p90')),
+        'mos_delta_pct': _delta(bs.get('margin_of_safety_p50'), ss.get('margin_of_safety_p50')),
     }
+    return result
 
 
 def _pct_change(a, b):

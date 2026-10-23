@@ -57,10 +57,10 @@ class SpecialistTests(unittest.TestCase):
             ai.assert_not_called()
             self.assertEqual(result['jury_meta']['calls'], 0)
 
-    def test_existing_report_originals_take_precedence_over_archive(self):
-        with patch.object(jury, 'latest', return_value=REPORT), patch.object(jury.store, 'records') as records:
+    def test_existing_report_originals_are_kept_when_no_archive_exists(self):
+        with patch.object(jury, 'latest', return_value=REPORT), patch.object(jury.store, 'records', return_value=[]) as records:
             _, report, originals = jury._saved_context({'basic': {'code': 'TEST'}})
-            records.assert_not_called()
+            records.assert_called_once_with('free_materials')
             self.assertFalse(report['_expert_material_context']['materials_after_report_snapshot'])
             self.assertEqual(len(originals), len(DOCUMENTS))
 

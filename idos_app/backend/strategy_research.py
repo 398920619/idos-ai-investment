@@ -464,7 +464,7 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
     """Append a new candidate from saved materials; never rewrite its source."""
     import local_store as store
     import research_quality as quality
-    from research_stages import Run,restore_run
+    from research_stages import Run,restore_run,research_task_kind
     from report_reader import compose
     code=str(code).upper()
     source=quality.get_version(code,version)
@@ -473,6 +473,7 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
     saved=None
     if resume_run_id:
         saved=restore_run(resume_run_id)
+        if research_task_kind(saved)!='strategy_repair':raise ValueError('只能恢复策略专项任务；公司研究请使用报告继续入口')
         bound=saved.get('strategy_source_version')
         from_this_run=(source.get('ai',{}).get('research_run_id')==resume_run_id and source.get('source_report_version')==bound)
         if saved.get('code')!=code or (version!=bound and not from_this_run):raise ValueError('恢复任务与公司或源报告不一致')
@@ -494,10 +495,10 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
     pack={'id':source.get('research_pack_id') or hashlib.sha256(version.encode()).hexdigest(),
           'stock':stock,'identity':source['company'],'evidence':[]}
     if saved:pack=saved['pack']
-    run=Run(pack,collection,resume_run_id)
-    run.data.update(strategy_source_version=version,strategy_requested_quadrants=list(requested),request_limit=4 if requested else 2,requests_this_run=0)
+    run=Run(pack,collection,resume_run_id,task_kind='strategy_repair')
     if not run.lock.acquire(blocking=False):raise ValueError('专项任务正在运行，请等待完成')
     try:
+        run.data.update(task_kind='strategy_repair',strategy_source_version=version,strategy_requested_quadrants=list(requested),request_limit=4 if requested else 2,requests_this_run=0)
         run.save()
         # Existing accepted/source-backed rows are never erased by a failed new
         # attempt, even when that quadrant was explicitly selected for review.
@@ -507,6 +508,7 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
             if section['title']=='SWOT 与 TOWS':
                 section.update(evidence=rows,status='已有逐条复核观点与缺口诊断；未独立核验')
         report['strategy_diagnostics']={k:v for k,v in diag.items() if k not in ('audit','source_cards','candidate_claims')}
+        report['strategy_diagnostics']['requested_quadrants']=list(requested)
         report['strategy_diagnostics']['material_update']=collection.get('strategy_material_update')
         report['collection']=collection
         report['strategy_audit']=diag['audit'];report['strategy_source_cards']=diag['source_cards']

@@ -272,9 +272,13 @@ def threshold_monitor(data: dict, valuation: dict):
     sc = valuation.get("scenarios") or {}
     price = data.get("price")
     p90 = sc.get("optimistic_p90")
-    if price and p90 and price > p90:
+    from valuation_currency import currency_context
+    comparison = currency_context(data, valuation)
+    if price and p90 and comparison['price_comparable'] and price > p90:
         alerts.append({"level": "danger", "metric": "估值透支",
                        "msg": f"现价 {price} 已高于乐观情景 P90 {p90}，市场已充分甚至过度乐观，安全边际为负。"})
+    elif p90 and not comparison['price_comparable']:
+        alerts.append({'level': 'info', 'metric': '估值比较待核验', 'msg': comparison['comparison_reason']})
     # 毛利率连续下滑（若有历史字段）
     gm = data.get("gross_margin")
     gm_prev = data.get("gross_margin_prev")
@@ -290,7 +294,18 @@ def quarterly_recompute(code, data, valuation, prev_snapshot=None):
     """季度重算对比：与上次快照比较价格/估值中枢变化，输出 diff 与提醒。"""
     prev = prev_snapshot or get_last_snapshot(code)
     diff = None
-    if prev and prev.get("p50") and valuation.get("scenarios"):
+    from valuation_currency import currency_context, currency_code
+    current = currency_context(data, valuation)
+    previous = {}
+    if prev:
+        try:
+            previous = json.loads(prev.get('payload') or '{}')
+        except (TypeError, ValueError):
+            previous = {}
+    same_currency = (current['valuation_ready'] and current['currency'] != 'UNKNOWN'
+                     and isinstance(previous, dict)
+                     and currency_code(previous.get('currency')) == current['currency'])
+    if prev and prev.get("p50") and valuation.get("scenarios") and same_currency:
         cur_p50 = valuation["scenarios"].get("neutral_p50")
         if cur_p50:
             diff = {
@@ -300,7 +315,10 @@ def quarterly_recompute(code, data, valuation, prev_snapshot=None):
                 "prev_price": prev.get("price"),
                 "cur_price": data.get("price"),
             }
-    return {"diff": diff, "note": "本次快照对比；未建立季度自动重算任务。模拟中位数下修或毛利率下降是复核线索，不是交易指令。"}
+    note = "本次快照对比；未建立季度自动重算任务。模拟中位数下修或毛利率下降是复核线索，不是交易指令。"
+    if prev and not same_currency:
+        note = '前后快照估值币种缺失或不一致，暂停金额变化比较。' + note
+    return {"diff": diff, "note": note}
 
 
 # ---------------------------------------------------------------------------

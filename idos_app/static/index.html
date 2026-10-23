@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/static/report-charts.css?v=20261021-visual-5a"/>
 <link rel="stylesheet" href="/static/macro-charts.css?v=20261021-visual-5a"/>
 <link rel="stylesheet" href="/static/fresh.css?v=20261021-visual-5"/>
+<link rel="stylesheet" href="/static/analysis-experience.css?v=20261022-batch3"><link rel="stylesheet" href="/static/valuation-editor.css?v=20261022-batch3"><script src="/static/display-format.js?v=20261022-batch3"></script>
 <link rel="stylesheet" href="/static/research.css?v=20261021-visual-5"><script src="/static/research.js?v=20261021-visual-5"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20260921-final"></script><script src="/static/chat-context.js?v=20261021-visual-5"></script><script src="/static/chat.js?v=20261021-visual-5"></script></head>
 <body>
 <header class="topbar">
@@ -49,13 +50,18 @@
 
   <div class="loading hidden" id="loading">⏳ 正在拉取数据、运行蒙特卡洛并调用 AI，请稍候…</div>
 
+  <section id="analysisProgress" class="hidden" role="status"><p id="analysisProgressLabel"></p><p id="analysisElapsed"></p><div id="analysisSlow" class="hidden"><p>来源网站或研究服务响应较慢，可以继续等待。本次请求仍在进行，请勿重复生成。</p><div class="row"><button id="analysisPreviousWhileLoading" class="btn" onclick="showPreviousAnalysis()">先查看上次结果</button><a href="/analysis?tab=report" target="_blank" rel="noopener">另页查看已保存报告</a></div></div></section>
+
+  <div id="analysisNotice" class="card hidden" role="status" aria-live="polite"><p id="analysisNoticeText"></p><div class="row"><button id="analysisRetry" class="btn primary hidden" onclick="analyze()">重试当前输入</button><button id="analysisPrevious" class="btn hidden" onclick="showPreviousAnalysis()">查看上次结果</button></div></div>
+
   <!-- 结果区：向导式 -->
   <div id="results" class="hidden">
+    <section id="analysisSummary" class="card analysis-summary" aria-label="当前分析结果摘要"></section>
     <div class="result-toolbar">
       <button class="btn ghost sm" id="pdfBtn" onclick="downloadPdf()">⬇ 下载 PDF 分析报告</button>
       <button class="btn ghost sm" id="btBtn" onclick="runBacktest()" style="display:none">📈 历史回测</button>
       <button class="btn sm" id="expandAllBtn" onclick="toggleExpandAll()">全部展开</button>
-      <span class="toolbar-tip">按驾驶舱逻辑分步呈现：先抬头看天，再低头看地，环顾沙盘，听取谏言，最后按下按钮。</span>
+      <span class="toolbar-tip">先看结果，按需调整假设、核对证据或阅读报告。</span>
     </div>
 
     <div class="wizard" id="wizard">
@@ -64,25 +70,27 @@
       <div class="wizard-pages" id="wizardPages">
         <!-- 第 0 步：概览与数据审计 -->
         <div class="wizard-page active" data-step="0" id="pageOverview">
-          <div class="page-title">① 股票概览 & 数据审计 <span class="tag">第零步 · 数据战争</span></div>
+          <div class="page-title">① 股票概览 & 数据审计 <span class="tag">当前快照 · 来源可追溯</span></div>
           <div id="overview"></div>
           <div id="industryModels"></div>
           <div id="selection"></div>
+          <details class="analysis-details" id="auditDetails"><summary>核对财务字段与原始来源</summary>
           <div class="section-title" id="auditSection">⛨ 数据审计快照 <span class="tag" style="font-size:11px">来源 · 时间戳 · 指纹</span></div>
-          <div id="audit"></div>
-          <div class="section-title" id="dupontSection">🛡 反脆弱质疑层 <span class="tag" style="font-size:11px">杜邦 · 现金转化 · MFI</span></div>
+          <div id="audit"></div></details>
+          <details class="analysis-details" id="qualityDetails"><summary>财务质量、现金转化与折现率敏感性</summary>
+          <div class="section-title" id="dupontSection">财务质量与敏感性 <span class="tag" style="font-size:11px">杜邦 · 现金转化 · MFI</span></div>
           <div id="dupont"></div>
+          <div id="modelFragility"></div></details>
         </div>
 
         <!-- 第 1 步：估值与蒙特卡洛 -->
         <div class="wizard-page" data-step="1" id="pageValuation">
           <div class="page-title">② 估值与蒙特卡洛分布 <span class="tag">模型参数透明 · 可即时纠偏</span></div>
-          <div id="industryValuationModels"></div>
           <div id="valSummary"></div>
           <div class="val-layout">
             <div class="val-left">
-              <div class="card">
-                <h3>模型参数 <span class="tag" id="paramModelTag">DCF</span></h3>
+              <div class="card" id="valuationEditorCard">
+                <h3>调整当前估值假设 <span class="tag" id="paramModelTag">DCF</span></h3>
                 <div id="paramPanel">
                   <p class="msg">参数面板会在分析完成后加载。</p>
                 </div>
@@ -106,6 +114,7 @@
               <div id="scenarioCards"></div>
             </div>
           </div>
+          <div id="industryValuationModels"></div>
           <div class="card" id="backtestCard" style="display:none">
             <h3>📈 历史经营、估值重建与策略回测 <span class="tag">三类结果分别验证</span></h3>
             <div class="row">
@@ -122,9 +131,10 @@
           <div class="stress-layout">
             <div class="card">
               <h3>假设可调沙盘</h3>
+              <p class="msg">百分比为覆盖值，0 表示沿用基准；折损倍数为 1 表示不调整。仅可调整当前估值模型实际使用的参数。</p>
               <div class="stress-controls compact">
-                <label class="slider-row">永续增速 g (%)<span><input type="range" id="sGrowth" min="-20" max="40" value="0" step="1" oninput="syncVal('sGrowth','sGrowthV')"><b id="sGrowthV">0</b></span></label>
-                <label class="slider-row">贴现率 WACC (%)<span><input type="range" id="sWacc" min="0" max="20" value="0" step="0.5" oninput="syncVal('sWacc','sWaccV')"><b id="sWaccV">0</b></span></label>
+                <label class="slider-row">预测期增速 g (%)<span><input type="range" id="sGrowth" min="-20" max="40" value="0" step="1" oninput="syncVal('sGrowth','sGrowthV')"><b id="sGrowthV">0</b></span></label>
+                <label class="slider-row">贴现率 / 权益成本 (%)<span><input type="range" id="sWacc" min="0" max="20" value="0" step="0.5" oninput="syncVal('sWacc','sWaccV')"><b id="sWaccV">0</b></span></label>
                 <label class="slider-row">永续增长 TT (%)<span><input type="range" id="sTerminal" min="-5" max="6" value="0" step="0.5" oninput="syncVal('sTerminal','sTerminalV')"><b id="sTerminalV">0</b></span></label>
                 <label class="slider-row">FCF 折损 (×)<span><input type="range" id="sFcf" min="0" max="1.5" value="1" step="0.1" oninput="syncVal('sFcf','sFcfV')"><b id="sFcfV">1.0</b></span></label>
                 <label class="slider-row">分红折损 (×)<span><input type="range" id="sDps" min="0" max="1.5" value="1" step="0.1" oninput="syncVal('sDps','sDpsV')"><b id="sDpsV">1.0</b></span></label>
@@ -136,7 +146,7 @@
               <div id="stressResult"></div>
             </div>
             <div class="card">
-              <h3>三维冲击联动机</h3>
+              <h3>外部事件冲击情景</h3>
               <div class="stress-controls compact">
                 <label class="slider-row">军事 / 地缘 (0-10)<span><input type="range" id="kMilitary" min="0" max="10" value="0" step="1" oninput="syncVal('kMilitary','kMilitaryV')"><b id="kMilitaryV">0</b></span></label>
                 <label class="slider-row">气候 / 资源 (0-10)<span><input type="range" id="kClimate" min="0" max="10" value="0" step="1" oninput="syncVal('kClimate','kClimateV')"><b id="kClimateV">0</b></span></label>
@@ -178,7 +188,8 @@
         <!-- 第 4 步：专家辩论庭 -->
         <div class="wizard-page" data-step="4" id="pageDebate">
           <div class="page-title">⑤ 多角度研究讨论 <span class="tag">观点与反证</span></div>
-          <div class="debate-layout">
+          <div class="card hidden" id="debateState"><p id="debateStateText"></p><button class="btn primary" onclick="goStep(7)">前往独立专家研究</button><p class="msg">需要本页完整讨论时，可在顶部选择“完整（估值+报告+辩论）”并开始分析。</p></div>
+          <div class="debate-layout" id="debateContent">
             <div class="card" id="debateCard">
               <h3>专家观点 <span class="tag" id="prefailSrc"></span></h3>
               <div class="debate-grid" id="debate"></div>
@@ -188,7 +199,7 @@
               <div id="arbitrator"></div>
             </div>
           </div>
-          <div class="card" style="margin-top:16px">
+          <div class="card" id="debateSummary" style="margin-top:16px">
             <h3>研究观点汇总（未经历史准确率校准）</h3>
             <div id="weightedVote"></div>
           </div>
@@ -196,7 +207,7 @@
 
         <!-- 第 5 步：自主学习 & 决策触发 -->
         <div class="wizard-page" data-step="5" id="pageLearning">
-          <div class="page-title">⑥ 研究跟踪与复盘 <span class="tag">快照对比 · 待核验策略 · 规则周期</span></div>
+          <div class="page-title">⑥ 研究记录与复盘 <span class="tag">快照对比 · 待核验策略 · 规则周期</span></div>
           <div id="learning"></div>
         </div>
 
@@ -208,29 +219,31 @@
 
         <!-- 第 7 步：专家流水线（新增） -->
         <div class="wizard-page" data-step="7" id="pageExperts">
-          <div class="page-title">⑧ 多视角研究与投资流派 <span class="tag">共享证据 · 反对论点 · 待核验结论</span></div>
+          <div class="page-title">⑧ 独立专家研究与投资方法 <span class="tag">共享证据 · 反对论点 · 待核验结论</span></div>
           <div class="card" id="expLoadCard">
             <div class="row">
-              <button class="btn primary" id="expLoadBtn" onclick="loadExperts()">🧠 召集专家委员会</button>
+              <button class="btn primary" id="expLoadBtn" onclick="loadExperts()">🧠 运行专家研究（AI）</button>
               <span class="msg">按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。</span>
             </div>
-            <div id="expStatus"></div><button class="btn" id="expMaterialsBtn" onclick="refreshExpertMaterials()">补充公开原文资料（不调用 AI）</button><div id="expMaterialsResult"></div>
+            <div id="expStatus" role="status">尚未运行专家研究。打开本页只加载清单；点击运行才会尝试调用 AI。</div><button class="btn" id="expMaterialsBtn" onclick="refreshExpertMaterials()">补充公开原文资料（不调用 AI）</button><div id="expMaterialsResult"></div>
           </div>
-          <div id="expBody" style="display:none">
+          <div>
             <!-- 大师清单 -->
             <div class="card">
-              <h3>👥 6 位投资大师 <span class="tag" id="expKbTag"></span></h3>
-              <div id="expMasters"></div>
+              <details><summary>👥 投资方法参考 <span class="tag" id="expKbTag"></span></summary>
+              <div id="expMasters"></div></details>
             </div>
 
             <!-- 单大师快速咨询 -->
             <div class="card">
               <h3>💭 单大师独立咨询</h3>
-              <p class="msg">每位大师基于结构化 Prompt（角色/思维框架/工具/输出/局限性）独立判断，含 RAG 知识检索（默认本地 BM25 + TF-IDF）</p>
+              <p class="msg" id="expCatalogStatus" role="status">正在准备投资方法清单…</p><button id="expCatalogRetry" class="btn hidden" onclick="loadExpertCatalog()">重新加载清单</button>
               <div class="row" style="flex-wrap:wrap;gap:8px" id="expMasterBtns"></div>
               <div id="expSingleResult"></div>
             </div>
 
+          </div>
+          <div id="expBody" style="display:none">
             <!-- 7 步流水线结果 -->
             <div class="section-title">🎙 多维研究、反对证据与决策约束</div>
             <div class="card">
@@ -396,6 +409,7 @@
 <script src="/static/report-workspace.js?v=20261021-visual-5"></script>
 <script src="/static/report-route.js?v=20261021-visual-5"></script>
 <script src="/static/macro-dashboard.js?v=20261021-visual-5"></script><script src="/static/company-macro.js?v=20261021-visual-5"></script><script src="/static/expert-view.js?v=20261021-visual-5"></script><script src="/static/app.js?v=20261021-visual-5"></script>
+<script src="/static/valuation-editor.js?v=20261022-batch3"></script>
 <script src="/static/integration.js?v=20261021-visual-5"></script>
 <script src="/static/position.js?v=20261021-visual-5"></script>
 <a class="studio-link" href="/studio">研究与升级中心 ↗</a>

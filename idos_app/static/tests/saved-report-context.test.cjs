@@ -12,3 +12,12 @@ test('a report surface without an available frozen version never reuses current 
   vm.runInNewContext(source,context);assert.equal(context.window.getChatPageContext(),null);
  }
 });
+test('chat distinguishes unapplied editor drafts from the last applied assumptions',()=>{
+ let draft={dirty:true,assumptions:{peer_pe:18},channel:{},error:''};
+ const context={window:{addEventListener(){}},document:{body:{classList:{contains:()=>false}},getElementById:()=>null,querySelectorAll:()=>[]},
+  CURRENT:{data:{code:'00700',price:380},research_pack_id:'pack',valuation:{model:'PE',assumptions:{peer_pe:20}},industry_valuation:{assumptions:{peer_pe:12}}},
+  VALUATION_EDITOR:{getContext:()=>draft}};
+ vm.runInNewContext(source,context);
+ let value=context.window.getChatPageContext();assert.equal(value.dirty,true);assert.equal(value.assumptions.peer_pe,18);assert.match(value.error,/尚未重算/);
+ draft={dirty:false,error:''};value=context.window.getChatPageContext();assert.equal(value.dirty,false);assert.equal(value.assumptions.peer_pe,20);assert.equal(value.error,null);
+});

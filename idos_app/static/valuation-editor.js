@@ -1,0 +1,171 @@
+(function (global) {
+  'use strict';
+  const definitions = {
+    years: {label:'预测年数',unit:'年'}, growth:{label:'预测期增长',percent:true},
+    terminal_growth:{label:'永续增长',percent:true}, wacc:{label:'WACC',percent:true},
+    cost_equity:{label:'权益成本',percent:true}, sustainable_roe:{label:'可持续 ROE',percent:true},
+    terminal_roe:{label:'期末 ROE',percent:true}, peer_pe:{label:'参考 PE',unit:'倍'},
+    peer_ps:{label:'参考 PS',unit:'倍'},peer_pb:{label:'参考 PB',unit:'倍'},
+    target_peg:{label:'目标 PEG',unit:'倍'},earnings_growth:{label:'盈利增长',percent:true},
+    peer_ev_ebitda:{label:'参考 EV/EBITDA',unit:'倍'},fcff:{label:'规范 FCFF',unit:'财报原币'},
+    forward_profit:{label:'前瞻归母净利润',unit:'财报原币'},forward_years:{label:'前瞻年数',unit:'年'},
+    peer_ev_sales:{label:'参考 EV/Sales',unit:'倍'},terminal_market:{label:'终期市场规模',unit:'财报原币'},
+    market_share:{label:'终期市场份额',percent:true},net_margin:{label:'终期净利率',percent:true},
+    future_shares:{label:'终期摊薄股数',unit:'股'},holding_discount:{label:'控股折价',percent:true},
+    corporate_cost_pv:{label:'总部成本现值',unit:'财报原币'},realizable_assets:{label:'可变现资产',unit:'财报原币'},
+    total_claims:{label:'优先索偿额',unit:'财报原币'}
+  };
+  const modelInputs = {'路径DCF':['wacc','terminal_growth'],'Forward PE':['forward_profit','forward_years','peer_pe','cost_equity'],
+    'Forward PEG':['forward_profit','forward_years','target_peg','earnings_growth','cost_equity'],'EV/Sales':['peer_ev_sales'],
+    '终值倒推':['terminal_market','market_share','net_margin','future_shares','peer_pe','forward_years','cost_equity'],
+    SOTP:['holding_discount','corporate_cost_pv'],rNPV:['wacc','corporate_cost_pv'],'重置成本':['realizable_assets','total_claims'],
+    'PB-ROE':['sustainable_roe','cost_equity','terminal_growth'],RIM:['sustainable_roe','cost_equity','terminal_growth','terminal_roe','years'],
+    DCF:['years','growth','terminal_growth','wacc','fcff'],DDM:['years','growth','terminal_growth','cost_equity'],
+    PE:['peer_pe'],PS:['peer_ps'],PB:['peer_pb'],PEG:['target_peg','earnings_growth'],'EV/EBITDA':['peer_ev_ebitda']};
+  const fieldLabels={price:'报价',shares:'普通股股数',revenue:'营业收入',net_income:'归母净利润',equity:'归母净资产',
+    ocf:'经营现金流',capex:'资本支出',fcf:'经营现金流减资本支出',fcff:'规范 FCFF',net_debt:'净债务',roe:'ROE',
+    dps:'年度每股股息',ebitda:'EBITDA',ordinary_bvps:'普通股每股净资产',operating_ebit:'经营 EBIT',
+    normalized_tax_rate:'规范税率',depreciation_amortization:'折旧摊销',delta_operating_nwc:'经营营运资本增加',
+    right_of_use_additions:'使用权资产新增',financial_currency:'财报币种',currency:'报价币种'};
+  const percentKeys = new Set([...Object.keys(definitions).filter(k=>definitions[k].percent),'normalized_tax_rate','contract_liability_yoy']);
+  const simulations = new Set(['路径DCF','DCF','DDM','PE','PB-ROE','RIM']);
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  const missing=value=>value===null||value===undefined||value===''||value==='UNKNOWN';
+  function toInput(key,value){return missing(value)?'':percentKeys.has(key)?Number((Number(value)*100).toPrecision(12)):value;}
+  function fromInput(key,value){const n=Number(value);if(!Number.isFinite(n))throw Error('请输入有效数字');return percentKeys.has(key)?n/100:n;}
+  function annotateFinancialChanges(input,original,keys,metadata={}){
+    const stock=clone(input),changed=keys.filter(key=>(stock[key]??null)!==(original[key]??null));
+    if(!changed.length)return stock;
+    if(metadata.user_supplied!==true||String(metadata.source||'').trim().length<3)throw Error('修改财务数据须填写来源 / 页码，并勾选用户提供标记。');
+    const period=String(metadata.period||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(period)||Number.isNaN(Date.parse(period))||new Date(period).toISOString().slice(0,10)!==period)throw Error('请填写补充数据的准确期间。');
+    if(Date.parse(period)>Date.now())throw Error('实际财务期间不能在未来；预测请填写模型假设。');
+    stock.field_provenance=clone(original.field_provenance||{});
+    for(const key of changed){if(typeof stock[key]!=='number'||!Number.isFinite(stock[key]))throw Error('请填写有效数值；不能用空白删除已有财务字段。');
+      if(key!=='price'&&original.report_date&&period!==String(original.report_date).slice(0,10))throw Error('财务修改的期间须与当前财报期末一致。');
+      const ccy=key==='price'?original.currency:original.financial_currency||original.currency;
+      if(!['shares','normalized_tax_rate'].includes(key)&&(!ccy||ccy==='UNKNOWN'||metadata.currency!==ccy))throw Error('补充金额须提供与当前报价 / 财报一致的币种。');
+      stock.field_provenance[key]={value:stock[key],source:metadata.source.trim(),observation_period:period,currency:['shares','normalized_tax_rate'].includes(key)?null:ccy,kind:'USER_SUPPLIED_UNVERIFIED',status:'user_supplied_unverified',user_supplied:true};
+      if(key==='price')stock.as_of=period;
+      if(key==='dps'){stock.dps_currency=ccy;stock.dps_period=period;stock.dividend_basis='用户提供的年度股息，来源待核验';}
+    }
+    stock.user_overrides=[...new Set([...(original.user_overrides||[]),...changed])];
+    stock.parent_research_pack_id=original.research_pack_id||null;
+    return stock;
+  }
+  function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+  function mount(host,options={}) {
+    let current=null,draft={},channel={},dirty=false,supplementDirty=false,busy=false,error='',revision=0,destroyed=false,model='',editModel='',controls={},fieldControls={},fieldCaptions={},selectedField='';
+    const modelRows=()=>current?.industry_valuation?.models||current?.valuation?.industry_valuation?.models||[];
+    const stock=()=>current?.data||{};
+    const context=()=>({code:stock().code,research_pack_id:current?.research_pack_id,
+      assumptions:clone(draft),channel:clone(channel),model:model||null,editing_model:editModel||null,dirty:dirty||supplementDirty,error,busy,
+      pending_field:supplementDirty?{field:selectedField,value:fieldControls.value?.value,source:fieldControls.source?.value,period:fieldControls.period?.value,currency:fieldControls.currency?.value}:null});
+    function notify(){options.onChange?.(context());}
+    function mark(){dirty=true;error='';status.textContent='参数尚未应用，图表仍显示上一次计算。';notify();}
+    const root=element('div',undefined,'ve-root');
+    const title=element('h3','估值假设'),intro=element('p','比例按百分比填写，例如 9 表示 9%。修改仅在点击重算后生效。','ve-muted');
+    const modelLabel=element('label','分布模型'),modelSelect=element('select');modelSelect.setAttribute('aria-label','分布模型');modelSelect.dataset.ve='model';modelLabel.append(modelSelect);
+    const fields=element('div',undefined,'ve-fields'),actions=element('div',undefined,'ve-actions');
+    const apply=element('button','按当前假设重算','btn primary'),reset=element('button','恢复默认并重算','btn');
+    apply.type=reset.type='button';apply.dataset.ve='apply';reset.dataset.ve='reset';actions.append(apply,reset);
+    const status=element('p','','ve-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.dataset.ve='status';
+    const gaps=element('details',undefined,'ve-gaps'),gapSummary=element('summary','数据缺口与来源'),gapInfo=element('p','','ve-muted');
+    const gapActions=element('div',undefined,'ve-actions'),sources=element('button','查看数据来源','btn'),models=element('button','查看可用模型','btn');
+    sources.type=models.type='button';gapActions.append(sources,models);
+    const sourcesBox=element('div',undefined,'ve-sources'),modelsBox=element('div',undefined,'ve-models');
+    const supplement=element('div',undefined,'ve-supplement'),selection=element('select');selection.setAttribute('aria-label','要补充的缺失字段');selection.dataset.ve='field';
+    const selectionLabel=element('label','选择缺失字段');selectionLabel.append(selection);
+    const supplementInputs=element('div',undefined,'ve-fields');
+    for(const [key,label] of Object.entries({value:'字段值（原始单位）',source:'来源、文档名称及页码',period:'数据期间 / 财报期末',currency:'金额币种（如 CNY）'})){
+      const wrap=element('label'),caption=element('span',label),input=element('input');input.dataset.ve='field-'+key;input.type=key==='period'?'date':key==='value'?'number':'text';input.step='any';wrap.append(caption,input);supplementInputs.append(wrap);fieldControls[key]=input;fieldCaptions[key]=caption;
+      input.oninput=()=>{supplementDirty=true;status.textContent='补充字段只在保存后生效；原始快照会保留。';notify();};
+    }
+    const confirmLabel=element('label',undefined,'ve-confirm'),confirm=element('input');confirm.type='checkbox';confirm.dataset.ve='user-supplied';
+    confirmLabel.append(confirm,element('span','标记为用户提供、未经独立核验的数据'));
+    const save=element('button','保存补充为新快照并重算','btn primary');save.type='button';save.dataset.ve='supplement';
+    supplement.append(selectionLabel,supplementInputs,confirmLabel,element('p','金额填写原币金额，股数填写股，不自动换算“亿 / 万”。仅补缺失项，已有数值不会被覆盖。','ve-muted'),save);
+    gaps.append(gapSummary,gapInfo,gapActions,sourcesBox,modelsBox,supplement);
+    root.append(title,intro,modelLabel,fields,actions,status,gaps);host.replaceChildren(root);
+    function busyState(value){busy=value;for(const b of [apply,reset,save,modelSelect,selection,...Object.values(controls),...Object.values(fieldControls),confirm])b.disabled=value;notify();}
+    function renderAssumptions(){
+      const rows=modelRows();let names;
+      if(editModel||model)names=modelInputs[editModel||model]||[];
+      else if(stock().is_financial||String(stock().sector||'').includes('银行'))names=[...new Set(rows.filter(r=>r.status!=='not_applicable').flatMap(r=>modelInputs[r.model]||[]))];
+      else names=[...new Set([...(modelInputs[current?.valuation?.model]||[]),...rows.filter(r=>r.status!=='not_applicable').flatMap(r=>modelInputs[r.model]||[])])];
+      fields.replaceChildren();controls={};
+      title.textContent='估值假设'+(editModel?' · '+editModel:'');
+      intro.textContent='比例按百分比填写，例如 9 表示 9%。修改仅在点击重算后生效。'+(editModel&&!simulations.has(editModel)?' 当前编辑点估值模型；分布仍使用 '+(model||'自动选择')+'。':'');
+      for(const key of names){const def=definitions[key];if(!def)continue;const wrap=element('label',def.label+(def.percent?'（%）':def.unit?'（'+def.unit+'）':''));
+        const input=element('input');input.type='number';input.step=key==='years'||key==='forward_years'?'1':'any';input.value=toInput(key,draft[key]);input.dataset.veParam=key;
+        input.oninput=()=>{if(input.value.trim()==='')delete draft[key];else {try{draft[key]=fromInput(key,input.value);}catch(_){draft[key]=null;}}mark();};
+        wrap.append(input);fields.append(wrap);controls[key]=input;
+      }
+      if(!names.length)fields.append(element('p','当前模型尚无可编辑假设，可先核对数据缺口。','ve-muted'));
+    }
+    function renderModels(){
+      modelsBox.replaceChildren();for(const row of modelRows()){const text=row.model+' · '+(row.status==='ok'?'可计算':row.status==='not_applicable'?'不适用':'缺少条件');
+        const line=element('div',undefined,'ve-model');line.append(element('strong',text));
+        if(row.reason)line.append(element('p',row.reason,'ve-muted'));
+        if(row.status==='ok'&&modelInputs[row.model]){const use=element('button','调整 '+row.model+' 假设','btn');use.type='button';use.onclick=()=>{if(busy)return;editModel=row.model;renderAssumptions();fields.scrollIntoView?.({block:'nearest'});};line.append(use);}
+        modelsBox.append(line);
+      }
+    }
+    function renderSources(){sourcesBox.replaceChildren();const provenance=stock().field_provenance||{};
+      for(const [key,label] of Object.entries(fieldLabels)){const p=provenance[key]||{};if(missing(stock()[key])&&!p.source)continue;
+        const row=element('p');row.append(element('strong',label+'：'),element('span',String(p.source||stock().data_source||'来源待核验')+'；期间 '+(p.observation_period||stock().report_date||'待核验')+(p.user_supplied?'；用户补充，未核验':'')));sourcesBox.append(row);}
+      if(!sourcesBox.children.length)sourcesBox.append(element('p','尚无来源信息，请先补充原始披露依据。','ve-muted'));
+    }
+    function selectField(){selectedField=selection.value;fieldControls.value.value='';fieldControls.value.type=['financial_currency','currency'].includes(selectedField)?'text':'number';
+      fieldCaptions.value.textContent=selectedField==='normalized_tax_rate'||selectedField==='roe'?'字段值（%）':'字段值（原始单位）';
+      fieldControls.period.value=selectedField==='price'?String(stock().as_of||'').slice(0,10):String(stock().report_date||'').slice(0,10);
+      fieldControls.currency.value=selectedField==='price'?(stock().currency||''):(stock().financial_currency||stock().currency||'');
+      fieldControls.currency.parentElement.hidden=['shares','roe','normalized_tax_rate','financial_currency','currency'].includes(selectedField);confirm.checked=false;}
+    function renderGaps(){
+      const names=Object.keys(fieldLabels).filter(k=>missing(stock()[k]));gapSummary.textContent='数据缺口与来源（'+names.length+'项可补）';
+      gapInfo.textContent='查看字段出处和模型缺口；补充会建立新快照，不会改写已有报告或原始数据。';selection.replaceChildren();
+      for(const key of names){const item=element('option',fieldLabels[key]+(['roe','normalized_tax_rate'].includes(key)?'（%）':''));item.value=key;selection.append(item);}
+      supplement.hidden=!names.length;selection.value=names.includes(selectedField)?selectedField:names[0]||'';selectField();renderModels();renderSources();sourcesBox.hidden=true;modelsBox.hidden=true;
+    }
+    function update(payload,settings={}){
+      if(destroyed)return;
+      const same=current&&current.research_pack_id===payload?.research_pack_id&&stock().code===payload?.data?.code;
+      if(same&&(dirty||supplementDirty)&&!settings.force)return;
+      const previousEdit=stock().code===payload?.data?.code?editModel:'';
+      revision++;current=payload;draft=clone(payload?.valuation?.assumptions||payload?.assumptions||payload?.data?.default_assumptions||{});
+      channel=clone(payload?.valuation?.channel||payload?.industry_valuation?.input_channel||{});model=payload?.valuation?.requested_model||(simulations.has(payload?.valuation?.model)?payload.valuation.model:'');dirty=false;supplementDirty=false;error='';
+      if(!modelRows().some(row=>row.model===model&&row.status==='ok'))model='';
+      editModel=modelRows().some(row=>row.model===previousEdit&&row.status==='ok')?previousEdit:model;
+      modelSelect.replaceChildren();const automatic=element('option','自动选择适用模型');automatic.value='';modelSelect.append(automatic);
+      for(const row of modelRows().filter(r=>r.status==='ok'&&simulations.has(r.model))){const option=element('option',row.model);option.value=row.model;modelSelect.append(option);}
+      modelSelect.value=model;renderAssumptions();renderGaps();busyState(false);
+      apply.disabled=reset.disabled=save.disabled=!current?.research_pack_id;
+      status.textContent=current?.research_pack_id?'当前假设已应用；修改后可按同一份数据重算。':'缺少研究快照，请先重新载入公司数据。';
+    }
+    async function calculate(resetDefaults=false,updates=[]){
+      if(busy||!current?.research_pack_id||destroyed)return;
+      if(supplementDirty&&!resetDefaults&&!updates.length){status.textContent='有尚未保存的补充字段，请使用下方“保存补充为新快照并重算”。';return;}
+      const token=++revision;busyState(true);error='';status.textContent=updates.length?'正在保存新快照并重算…':'正在按当前快照计算…';
+      const body={code:stock().code,research_pack_id:current.research_pack_id,assumptions:clone(draft),channel:clone(channel),
+        simulation:clone(current.valuation?.simulation||{}),model:model||null,reset_defaults:resetDefaults,field_updates:updates};
+      try{
+        const response=await fetch('/api/stock/recompute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const value=await response.json();if(!response.ok)throw Error(value.detail||value.error||'计算未完成');
+        if(destroyed||token!==revision)return;
+        update(value,{force:true});status.textContent=updates.length?'已保存新快照并重算；用户补充字段仍标记为待核验。':resetDefaults?'已恢复默认假设并重算。':'已按当前假设重算。';
+        options.onResult?.(value);options.onApplied?.(value);
+      }catch(exc){if(!destroyed&&token===revision){error=String(exc.message||exc);status.textContent='未应用：'+error;busyState(false);notify();}}
+    }
+    apply.onclick=()=>calculate();reset.onclick=()=>calculate(true);modelSelect.onchange=()=>{model=modelSelect.value;editModel=model;renderAssumptions();mark();};selection.onchange=selectField;
+    save.onclick=()=>{if(busy)return;if(!confirm.checked){status.textContent='请先确认这是用户提供、未经核验的数据。';return;}
+      const raw=fieldControls.value.value.trim();if(!raw){status.textContent='请填写补充字段值；未知不能填零。';return;}
+      const value=['financial_currency','currency'].includes(selectedField)?raw.toUpperCase():selectedField==='normalized_tax_rate'?fromInput(selectedField,raw):Number(raw);
+      return calculate(false,[{field:selectedField,value,source:fieldControls.source.value.trim(),period:fieldControls.period.value,
+        currency:fieldControls.currency.value.trim().toUpperCase(),user_supplied:true}]);};
+    sources.onclick=()=>{sourcesBox.hidden=!sourcesBox.hidden;options.onSources?.(current);};models.onclick=()=>{modelsBox.hidden=!modelsBox.hidden;options.onModels?.(current);};
+    return {update,isDirty:()=>dirty||supplementDirty,getContext:context,focus({model:requested,section}={}){
+      if(section==='fields'){gaps.open=true;modelsBox.hidden=false;supplement.scrollIntoView?.({block:'nearest'});selection.focus?.();}
+      else {if(requested&&modelRows().some(r=>r.model===requested&&r.status==='ok')&&modelInputs[requested]){editModel=requested;renderAssumptions();}fields.scrollIntoView?.({block:'nearest'});}
+    },destroy(){destroyed=true;revision++;current=null;host.replaceChildren();}};
+  }
+  global.IDOSValuationEditor={mount,definitions,modelInputs,fieldLabels,percentKeys,toInput,fromInput,annotateFinancialChanges};
+})(window);

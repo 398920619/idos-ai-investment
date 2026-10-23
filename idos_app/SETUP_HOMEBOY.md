@@ -1,6 +1,6 @@
 # HomeBoy 分支安装与运行
 
-适用：Windows、新电脑首次运行。当前源码版本为 `20261021-visual-research-5`。
+适用：Windows、macOS 和 Linux。当前源码版本为 `20261021-visual-research-5`。
 
 ## 1. 获取代码
 
@@ -15,7 +15,7 @@ cd idos-ai-investment
 
 ## 2. 安装 Python 环境
 
-安装 Python 3.11（64 位），勾选添加到 PATH。打开仓库根目录的 PowerShell：
+安装 Python 3.11 或更新版本。Windows 勾选添加到 PATH，在仓库根目录打开 PowerShell：
 
 ```powershell
 python -m venv idos_app/upgrade/.venv
@@ -25,11 +25,27 @@ python -m venv idos_app/upgrade/.venv
 
 如果 `python` 跳转微软商店，请先完成 Python 安装，重新打开终端。安装依赖需要网络；安装失败时保留具体错误信息排查，不要上传整个 `.venv`。
 
+macOS / Linux 在仓库根目录打开终端：
+
+```bash
+python3 -m venv idos_app/upgrade/.venv
+idos_app/upgrade/.venv/bin/python -m pip install --upgrade pip
+idos_app/upgrade/.venv/bin/python -m pip install -r idos_app/backend/requirements.txt -r idos_app/upgrade/requirements.txt requests beautifulsoup4
+```
+
 ## 3. 配置与启动
 
 本次按项目所有者要求保留 `idos_app/backend/.env` 中的现有配置；不要用 `.env.example` 覆盖它。`DEEPSEEK_API_KEY` 用于项目已配置的 DeepSeek 接口，调用仍会使用该账户余额。配置未随其他方式分发时，可自行从 `.env.example` 复制并填写。
 
-双击 `idos_app/start_idos.cmd`，等待健康检查完成后打开：
+Windows 双击 `idos_app/start_idos.cmd`；macOS 双击 `idos_app/start_idos.command`（成功后自动打开浏览器）。终端也可在仓库根目录运行：
+
+```bash
+idos_app/upgrade/.venv/bin/python idos_app/start_background.py --open
+```
+
+启动器优先使用 8011；被其他程序占用时，在 8012–8020 中选择可用端口，输出实际访问地址。重复启动会复用当前服务。**请使用启动窗口显示的地址**，不要继续访问被其他程序占用的旧端口。
+
+默认端口可用时，各页面地址为：
 
 - 公司分析与统一 IDOS 报告：`http://127.0.0.1:8011/analysis`
 - 研究工作台：`http://127.0.0.1:8011/`
@@ -37,7 +53,11 @@ python -m venv idos_app/upgrade/.venv
 - 政策分析：`http://127.0.0.1:8011/policy`
 - 研究流程与升级建议：`http://127.0.0.1:8011/studio`
 
-停止服务：双击 `idos_app/stop_idos.cmd`。重复启动会复用健康服务；进程异常退出后有限次自动恢复，持续崩溃会停止重试。电脑关机后不会继续运行，重新开机需再次启动。默认仅监听本机地址。
+停止服务：Windows 双击 `idos_app/stop_idos.cmd`；macOS 双击 `idos_app/stop_idos.command`，或使用同一 Python 运行 `idos_app/service_supervisor.py --stop`。进程异常退出后有限次自动恢复，持续崩溃会停止重试。电脑关机后不会继续运行，重新开机需再次启动。默认仅监听本机地址。
+
+固定端口可传 `--port 8012`，或设置环境变量 `IDOS_PORT=8012`；指定端口被占用时会明确报错，不会关闭其他应用。前台调试使用 `python3 idos_app/run_idos.py --port 8012`（使用已安装依赖的 Python），停止时按 Ctrl+C。启动日志保存在 `idos_app/upgrade/cache/service-logs/`。
+
+遇到 502 时先核对启动窗口是否提示成功以及实际端口。若日志显示正常且直接访问本机成功，但浏览器仍返回 502，请在代理工具中让 `127.0.0.1` 和 `localhost` 绕过代理。
 
 ## 4. 新电脑的数据范围
 

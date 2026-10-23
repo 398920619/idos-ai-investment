@@ -97,10 +97,23 @@ def load_stock(query, mode="auto", refresh=False):
     if mode not in ("auto", "live"):
         raise ValueError("数据模式必须为 auto、live 或 sample")
     cache = BASE / "cache" / f"research-v7-{code}.json"
+    from data_provider import snapshot_availability
+    def validated(data):
+        if not isinstance(data, dict) or data.get('data_source') != 'live' or data.get('code') != code:
+            raise ValueError('原接口或缓存未返回匹配公司的实时数据')
+        availability = snapshot_availability(data)
+        if not availability['usable']:
+            raise ValueError('报价和有效财务数据均为空，不作为成功结果缓存')
+        data['data_availability'] = availability
+        data['data_status'] = 'available' if availability['quote'] and availability['financials'] else 'partial'
+        return data
     if not refresh and cache.exists() and time.time() - cache.stat().st_mtime < 900:
-        data = json.loads(cache.read_text(encoding="utf-8"))
-        data["cache_note"] = "最近 15 分钟内成功获取的原接口数据；行情时间见来源卡"
-        return supplement(data)
+        try:
+            data = validated(json.loads(cache.read_text(encoding="utf-8")))
+            data["cache_note"] = "最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡"
+            return supplement(data)
+        except (ValueError, OSError):
+            pass  # Invalid or obsolete success records must be refreshed, not replayed.
     executable = BASE / ".venv" / "Scripts" / "python.exe"
     try:
         process = subprocess.run([str(executable) if executable.exists() else sys.executable,
@@ -111,9 +124,7 @@ def load_stock(query, mode="auto", refresh=False):
             except (ValueError,AttributeError):detail='原数据供应器启动失败，检查本地运行日志'
             if '10013' in process.stderr:detail='运行环境禁止网络连接；请使用本机启动器启动服务，不是缺少AI密钥'
             raise ValueError(detail)
-        data = json.loads(process.stdout)
-        if not isinstance(data, dict) or data.get("data_source") != "live":
-            raise ValueError("原接口未返回实时数据")
+        data = validated(json.loads(process.stdout))
         cache.parent.mkdir(exist_ok=True)
         import os,tempfile
         fd,temp=tempfile.mkstemp(dir=cache.parent,suffix='.tmp')

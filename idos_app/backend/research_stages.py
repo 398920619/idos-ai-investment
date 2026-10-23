@@ -16,17 +16,28 @@ def restore_run(run_id):
     return json.loads(row['payload'])
 
 
+def research_task_kind(saved):
+    """Older strategy tasks are identifiable by their frozen source version."""
+    inferred='strategy_repair' if saved.get('strategy_source_version') else 'company_report'
+    kind=saved.get('task_kind',inferred)
+    if kind not in ('company_report','strategy_repair') or kind!=inferred:
+        raise ValueError('研究任务类型与冻结记录不一致，请重新生成任务')
+    return kind
+
+
 class Run:
-    def __init__(self,pack,collection,run_id=None):
+    def __init__(self,pack,collection,run_id=None,*,task_kind='company_report'):
+        if task_kind not in ('company_report','strategy_repair'):raise ValueError('研究任务类型无效')
         if run_id:
             self.data=restore_run(run_id)
             if self.data['pack']['id']!=pack['id'] or self.data['code']!=pack['stock']['code']:
                 raise ValueError('研究任务不属于当前公司或快照')
             if self.data.get('pipeline')!='evidence/5':raise ValueError('旧任务需使用新流程重新生成，不能跨规则恢复')
+            if research_task_kind(self.data)!=task_kind:raise ValueError('研究任务类型不匹配，不能跨流程恢复')
             self.id=run_id
         else:
             self.data={'code':pack['stock']['code'],'pack':copy.deepcopy(pack),'collection':copy.deepcopy(collection),
-                       'pipeline':'evidence/5','stages':{},'created_at':store.now()}
+                       'pipeline':'evidence/5','task_kind':task_kind,'stages':{},'created_at':store.now()}
             self.id=store.add_record('research_run',self.data)
         if 'request_log' not in self.data:
             self.data['request_log']=[{'key':k,'requests':s.get('result',{}).get('requests',0),'at':s.get('updated_at'),'restored_from_stage':True}
@@ -86,6 +97,6 @@ class Run:
 
     def metadata(self):
         stages=[{k:v for k,v in s.items() if k not in ('result','fingerprint','request_context','validation_diagnostics')} for s in self.data['stages'].values()]
-        return {'research_run_id':self.id,'stages':stages,'can_resume':any(s['status'] in ('failed','running','needs_review') for s in stages),
+        return {'research_run_id':self.id,'task_kind':research_task_kind(self.data),'stages':stages,'can_resume':any(s['status'] in ('failed','running','needs_review') for s in stages),
                 'ai_requests_this_run':self.data.get('requests_this_run',0),'ai_requests_total':sum(x.get('requests',0) for x in self.data.get('request_log',[])),
                 'request_limit':self.data.get('request_limit')}

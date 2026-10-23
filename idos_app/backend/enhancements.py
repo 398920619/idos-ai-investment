@@ -11,9 +11,11 @@
   - survival_timeline : 生存时间线压力测试（1/3/6/12 月连锁推演 + 防跌闸）
 """
 import datetime
+import copy
 import hashlib
 import json
-import numpy as np
+import math
+from valuation_currency import currency_context
 
 
 def _safe(x):
@@ -214,88 +216,82 @@ def dupont_and_cash(data: dict) -> dict:
 # 3) MFI：模型失效指数（估值对 WACC ±1% 的敏感度）
 # ---------------------------------------------------------------------------
 def model_fragility(data: dict, valuation: dict) -> dict:
-    """模型失效指数 MFI：当折现率（WACC）变动 ±1% 时，估值中枢波动幅度。
-    波动 > 50% 判定「极其脆弱」。对应文档第四篇二「强制运行 MFI」。"""
-    import valuation as V
+    """Replay the current DCF distribution with WACC shifted by ±1 percentage point."""
+    from unified_valuation import simulate, snapshot_hash
 
-    sel = (valuation or {}).get("model")
-    if sel not in ("DCF", "DUAL"):
-        return {"available": False,
-                "reason": "当前估值模型非 DCF/DUAL，MFI 仅对现金流贴现类模型有意义。"}
+    val = valuation or {}
+    model = val.get('model')
+    result = {'available': False, 'model': model, 'currency': val.get('currency')}
 
-    dcf = (valuation or {}).get("dcf")
-    if not dcf:
-        return {"available": False, "reason": "缺少 DCF 输入参数。"}
+    def unavailable(reason):
+        return {**result, 'reason': reason}
 
-    p = dict(dcf["inputs"])
-    base_wacc = _safe(p.get("wacc_mean"))
-    if base_wacc is None:
-        return {"available": False, "reason": "缺少 WACC 基准。"}
+    def finite(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
-    # 从已暴露的 inputs 还原蒙特卡洛参数（与 run_valuation 完全一致）
-    g_mean = _safe(p.get("base_growth_mean")) or 0.0
-    g_std = _safe(p.get("base_growth_std")) or 0.05
-    w_std = _safe(p.get("wacc_std")) or 0.015
-    seed = int(p.get("seed") or 42)              # 必须为 int，_safe 会转 float 触发 numpy 报错
-    tg = p.get("terminal_growth_range") or [0.005, 0.03]
-    tg_low, tg_high = tg[0], tg[1]
-    mc_runs = int(_safe(p.get("runs")) or 10000)  # size 参数需 int
-    stage1 = int(_safe(p.get("stage1_years")) or 5)
-    t_df = _safe(p.get("fat_tail_df")) or 5
-    tail_prob = _safe(p.get("tail_shock_prob")) or 0.05
-    fcf0 = _safe(data.get("fcf")) or 0.0
-    net_debt = _safe(data.get("net_debt")) or 0.0
-    shares = _safe(data.get("shares")) or 0.0
+    def median(simulation):
+        value = (simulation.get('scenarios') or {}).get('neutral_p50')
+        return value if finite(value) else None
 
-    rng = np.random.default_rng(seed)
-    base_vals = V.dcf_value_array(
-        fcf0=fcf0, g=rng.normal(g_mean, g_std, mc_runs),
-        w=rng.normal(base_wacc, w_std, mc_runs),
-        gt=rng.uniform(tg_low, tg_high, mc_runs),
-        years=stage1, net_debt=net_debt, shares=shares,
-        df_t=t_df, tail_prob=tail_prob, rng=rng)
-    base_median = float(np.median(base_vals[np.isfinite(base_vals)]))
+    if model not in ('DCF', '路径DCF'):
+        return unavailable('当前模型不使用 WACC；敏感性分析仅适用于 DCF 或路径DCF。')
+    if not val.get('unified'):
+        return unavailable('缺少统一估值结果，请重新分析后计算敏感性。')
+    if val.get('source_snapshot_hash') != snapshot_hash(data):
+        return unavailable('敏感性分析与基准研究快照不一致，请使用同一快照重算。')
+    context = currency_context(data, val)
+    if not context['valuation_ready']:
+        return unavailable(context['comparison_reason'])
+    if not isinstance(val.get('assumptions'), dict) or not isinstance(val.get('channel'), dict):
+        return unavailable('缺少统一估值的有效假设或渠道参数。')
+    cfg = val.get('simulation')
+    if not isinstance(cfg, dict) or any(key not in cfg for key in ('runs', 'seed', 'dispersion')):
+        return unavailable('缺少基准模拟次数、种子或扰动幅度。')
+    base_median = median(val)
+    if base_median is None or base_median <= 0:
+        return unavailable('基准估值分布缺失或中位数非正，无法计算百分比敏感性。')
 
-    # WACC +1%
-    rng2 = np.random.default_rng(seed)
-    up_vals = V.dcf_value_array(
-        fcf0=fcf0, g=rng2.normal(g_mean, g_std, mc_runs),
-        w=rng2.normal(base_wacc + 0.01, w_std, mc_runs),
-        gt=rng2.uniform(tg_low, tg_high, mc_runs),
-        years=stage1, net_debt=net_debt, shares=shares,
-        df_t=t_df, tail_prob=tail_prob, rng=rng2)
-    up_median = float(np.median(up_vals[np.isfinite(up_vals)]))
+    try:
+        assumptions = copy.deepcopy(val['assumptions'])
+        stock = copy.deepcopy(data)
+        # simulate() exposes effective base assumptions. Apply only its stock
+        # overrides and remove the scenario wrapper so a WACC shift is not reset.
+        center = assumptions.pop('scenarios', {}).get('base', {})
+        stock.update(copy.deepcopy(center.get('stock', {})))
+        base_wacc = assumptions.get('wacc')
+        if not finite(base_wacc):
+            return unavailable('缺少有效 WACC 基准。')
+        channel = copy.deepcopy(val['channel'])
 
-    # WACC -1%
-    rng3 = np.random.default_rng(seed)
-    dn_vals = V.dcf_value_array(
-        fcf0=fcf0, g=rng3.normal(g_mean, g_std, mc_runs),
-        w=rng3.normal(base_wacc - 0.01, w_std, mc_runs),
-        gt=rng3.uniform(tg_low, tg_high, mc_runs),
-        years=stage1, net_debt=net_debt, shares=shares,
-        df_t=t_df, tail_prob=tail_prob, rng=rng3)
-    dn_median = float(np.median(dn_vals[np.isfinite(dn_vals)]))
+        def replay(wacc):
+            return simulate(stock, {**assumptions, 'wacc': wacc}, channel,
+                            runs=cfg['runs'], seed=cfg['seed'], dispersion=cfg['dispersion'], model=model)
 
-    if base_median:
-        sens_up = (up_median - base_median) / base_median
-        sens_dn = (dn_median - base_median) / base_median
-        max_swing = max(abs(sens_up), abs(sens_dn))
-    else:
-        max_swing = 0.0
+        replayed = replay(base_wacc)
+        replayed_median = median(replayed)
+        if replayed_median is None or not math.isclose(replayed_median, base_median, rel_tol=1e-10, abs_tol=1e-10):
+            return unavailable('基准估值无法按当前快照和参数复现，请先重新分析。')
+        values = []
+        for change, label in ((.01, '+1'), (-.01, '-1')):
+            shifted = replay(base_wacc + change)
+            value = median(shifted)
+            if value is None:
+                reasons = '；'.join(shifted.get('selection', {}).get('reasons', []))
+                return unavailable(f'WACC {label} 个百分点后模型不可用：' + (reasons or '参数越界或模拟分布无效。'))
+            values.append(value)
+    except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
+        return unavailable('敏感性参数或模型不可用：' + str(exc))
 
-    fragile = max_swing > 0.5
-    return {
-        "available": True,
-        "base_wacc": round(base_wacc, 4),
-        "base_median_value": round(base_median, 4),
-        "wacc_plus_1pct_value": round(up_median, 4),
-        "wacc_minus_1pct_value": round(dn_median, 4),
-        "sensitivity_pct": round(max_swing * 100, 2),
-        "verdict": "极其脆弱" if fragile else ("较敏感" if max_swing > 0.3 else "稳健"),
-        "fragile": fragile,
-        "note": ("折现率仅 ±1% 波动即导致估值大幅偏移，结论对假设高度敏感，建议结合安全边际保守使用。"
-                 if fragile else "估值对折现率假设具备一定韧性。"),
-    }
+    up_median, down_median = values
+    max_swing = max(abs(up_median / base_median - 1), abs(down_median / base_median - 1))
+    fragile = max_swing > .5
+    return {**result, 'available': True, 'source_snapshot_hash': val['source_snapshot_hash'],
+            'simulation': {key: cfg[key] for key in ('runs', 'seed', 'dispersion')},
+            'base_wacc': base_wacc, 'base_median_value': base_median,
+            'wacc_plus_1pct_value': up_median, 'wacc_minus_1pct_value': down_median,
+            'sensitivity_pct': round(max_swing * 100, 2), 'fragile': fragile,
+            'verdict': '极其脆弱' if fragile else ('较敏感' if max_swing > .3 else '较低敏感度'),
+            'note': '同一快照、模型及模拟配置，仅改变 WACC ±1 个百分点；该敏感度不是模型可靠性或投资胜率。'}
 
 
 # ---------------------------------------------------------------------------
@@ -304,6 +300,9 @@ def model_fragility(data: dict, valuation: dict) -> dict:
 def decision_map(valuation: dict, data: dict) -> dict:
     """决策触发地图：基于蒙特卡洛情景价，划分买入/持有/卖出区并给仓位建议。
     对应文档第三篇五「决策触发地图」（极高优先级）。"""
+    context = currency_context(data, valuation)
+    if not context['price_comparable']:
+        return {'available': False, 'reason': context['comparison_reason'], **context}
     sc = (valuation or {}).get("scenarios")
     if not sc:
         return {"available": False, "reason": "无估值情景（模型 NONE）。"}
@@ -330,6 +329,7 @@ def decision_map(valuation: dict, data: dict) -> dict:
     return {
         "available": True,
         "buy_line": round(buy_line, 4),
+        'currency': context['currency'],
         "sell_line": round(sell_line, 4),
         "zone": zone,
         "zone_cn": zone_cn,
@@ -347,6 +347,7 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
     """生存时间线压力测试：从核心驱动恶化出发，推演 1/3/6/12 月连锁「怎么死」，
     并给出防跌闸。对应文档第三篇三。基于规则的本地推演，不依赖 AI。"""
     sc = (valuation or {}).get("scenarios")
+    context = currency_context(data, valuation)
     p50 = _safe(sc.get("neutral_p50")) if sc else None
     price = _safe(data.get("price"))
     equity_mult = None
@@ -361,7 +362,9 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
         debt_ratio = tl / ta
 
     # 基线估值（中性）
-    base = p50 if p50 else price
+    use_valuation = bool(p50 and context['valuation_ready'] and context['currency'] != 'UNKNOWN')
+    base = p50 if use_valuation else price if context['quote_currency'] != 'UNKNOWN' else None
+    base_currency = context['currency'] if use_valuation else context['quote_currency']
 
     timeline = [
         {"month": 1, "trigger": "毛利率下降 2pct",
@@ -390,13 +393,18 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
         triggers.append("权益乘数≥2.5（高杠杆）：毛利率连续两季下滑 → 立即减仓 50%。")
     if debt_ratio and debt_ratio >= 0.6:
         triggers.append(f"资产负债率 {debt_ratio*100:.0f}%≥60%：任一评级下调或再融资受阻 → 清仓避险。")
-    triggers.append("估值跌破悲观价(P10)且基本面无改善 → 触发认错止损，了结头寸。")
+    if context['price_comparable']:
+        triggers.append("估值跌破悲观价(P10)且基本面无改善 → 触发认错止损，了结头寸。")
+    else:
+        triggers.append(context['comparison_reason'])
     triggers.append("模糊正确决策钟：最长持有观察期 12 个月，到期无论盈亏强制复盘。")
 
     return {
         "available": True,
         "base_value": round(base, 4) if base else None,
-        "currency": data.get("currency", "CNY"),
+        "currency": base_currency,
+        'base_kind': 'valuation' if use_valuation else 'quote',
+        'price_comparable': context['price_comparable'],
         "timeline": timeline,
         "circuit_breakers": triggers,
         "summary": "本测试为生存推演（非概率预测）：聚焦「如何失败」并预设防跌闸，而非「值多少」。",
