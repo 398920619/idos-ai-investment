@@ -1,13 +1,15 @@
 """Comparable multiples from a declared, consistent-period user-selected peer set."""
 from statistics import mean, median
 from math import isfinite
+from equity_bridge import market_multiples
+from input_alignment import report_date
 
 
 def summarize(stocks, target, mode):
     keys = {"peer_pe": "PE", "peer_ps": "PS", "peer_pb": "PB", "peer_ev_ebitda": "EV/EBITDA", "peer_ev_sales": "EV/Sales"}
     values = {k: [] for k in keys}
     excluded = []
-    target_date = str(target.get("report_date") or "")[:10]
+    target_date = report_date(target.get("report_date"))
     target_sector = str(target.get("sector") or "")
     seen = set()
     def positive(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v) and v > 0
@@ -16,23 +18,22 @@ def summarize(stocks, target, mode):
         reason = None
         if not code or code in seen or code == target.get("code"): reason = "重复或目标公司本身"
         seen.add(code)
-        date = str(s.get("report_date") or "")[:10]
+        try: date = report_date(s.get("report_date"))
+        except ValueError: date = ''; reason = reason or '财报日期无效'
         if not reason and (not target_date.endswith("12-31") or date != target_date): reason = "财报期末不一致或非年末，未混入季度数；仍需人工核实全年利润口径"
         if not reason and (not target_sector or s.get("sector") != target_sector): reason = "行业标签不一致；不能仅凭代码认定可比"
         if not reason and s.get("is_financial"): reason = "金融公司不参与本通用倍数统计"
-        if not reason and s.get("valuation_currency", s.get("currency")) != s.get("currency"): reason = "股价与财务币种未统一"
         if not reason and (not positive(s.get("price")) or not positive(s.get("shares"))): reason = "缺少有效股价或股数"
         if reason:
             excluded.append({"code": code, "reason": reason}); continue
-        equity_value = s["price"]*s["shares"]
-        debt = s.get("net_debt")
-        ev = equity_value+debt if isinstance(debt, (int, float)) and not isinstance(debt, bool) and isfinite(debt) else None
-        for k, denominator in [("peer_pe", "net_income"), ("peer_ps", "revenue"), ("peer_pb", "equity"), ("peer_ev_ebitda", "ebitda"), ("peer_ev_sales", "revenue")]:
-            numerator = ev if k.startswith("peer_ev") else equity_value
-            if positive(numerator) and positive(s.get(denominator)):
-                v = numerator/s[denominator]
-                if isfinite(v): values[k].append({"code": code, "name": s.get("name"), "value": v, "numerator": numerator, "denominator": s[denominator], "denominator_key": denominator, "report_date": date, "quote_time": s.get("as_of"), "source": s.get("data_source")})
-            else: excluded.append({"code": code, "metric": k, "reason": "分子/分母缺失或非正；负PE不参与均值"})
+        multiples = market_multiples(s)
+        for key, model in keys.items():
+            row = multiples[model]
+            if row['value'] is not None:
+                values[key].append({**row, 'code': code, 'name': s.get('name'),
+                                    'report_date': date, 'quote_time': s.get('as_of'), 'source': s.get('data_source')})
+            else:
+                excluded.append({'code': code, 'metric': key, 'reason': row['reason']})
     stats = {}
     for k, rows in values.items():
         series = [r["value"] for r in rows]

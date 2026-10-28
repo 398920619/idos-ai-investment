@@ -1,0 +1,39 @@
+{
+  "build": "20261027-tencent-capital-10",
+  "tests": {
+    "backend": 593,
+    "upgrade": 28,
+    "frontend": 189
+  },
+  "model_regression_stocks": 12,
+  "history_regression": "Tencent/Ali DCF and DDM original values unchanged",
+  "capital_audits": [
+    {
+      "year": 2024,
+      "checks": 14,
+      "all_matched": true,
+      "dilution_status": "movements_reconciled",
+      "investment_status": "categories_reconciled",
+      "blockers": [
+        "非经营投资及可分配现金：已补上市联营权益公允价值及FVPL／FVOCI分类；仍缺逐项税后归属、经营所需现金及与FCFF收益重复的排除，明细不能与原账面总额重复加回",
+        "少数权益与赎回权：年报附注48(c)未单列非全资子公司财务摘要，无法仅凭合并账面总额确定同期少数权益价值；须消除与赎回负债的重叠，不能按利润占比分摊企业价值",
+        "其他索偿权：长期应付款、现金结算激励及其他金融负债尚未全部与再投资和营运资金对齐，遗漏和重复扣减均会影响每股价值",
+        "股数适用性：母公司期权及奖励数量已核验，但期权期末价值／逐笔剩余期限与归属条件、子公司激励的现金或股份结算及披露日前股本变化未完成桥接；不能将数量直接相加当作稀释分母"
+      ]
+    },
+    {
+      "year": 2025,
+      "checks": 14,
+      "all_matched": true,
+      "dilution_status": "movements_reconciled",
+      "investment_status": "categories_reconciled",
+      "blockers": [
+        "非经营投资及可分配现金：已补上市联营权益公允价值及FVPL／FVOCI分类；仍缺逐项税后归属、经营所需现金及与FCFF收益重复的排除，明细不能与原账面总额重复加回",
+        "少数权益与赎回权：年报附注48(c)未单列非全资子公司财务摘要，无法仅凭合并账面总额确定同期少数权益价值；须消除与赎回负债的重叠，不能按利润占比分摊企业价值",
+        "其他索偿权：长期应付款、现金结算激励及其他金融负债尚未全部与再投资和营运资金对齐，遗漏和重复扣减均会影响每股价值",
+        "股数适用性：母公司期权及奖励数量已核验，但期权期末价值／逐笔剩余期限与归属条件、子公司激励的现金或股份结算及披露日前股本变化未完成桥接；不能将数量直接相加当作稀释分母"
+      ]
+    }
+  ],
+  "per_share_values": 0
+}

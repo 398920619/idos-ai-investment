@@ -1,0 +1,2240 @@
+{
+  "build": "20261027-tencent-capital-17",
+  "verified_on": "2026-10-27",
+  "per_share_status": "incomplete",
+  "tests": {
+    "backend": 646,
+    "upgrade": 28,
+    "frontend": 205,
+    "total_passed": 879,
+    "failures": 0,
+    "frozen_model_snapshots_unchanged": 12,
+    "history_unchanged": [
+      "腾讯DCF 2年条件性企业价值",
+      "腾讯DDM 4年",
+      "阿里DCF 3年底稿",
+      "阿里DDM 3年"
+    ]
+  },
+  "browser": {
+    "tencent_current": "恢复快照7/7模型；DCF350.35HKD/股，未刷新行情",
+    "tencent_2024": "上市联营账面149557、公允价值280088、差额130531百万元CNY；处置税款及税后归母金额保留未知；四家子公司比例按原年度显示；机构参考价417HKD下逐批价内合计8484701552.19HKD，仅为算术核对。",
+    "tencent_2025": "上市联营账面182757、公允价值349313、差额166556百万元CNY；腾讯音乐53.26%、Riot100%，没有把2025比例回填2024。599HKD原始收盘价下逐批价内合计17985362276.79HKD。",
+    "alibaba": "DDM3年、DCF3年底稿正常，无腾讯明细串入",
+    "console_errors": []
+  },
+  "option_schedule_sha256": "17b1002ea6a3c234007942bd8df68943f938604107997907b80d61b269ae2ec7",
+  "rejected_later_evidence": [
+    {
+      "entity": "腾讯音乐",
+      "document": "2024 Form 20-F",
+      "published_at": "2025-04-23",
+      "parent_cutoff": "2025-04-08",
+      "source": "https://www.sec.gov/Archives/edgar/data/1744676/000095017025056949/tme-20241231.htm",
+      "publication_source": "https://ir-tc.tencentmusic.com/2025-04-23-Tencent-Music-Entertainment-Group-Filed-2024-Annual-Report-on-Form-20-F",
+      "decision": "只用于检索线索，未将晚于母公司当年年报公开时点的数据导入历史估值底稿；也未以2025年比较数或最新持股比例回填。"
+    }
+  ],
+  "remaining": [
+    "年末期限匹配零息曲线、预期波动率、股息及提前行权／离职假设",
+    "投资持有主体、逐项税基、处置／汇出路径及最终归属",
+    "子公司、间接持有及各层少数权益的同期价值；与赎回权和投资加回重叠的排除"
+  ],
+  "annual_evidence": {
+    "2024": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+      "sha256": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134",
+      "published_at": "2025-04-08",
+      "option_moneyness_review": {
+        "status": "arithmetic_only",
+        "currency": "HKD",
+        "underlying_price": 417.0,
+        "covered_options": 109221125,
+        "in_the_money_options": 95723874,
+        "intrinsic_amount_hkd": 8484701552.19,
+        "year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "rows": [
+          {
+            "id": "2024-p32-r7",
+            "grant_date": "2018-01-16",
+            "outstanding": 15,
+            "strike_hkd": 387.16,
+            "intrinsic_amount_hkd": 447.6,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r8",
+            "grant_date": "2018-04-09",
+            "outstanding": 1483155,
+            "strike_hkd": 358.11,
+            "intrinsic_amount_hkd": 87342997.95,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r9",
+            "grant_date": "2018-04-09",
+            "outstanding": 170555,
+            "strike_hkd": 358.11,
+            "intrinsic_amount_hkd": 10043983.95,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r10",
+            "grant_date": "2018-04-09",
+            "outstanding": 14323660,
+            "strike_hkd": 358.11,
+            "intrinsic_amount_hkd": 843520337.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r11",
+            "grant_date": "2018-04-09",
+            "outstanding": 4804560,
+            "strike_hkd": 357.86,
+            "intrinsic_amount_hkd": 284141678.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r13",
+            "grant_date": "2018-06-22",
+            "outstanding": 13055,
+            "strike_hkd": 348.04,
+            "intrinsic_amount_hkd": 900272.8,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r14",
+            "grant_date": "2018-06-22",
+            "outstanding": 70525,
+            "strike_hkd": 348.04,
+            "intrinsic_amount_hkd": 4863404.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r15",
+            "grant_date": "2018-07-06",
+            "outstanding": 1706346,
+            "strike_hkd": 332.87,
+            "intrinsic_amount_hkd": 143554888.98,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p32-r16",
+            "grant_date": "2018-07-06",
+            "outstanding": 773703,
+            "strike_hkd": 332.47,
+            "intrinsic_amount_hkd": 65401114.59,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=32"
+          },
+          {
+            "id": "2024-p33-r4",
+            "grant_date": "2018-07-06",
+            "outstanding": 647,
+            "strike_hkd": 332.87,
+            "intrinsic_amount_hkd": 54432.11,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r5",
+            "grant_date": "2018-07-06",
+            "outstanding": 3008,
+            "strike_hkd": 332.47,
+            "intrinsic_amount_hkd": 254266.24,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r6",
+            "grant_date": "2018-07-06",
+            "outstanding": 2833,
+            "strike_hkd": 331.57,
+            "intrinsic_amount_hkd": 242023.19,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r7",
+            "grant_date": "2018-07-06",
+            "outstanding": 4534,
+            "strike_hkd": 331.4,
+            "intrinsic_amount_hkd": 388110.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r8",
+            "grant_date": "2018-08-24",
+            "outstanding": 7900,
+            "strike_hkd": 302.78,
+            "intrinsic_amount_hkd": 902338.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r9",
+            "grant_date": "2019-04-04",
+            "outstanding": 160240,
+            "strike_hkd": 321.04,
+            "intrinsic_amount_hkd": 15376630.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r10",
+            "grant_date": "2019-04-04",
+            "outstanding": 2894848,
+            "strike_hkd": 321.04,
+            "intrinsic_amount_hkd": 277789614.08,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r11",
+            "grant_date": "2019-04-04",
+            "outstanding": 1447425,
+            "strike_hkd": 320.78,
+            "intrinsic_amount_hkd": 139271233.5,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r12",
+            "grant_date": "2019-04-04",
+            "outstanding": 1447427,
+            "strike_hkd": 320.45,
+            "intrinsic_amount_hkd": 139749076.85,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r13",
+            "grant_date": "2019-04-04",
+            "outstanding": 17500000,
+            "strike_hkd": 320.01,
+            "intrinsic_amount_hkd": 1697325000.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r14",
+            "grant_date": "2019-07-08",
+            "outstanding": 609987,
+            "strike_hkd": 306.21,
+            "intrinsic_amount_hkd": 67580459.73,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r15",
+            "grant_date": "2019-07-08",
+            "outstanding": 392111,
+            "strike_hkd": 305.79,
+            "intrinsic_amount_hkd": 43606664.31,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r16",
+            "grant_date": "2019-07-08",
+            "outstanding": 395896,
+            "strike_hkd": 304.61,
+            "intrinsic_amount_hkd": 44494751.44,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r17",
+            "grant_date": "2019-07-08",
+            "outstanding": 2545,
+            "strike_hkd": 306.21,
+            "intrinsic_amount_hkd": 281960.55,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r18",
+            "grant_date": "2019-07-08",
+            "outstanding": 2546,
+            "strike_hkd": 305.79,
+            "intrinsic_amount_hkd": 283140.66,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r19",
+            "grant_date": "2019-07-08",
+            "outstanding": 313,
+            "strike_hkd": 304.61,
+            "intrinsic_amount_hkd": 35178.07,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r20",
+            "grant_date": "2019-07-08",
+            "outstanding": 281,
+            "strike_hkd": 301.46,
+            "intrinsic_amount_hkd": 32466.74,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r21",
+            "grant_date": "2019-08-23",
+            "outstanding": 9870,
+            "strike_hkd": 288.46,
+            "intrinsic_amount_hkd": 1268689.8,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r22",
+            "grant_date": "2019-08-23",
+            "outstanding": 43732,
+            "strike_hkd": 288.89,
+            "intrinsic_amount_hkd": 5602506.52,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r23",
+            "grant_date": "2019-08-23",
+            "outstanding": 21866,
+            "strike_hkd": 288.46,
+            "intrinsic_amount_hkd": 2810655.64,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p33-r24",
+            "grant_date": "2019-08-23",
+            "outstanding": 46236,
+            "strike_hkd": 287.49,
+            "intrinsic_amount_hkd": 5988024.36,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=33"
+          },
+          {
+            "id": "2024-p34-r1",
+            "grant_date": "2020-01-08",
+            "outstanding": 74340,
+            "strike_hkd": 330.89,
+            "intrinsic_amount_hkd": 6401417.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r2",
+            "grant_date": "2020-01-08",
+            "outstanding": 37170,
+            "strike_hkd": 329.92,
+            "intrinsic_amount_hkd": 3236763.6,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r3",
+            "grant_date": "2020-03-20",
+            "outstanding": 89127,
+            "strike_hkd": 305.66,
+            "intrinsic_amount_hkd": 9923400.18,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r4",
+            "grant_date": "2020-03-20",
+            "outstanding": 173852,
+            "strike_hkd": 305.64,
+            "intrinsic_amount_hkd": 19360158.72,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r5",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697498,
+            "strike_hkd": 305.66,
+            "intrinsic_amount_hkd": 188999427.32,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r6",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697500,
+            "strike_hkd": 305.49,
+            "intrinsic_amount_hkd": 189288225.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r7",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697500,
+            "strike_hkd": 304.23,
+            "intrinsic_amount_hkd": 191427075.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r8",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697502,
+            "strike_hkd": 303.74,
+            "intrinsic_amount_hkd": 192259076.52,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r12",
+            "grant_date": "2020-07-10",
+            "outstanding": 272643,
+            "strike_hkd": 472.04,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r13",
+            "grant_date": "2020-07-10",
+            "outstanding": 285536,
+            "strike_hkd": 471.92,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r14",
+            "grant_date": "2020-07-10",
+            "outstanding": 285385,
+            "strike_hkd": 470.14,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r15",
+            "grant_date": "2020-07-10",
+            "outstanding": 275449,
+            "strike_hkd": 469.87,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r16",
+            "grant_date": "2020-07-10",
+            "outstanding": 876,
+            "strike_hkd": 471.92,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r17",
+            "grant_date": "2020-07-10",
+            "outstanding": 877,
+            "strike_hkd": 470.14,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p34-r19",
+            "grant_date": "2020-07-10",
+            "outstanding": 877,
+            "strike_hkd": 469.87,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=34"
+          },
+          {
+            "id": "2024-p35-r1",
+            "grant_date": "2020-08-21",
+            "outstanding": 3511,
+            "strike_hkd": 444.32,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r2",
+            "grant_date": "2020-08-21",
+            "outstanding": 3512,
+            "strike_hkd": 444.01,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r3",
+            "grant_date": "2020-08-21",
+            "outstanding": 3512,
+            "strike_hkd": 443.08,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r4",
+            "grant_date": "2020-08-21",
+            "outstanding": 239,
+            "strike_hkd": 444.32,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r5",
+            "grant_date": "2020-08-21",
+            "outstanding": 240,
+            "strike_hkd": 444.01,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r6",
+            "grant_date": "2020-08-21",
+            "outstanding": 240,
+            "strike_hkd": 443.08,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r7",
+            "grant_date": "2020-08-21",
+            "outstanding": 240,
+            "strike_hkd": 442.82,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r8",
+            "grant_date": "2020-11-23",
+            "outstanding": 46501,
+            "strike_hkd": 511.83,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r9",
+            "grant_date": "2020-11-23",
+            "outstanding": 7510,
+            "strike_hkd": 511.59,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r10",
+            "grant_date": "2020-11-23",
+            "outstanding": 2951,
+            "strike_hkd": 511.83,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r11",
+            "grant_date": "2020-11-23",
+            "outstanding": 2952,
+            "strike_hkd": 511.59,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r12",
+            "grant_date": "2020-11-23",
+            "outstanding": 2952,
+            "strike_hkd": 510.71,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r13",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 511.83,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r14",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 511.54,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r15",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 510.57,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r16",
+            "grant_date": "2020-11-23",
+            "outstanding": 4207,
+            "strike_hkd": 508.53,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r22",
+            "grant_date": "2021-03-30",
+            "outstanding": 499031,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p35-r23",
+            "grant_date": "2021-03-30",
+            "outstanding": 499207,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=35"
+          },
+          {
+            "id": "2024-p36-r1",
+            "grant_date": "2021-03-30",
+            "outstanding": 25083,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r2",
+            "grant_date": "2021-03-30",
+            "outstanding": 25083,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r3",
+            "grant_date": "2021-03-30",
+            "outstanding": 25084,
+            "strike_hkd": 532.35,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r4",
+            "grant_date": "2021-03-30",
+            "outstanding": 25085,
+            "strike_hkd": 531.71,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r5",
+            "grant_date": "2021-03-30",
+            "outstanding": 1444,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r6",
+            "grant_date": "2021-03-30",
+            "outstanding": 1444,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r7",
+            "grant_date": "2021-03-30",
+            "outstanding": 1445,
+            "strike_hkd": 532.24,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r8",
+            "grant_date": "2021-03-30",
+            "outstanding": 761,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r9",
+            "grant_date": "2021-03-30",
+            "outstanding": 762,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r10",
+            "grant_date": "2021-03-30",
+            "outstanding": 763,
+            "strike_hkd": 532.24,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r11",
+            "grant_date": "2021-03-30",
+            "outstanding": 763,
+            "strike_hkd": 531.69,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r12",
+            "grant_date": "2021-03-30",
+            "outstanding": 966958,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r13",
+            "grant_date": "2021-03-30",
+            "outstanding": 966958,
+            "strike_hkd": 533.07,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r14",
+            "grant_date": "2021-03-30",
+            "outstanding": 966961,
+            "strike_hkd": 532.29,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r15",
+            "grant_date": "2021-03-30",
+            "outstanding": 966964,
+            "strike_hkd": 532.06,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r16",
+            "grant_date": "2021-06-10",
+            "outstanding": 2173,
+            "strike_hkd": 529.18,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r17",
+            "grant_date": "2021-06-10",
+            "outstanding": 2173,
+            "strike_hkd": 529.08,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r18",
+            "grant_date": "2021-06-10",
+            "outstanding": 2174,
+            "strike_hkd": 528.4,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p36-r19",
+            "grant_date": "2021-06-10",
+            "outstanding": 2174,
+            "strike_hkd": 526.97,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=36"
+          },
+          {
+            "id": "2024-p37-r1",
+            "grant_date": "2021-07-14",
+            "outstanding": 1795960,
+            "strike_hkd": 478.17,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r2",
+            "grant_date": "2021-07-14",
+            "outstanding": 1791684,
+            "strike_hkd": 477.46,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r3",
+            "grant_date": "2021-07-14",
+            "outstanding": 1777364,
+            "strike_hkd": 476.52,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r4",
+            "grant_date": "2021-07-14",
+            "outstanding": 1764028,
+            "strike_hkd": 476.09,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r5",
+            "grant_date": "2021-11-16",
+            "outstanding": 57632,
+            "strike_hkd": 437.83,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r6",
+            "grant_date": "2021-11-16",
+            "outstanding": 57632,
+            "strike_hkd": 436.86,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r7",
+            "grant_date": "2021-11-16",
+            "outstanding": 57633,
+            "strike_hkd": 433.54,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r11",
+            "grant_date": "2022-03-24",
+            "outstanding": 8258,
+            "strike_hkd": 343.96,
+            "intrinsic_amount_hkd": 603164.32,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r12",
+            "grant_date": "2022-03-24",
+            "outstanding": 6316,
+            "strike_hkd": 343.22,
+            "intrinsic_amount_hkd": 465994.48,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r13",
+            "grant_date": "2022-03-24",
+            "outstanding": 8261,
+            "strike_hkd": 343.21,
+            "intrinsic_amount_hkd": 609579.19,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r14",
+            "grant_date": "2022-03-24",
+            "outstanding": 6316,
+            "strike_hkd": 342.87,
+            "intrinsic_amount_hkd": 468205.08,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r15",
+            "grant_date": "2022-03-24",
+            "outstanding": 702194,
+            "strike_hkd": 343.84,
+            "intrinsic_amount_hkd": 51372513.04,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r16",
+            "grant_date": "2022-03-24",
+            "outstanding": 706887,
+            "strike_hkd": 343.2,
+            "intrinsic_amount_hkd": 52168260.6,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r17",
+            "grant_date": "2022-03-24",
+            "outstanding": 3094,
+            "strike_hkd": 343.77,
+            "intrinsic_amount_hkd": 226573.62,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r18",
+            "grant_date": "2022-03-24",
+            "outstanding": 3094,
+            "strike_hkd": 343.06,
+            "intrinsic_amount_hkd": 228770.36,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r19",
+            "grant_date": "2022-03-24",
+            "outstanding": 3094,
+            "strike_hkd": 342.81,
+            "intrinsic_amount_hkd": 229543.86,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r20",
+            "grant_date": "2022-03-24",
+            "outstanding": 4207,
+            "strike_hkd": 343.77,
+            "intrinsic_amount_hkd": 308078.61,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r21",
+            "grant_date": "2022-03-24",
+            "outstanding": 4595,
+            "strike_hkd": 343.06,
+            "intrinsic_amount_hkd": 339754.3,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r22",
+            "grant_date": "2022-03-24",
+            "outstanding": 4294,
+            "strike_hkd": 342.81,
+            "intrinsic_amount_hkd": 318571.86,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p37-r23",
+            "grant_date": "2022-03-24",
+            "outstanding": 4595,
+            "strike_hkd": 342.5,
+            "intrinsic_amount_hkd": 342327.5,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=37"
+          },
+          {
+            "id": "2024-p38-r1",
+            "grant_date": "2022-03-24",
+            "outstanding": 1399354,
+            "strike_hkd": 343.61,
+            "intrinsic_amount_hkd": 102698590.06,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r2",
+            "grant_date": "2022-03-24",
+            "outstanding": 1399355,
+            "strike_hkd": 342.79,
+            "intrinsic_amount_hkd": 103846134.55,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r3",
+            "grant_date": "2022-03-24",
+            "outstanding": 1399356,
+            "strike_hkd": 342.49,
+            "intrinsic_amount_hkd": 104266015.56,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r4",
+            "grant_date": "2022-03-24",
+            "outstanding": 1399357,
+            "strike_hkd": 341.94,
+            "intrinsic_amount_hkd": 105035736.42,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r5",
+            "grant_date": "2022-08-18",
+            "outstanding": 998225,
+            "strike_hkd": 277.91,
+            "intrinsic_amount_hkd": 138843115.25,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r6",
+            "grant_date": "2022-08-18",
+            "outstanding": 1059465,
+            "strike_hkd": 277.42,
+            "intrinsic_amount_hkd": 147880124.7,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r7",
+            "grant_date": "2022-08-18",
+            "outstanding": 1213603,
+            "strike_hkd": 276.81,
+            "intrinsic_amount_hkd": 170135004.57,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r8",
+            "grant_date": "2022-08-18",
+            "outstanding": 1213810,
+            "strike_hkd": 276.01,
+            "intrinsic_amount_hkd": 171135071.9,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r9",
+            "grant_date": "2023-03-23",
+            "outstanding": 547964,
+            "strike_hkd": 375.6,
+            "intrinsic_amount_hkd": 22685709.6,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r10",
+            "grant_date": "2023-03-23",
+            "outstanding": 3071143,
+            "strike_hkd": 375.6,
+            "intrinsic_amount_hkd": 127145320.2,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r11",
+            "grant_date": "2023-08-17",
+            "outstanding": 36883,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 3059813.68,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r12",
+            "grant_date": "2023-08-17",
+            "outstanding": 60862,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 5049111.52,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r13",
+            "grant_date": "2023-08-17",
+            "outstanding": 22551,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 1870830.96,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r14",
+            "grant_date": "2023-08-17",
+            "outstanding": 1761275,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 146115374.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r15",
+            "grant_date": "2023-08-17",
+            "outstanding": 11557350,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 958797756.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r16",
+            "grant_date": "2024-03-21",
+            "outstanding": 984,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 123787.2,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r17",
+            "grant_date": "2024-03-21",
+            "outstanding": 128633,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 16182031.4,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r18",
+            "grant_date": "2024-03-21",
+            "outstanding": 363379,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 45713078.2,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r19",
+            "grant_date": "2024-03-21",
+            "outstanding": 10186212,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 1281425469.6,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          },
+          {
+            "id": "2024-p38-r20",
+            "grant_date": "2024-08-15",
+            "outstanding": 934600,
+            "strike_hkd": 373.12,
+            "intrinsic_amount_hkd": 41010248.0,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=38"
+          }
+        ],
+        "formula": "逐批 Σ max(年末普通股价格－合同行权价, 0) × 该批期末未行权份数",
+        "note": "仅为价内金额核对，不是期权估值或价值下限。含未归属工具，未估计归属、离职、行权行为及时间价值；不能替代年末权利价值、不能作为权益扣款或稀释分母。2024仅采用已核验机构年末参考价，其证据等级保留。",
+        "period": "2024-12-31",
+        "price_basis": "基金披露的年末持仓本币价格；不是交易所原始收盘记录",
+        "price_status": "cross_checked_reference",
+        "price_source": "https://www.troweprice.com/content/dam/tpd/legal-documents/srd/srd-ii-oeicgte.pdf",
+        "price_content_hash": "82664c3f195a838787e06ed193407a1cc3650408db45a880be897f0ee5c7255a"
+      },
+      "investment_bridge_review": {
+        "status": "pretax_basis_reconciled",
+        "currency": "CNY",
+        "period": "2024-12-31",
+        "listed_book": 149557000000,
+        "listed_fair_value": 280088000000,
+        "listed_fair_value_minus_book": 130531000000,
+        "unlisted_book": 140786000000,
+        "unlisted_fair_value": null,
+        "investment_disposal_tax": null,
+        "after_tax_parent_value": null,
+        "ready_for_valuation": false,
+        "book_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=216",
+        "fair_value_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=219",
+        "tax_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=230",
+        "note": "上市联营公允价值与账面金额描述同一组直接及间接权益，差额只替换计量基础，不是新增投资。非上市账面值不是公允价值。账面金额不是投资税基，合并递延税也不能按比例分给这些投资；仍缺逐项持有主体、税基、处置／汇出路径及归母归属，不采用统一税率或假设免税。"
+      },
+      "ownership_review": {
+        "status": "disclosed_subset",
+        "rows": [
+          {
+            "entity": "Riot Games",
+            "group_equity_percent": 99.33,
+            "outside_reported_percent": 0.67,
+            "basis": "原文集团权益比例，未标注在外股份脚注",
+            "period": "2024-12-31",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=263",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "阅文集团",
+            "group_equity_percent": 57.3,
+            "outside_reported_percent": 42.7,
+            "basis": "原文标注按在外股份口径",
+            "period": "2024-12-31",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=263",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "腾讯音乐",
+            "group_equity_percent": 53.53,
+            "outside_reported_percent": 46.47,
+            "basis": "原文标注按在外股份口径",
+            "period": "2024-12-31",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=263",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "Supercell",
+            "group_equity_percent": 90.67,
+            "outside_reported_percent": 9.33,
+            "basis": "原文集团权益比例，未标注在外股份脚注",
+            "period": "2024-12-31",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=263",
+            "status": "disclosed",
+            "outside_equity_value": null
+          }
+        ],
+        "ready_for_valuation": false,
+        "total_noncontrolling_value": null,
+        "note": "仅列本轮核验的四家主要子公司，不是全部非全资实体。集团外比例＝100%－原文集团比例，精度沿用披露；不等于穿透到腾讯股东的最终经济比例。各公司比例不可相加，不乘集团DCF、净利润或账面少数权益推算价值。子公司持有的投资须与投资加回及外部权益扣款协调，防止重复计算；赎回权和未归属激励还须另行核对。",
+        "limitations_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=264"
+      },
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "上市与非上市联营账面分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产计量分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产流动性分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "利率互换名义本金：附注4.1与28一致",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "互换流动资产不超过其他金融流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动资产不超过其他金融非流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换资产包含于衍生工具及其他资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ],
+      "errors": [],
+      "ready_for_per_share": false,
+      "valuation_net_debt": null,
+      "common_equity_value": null,
+      "valuation_shares": null
+    },
+    "2025": {
+      "url": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+      "sha256": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+      "published_at": "2026-04-09",
+      "option_moneyness_review": {
+        "status": "arithmetic_only",
+        "currency": "HKD",
+        "underlying_price": 599.0,
+        "covered_options": 77706770,
+        "in_the_money_options": 77686483,
+        "intrinsic_amount_hkd": 17985362276.79,
+        "year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "rows": [
+          {
+            "id": "2025-p32-r15",
+            "grant_date": "2019-04-04",
+            "outstanding": 112500,
+            "strike_hkd": 321.04,
+            "intrinsic_amount_hkd": 31270500.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r16",
+            "grant_date": "2019-04-04",
+            "outstanding": 126945,
+            "strike_hkd": 321.04,
+            "intrinsic_amount_hkd": 35285632.2,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r17",
+            "grant_date": "2019-04-04",
+            "outstanding": 126945,
+            "strike_hkd": 320.78,
+            "intrinsic_amount_hkd": 35318637.9,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r18",
+            "grant_date": "2019-04-04",
+            "outstanding": 167668,
+            "strike_hkd": 320.45,
+            "intrinsic_amount_hkd": 46703921.4,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r19",
+            "grant_date": "2019-04-04",
+            "outstanding": 11583333,
+            "strike_hkd": 320.01,
+            "intrinsic_amount_hkd": 3231634073.67,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r20",
+            "grant_date": "2019-07-08",
+            "outstanding": 378932,
+            "strike_hkd": 306.21,
+            "intrinsic_amount_hkd": 110947500.28,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r21",
+            "grant_date": "2019-07-08",
+            "outstanding": 231879,
+            "strike_hkd": 305.79,
+            "intrinsic_amount_hkd": 67989241.59,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p32-r22",
+            "grant_date": "2019-07-08",
+            "outstanding": 236853,
+            "strike_hkd": 304.61,
+            "intrinsic_amount_hkd": 69727154.67,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=32"
+          },
+          {
+            "id": "2025-p33-r1",
+            "grant_date": "2019-07-08",
+            "outstanding": 1266,
+            "strike_hkd": 306.21,
+            "intrinsic_amount_hkd": 370672.14,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r2",
+            "grant_date": "2019-07-08",
+            "outstanding": 2266,
+            "strike_hkd": 305.79,
+            "intrinsic_amount_hkd": 664413.86,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r3",
+            "grant_date": "2019-07-08",
+            "outstanding": 33,
+            "strike_hkd": 304.61,
+            "intrinsic_amount_hkd": 9714.87,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r6",
+            "grant_date": "2019-08-23",
+            "outstanding": 43732,
+            "strike_hkd": 288.89,
+            "intrinsic_amount_hkd": 13561730.52,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r7",
+            "grant_date": "2019-08-23",
+            "outstanding": 21866,
+            "strike_hkd": 288.46,
+            "intrinsic_amount_hkd": 6790267.64,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r8",
+            "grant_date": "2019-08-23",
+            "outstanding": 21867,
+            "strike_hkd": 287.49,
+            "intrinsic_amount_hkd": 6811789.17,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r9",
+            "grant_date": "2020-01-08",
+            "outstanding": 27170,
+            "strike_hkd": 330.89,
+            "intrinsic_amount_hkd": 7284548.7,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r10",
+            "grant_date": "2020-01-08",
+            "outstanding": 37170,
+            "strike_hkd": 329.92,
+            "intrinsic_amount_hkd": 10001703.6,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r11",
+            "grant_date": "2020-03-20",
+            "outstanding": 74039,
+            "strike_hkd": 305.66,
+            "intrinsic_amount_hkd": 21718600.26,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r12",
+            "grant_date": "2020-03-20",
+            "outstanding": 156568,
+            "strike_hkd": 305.64,
+            "intrinsic_amount_hkd": 45930788.48,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r13",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697498,
+            "strike_hkd": 305.66,
+            "intrinsic_amount_hkd": 497944063.32,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r14",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697500,
+            "strike_hkd": 305.49,
+            "intrinsic_amount_hkd": 498233225.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r15",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697500,
+            "strike_hkd": 304.23,
+            "intrinsic_amount_hkd": 500372075.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r16",
+            "grant_date": "2020-03-20",
+            "outstanding": 1697502,
+            "strike_hkd": 303.74,
+            "intrinsic_amount_hkd": 501204440.52,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r17",
+            "grant_date": "2020-07-10",
+            "outstanding": 213378,
+            "strike_hkd": 472.04,
+            "intrinsic_amount_hkd": 27090470.88,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r18",
+            "grant_date": "2020-07-10",
+            "outstanding": 226309,
+            "strike_hkd": 471.92,
+            "intrinsic_amount_hkd": 28759347.72,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r19",
+            "grant_date": "2020-07-10",
+            "outstanding": 227085,
+            "strike_hkd": 470.14,
+            "intrinsic_amount_hkd": 29262173.1,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r20",
+            "grant_date": "2020-07-10",
+            "outstanding": 222428,
+            "strike_hkd": 469.87,
+            "intrinsic_amount_hkd": 28722127.64,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r24",
+            "grant_date": "2020-08-21",
+            "outstanding": 1306,
+            "strike_hkd": 444.32,
+            "intrinsic_amount_hkd": 202012.08,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r25",
+            "grant_date": "2020-08-21",
+            "outstanding": 1307,
+            "strike_hkd": 444.01,
+            "intrinsic_amount_hkd": 202571.93,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p33-r26",
+            "grant_date": "2020-08-21",
+            "outstanding": 1307,
+            "strike_hkd": 443.08,
+            "intrinsic_amount_hkd": 203787.44,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=33"
+          },
+          {
+            "id": "2025-p34-r5",
+            "grant_date": "2020-11-23",
+            "outstanding": 7509,
+            "strike_hkd": 511.83,
+            "intrinsic_amount_hkd": 654559.53,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r6",
+            "grant_date": "2020-11-23",
+            "outstanding": 7510,
+            "strike_hkd": 511.59,
+            "intrinsic_amount_hkd": 656449.1,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r10",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 511.83,
+            "intrinsic_amount_hkd": 366637.02,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r11",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 511.54,
+            "intrinsic_amount_hkd": 367856.76,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r12",
+            "grant_date": "2020-11-23",
+            "outstanding": 4206,
+            "strike_hkd": 510.57,
+            "intrinsic_amount_hkd": 371936.58,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r13",
+            "grant_date": "2020-11-23",
+            "outstanding": 4207,
+            "strike_hkd": 508.53,
+            "intrinsic_amount_hkd": 380607.29,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r14",
+            "grant_date": "2021-03-30",
+            "outstanding": 476152,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 31240332.72,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r15",
+            "grant_date": "2021-03-30",
+            "outstanding": 477124,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 31428157.88,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r16",
+            "grant_date": "2021-03-30",
+            "outstanding": 25083,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 1645695.63,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r17",
+            "grant_date": "2021-03-30",
+            "outstanding": 25083,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 1652217.21,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r18",
+            "grant_date": "2021-03-30",
+            "outstanding": 25084,
+            "strike_hkd": 532.35,
+            "intrinsic_amount_hkd": 1671848.6,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r19",
+            "grant_date": "2021-03-30",
+            "outstanding": 25085,
+            "strike_hkd": 531.71,
+            "intrinsic_amount_hkd": 1687969.65,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r23",
+            "grant_date": "2021-03-30",
+            "outstanding": 761,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 49929.21,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r24",
+            "grant_date": "2021-03-30",
+            "outstanding": 762,
+            "strike_hkd": 533.13,
+            "intrinsic_amount_hkd": 50192.94,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r25",
+            "grant_date": "2021-03-30",
+            "outstanding": 763,
+            "strike_hkd": 532.24,
+            "intrinsic_amount_hkd": 50937.88,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p34-r26",
+            "grant_date": "2021-03-30",
+            "outstanding": 763,
+            "strike_hkd": 531.69,
+            "intrinsic_amount_hkd": 51357.53,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=34"
+          },
+          {
+            "id": "2025-p35-r1",
+            "grant_date": "2021-03-30",
+            "outstanding": 966958,
+            "strike_hkd": 533.39,
+            "intrinsic_amount_hkd": 63442114.38,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r2",
+            "grant_date": "2021-03-30",
+            "outstanding": 966958,
+            "strike_hkd": 533.07,
+            "intrinsic_amount_hkd": 63751540.94,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r3",
+            "grant_date": "2021-03-30",
+            "outstanding": 966961,
+            "strike_hkd": 532.29,
+            "intrinsic_amount_hkd": 64505968.31,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r4",
+            "grant_date": "2021-03-30",
+            "outstanding": 966964,
+            "strike_hkd": 532.06,
+            "intrinsic_amount_hkd": 64728570.16,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r5",
+            "grant_date": "2021-06-10",
+            "outstanding": 2173,
+            "strike_hkd": 529.18,
+            "intrinsic_amount_hkd": 151718.86,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r6",
+            "grant_date": "2021-06-10",
+            "outstanding": 2173,
+            "strike_hkd": 529.08,
+            "intrinsic_amount_hkd": 151936.16,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r7",
+            "grant_date": "2021-06-10",
+            "outstanding": 2174,
+            "strike_hkd": 528.4,
+            "intrinsic_amount_hkd": 153484.4,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r8",
+            "grant_date": "2021-06-10",
+            "outstanding": 2174,
+            "strike_hkd": 526.97,
+            "intrinsic_amount_hkd": 156593.22,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r9",
+            "grant_date": "2021-07-14",
+            "outstanding": 1503698,
+            "strike_hkd": 478.17,
+            "intrinsic_amount_hkd": 181691829.34,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r10",
+            "grant_date": "2021-07-14",
+            "outstanding": 1520574,
+            "strike_hkd": 477.46,
+            "intrinsic_amount_hkd": 184810563.96,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r11",
+            "grant_date": "2021-07-14",
+            "outstanding": 1574653,
+            "strike_hkd": 476.52,
+            "intrinsic_amount_hkd": 192863499.44,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r12",
+            "grant_date": "2021-07-14",
+            "outstanding": 1519342,
+            "strike_hkd": 476.09,
+            "intrinsic_amount_hkd": 186742325.22,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r16",
+            "grant_date": "2022-03-24",
+            "outstanding": 7198,
+            "strike_hkd": 343.96,
+            "intrinsic_amount_hkd": 1835777.92,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r17",
+            "grant_date": "2022-03-24",
+            "outstanding": 3455,
+            "strike_hkd": 343.22,
+            "intrinsic_amount_hkd": 883719.9,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r18",
+            "grant_date": "2022-03-24",
+            "outstanding": 7201,
+            "strike_hkd": 343.21,
+            "intrinsic_amount_hkd": 1841943.79,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r19",
+            "grant_date": "2022-03-24",
+            "outstanding": 3980,
+            "strike_hkd": 342.87,
+            "intrinsic_amount_hkd": 1019397.4,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r20",
+            "grant_date": "2022-03-24",
+            "outstanding": 567648,
+            "strike_hkd": 343.84,
+            "intrinsic_amount_hkd": 144841063.68,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p35-r21",
+            "grant_date": "2022-03-24",
+            "outstanding": 574145,
+            "strike_hkd": 343.2,
+            "intrinsic_amount_hkd": 146866291.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=35"
+          },
+          {
+            "id": "2025-p36-r1",
+            "grant_date": "2022-03-24",
+            "outstanding": 2394,
+            "strike_hkd": 343.77,
+            "intrinsic_amount_hkd": 611020.62,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r2",
+            "grant_date": "2022-03-24",
+            "outstanding": 2394,
+            "strike_hkd": 343.06,
+            "intrinsic_amount_hkd": 612720.36,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r3",
+            "grant_date": "2022-03-24",
+            "outstanding": 2694,
+            "strike_hkd": 342.81,
+            "intrinsic_amount_hkd": 690175.86,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r4",
+            "grant_date": "2022-03-24",
+            "outstanding": 3240,
+            "strike_hkd": 343.77,
+            "intrinsic_amount_hkd": 826945.2,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r5",
+            "grant_date": "2022-03-24",
+            "outstanding": 3335,
+            "strike_hkd": 343.06,
+            "intrinsic_amount_hkd": 853559.9,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r6",
+            "grant_date": "2022-03-24",
+            "outstanding": 3037,
+            "strike_hkd": 342.81,
+            "intrinsic_amount_hkd": 778049.03,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r7",
+            "grant_date": "2022-03-24",
+            "outstanding": 4595,
+            "strike_hkd": 342.5,
+            "intrinsic_amount_hkd": 1178617.5,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r8",
+            "grant_date": "2022-03-24",
+            "outstanding": 1370666,
+            "strike_hkd": 343.61,
+            "intrinsic_amount_hkd": 350054389.74,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r9",
+            "grant_date": "2022-03-24",
+            "outstanding": 1370666,
+            "strike_hkd": 342.79,
+            "intrinsic_amount_hkd": 351178335.86,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r10",
+            "grant_date": "2022-03-24",
+            "outstanding": 1370667,
+            "strike_hkd": 342.49,
+            "intrinsic_amount_hkd": 351589792.17,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r11",
+            "grant_date": "2022-03-24",
+            "outstanding": 1399357,
+            "strike_hkd": 341.94,
+            "intrinsic_amount_hkd": 359718710.42,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r12",
+            "grant_date": "2022-08-18",
+            "outstanding": 707129,
+            "strike_hkd": 277.91,
+            "intrinsic_amount_hkd": 227052050.61,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r13",
+            "grant_date": "2022-08-18",
+            "outstanding": 785146,
+            "strike_hkd": 277.42,
+            "intrinsic_amount_hkd": 252487250.68,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r14",
+            "grant_date": "2022-08-18",
+            "outstanding": 873991,
+            "strike_hkd": 276.81,
+            "intrinsic_amount_hkd": 281591160.29,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r15",
+            "grant_date": "2022-08-18",
+            "outstanding": 1140764,
+            "strike_hkd": 276.01,
+            "intrinsic_amount_hkd": 368455364.36,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r16",
+            "grant_date": "2023-03-23",
+            "outstanding": 484338,
+            "strike_hkd": 375.6,
+            "intrinsic_amount_hkd": 108201109.2,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r17",
+            "grant_date": "2023-03-23",
+            "outstanding": 3015233,
+            "strike_hkd": 375.6,
+            "intrinsic_amount_hkd": 673603052.2,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r20",
+            "grant_date": "2023-08-17",
+            "outstanding": 22373,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 5927950.08,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r21",
+            "grant_date": "2023-08-17",
+            "outstanding": 1521074,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 403023767.04,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p36-r22",
+            "grant_date": "2023-08-17",
+            "outstanding": 11557350,
+            "strike_hkd": 334.04,
+            "intrinsic_amount_hkd": 3062235456.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=36"
+          },
+          {
+            "id": "2025-p37-r1",
+            "grant_date": "2024-03-21",
+            "outstanding": 984,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 302875.2,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r2",
+            "grant_date": "2024-03-21",
+            "outstanding": 322596,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 99295048.8,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r3",
+            "grant_date": "2024-03-21",
+            "outstanding": 10186212,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 3135316053.6,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r4",
+            "grant_date": "2024-03-21",
+            "outstanding": 128633,
+            "strike_hkd": 291.2,
+            "intrinsic_amount_hkd": 39593237.4,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r5",
+            "grant_date": "2024-08-15",
+            "outstanding": 874296,
+            "strike_hkd": 373.12,
+            "intrinsic_amount_hkd": 197485980.48,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r6",
+            "grant_date": "2025-03-20",
+            "outstanding": 2751,
+            "strike_hkd": 526.9,
+            "intrinsic_amount_hkd": 198347.1,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r7",
+            "grant_date": "2025-03-20",
+            "outstanding": 384749,
+            "strike_hkd": 526.9,
+            "intrinsic_amount_hkd": 27740402.9,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r8",
+            "grant_date": "2025-03-20",
+            "outstanding": 6275690,
+            "strike_hkd": 526.9,
+            "intrinsic_amount_hkd": 452477249.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r9",
+            "grant_date": "2025-08-14",
+            "outstanding": 6774,
+            "strike_hkd": 590.0,
+            "intrinsic_amount_hkd": 60966.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r10",
+            "grant_date": "2025-08-14",
+            "outstanding": 433915,
+            "strike_hkd": 590.0,
+            "intrinsic_amount_hkd": 3905235.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r11",
+            "grant_date": "2025-08-14",
+            "outstanding": 148355,
+            "strike_hkd": 590.0,
+            "intrinsic_amount_hkd": 1335195.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          },
+          {
+            "id": "2025-p37-r12",
+            "grant_date": "2025-11-14",
+            "outstanding": 20287,
+            "strike_hkd": 649.3,
+            "intrinsic_amount_hkd": 0.0,
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=37"
+          }
+        ],
+        "formula": "逐批 Σ max(年末普通股价格－合同行权价, 0) × 该批期末未行权份数",
+        "note": "仅为价内金额核对，不是期权估值或价值下限。含未归属工具，未估计归属、离职、行权行为及时间价值；不能替代年末权利价值、不能作为权益扣款或稀释分母。2024仅采用已核验机构年末参考价，其证据等级保留。",
+        "period": "2025-12-31",
+        "price_basis": "交易所原始普通股收盘价",
+        "price_status": "observed",
+        "price_source": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/dqe251231.htm",
+        "price_content_hash": "52dcf8ef722ee526f1d309e25dfcb3a6b70232fe08d4422834b4e7ab2550b537"
+      },
+      "investment_bridge_review": {
+        "status": "pretax_basis_reconciled",
+        "currency": "CNY",
+        "period": "2025-12-31",
+        "listed_book": 182757000000,
+        "listed_fair_value": 349313000000,
+        "listed_fair_value_minus_book": 166556000000,
+        "unlisted_book": 159652000000,
+        "unlisted_fair_value": null,
+        "investment_disposal_tax": null,
+        "after_tax_parent_value": null,
+        "ready_for_valuation": false,
+        "book_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=224",
+        "fair_value_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=227",
+        "tax_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=238",
+        "note": "上市联营公允价值与账面金额描述同一组直接及间接权益，差额只替换计量基础，不是新增投资。非上市账面值不是公允价值。账面金额不是投资税基，合并递延税也不能按比例分给这些投资；仍缺逐项持有主体、税基、处置／汇出路径及归母归属，不采用统一税率或假设免税。"
+      },
+      "ownership_review": {
+        "status": "disclosed_subset",
+        "rows": [
+          {
+            "entity": "Riot Games",
+            "group_equity_percent": 100,
+            "outside_reported_percent": 0,
+            "basis": "原文标注按在外股份口径",
+            "period": "2025-12-31",
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=271",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "阅文集团",
+            "group_equity_percent": 57.46,
+            "outside_reported_percent": 42.54,
+            "basis": "原文标注按在外股份口径",
+            "period": "2025-12-31",
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=271",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "腾讯音乐",
+            "group_equity_percent": 53.26,
+            "outside_reported_percent": 46.74,
+            "basis": "原文标注按在外股份口径",
+            "period": "2025-12-31",
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=271",
+            "status": "disclosed",
+            "outside_equity_value": null
+          },
+          {
+            "entity": "Supercell",
+            "group_equity_percent": 93.48,
+            "outside_reported_percent": 6.52,
+            "basis": "原文标注按在外股份口径",
+            "period": "2025-12-31",
+            "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=271",
+            "status": "disclosed",
+            "outside_equity_value": null
+          }
+        ],
+        "ready_for_valuation": false,
+        "total_noncontrolling_value": null,
+        "note": "仅列本轮核验的四家主要子公司，不是全部非全资实体。集团外比例＝100%－原文集团比例，精度沿用披露；不等于穿透到腾讯股东的最终经济比例。各公司比例不可相加，不乘集团DCF、净利润或账面少数权益推算价值。子公司持有的投资须与投资加回及外部权益扣款协调，防止重复计算；赎回权和未归属激励还须另行核对。",
+        "limitations_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=272"
+      },
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "上市与非上市联营账面分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产计量分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产流动性分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "利率互换名义本金：附注4.1与28一致",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "互换流动资产不超过其他金融流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动资产不超过其他金融非流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动负债不超过其他金融非流动负债",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换资产包含于衍生工具及其他资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ],
+      "errors": [],
+      "ready_for_per_share": false,
+      "valuation_net_debt": null,
+      "common_equity_value": null,
+      "valuation_shares": null
+    }
+  }
+}

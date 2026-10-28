@@ -12,13 +12,12 @@ def build_financial_quality(stock):
     period = stock.get('report_date')
     currency = stock.get('financial_currency')
     unit = stock.get('financial_units') or '原接口金额单位（未声明缩放）'
-    provenance = stock.get('field_provenance') or {}
 
     def entry(key, record=None):
         record = stock if record is None else record
-        meta = (record.get('field_provenance') or provenance).get(key) or {}
+        meta = (record.get('field_provenance') or {}).get(key) or {}
         return {'key': key, 'value': record.get(key),
-                'period': meta.get('observation_period') or meta.get('period') or record.get('report_date'),
+                'period': meta.get('observation_period') or meta.get('period') or record.get('report_date') or str(record.get('year') or ''),
                 'currency': meta.get('currency') or record.get('financial_currency') or record.get('currency') or currency,
                 'unit': meta.get('unit') or record.get('financial_units') or unit,
                 'source': meta.get('source') or record.get('data_source') or stock.get('data_source') or '来源未声明',
@@ -77,7 +76,16 @@ def build_financial_quality(stock):
          '非现金费用仍有股东经济成本；需结合新增股份、回购成本和激励条件，避免重复扣减。',
          '核对已授予与已确认费用、稀释股数及公司调整后利润口径。', out_unit='%', predicate=lambda v: v[1] > 0 and v[0] >= 0)
 
-    history = sorted([h for h in stock.get('history', []) if isinstance(h, dict) and isinstance(h.get('year'), int)], key=lambda h: h['year'])
+    # Providers serialize calendar years as strings as well as integers. Do not
+    # mutate the saved snapshot or borrow current-period field provenance.
+    history = []
+    for row in stock.get('history') or []:
+        if not isinstance(row, dict):
+            continue
+        year = str(row.get('year', ''))
+        if len(year) == 4 and year.isdigit() and 1900 <= int(year) <= 2200:
+            history.append({**row, 'year': int(year)})
+    history.sort(key=lambda h: h['year'])
     if len(history) >= 2:
         before, after = history[-2:]
         for key, title in [('revenue', '收入增长'), ('net_income', '归母净利润增长'), ('inventory', '存货增长'), ('accounts_receivable', '应收账款增长')]:

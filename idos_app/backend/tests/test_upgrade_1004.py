@@ -26,6 +26,20 @@ class DisclosureTests(unittest.TestCase):
         self.assertEqual(result['dps'],3.64)
         self.assertEqual(result['field_provenance']['dps']['unit'],'USD/shares')
 
+    def test_missing_cashflow_inputs_do_not_use_lease_totals_balances_or_other_periods(self):
+        annual={'start':'2024-09-29','end':'2025-09-27','form':'10-K','accn':'a','filed':'2025-10-31','val':100}
+        facts={'NetCashProvidedByUsedInOperatingActivities':{'units':{'USD':[annual]}},
+               'RightOfUseAssetObtainedInExchangeForLeaseLiability':{'units':{'USD':[{**annual,'val':2800}]}},
+               'FinanceLeaseLiability':{'units':{'USD':[{k:v for k,v in {**annual,'val':1230}.items() if k!='start'}]}},
+               'InterestExpense':{'units':{'USD':[{**annual,'start':'2025-06-29','val':40}]}},
+               'RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability':{'units':{'USD':[{**annual,'accn':'other','val':50}]}}}
+        result=normalize({'facts':{'us-gaap':facts}},320193)
+        self.assertNotIn('interest_expense',result);self.assertNotIn('finance_lease_additions',result)
+        self.assertEqual(result['finance_lease_liability'],1230)
+        gaps={g['field']:g for g in result['cashflow_input_gaps']}
+        self.assertEqual(gaps['interest_expense']['period'],'2025-09-27')
+        self.assertEqual(gaps['finance_lease_additions']['checked_tags'],['RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability'])
+
     def test_recompute_keeps_snapshot_and_rejects_other_company(self):
         import main
         from fastapi.testclient import TestClient

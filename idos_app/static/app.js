@@ -217,7 +217,7 @@ function renderResult(r){
   CURRENT=r;
   CURRENT_DISPLAYED_AT=new Date().toLocaleString("zh-CN");
   rememberValuationContext(r);
-  setAnalysisNotice("");
+  setAnalysisNotice(Object.values(r.module_errors||{}).map(e=>e.label+"："+e.message).join("；"),Boolean(Object.keys(r.module_errors||{}).length));
   clearDependentResults();
   window.IDOSReportRoute?.leaveReadonly();
   el("results").classList.remove("hidden");
@@ -243,11 +243,19 @@ function renderResult(r){
 
 function rememberValuationContext(r){
   if(!r?.research_pack_id||!r?.data?.code)return;
-  try{sessionStorage.setItem('idos-industry-handoff',JSON.stringify({code:r.data.code,research_pack_id:r.research_pack_id,assumptions:r.valuation?.assumptions||{},channel:r.valuation?.channel||{},model:r.valuation?.requested_model||null,simulation:r.valuation?.simulation||{}}));}catch(_){}
+  try{sessionStorage.setItem('idos-industry-handoff',JSON.stringify({code:r.data.code,research_pack_id:r.research_pack_id,assumptions:r.valuation?.assumptions||{},channel:r.valuation?.channel||{},model:r.valuation?.requested_model||null,simulation:r.valuation?.simulation||{},comparison_context:{as_of:r.data?.as_of,report_date:r.data?.report_date,price:r.data?.price,quote_currency:r.data?.currency,valuation_currency:r.valuation?.currency,model:r.valuation?.model}}));}catch(_){}
 }
 function displayMoney(value,currency,perShare=false){
   return window.IDOSDisplay?.money(value,currency,{perShare}) ?? (value==null?'—':fmt(value)+' '+(currency||'币种待核验')+(perShare?'/股':''));
 }
+function valuationCurrencyNote(v,financialCurrency){
+  const fx=v?.fx_conversion;
+  const prefix='财报保留 '+(financialCurrency||'待核验币种')+' 原值；';
+  if(fx?.status==='converted')return prefix+'估值展示 HKD/股，1 '+fx.from_currency+' = '+Number(fx.rate).toFixed(6)+' HKD。汇率日期 '+fx.date+'，来源 '+fx.provider+'。参考汇率非可成交汇率；预测和财报明细仍为原币。';
+  if(fx?.status==='unavailable')return prefix+fx.reason;
+  return prefix+'每股估值币种见各模型；已为港币的股息估值不重复换汇。';
+}
+
 function renderAnalysisSummary(r){
   const box=el('analysisSummary');if(!box)return;
   const d=r.data||{},v=r.valuation||{},models=r.industry_valuation?.models||v.industry_valuation?.models||[];
@@ -262,6 +270,8 @@ function renderAnalysisSummary(r){
     <div class="summary-value"><span class="label">模拟中位数 P50</span><strong>${escapeHtml(displayMoney(p50,currency,true))}</strong><small>参数模拟，未经收益概率校准</small></div></div>
     <p class="summary-context">${available.length?'可计算模型：'+available.map(m=>escapeHtml(m.model)).join('、'):'模型状态与缺口见下方。'}${comparison.comparable?'': ' '+escapeHtml(comparison.reason)}</p>
     ${missing.length||!computed?'<p class="summary-gap">'+escapeHtml(missing.length?'待补条件：'+missing.map(m=>m.model).join('、')+'。可展开模型说明，按来源补充缺失字段。':(v.selection?.reasons||['请核对数据来源和模型所需条件。']).join('；'))+'</p>':''}
+    ${d.market==='HK'?'<p class="summary-context">'+escapeHtml(valuationCurrencyNote(v,d.financial_currency))+'</p>':''}
+    ${models.some(m=>m.status==='ok'&&m.bridge_review)?'<p class="summary-gap">DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。</p>':''}
     <div class="summary-actions"><button class="btn primary" onclick="openValuationEditor()">调整估值假设</button><button class="btn" onclick="showDataSources()">核对数据与来源</button><button class="btn" onclick="goStep(6)">阅读公司报告</button></div>`;
 }
 function showDataSources(){
@@ -273,9 +283,10 @@ function openValuationEditor(model,section='assumptions'){
 function applyValuationResult(payload){
   if(!CURRENT||payload.data?.code!==CURRENT.data.code)return;
   const previous=CURRENT;
-  CURRENT={...previous,...payload};rememberValuationContext(CURRENT);CURRENT_DISPLAYED_AT=new Date().toLocaleString('zh-CN');
+  CURRENT={...previous,...payload};for(const key of Object.keys(payload.module_errors||{}))delete CURRENT[key];setAnalysisNotice(Object.values(payload.module_errors||{}).map(e=>e.label+"："+e.message).join("；"),Boolean(Object.keys(payload.module_errors||{}).length));rememberValuationContext(CURRENT);CURRENT_DISPLAYED_AT=new Date().toLocaleString('zh-CN');
   clearDependentResults();
-  for(const key of ['learning','prefailure','research_report','research_report_state','idos_report'])delete CURRENT[key];
+  for(const key of ['prefailure','research_report','research_report_state','idos_report'])delete CURRENT[key];
+  if(!payload.learning)delete CURRENT.learning;
   CURRENT.research_report_error='估值假设已更新。历史报告保留原版本；可查看已保存报告，或按新假设重新生成研究。';
   window.IDOSReportRoute?.clear(CURRENT.research_report_error);
   window.IDOSReportRoute?.leaveReadonly();
@@ -288,33 +299,35 @@ function applyValuationResult(payload){
 }
 
 function renderOverview(r){
-  const d=r.data, v=r.valuation, cur=d.currency||"CNY";
+  const d=r.data, v=r.valuation, cur=d.currency||"CNY", metrics=r.overview_metrics;
+  const dividendYield=metrics?metrics.dividend_yield:d.dividend_yield;
   const finCur=['CNY','HKD','USD'].includes(d.financial_currency)?d.financial_currency:'币种待核验';
   el("overview").innerHTML = `
     <div class="card">
-      <h3>${d.name||''} <span class="tag">${d.market==='HK'?'港股':d.market==='US'?'美股':'A股'}</span> <span class="badge gray">${d.code}</span></h3>
+      <h3>${escapeHtml(d.name||'')} <span class="tag">${d.market==='HK'?'港股':d.market==='US'?'美股':'A股'}</span> <span class="badge gray">${escapeHtml(d.code)}</span></h3>
       <div class="kpis">
         <div class="kpi"><div class="label">现价</div><div class="val">${fmt(d.price)} ${cur}</div></div>
         <div class="kpi"><div class="label">总市值</div><div class="val">${escapeHtml(displayMoney(d.market_cap,cur))}</div></div>
-        <div class="kpi"><div class="label">ROE</div><div class="val">${d.roe==null?'—':fmt(d.roe,1)+'%'}</div></div>
-        <div class="kpi"><div class="label">分红率</div><div class="val">${d.payout_ratio==null?'—':pct(d.payout_ratio)}</div></div>
-        <div class="kpi"><div class="label">股息率</div><div class="val">${d.dividend_yield==null?'未计算':fmt(d.dividend_yield,2)+'%'}</div></div>
+        <div class="kpi"><div class="label">${escapeHtml(metrics?.roe_label||'ROE · 期间待核验')}</div><div class="val">${d.roe==null?'—':fmt(d.roe,1)+'%'}</div></div>
+        <div class="kpi"><div class="label">${escapeHtml(metrics?.payout_label||'参考分红率 · 期间待核验')}</div><div class="val">${d.payout_ratio==null?'—':pct(d.payout_ratio)}</div></div>
+        <div class="kpi"><div class="label">参考股息率</div><div class="val">${dividendYield==null?'未计算':fmt(dividendYield,2)+'%'}</div></div>
         <div class="kpi"><div class="label">每股FCF · ${finCur}</div><div class="val">${fmt(d.fcf_per_share,2)}</div></div>
         <div class="kpi"><div class="label">营收 · ${finCur}</div><div class="val">${escapeHtml(displayMoney(d.revenue,finCur))}</div></div>
         <div class="kpi"><div class="label">净利 · ${finCur}</div><div class="val">${escapeHtml(displayMoney(d.net_income,finCur))}</div></div>
       </div>
       <details><summary>数据来源、股息与财务口径</summary>
-      ${d.report_ccy && d.report_ccy!==cur ? `<p class="msg" style="margin-top:2px">💱 <b>财报原值（${d.report_ccy}，可直接核对年报）：</b>营收 ${fmt(d.revenue_report_ccy/1e8,1)}亿　净利 ${fmt(d.net_income_report_ccy/1e8,1)}亿　净资产 ${fmt(d.equity_report_ccy/1e8,1)}亿；已按即期汇率 ${d.fx_rate_cny_hkd?d.fx_rate_cny_hkd.toFixed(4):'—'} 换算为 ${cur} 用于估值。</p>`:''}
       ${d.data_status==='partial'?'<p class="msg warn"><b>部分数据可用：</b>'+escapeHtml(d.data_availability?.quote?'已取得行情，财务数据仍待补齐；仅展示当前可计算的结果。':'已取得部分财务数据，行情尚不可用；不计算相对现价指标。')+'</p>':''}
       ${d.dividend_basis?'<p class="msg"><b>股息口径：</b>'+escapeHtml(d.dividend_basis)+'</p>':''}
-      ${d.roe_basis?`<p class="msg" style="margin-top:6px">📐 <b>ROE 口径：</b>${d.roe_basis}</p>`:''}
-      ${d.pe_basis||d.pb_basis?`<p class="msg" style="margin-top:2px">📐 <b>估值口径：</b>${d.pe_basis||''}${d.pe_basis&&d.pb_basis?'　':''}${d.pb_basis||''}</p>`:''}
-      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${d.sector||'—'}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).map(escapeHtml).join('；') }</span></p></details>
+      ${metrics?.dividend_note?'<p class="msg"><b>参考股息率：</b>'+escapeHtml(metrics.dividend_note)+'</p>':''}
+      <p class="msg"><b>分红率口径：</b>${escapeHtml(metrics?.payout_note||'指标期间与利润归属待核验，不自动视为本页年报分红率。')} ${escapeHtml(metrics?.payout_period||'期间待核验')}</p>
+      <p class="msg"><b>ROE 口径：</b>${escapeHtml(metrics?.roe_basis||'接口指标期间及平均净资产口径待核验，不自动年化。')}</p>
+      ${d.pe_basis||d.pb_basis?`<p class="msg" style="margin-top:2px">📐 <b>估值口径：</b>${escapeHtml(d.pe_basis||'')}${d.pe_basis&&d.pb_basis?'　':''}${escapeHtml(d.pb_basis||'')}</p>`:''}
+      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${escapeHtml(d.sector||'—')}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).map(escapeHtml).join('；') }</span></p></details>
     </div>`;
 
   const sel=v.selection||{};
   let selHtml=`<div class="card"><h3>估值模型选型 <span class="tag">${v.model}</span></h3><ul class="reasons">`;
-  (sel.reasons||[]).forEach(x=>selHtml+=`<li>${x}</li>`);
+  (sel.reasons||[]).forEach(x=>selHtml+=`<li>${escapeHtml(x)}</li>`);
   const assessedModels=r.industry_valuation?.models||v.industry_valuation?.models;
   const applicable=assessedModels?assessedModels.filter(m=>m.status!=='not_applicable').map(m=>m.model):(sel.applicable||[]);
   if(applicable.length)selHtml+=`<li>适用模型（部分仍需补齐数据）：<b>${applicable.map(escapeHtml).join(" / ")}</b></li>`;
@@ -335,26 +348,26 @@ function renderAudit(r){
   el("auditSection").classList.remove("hidden");
   const rf=a.raw_fields||{};
   const rows=Object.keys(rf).map(k=>{
-    const c=k==='price'?r.data?.currency:r.data?.financial_currency;
+    const c=k==='price'?r.data?.currency:k==='dps'?(r.data?.dps_currency||r.data?.financial_currency):r.data?.financial_currency;
     const value=window.IDOSDisplay?.field(k,rf[k],c)??fmt(rf[k]);
     const proof=r.data?.field_provenance?.[k]||{};
     return `<tr><td>${escapeHtml(window.IDOSDisplay?.labels[k]||k)}</td><td>${escapeHtml(value)}</td><td>${escapeHtml(rf[k]??'—')}</td><td>${escapeHtml(proof.source||'接口来源，字段证据待核验')}</td></tr>`;
   }).join('');
   const logs=(a.verification_log||[]).map(l=>{
     const cls=l.status==='pass'?'vok':l.status==='warn'?'vwarn':'vinfo';
-    return `<li class="${cls}"><b>${l.check}</b>（${l.formula}）：计算 ${l.computed==null?'—':fmt(l.computed)} / 原始 ${l.reported==null?'—':fmt(l.reported)} — ${l.msg}</li>`;
+    return `<li class="${cls}"><b>${escapeHtml(l.check)}</b>（${escapeHtml(l.formula)}）：计算 ${l.computed==null?'—':fmt(l.computed)} / 原始 ${l.reported==null?'—':fmt(l.reported)} — ${escapeHtml(l.msg)}</li>`;
   }).join("");
   const fp = a.fingerprint||{};
   el("audit").innerHTML=`
     <div class="card">
       <div class="audit-meta">
-        <span>标的：${a.name||'—'} ${a.code||''}</span>
-        <span>来源：${fp.api_version||a.source_api||'—'}</span>
-        <span>拉取时间戳：${a.fetched_at||'—'}</span>
+        <span>标的：${escapeHtml(a.name||'—')} ${escapeHtml(a.code||'')}</span>
+        <span>来源：${escapeHtml(a.source_api||'—')} · ${escapeHtml(fp.api_version||'')}</span>
+        <span>拉取时间戳：${escapeHtml(a.fetched_at||'—')}</span>
         <span>数据指纹：${fp.data_hash||'—'} / ${a.report_year||'—'}</span>
       </div>
       <div class="audit-table-wrap"><table class="mini-table"><thead><tr><th>字段</th><th>显示值与单位</th><th>原始数值</th><th>来源</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="msg">单位：${a.units_note||''}</p>
+      <p class="msg">单位：${escapeHtml(a.units_note||'')}</p>
       ${(r.data?.raw_reports||[]).filter(x=>x.id).map(x=>`<p><a target="_blank" rel="noopener" href="/api/research/raw/${encodeURIComponent(x.id)}">${escapeHtml(x.provider||'原始来源')} · ${escapeHtml(x.table||'接口记录')}</a></p>`).join('')}
       <details><summary>🔍 交叉验算日志（${ (a.verification_log||[]).length } 项）</summary><ul class="vlog-list">${logs}</ul></details>
     </div>`;
@@ -362,20 +375,20 @@ function renderAudit(r){
 
 function renderDupont(r){
   const d=r.dupont;
-  if(!d||!d.available){ el("dupontSection").classList.add("hidden"); el("dupont").innerHTML=""; return; }
+  if(!d||!d.available){ el("dupontSection").classList.remove("hidden"); el("dupont").innerHTML='<div class="card"><p class="msg">'+escapeHtml((d?.notes||['财务拆解尚未完成，请核对数据来源。']).join('；'))+'</p></div>'; return; }
   el("dupontSection").classList.remove("hidden");
-  const items=(d.items||[]).map(i=>`<div class="kpi"><div class="label">${i.name}</div><div class="val">${i.name==='净利率'?pct(i.value):fmt(i.value,2)+' 倍'}</div><div class="sub">${i.interpret}</div></div>`).join("");
+  const items=(d.items||[]).map(i=>`<div class="kpi"><div class="label">${escapeHtml(i.name)}</div><div class="val">${i.format==='percent'||i.name==='净利率'?pct(i.value):fmt(i.value,2)+' 倍'}</div><div class="sub">${escapeHtml(i.interpret)}</div></div>`).join("");
   const pa=d.profit_autopsy||{};
   const cc=d.cash_conversion;
   el("dupont").innerHTML=`
     <div class="card">
       <div class="kpis">${items}</div>
-      <p class="msg">杜邦重建 ROE = ${fmt(d.roe_rebuilt,2)}%（系统原始 ${d.roe_reported!=null?fmt(d.roe_reported,2)+'%':'—'}）${pa.warning?'　⚠️ '+pa.warning:''}</p>
+      <p class="msg">净利 / 期末净资产 = ${fmt(d.roe_rebuilt,2)}%（系统原始 ${d.roe_reported!=null?fmt(d.roe_reported,2)+'%':'—'}）${pa.warning?'　⚠️ '+pa.warning:''}</p>
       <div class="grid cols-2" style="margin-top:10px">
-        <div class="scenario-card neu"><div class="name">现金转化率（经营现金流/净利润）</div><div class="price">${cc==null?'—':fmt(cc,2)}</div><div class="name">${cc==null?'数据缺失，暂不判断':cc<0.7?'偏低，需核对回款':'未低于当前检查阈值'}</div></div>
-        <div class="scenario-card neu"><div class="name">利润与现金流质量</div><div class="price" style="font-size:16px">${pa.primary_driver||'—'}</div><div class="name">权益乘数 ${fmt(pa.equity_multiplier,2)}</div></div>
+        <div class="scenario-card neu"><div class="name">现金转化率（经营现金流/合并净利润）</div><div class="price">${cc==null?'—':fmt(cc,2)}</div><div class="name">${escapeHtml(d.cash_conversion_note||(cc==null?'数据缺失，暂不判断':'同口径算术比值，需结合连续年度及营运资金分析'))}</div></div>
+        <div class="scenario-card neu"><div class="name">利润与现金流质量</div><div class="price" style="font-size:16px">${escapeHtml(pa.primary_driver||'—')}</div><div class="name">权益乘数 ${fmt(pa.equity_multiplier,2)}</div></div>
       </div>
-      ${(d.notes||[]).map(n=>`<p class="msg warn">${n}</p>`).join("")}
+      ${(d.notes||[]).map(n=>`<p class="msg warn">${escapeHtml(n)}</p>`).join("")}
     </div>`;
 }
 
@@ -599,15 +612,16 @@ function renderDecisionMap(r){
     <div class="card">
       <div class="decision-banner ${zc}">${m.zone_cn}　|　${m.action}</div>
       <div class="grid cols-3" style="margin-top:12px">
-        <div class="scenario-card pes"><div class="name">悲观情景价 (P10)</div><div class="price">${fmt(m.buy_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 研究参考</div></div>
+        <div class="scenario-card pes"><div class="name">模拟 P10</div><div class="price">${fmt(m.buy_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 非独立情景预测</div></div>
         <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(r.data.price)}</div><div class="name">${r.data.currency||''}</div></div>
-        <div class="scenario-card opt"><div class="name">乐观情景价 (P90)</div><div class="price">${fmt(m.sell_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 研究参考</div></div>
+        <div class="scenario-card opt"><div class="name">模拟 P90</div><div class="price">${fmt(m.sell_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 非独立情景预测</div></div>
       </div>
       <p class="msg">仓位：<b>${m.suggested_position_pct==null?"待填写下方凯利假设":fmt(m.suggested_position_pct,2)+"%（未校准情景）"}</b>　再平衡：${m.rebalance_rule}</p>
     </div>`;
 }
 
 function renderSurvival(r){
+  syncStressControls(r.valuation?.model);
   const s=r.survival_timeline;
   if(!s||!s.available){ el("survivalSection").classList.add("hidden"); el("survival").innerHTML=""; return; }
   el("survivalSection").classList.remove("hidden");
@@ -618,13 +632,24 @@ function renderSurvival(r){
     <div class="card">
       <p class="msg">${escapeHtml(s.summary)}　${s.base_kind==='quote'?'基线现价':'基线估值'} ${fmt(s.base_value)} ${escapeHtml(s.currency||r.valuation?.currency||'币种待核验')}</p>
       <table class="mini-table"><thead><tr><th>时间</th><th>触发</th><th>连锁反应</th><th>估值影响</th><th>累计下修 / 测算价</th></tr></thead><tbody>${tl}</tbody></table>
-      <p class="msg warn"><b>防跌闸（Circuit Breakers）：</b></p>
+      <p class="msg warn"><b>研究复核条件：</b></p>
       <ul class="vlog-list">${cb}</ul>
     </div>`;
 }
 
 function curCode(){ return CURRENT? CURRENT.data.code : ""; }
-function syncVal(id, vid){ el(vid).textContent = el(id).value; }
+function syncVal(id, vid){ el(vid).textContent = el(id).value; const toggle=el(id+'Override');if(toggle)toggle.checked=true; }
+
+function syncStressControls(model){
+  const support={sGrowth:['DCF','DDM'],sWacc:['DCF','DDM','路径DCF','PB-ROE','RIM'],sTerminal:['DCF','DDM','路径DCF','PB-ROE','RIM'],sFcf:['DCF','路径DCF'],sDps:['DDM'],sMultiple:['PE','PS','PB','PEG','EV/EBITDA']};
+  for(const [id,models] of Object.entries(support)){
+    const input=el(id);if(!input)continue;
+    const enabled=models.includes(model);input.disabled=!enabled;
+    const toggle=el(id+'Override');if(toggle){toggle.disabled=!enabled;if(!enabled)toggle.checked=false;}
+    const label=input.closest?.('label');if(label)label.hidden=!enabled;
+    if(!enabled){input.value=['sFcf','sDps','sMultiple'].includes(id)?'1':'0';if(el(id+'V'))el(id+'V').textContent=input.value;}
+  }
+}
 
 async function runStress(){
   const code=curCode(); if(!code){ toast("请先分析一只股票"); return; }
@@ -642,11 +667,12 @@ async function runStress(){
   for(const key of ['runs','seed','dispersion']){
     if(valuation.simulation?.[key]!=null) fd.append(key==='runs'?'mc_runs':key,valuation.simulation[key]);
   }
-  const g=parseFloat(el("sGrowth").value); if(g!==0) fd.append("growth",g);
-  const w=parseFloat(el("sWacc").value); if(w!==0) fd.append("wacc",w);
-  const t=parseFloat(el("sTerminal").value); if(t!==0) fd.append("terminal",t);
+  for(const [id,key] of [['sGrowth','growth'],['sWacc','wacc'],['sTerminal','terminal']]){
+    if(!el(id).disabled && el(id+'Override')?.checked)fd.append(key,parseFloat(el(id).value));
+  }
   const f=parseFloat(el("sFcf").value); if(f!==1) fd.append("fcf_mult",f);
   const d=parseFloat(el("sDps").value); if(d!==1) fd.append("dps_mult",d);
+  const multiple=parseFloat(el('sMultiple')?.value??'1'); if(multiple!==1)fd.append('multiple_mult',multiple);
   el("stressResult").innerHTML='<p class="loading">重算中…</p>';
   try{
     const resp=await fetch(API+"/api/stock/stress",{method:"POST",body:fd});
@@ -660,7 +686,7 @@ function renderStressResult(j){
   if(j.available===false || !j.stressed_scenarios){
     el('stressResult').textContent=j.reason||(j.stressed?.selection?.reasons||[]).join('；')||'当前模型无法完成压力计算，请检查数据与参数。';return;
   }
-  const bs=j.baseline_scenarios||{}, d=j.delta||{};
+  const bs=j.baseline_scenarios||{}, ss=j.stressed_scenarios||{}, d=j.delta||{};
   const changed=(j.changed_inputs||[]).join("；")||"无（沿用模型）";
   el("stressResult").innerHTML=`
     <p class="msg">${escapeHtml(CURRENT?.data?.name||'')} ${escapeHtml(CURRENT?.data?.code||'')} · ${escapeHtml(j.model||CURRENT?.valuation?.model||'')} · ${escapeHtml(j.currency||CURRENT?.valuation?.currency||'币种待核验')}/股</p>
@@ -670,19 +696,21 @@ function renderStressResult(j){
       <div class="scenario-card pes"><div class="name">基线 P10</div><div class="price">${fmt(bs.pessimistic_p10)}</div></div>
     </div>
     <div class="grid cols-3" style="margin-top:12px">
-      <div class="scenario-card opt"><div class="name">压力 P90 Δ</div><div class="price">${d.p90_delta_pct!=null?d.p90_delta_pct+'%':'—'}</div></div>
-      <div class="scenario-card neu"><div class="name">压力 P50 Δ</div><div class="price">${d.p50_delta_pct!=null?d.p50_delta_pct+'%':'—'}</div></div>
-      <div class="scenario-card pes"><div class="name">压力 P10 Δ</div><div class="price">${d.p10_delta_pct!=null?d.p10_delta_pct+'%':'—'}</div></div>
+      <div class="scenario-card opt"><div class="name">压力 P90</div><div class="price">${fmt(ss.optimistic_p90)}</div><div class="name">较基线 ${d.p90_delta_pct!=null?fmt(d.p90_delta_pct,2)+'%':'—'}</div></div>
+      <div class="scenario-card neu"><div class="name">压力 P50</div><div class="price">${fmt(ss.neutral_p50)}</div><div class="name">较基线 ${d.p50_delta_pct!=null?fmt(d.p50_delta_pct,2)+'%':'—'}</div></div>
+      <div class="scenario-card pes"><div class="name">压力 P10</div><div class="price">${fmt(ss.pessimistic_p10)}</div><div class="name">较基线 ${d.p10_delta_pct!=null?fmt(d.p10_delta_pct,2)+'%':'—'}</div></div>
     </div>
     <p class="msg">已调整输入：${escapeHtml(changed)}</p>`;
 }
 function resetStress(){
   STRESS_REQUEST++;
+  for(const id of ['sGrowth','sWacc','sTerminal'])if(el(id+'Override'))el(id+'Override').checked=false;
   el("sGrowth").value=0; el("sGrowthV").textContent="0";
   el("sWacc").value=0; el("sWaccV").textContent="0";
   el("sTerminal").value=0; el("sTerminalV").textContent="0";
   el("sFcf").value=1; el("sFcfV").textContent="1.0";
   el("sDps").value=1; el("sDpsV").textContent="1.0";
+  if(el('sMultiple')){el('sMultiple').value=1;el('sMultipleV').textContent='1.0';}
   el("stressResult").textContent="当前快照尚未运行压力测试。";
 }
 
@@ -690,7 +718,8 @@ function resetStress(){
 let BACKTEST_REQUEST = 0;
 async function runBacktest(){
   const code=curCode(); if(!code){ toast("请先分析一只股票"); return; }
-  const snapshot=CURRENT, requestId=++BACKTEST_REQUEST;
+  const snapshot=CURRENT, requestId=++BACKTEST_REQUEST, selector=el('btModel');
+  const selectedModel=selector?.value||'';
   const isCurrent=()=>CURRENT===snapshot&&requestId===BACKTEST_REQUEST;
   goStep(1);
   el('backtestCard').style.display='';
@@ -698,29 +727,22 @@ async function runBacktest(){
   const mkt = CURRENT && CURRENT.data && CURRENT.data.market;
   if(mkt && mkt!=='US' && mkt!=='HK'){ toast("历史回测当前支持美股与港股（A股建设中）"); return; }
   el("backtestResult").textContent=mkt==='US'?'正在读取原申报年度资料并重建 DCF；交易收益单独检查数据条件…':'正在读取历史财报并检查回测条件…';
-  const btn=el("btRunBtn"); if(btn){ btn.disabled=true; }
+  const btn=el("btRunBtn"); if(btn){ btn.disabled=true; } if(selector)selector.disabled=true;
   try{
-    const resp=await fetch(API+"/api/stock/backtest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code, years:8, margin:0.15, ...(mkt==='US'?{model:'DCF'}:{})})});
+    const resp=await fetch(API+"/api/stock/backtest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code, years:8, margin:0.15, model:selectedModel||(mkt==='US'?'DCF':'DDM')})});
     if(!isCurrent())return;
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"回测失败"); }
     const result=await resp.json();if(isCurrent())renderBacktest(result);
   }catch(e){ if(isCurrent())el("backtestResult").textContent='未完成：'+e.message; }
-  finally{ if(btn&&requestId===BACKTEST_REQUEST){ btn.disabled=false; } }
+  finally{ if(requestId===BACKTEST_REQUEST){ if(btn)btn.disabled=false; if(selector)selector.disabled=false; } }
 }
 function renderBacktest(j){
   if(j.status==='historical_reconstruction'&&j.reconstruction_model==='DCF'){
+    if(j.market==='HK'){window.renderHkDcfHistory(el('backtestResult'),j);return;}
     window.renderDcfHistory(el('backtestResult'),j);return;
   }
   if(j.status==='historical_reconstruction'){
-    const box=el('backtestResult');box.replaceChildren();const note=document.createElement('p');note.textContent=j.note;box.append(note);
-    const table=document.createElement('table');table.className='mini-table';
-    const head=document.createElement('tr');for(const label of ['财年／可知日期','收入（亿元）','归母利润（亿元）','拟派股息（元/股）','DDM：悲观／中性／乐观／压力（CNY/股）']){const cell=document.createElement('th');cell.textContent=label;head.append(cell);}table.append(head);
-    for(const row of j.operating_history||[]){const tr=document.createElement('tr');for(const value of [row.year+' / '+row.published_at,fmt(row.revenue/1e8),fmt(row.net_income/1e8),row.dps,Object.values(row.ddm_scenarios).map(x=>fmt(x)).join(' / ')]){const td=document.createElement('td');td.textContent=value;tr.append(td);}table.append(tr);}
-    box.append(table);
-    const assumptions=document.createElement('p');assumptions.textContent='统一研究假设：预测5年、永续增长2%；悲观股息增长3%／权益成本11%，中性5%／10%，乐观7%／9%，压力−1%／13%。金额为人民币每股，不直接与港币股价比较。';box.append(assumptions);
-    for(const row of j.skipped_years||[]){const p=document.createElement('p');p.textContent=row.year+'：'+(row.missing||[]).join('；');box.append(p);}
-    for(const row of j.operating_history||[]){const p=document.createElement('p');p.textContent=row.year+'：'+row.basis;const a=document.createElement('a');a.href=row.source;a.textContent=' 查看原文';a.target='_blank';a.rel='noopener';p.append(a);box.append(p);}
-    const limits=document.createElement('p');limits.textContent='交易收益回测仍待完成：'+(j.strategy_blockers||[]).join('；');box.append(limits);return;
+    window.renderHkHistory(el('backtestResult'),j);return;
   }
   if(j.error){
     el('backtestResult').replaceChildren();
@@ -784,6 +806,8 @@ async function runShock(){
   const context=analysisContext(), requestId=++SHOCK_REQUEST;
   const isCurrent=()=>context.isCurrent() && requestId===SHOCK_REQUEST;
   const fd=new FormData(); fd.append("code",code);
+  if(!context.result.research_pack_id){el('shockResult').textContent='当前结果缺少数据快照，请重新分析。';return;}
+  fd.append('research_pack_id',context.result.research_pack_id);
   fd.append("military",parseInt(el("kMilitary").value,10));
   fd.append("climate",parseInt(el("kClimate").value,10));
   fd.append("economy",parseInt(el("kEconomy").value,10));
@@ -794,16 +818,18 @@ async function runShock(){
     if(!resp.ok){ const e=await resp.json().catch(()=>({detail:resp.statusText})); throw new Error(e.detail||"失败"); }
     const j=await resp.json();
     if(!isCurrent()) return;
-    const rows=(j.rows||[]).map(r=>`<tr><td>${r.label}</td><td>L${r.level}</td><td>-${r.discount_pct}%</td><td>${r.hedge}</td></tr>`).join("");
-    const hedges=(j.hedge_suggestions||[]).map(h=>`<span class="chip">${h}</span>`).join("")||"—";
+    const rows=(j.rows||[]).map(r=>`<tr><td>${escapeHtml(r.label)}</td><td>L${r.level}</td><td>-${r.discount_pct}%</td><td>${escapeHtml(r.hedge)}</td></tr>`).join("");
+    const hedges=(j.hedge_suggestions||[]).map(h=>`<span class="chip">${escapeHtml(h)}</span>`).join("")||"—";
     el("shockResult").innerHTML=`
-      <p class="${j.red_alert?'msg err':'msg ok'}">${j.alert_msg||''}</p>
-      <table class="mini-table"><thead><tr><th>冲击因子</th><th>强度</th><th>估值折扣</th><th>对冲建议</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="msg">${escapeHtml(j.method_note||'固定权重教学示例，未经校准。')}</p>
+      <p class="msg">${escapeHtml(j.alert_msg||'')}</p>
+      <table class="mini-table"><thead><tr><th>冲击因子</th><th>强度</th><th>教学折扣</th><th>待核验敞口</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="grid cols-2" style="margin-top:10px">
-        <div class="scenario-card ${j.red_alert?'pes':'neu'}"><div class="name">合计估值折扣</div><div class="price">-${j.total_discount_pct}%</div></div>
-        <div class="scenario-card pes"><div class="name">冲击后参考价</div><div class="price">${fmt(j.stressed_price)}</div></div>
+        <div class="scenario-card ${j.red_alert?'pes':'neu'}"><div class="name">合计教学折扣</div><div class="price">-${j.total_discount_pct}%</div></div>
+        <div class="scenario-card pes"><div class="name">教学折扣后金额</div><div class="price">${fmt(j.stressed_price)} ${escapeHtml(j.currency||'币种待核验')}</div></div>
       </div>
-      <p class="msg">对冲组合：${hedges}</p>`;
+      <p class="msg">基线报价 ${fmt(j.base_price)} ${escapeHtml(j.currency||'')} · ${escapeHtml(j.as_of||'报价日期未提供')}；沿用当前分析快照。</p>
+      <p class="msg">研究核验项：${hedges}</p>`;
   }catch(e){ if(isCurrent()) el("shockResult").textContent='冲击推演未完成：'+e.message; }
 }
 function resetShock(){
@@ -1099,7 +1125,10 @@ function renderDebate(r){
 /* ---------------- 研究跟踪与复盘 ---------------- */
 function renderLearning(r){
   const L = r.learning;
-  if(!L){ el("learnSection")?.classList.add("hidden"); el("learning").innerHTML=""; return; }
+  if(!L){
+    el('learning').innerHTML='<div class="card"><h3>研究复盘</h3><p class="msg">本次复盘尚未完成。估值结果仍然保留，可重新计算后重试，或进入研究复盘查看已保存记录。</p><a class="btn" href="/studio#review">查看研究复盘记录</a></div>';
+    return;
+  }
   el("learnSection")?.classList.remove("hidden");
   const reg = L.regime||{};
   const boost = reg.leverage_risk_boost ? ` <span class="badge red">⚠ 高杠杆风险权重上调</span>` : '';

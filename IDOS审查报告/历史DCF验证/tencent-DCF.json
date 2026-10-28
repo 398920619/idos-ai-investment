@@ -1,0 +1,922 @@
+{
+  "status": "historical_reconstruction",
+  "reconstruction_model": "DCF",
+  "market": "HK",
+  "code": "00700",
+  "currency": "HKD",
+  "operating_history": [
+    {
+      "year": 2024,
+      "report_date": "2024-12-31",
+      "published_at": "2025-04-08",
+      "published_time_hk": "17:02",
+      "currency": "CNY",
+      "valuation_currency": "HKD",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+      "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134",
+      "publication_source": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&market=SEHK&stockId=1000194659&category=0&from=20250401&to=20250430&searchType=0",
+      "inputs": {
+        "operating_ebit": 208099000000.0,
+        "pretax_profit": 241485000000.0,
+        "income_tax_expense": 45018000000.0,
+        "ocf": 258521000000.0,
+        "cash_generated_operations": 304705000000.0,
+        "ppe_cash": 62927000000.0,
+        "intangible_cash": 26394000000.0,
+        "land_cash": 6727000000.0,
+        "right_of_use_additions": 4482000000.0,
+        "depreciation": 27332000000.0,
+        "amortization": 28881000000.0,
+        "wc_receivables": -1048000000.0,
+        "wc_inventory": 20000000.0,
+        "wc_prepaid": 2632000000.0,
+        "wc_payables": 10872000000.0,
+        "wc_other_payables": -6765000000.0,
+        "wc_other_tax": -363000000.0,
+        "wc_deferred": 16533000000.0
+      },
+      "field_provenance": {
+        "operating_ebit": {
+          "value": 208099000000.0,
+          "page": 124,
+          "label": "报表经营利润（尚未规范化一次性项目）",
+          "original_value": 208099,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=124",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "pretax_profit": {
+          "value": 241485000000.0,
+          "page": 124,
+          "label": "税前利润",
+          "original_value": 241485,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=124",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "income_tax_expense": {
+          "value": 45018000000.0,
+          "page": 124,
+          "label": "所得税费用",
+          "original_value": 45018,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=124",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "ocf": {
+          "value": 258521000000.0,
+          "page": 133,
+          "label": "经营活动现金净额",
+          "original_value": 258521,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=133",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "cash_generated_operations": {
+          "value": 304705000000.0,
+          "page": 133,
+          "label": "经营产生现金（税前）",
+          "original_value": 304705,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=133",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "ppe_cash": {
+          "value": 62927000000.0,
+          "page": 133,
+          "label": "购建物业设备、在建工程及投资物业（含预付）",
+          "original_value": 62927,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=133",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "intangible_cash": {
+          "value": 26394000000.0,
+          "page": 133,
+          "label": "购买无形资产（含预付）",
+          "original_value": 26394,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=133",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "land_cash": {
+          "value": 6727000000.0,
+          "page": 133,
+          "label": "土地使用权净付款（负数为退款）",
+          "original_value": 6727,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=133",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "right_of_use_additions": {
+          "value": 4482000000.0,
+          "page": 210,
+          "label": "新增使用权资产（不含土地及企业合并）",
+          "original_value": 4482,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=210",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "depreciation": {
+          "value": 27332000000.0,
+          "page": 255,
+          "label": "物业设备、投资物业及使用权资产折旧",
+          "original_value": 27332,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "amortization": {
+          "value": 28881000000.0,
+          "page": 255,
+          "label": "无形资产及土地使用权摊销",
+          "original_value": 28881,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_receivables": {
+          "value": -1048000000.0,
+          "page": 255,
+          "label": "应收账款变动对现金的影响",
+          "original_value": -1048,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_inventory": {
+          "value": 20000000.0,
+          "page": 255,
+          "label": "存货变动对现金的影响",
+          "original_value": 20,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_prepaid": {
+          "value": 2632000000.0,
+          "page": 255,
+          "label": "预付、押金及其他资产变动对现金的影响",
+          "original_value": 2632,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_payables": {
+          "value": 10872000000.0,
+          "page": 255,
+          "label": "应付账款变动对现金的影响",
+          "original_value": 10872,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_other_payables": {
+          "value": -6765000000.0,
+          "page": 255,
+          "label": "其他应付款及应计费用变动对现金的影响",
+          "original_value": -6765,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_other_tax": {
+          "value": -363000000.0,
+          "page": 255,
+          "label": "其他税务负债变动对现金的影响",
+          "original_value": -363,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "wc_deferred": {
+          "value": 16533000000.0,
+          "page": 255,
+          "label": "递延收入变动对现金的影响",
+          "original_value": 16533,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "published_at": "2025-04-08",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=255",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "capex": {
+          "kind": "DERIVED",
+          "value": 96048000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "depreciation_amortization": {
+          "kind": "DERIVED",
+          "value": 56213000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        },
+        "working_capital_before": {
+          "kind": "DERIVED",
+          "value": 282824000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2024-12-31",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+          "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134"
+        }
+      },
+      "capex": 96048000000.0,
+      "capex_components": [
+        "ppe_cash",
+        "intangible_cash",
+        "land_cash"
+      ],
+      "issued_shares": 9224914953,
+      "shares_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=236",
+      "shares": null,
+      "net_debt": null,
+      "fcff": 146868868762.0349,
+      "fcff_calculation": {
+        "formula": "经营利润 × (1−历史有效税率) + 折旧摊销 − 现金资本支出 − 新增使用权资产 − 营运资本增加额",
+        "inputs": {
+          "operating_ebit": 208099000000.0,
+          "historical_tax_rate": 0.1864215168644015,
+          "depreciation_amortization": 56213000000.0,
+          "capex": 96048000000.0,
+          "right_of_use_additions": 4482000000.0,
+          "delta_nwc_cashflow": -21881000000.0
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [],
+        "metadata_gaps": [],
+        "alignment_issues": [],
+        "calculated_value": 146868868762.0349,
+        "reported_value": null,
+        "difference": null,
+        "period": "2024-12-31",
+        "currency": "CNY",
+        "status": "已按接口明细推导，原文口径待核验",
+        "verification": "港股经营口径FCFF研究起点；历史税率、经营利润中的一次性项及非现金调整仍需规范化。新增使用权资产不是本期租赁还本，不可漏扣或重复扣除",
+        "raw_tables": [],
+        "bridge_inputs": {
+          "pretax_profit": 241485000000.0,
+          "income_tax_expense": 45018000000.0,
+          "working_capital_before": 282824000000.0,
+          "cash_generated_operations": 304705000000.0,
+          "right_of_use_additions": 4482000000.0
+        },
+        "bridge_formula": "历史税率=所得税/税前利润；营运资本增加=变动前经营现金流−经营产生现金；租赁按融资处理，新使用权资产计入再投资，存量租赁计入净债务"
+      },
+      "original_enterprise_scenarios": {
+        "悲观": 1498062461372.7559,
+        "中性": 2124035042720.9692,
+        "乐观": 2758083390172.9873,
+        "压力": 940925909150.2917
+      },
+      "enterprise_scenarios": {
+        "悲观": 1592313961500.0447,
+        "中性": 2257669984027.711,
+        "乐观": 2931609864337.324,
+        "压力": 1000124828242.612
+      },
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "fx": {
+        "status": "available",
+        "from_currency": "CNY",
+        "to_currency": "HKD",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+        "reference_date": "2025-04-08",
+        "rate": 1.062915601023018,
+        "date": "2025-04-07",
+        "provider": "欧洲央行 ECB",
+        "formula": "1 CNY = 8.5198 / 8.0155 HKD",
+        "content_hash": "c96cec78d34d05827f8d43367cfc69885b12d16fc2676e622606c43fd4d628a0",
+        "fetched_at": "2026-10-27T05:51:29.280708+00:00",
+        "note": "采用披露日前最近一条ECB同日交叉参考汇率，非成交价。当前取得的官方历史序列，并非当日下载存档；不据此认证交易收益。"
+      },
+      "status": "conditional_enterprise",
+      "missing": [
+        "普通股权益桥接未完成：需核验同期全部融资负债（含租赁）、可用现金及非经营资产价值；不直接采用公司净现金指标",
+        "少数股东权益及其他优先索偿尚未完成价值口径调整，不能用账面值或零值代替",
+        "已发行股数仅为原始资料；库存股、待注销回购及奖励计划持股尚未核验，不能直接作为每股DCF分母"
+      ],
+      "basis": "仅按原始报表经营利润和当期有效税率推导研究起点；一次性损益、现金税及营运资金需规范化。股权激励保留为经营费用，不加回；租赁按融资处理，扣新增使用权资产，土地付款单列，负值为退款。",
+      "model_role": "固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号"
+    },
+    {
+      "year": 2025,
+      "report_date": "2025-12-31",
+      "published_at": "2026-04-09",
+      "published_time_hk": "17:21",
+      "currency": "CNY",
+      "valuation_currency": "HKD",
+      "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+      "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+      "publication_source": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&market=SEHK&stockId=1000194659&category=0&from=20260401&to=20260430&searchType=0",
+      "inputs": {
+        "operating_ebit": 241562000000.0,
+        "pretax_profit": 277249000000.0,
+        "income_tax_expense": 47448000000.0,
+        "ocf": 303052000000.0,
+        "cash_generated_operations": 347751000000.0,
+        "ppe_cash": 87482000000.0,
+        "intangible_cash": 25399000000.0,
+        "land_cash": -6000000.0,
+        "right_of_use_additions": 6839000000.0,
+        "depreciation": 32799000000.0,
+        "amortization": 33229000000.0,
+        "wc_receivables": -1242000000.0,
+        "wc_inventory": -89000000.0,
+        "wc_prepaid": 17007000000.0,
+        "wc_payables": 13741000000.0,
+        "wc_other_payables": -18745000000.0,
+        "wc_other_tax": -331000000.0,
+        "wc_deferred": 6143000000.0
+      },
+      "field_provenance": {
+        "operating_ebit": {
+          "value": 241562000000.0,
+          "page": 130,
+          "label": "报表经营利润（尚未规范化一次性项目）",
+          "original_value": 241562,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=130",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "pretax_profit": {
+          "value": 277249000000.0,
+          "page": 130,
+          "label": "税前利润",
+          "original_value": 277249,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=130",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "income_tax_expense": {
+          "value": 47448000000.0,
+          "page": 130,
+          "label": "所得税费用",
+          "original_value": 47448,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=130",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "ocf": {
+          "value": 303052000000.0,
+          "page": 139,
+          "label": "经营活动现金净额",
+          "original_value": 303052,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=139",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "cash_generated_operations": {
+          "value": 347751000000.0,
+          "page": 139,
+          "label": "经营产生现金（税前）",
+          "original_value": 347751,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=139",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "ppe_cash": {
+          "value": 87482000000.0,
+          "page": 139,
+          "label": "购建物业设备、在建工程及投资物业（含预付）",
+          "original_value": 87482,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=139",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "intangible_cash": {
+          "value": 25399000000.0,
+          "page": 139,
+          "label": "购买无形资产（含预付）",
+          "original_value": 25399,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=139",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "land_cash": {
+          "value": -6000000.0,
+          "page": 139,
+          "label": "土地使用权净付款（负数为退款）",
+          "original_value": -6,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=139",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "right_of_use_additions": {
+          "value": 6839000000.0,
+          "page": 218,
+          "label": "新增使用权资产（不含土地及企业合并）",
+          "original_value": 6839,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=218",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "depreciation": {
+          "value": 32799000000.0,
+          "page": 263,
+          "label": "物业设备、投资物业及使用权资产折旧",
+          "original_value": 32799,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "amortization": {
+          "value": 33229000000.0,
+          "page": 263,
+          "label": "无形资产及土地使用权摊销",
+          "original_value": 33229,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_receivables": {
+          "value": -1242000000.0,
+          "page": 263,
+          "label": "应收账款变动对现金的影响",
+          "original_value": -1242,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_inventory": {
+          "value": -89000000.0,
+          "page": 263,
+          "label": "存货变动对现金的影响",
+          "original_value": -89,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_prepaid": {
+          "value": 17007000000.0,
+          "page": 263,
+          "label": "预付、押金及其他资产变动对现金的影响",
+          "original_value": 17007,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_payables": {
+          "value": 13741000000.0,
+          "page": 263,
+          "label": "应付账款变动对现金的影响",
+          "original_value": 13741,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_other_payables": {
+          "value": -18745000000.0,
+          "page": 263,
+          "label": "其他应付款及应计费用变动对现金的影响",
+          "original_value": -18745,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_other_tax": {
+          "value": -331000000.0,
+          "page": 263,
+          "label": "其他税务负债变动对现金的影响",
+          "original_value": -331,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "wc_deferred": {
+          "value": 6143000000.0,
+          "page": 263,
+          "label": "递延收入变动对现金的影响",
+          "original_value": 6143,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "published_at": "2026-04-09",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=263",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "capex": {
+          "kind": "DERIVED",
+          "value": 112875000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "depreciation_amortization": {
+          "kind": "DERIVED",
+          "value": 66028000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        },
+        "working_capital_before": {
+          "kind": "DERIVED",
+          "value": 331267000000.0,
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "合并",
+          "observation_period": "2025-12-31",
+          "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+          "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98"
+        }
+      },
+      "capex": 112875000000.0,
+      "capex_components": [
+        "ppe_cash",
+        "intangible_cash",
+        "land_cash"
+      ],
+      "issued_shares": 9120235999,
+      "shares_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=244",
+      "shares": null,
+      "net_debt": null,
+      "fcff": 163019422483.03873,
+      "fcff_calculation": {
+        "formula": "经营利润 × (1−历史有效税率) + 折旧摊销 − 现金资本支出 − 新增使用权资产 − 营运资本增加额",
+        "inputs": {
+          "operating_ebit": 241562000000.0,
+          "historical_tax_rate": 0.17113857939974536,
+          "depreciation_amortization": 66028000000.0,
+          "capex": 112875000000.0,
+          "right_of_use_additions": 6839000000.0,
+          "delta_nwc_cashflow": -16484000000.0
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [],
+        "metadata_gaps": [],
+        "alignment_issues": [],
+        "calculated_value": 163019422483.03873,
+        "reported_value": null,
+        "difference": null,
+        "period": "2025-12-31",
+        "currency": "CNY",
+        "status": "已按接口明细推导，原文口径待核验",
+        "verification": "港股经营口径FCFF研究起点；历史税率、经营利润中的一次性项及非现金调整仍需规范化。新增使用权资产不是本期租赁还本，不可漏扣或重复扣除",
+        "raw_tables": [],
+        "bridge_inputs": {
+          "pretax_profit": 277249000000.0,
+          "income_tax_expense": 47448000000.0,
+          "working_capital_before": 331267000000.0,
+          "cash_generated_operations": 347751000000.0,
+          "right_of_use_additions": 6839000000.0
+        },
+        "bridge_formula": "历史税率=所得税/税前利润；营运资本增加=变动前经营现金流−经营产生现金；租赁按融资处理，新使用权资产计入再投资，存量租赁计入净债务"
+      },
+      "original_enterprise_scenarios": {
+        "悲观": 1662798109326.9944,
+        "中性": 2357606270932.3164,
+        "乐观": 3061378256780.6323,
+        "压力": 1044395586361.7253
+      },
+      "enterprise_scenarios": {
+        "悲观": 1906910049702.8752,
+        "中性": 2703721555891.6973,
+        "乐观": 3510812846762.049,
+        "压力": 1197721135432.716
+      },
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "fx": {
+        "status": "available",
+        "from_currency": "CNY",
+        "to_currency": "HKD",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+        "reference_date": "2026-04-09",
+        "rate": 1.1468079251513483,
+        "date": "2026-04-08",
+        "provider": "欧洲央行 ECB",
+        "formula": "1 CNY = 9.1685 / 7.9948 HKD",
+        "content_hash": "c96cec78d34d05827f8d43367cfc69885b12d16fc2676e622606c43fd4d628a0",
+        "fetched_at": "2026-10-27T05:51:29.280708+00:00",
+        "note": "采用披露日前最近一条ECB同日交叉参考汇率，非成交价。当前取得的官方历史序列，并非当日下载存档；不据此认证交易收益。"
+      },
+      "status": "conditional_enterprise",
+      "missing": [
+        "普通股权益桥接未完成：需核验同期全部融资负债（含租赁）、可用现金及非经营资产价值；不直接采用公司净现金指标",
+        "少数股东权益及其他优先索偿尚未完成价值口径调整，不能用账面值或零值代替",
+        "已发行股数仅为原始资料；库存股、待注销回购及奖励计划持股尚未核验，不能直接作为每股DCF分母"
+      ],
+      "basis": "仅按原始报表经营利润和当期有效税率推导研究起点；一次性损益、现金税及营运资金需规范化。股权激励保留为经营费用，不加回；租赁按融资处理，扣新增使用权资产，土地付款单列，负值为退款。",
+      "model_role": "固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号"
+    }
+  ],
+  "skipped_years": [
+    {
+      "year": 2018,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2019,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2020,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2021,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2022,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2023,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    }
+  ],
+  "assumptions": {
+    "years": 5,
+    "terminal_growth": 0.02,
+    "cashflow_basis": "derived",
+    "scenarios": {
+      "悲观": {
+        "growth": 0.02,
+        "wacc": 0.12
+      },
+      "中性": {
+        "growth": 0.05,
+        "wacc": 0.1
+      },
+      "乐观": {
+        "growth": 0.08,
+        "wacc": 0.09
+      },
+      "压力": {
+        "growth": -0.05,
+        "wacc": 0.14
+      }
+    },
+    "scope": "各年使用相同研究参数，不代表当年WACC或市场预期；未按事后价格优化"
+  },
+  "coverage": {
+    "requested_years": 8,
+    "financial_rows": 2,
+    "enterprise_values": 2,
+    "hkd_enterprise_values": 2,
+    "per_share_values": 0,
+    "strategy_eligible_years": 0
+  },
+  "note": "财报保留人民币；企业价值仅以披露日前可靠历史汇率换算为港币。企业价值不等于每股价值。缺少权益桥接时不输出每股DCF，也不以DDM替代。",
+  "strategy_blockers": [
+    "历史普通股权益桥接及每股估值尚未完成",
+    "拆股、现金及实物分派、披露后成交价格和交易成本尚未对齐，不计算策略收益或胜率"
+  ]
+}

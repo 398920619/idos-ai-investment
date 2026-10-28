@@ -1,5 +1,6 @@
 """Auditable arithmetic. Missing components remain missing, never implicit zero."""
 import math
+from input_alignment import conflicts, unknown_metadata
 
 LABELS={'net_income_consolidated':'合并净利润','income_tax_expense':'所得税费用','interest_expense':'费用化利息',
         'depreciation_amortization':'当期折旧摊销','operating_ebit':'经营EBIT','normalized_tax_rate':'规范税率（假设）',
@@ -15,19 +16,23 @@ def finite(value):
 
 
 def derive(stock):
+    if stock.get('cashflow_derivation_method') == 'a_financing_leases':
+        from a_capital import derive_bridges
+        stock = derive_bridges(stock)
     out = dict(stock)
     calculations = dict(stock.get('calculations', {}))
+    out['field_provenance'] = dict(stock.get('field_provenance') or {})
     for key in ('ebit_unadjusted','historical_tax_rate','delta_nwc_cashflow'):
         out.pop(key,None)
-    if finite(out.get('pretax_profit')) and finite(out.get('interest_expense')):
+    if finite(out.get('pretax_profit')) and finite(out.get('interest_expense')) and not conflicts(out,['pretax_profit','interest_expense']):
         out['ebit_unadjusted']=out['pretax_profit']+out['interest_expense']
-    if finite(out.get('pretax_profit')) and out['pretax_profit']>0 and finite(out.get('income_tax_expense')):
+    if finite(out.get('pretax_profit')) and out['pretax_profit']>0 and finite(out.get('income_tax_expense')) and not conflicts(out,['pretax_profit','income_tax_expense']):
         rate=out['income_tax_expense']/out['pretax_profit']
         if 0<=rate<=1:out['historical_tax_rate']=rate
     working=['inventory_decrease','operating_receivables_decrease','operating_payables_increase']
-    if all(finite(out.get(k)) for k in working):out['delta_nwc_cashflow']=-sum(out[k] for k in working)
+    if all(finite(out.get(k)) for k in working) and not conflicts(out,working):out['delta_nwc_cashflow']=-sum(out[k] for k in working)
     hk = out.get('cashflow_derivation_method') == 'hk_operating'
-    if hk and all(finite(out.get(k)) for k in ['working_capital_before','cash_generated_operations']):
+    if hk and all(finite(out.get(k)) for k in ['working_capital_before','cash_generated_operations']) and not conflicts(out,['working_capital_before','cash_generated_operations']):
         out['delta_nwc_cashflow'] = out['working_capital_before']-out['cash_generated_operations']
     specs = {
         'ebitda': ('合并净利润 + 所得税费用 + 费用化利息 + 折旧摊销',
@@ -45,6 +50,11 @@ def derive(stock):
         specs['fcff_estimate'] = ('经营利润 × (1−历史有效税率) + 折旧摊销 − 现金资本支出 − 新增使用权资产 − 营运资本增加额',
             ['operating_ebit','historical_tax_rate','depreciation_amortization','capex','right_of_use_additions','delta_nwc_cashflow'],
             lambda v:v[0]*(1-v[1])+v[2]-v[3]-v[4]-v[5])
+    a_share = out.get('cashflow_derivation_method') == 'a_financing_leases'
+    if a_share:
+        formula, keys, base_calculate = specs['fcff_estimate']
+        specs['fcff_estimate'] = (formula+' − 新增使用权资产', keys+['right_of_use_additions'],
+                                 lambda v, fn=base_calculate: fn(v[:-1])-v[-1])
     us = out.get('cashflow_derivation_method') in ('us_cashflow_bridge','us_equipment_cash_basis')
     if us:
         specs['fcff_estimate'] = ('经营现金流 + 费用化利息×(1−历史有效税率) − 现金资本支出 − 股权激励 − 新增融资租赁资产',
@@ -56,20 +66,37 @@ def derive(stock):
             specs['fcff_estimate']=('经营现金流 + 费用化利息×(1−历史税率) − 资本支出 − 股权激励 − 设备融资还本（现金成本近似）',
                 ['ocf','interest_expense','historical_tax_rate','capex','stock_compensation','equipment_principal'],
                 lambda v:v[0]+v[1]*(1-v[2])-v[3]-v[4]-v[5])
+    # EBIT-based FCFF must use the same financing treatment as the net-debt bridge.
+    # Cash capex alone excludes newly financed lease assets; unknown is not zero.
+    if hk or us or a_share:
+        lease_key='right_of_use_additions' if hk or a_share else 'finance_lease_additions'
+        formula,keys,base_calculate=specs['fcff']
+        specs['fcff']=(formula+' − 新增融资口径租赁资产',keys+[lease_key],
+                       lambda values,fn=base_calculate:fn(values[:-1])-values[-1])
     for metric, (formula, keys, calculate) in specs.items():
         inputs = {k: out.get(k) for k in keys}
         missing = [k for k, v in inputs.items() if not finite(v)]
         invalid = metric == 'fcff' and finite(inputs['normalized_tax_rate']) and not 0 <= inputs['normalized_tax_rate'] <= 1
-        invalid = invalid or any(finite(inputs.get(k)) and inputs[k]<0 for k in ('capex','depreciation_amortization','interest_expense','right_of_use_additions'))
+        invalid = invalid or any(finite(inputs.get(k)) and inputs[k]<0 for k in ('capex','depreciation_amortization','interest_expense','right_of_use_additions','finance_lease_additions'))
+        dependencies=list(keys)
+        if 'historical_tax_rate' in keys:dependencies += ['pretax_profit','income_tax_expense']
+        if 'ebit_unadjusted' in keys:dependencies += ['pretax_profit','interest_expense']
+        if 'delta_nwc_cashflow' in keys:dependencies += ['working_capital_before','cash_generated_operations'] if hk else working
+        alignment=conflicts(out,dependencies)
+        invalid = invalid or bool(alignment)
         value = None if missing or invalid else calculate(list(inputs.values()))
+        scope_reason = out.get('cashflow_review_reason')
+        if scope_reason:
+            value = None
         if value is not None and not finite(value):invalid=True;value=None
         was_derived = stock.get('field_provenance', {}).get(metric, {}).get('kind') == 'DERIVED_UNVERIFIED' and metric not in stock.get('user_overrides', [])
         reported = None if was_derived else out.get(metric)
         difference = value-reported if value is not None and finite(reported) else None
         calculations[metric] = {'formula': formula, 'inputs': inputs, 'input_labels':LABELS,'missing': missing,
-            'calculated_value': value, 'reported_value': reported, 'difference': difference,
+            'metadata_gaps':unknown_metadata(out,dependencies),
+            'alignment_issues':alignment, 'calculated_value': value, 'reported_value': reported, 'difference': difference,
             'period': out.get('report_date'), 'currency': out.get('financial_currency'),
-            'status': '输入口径无效：检查税率、费用符号或数值范围' if invalid else '计算待补数据' if value is None else '已按接口明细推导，原文口径待核验',
+            'status': '输入口径冲突：'+'；'.join(alignment) if alignment else '输入口径无效：检查税率、费用符号或数值范围' if invalid else '计算待补数据' if value is None else '已按接口明细推导，原文口径待核验',
             'verification': '算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对',
             'raw_tables': out.get('raw_reports', [])}
         if metric=='fcff_estimate':
@@ -94,5 +121,11 @@ def derive(stock):
             out['field_provenance'] = provenance
         elif was_derived and value is None:
             out[metric] = None
+        if scope_reason:
+            calculations[metric]['status']='口径待核验：'+scope_reason
+            calculations[metric]['verification']=scope_reason
+            calculations[metric]['formula']='暂不计算：须先统一会计口径'
+            if 'bridge_formula' in calculations[metric]:
+                calculations[metric]['bridge_formula']=scope_reason
     out['calculations'] = calculations
     return out

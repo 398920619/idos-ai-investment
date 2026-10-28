@@ -1,6 +1,6 @@
 /* Read current form values on every send, never cache a prior company's context. */
 (() => {
-  const fields='code name sector currency valuation_currency financial_currency data_source report_date as_of price shares net_income revenue equity ebitda net_debt dps fcf ordinary_bvps roe payout_ratio default_assumptions user_overrides bank_model_source bank_model_report_date bank_model_note dividend_basis dcf_blocked_reason is_financial'.split(' ');
+  const fields='code name sector currency valuation_currency financial_currency data_source report_date as_of price shares net_income revenue equity ebitda net_debt dps fcf ordinary_bvps roe payout_ratio default_assumptions user_overrides bank_model_source bank_model_report_date bank_model_note dividend_basis dcf_blocked_reason is_financial bank_model_roe field_provenance enterprise_valuation_blockers equity_bridge_adjustment minority_equity other_equity_instruments other_equity_distributions ordinary_income_adjustment valuation_model_blockers'.split(' ');
   const pick=s=>Object.fromEntries(fields.filter(k=>s[k]!==undefined).map(k=>[k,s[k]]));
   window.getChatPageContext=()=>{
     if(typeof currentStock!=='undefined'){

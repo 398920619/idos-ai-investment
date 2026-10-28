@@ -14,6 +14,16 @@ const quality=(unit='元')=>({cards:[{inputs:[
  {key:'capex',value:30,currency:'CNY',period:'2025',unit}
 ]}]});
 
+test('scenario overrides cannot put other-currency values on the original currency axis',()=>{
+ const data=valuation();data.models[0].scenarios[1].currency='USD';
+ const rows=charts.scenarioRows(data);
+ assert.equal(rows[0].scenarios.some(s=>s.key==='base'),false);
+ const ddm={currency:'HKD',quote_currency:'HKD',price:100,price_comparable:true,
+   models:[{model:'DDM',currency:'HKD',scenarios:[{...scenario('base',90),currency:'HKD'}]}]};
+ assert.match(charts.scenarioHtml(ddm),/90 HKD\/股/);
+ assert.match(charts.scenarioHtml(ddm),/class="rc-price"/);
+});
+
 test('scenario comparison retains real zero and pressure, excludes other currencies and missing values',()=>{
  const data=valuation(),before=JSON.stringify(data),rows=charts.scenarioRows(data),html=charts.scenarioHtml(data,350);
  assert.deepEqual(rows.map(r=>r.model),['DCF','PB']);assert.equal(rows[1].scenarios[0].value,0);

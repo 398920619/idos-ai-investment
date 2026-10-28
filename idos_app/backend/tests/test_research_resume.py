@@ -44,7 +44,7 @@ class ResumeTests(unittest.TestCase):
             saved=restore_run(ai['research_run_id'])
             fresh=saved['collection']
             evidence,again=research_claims.draft(pack,fresh,resume_run_id=ai['research_run_id'])
-        self.assertEqual(calls,['analysis','analysis','swot','review','review','tows','final'])
+        self.assertEqual(calls,['analysis','analysis','swot','review','review','final','tows','final'])
         self.assertFalse(again['can_resume']);self.assertEqual(len(evidence),8)
         self.assertTrue(any(d['id'].startswith('F-') for d in fresh['documents']))
         self.assertFalse(any(d['id'].startswith('F-') for d in restore_run(ai['research_run_id'])['collection']['documents']))

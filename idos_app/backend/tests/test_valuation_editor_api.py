@@ -28,6 +28,19 @@ class ValuationEditorApiTests(unittest.TestCase):
         return self.client.post('/api/stock/recompute',json={'code':'600519','research_pack_id':self.pack['id'],
             'assumptions':{},'simulation':{'runs':11,'seed':17,'dispersion':0},**extra})
 
+    def test_compact_reporting_date_supplement_keeps_frozen_source_and_rejects_other_year(self):
+        self.pack=research_pack.build({**self.stock,'report_date':'20251231','normalized_tax_rate':None})
+        update={'field':'normalized_tax_rate','value':.25,'source':'测试年报税率附注',
+                'period':'2025-12-31','user_supplied':True}
+        wrong=self.recompute(field_updates=[{**update,'period':'2024-12-31'}])
+        self.assertEqual(wrong.status_code,400,wrong.text)
+        response=self.recompute(field_updates=[update])
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(response.json()['data']['report_date'],'2025-12-31')
+        self.assertEqual(response.json()['data']['normalized_tax_rate'],.25)
+        self.assertEqual(research_pack.get(self.pack['id'])['stock']['report_date'],'20251231')
+        self.assertIsNone(research_pack.get(self.pack['id'])['stock']['normalized_tax_rate'])
+
     def test_recompute_same_snapshot_applies_assumptions_and_all_local_views(self):
         with patch.object(main.data_provider,'get_stock_data') as network,patch.object(ai_client,'chat') as chat:
             response=self.recompute(assumptions={'growth':.07,'wacc':.12},model='DCF')
@@ -36,7 +49,7 @@ class ValuationEditorApiTests(unittest.TestCase):
         self.assertEqual(data['valuation']['assumptions']['growth'],.07)
         self.assertEqual(data['valuation']['assumptions']['wacc'],.12)
         self.assertEqual(data['valuation']['simulation']['seed'],17)
-        for key in ('industry_valuation','data_audit','dupont','mfi','decision_map','survival_timeline','industry','industry_quiz'):
+        for key in ('industry_valuation','data_audit','dupont','mfi','decision_map','survival_timeline','industry','industry_quiz','learning'):
             self.assertIn(key,data)
         self.assertFalse(data['ai_called']);network.assert_not_called();chat.assert_not_called()
         self.assertEqual(research_pack.get(self.pack['id'])['stock'],self.stock)
@@ -46,6 +59,24 @@ class ValuationEditorApiTests(unittest.TestCase):
         self.assertEqual(response.status_code,200,response.text)
         data=response.json();self.assertEqual(data['valuation']['assumptions']['wacc'],data['default_assumptions']['wacc'])
         self.assertEqual(data['valuation']['channel'],{})
+
+    def test_missing_us_cashflow_components_can_be_evidenced_without_overwriting_snapshot(self):
+        from financial_derivation import derive
+        stock={**self.stock,'cashflow_derivation_method':'us_cashflow_bridge','financial_currency':'USD',
+            'valuation_currency':'USD','currency':'USD','ocf':1000,'capex':100,'stock_compensation':50,
+            'pretax_profit':500,'income_tax_expense':100,'interest_expense':None,'finance_lease_additions':None,
+            'fcff':None,'fcff_estimate':None}
+        self.pack=research_pack.build(derive(stock))
+        base={'source':'Test fixture annual note 8','period':'2025-12-31','currency':'USD','user_supplied':True}
+        updates=[{**base,'field':'interest_expense','value':20},{**base,'field':'finance_lease_additions','value':10}]
+        for changed in ({'value':-1},{'period':'2024-12-31'},{'currency':'CNY'},{'source':''}):
+            response=self.recompute(field_updates=[{**updates[0],**changed}]);self.assertEqual(response.status_code,400)
+        response=self.recompute(field_updates=updates)
+        self.assertEqual(response.status_code,200,response.text);data=response.json()['data']
+        self.assertEqual(data['fcff_estimate'],856)
+        self.assertTrue(all(data['field_provenance'][k]['user_supplied'] for k in ('interest_expense','finance_lease_additions')))
+        self.assertIsNone(research_pack.get(self.pack['id'])['stock']['fcff_estimate'])
+        self.assertIsNone(research_pack.get(self.pack['id'])['stock']['interest_expense'])
 
     def test_supplement_creates_new_evidenced_snapshot_without_mutating_original(self):
         stock={**self.stock,'equity':None};self.pack=research_pack.build(stock)

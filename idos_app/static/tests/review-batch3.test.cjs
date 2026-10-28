@@ -56,3 +56,61 @@ test('opening a legacy result destroys the detached editor and restores legacy a
  c.el('recomputeBtn').parentElement={hidden:true};c.renderValuation({data:{currency:'CNY'},valuation:{model:'NONE'}});
  assert.equal(destroyed,1);assert.equal(vm.runInContext('VALUATION_EDITOR',c),null);assert.equal(nodes.recomputeBtn.parentElement.hidden,false);
 });
+test('stress controls follow the selected model and discard hidden previous shocks',()=>{
+ const {c,nodes}=harness();c.el('sFcf').value='.5';c.el('sMultiple').value='.8';
+ c.syncStressControls('DDM');assert.equal(nodes.sDps.disabled,false);assert.equal(nodes.sFcf.disabled,true);assert.equal(nodes.sFcf.value,'1');assert.equal(nodes.sMultiple.disabled,true);
+ c.syncStressControls('PS');assert.equal(nodes.sMultiple.disabled,false);assert.equal(nodes.sGrowth.disabled,true);assert.equal(nodes.sDps.disabled,true);
+ c.syncStressControls('DCF');assert.equal(nodes.sFcf.disabled,false);assert.equal(nodes.sGrowth.disabled,false);assert.equal(nodes.sMultiple.disabled,true);
+});
+test('missing learning context shows a recovery path instead of an empty page',()=>{
+ const {c,nodes}=harness();c.renderLearning(stock());assert.match(nodes.learning.innerHTML,/研究复盘尚未完成|本次复盘尚未完成/);assert.match(nodes.learning.innerHTML,/studio#review/);
+});
+
+test('HK summary separates original financial currency from converted HKD and dated FX',()=>{
+ const {c,nodes}=harness(),r=stock();r.data.market='HK';r.valuation.currency='HKD';r.valuation.quote_currency='HKD';r.valuation.price_comparable=true;
+ r.valuation.fx_conversion={status:'converted',from_currency:'CNY',rate:1.2,date:'2026-10-23',provider:'欧洲央行 ECB'};
+ c.renderAnalysisSummary(r);const html=nodes.analysisSummary.innerHTML;
+ assert.match(html,/财报保留 CNY 原值/);assert.match(html,/估值展示 HKD\/股/);assert.match(html,/1 CNY = 1.200000 HKD/);assert.match(html,/2026-10-23/);assert.match(html,/欧洲央行 ECB/);
+ r.valuation.currency='CNY';r.valuation.price_comparable=false;r.valuation.fx_conversion={status:'unavailable',reason:'汇率已过期；保留原币估值'};
+ c.renderAnalysisSummary(r);assert.match(nodes.analysisSummary.innerHTML,/汇率已过期/);assert.doesNotMatch(nodes.analysisSummary.innerHTML,/1.200000/);
+ r.data.report_ccy='CNY';r.data.fx_rate_cny_hkd=1.166;c.renderOverview(r);assert.doesNotMatch(nodes.overview.innerHTML,/已按即期汇率|1.166/);
+});
+
+test('converted HK model details label original cashflows and HKD sensitivity separately',()=>{
+ const {c}=harness();vm.runInContext(fs.readFileSync(path.join(__dirname,'../research.js'),'utf8'),c);
+ const root=new Element();c.window.renderResearchDetails(root,{currency:'HKD',models:[{model:'DCF',currency:'HKD',calculation_currency:'CNY',enterprise_value:100000000,terminal_share:.7,
+  forecast_cashflows:[{year:1,cashflow:20000000,present_value:18000000}],equity_bridge:{enterprise_value:100000000,net_debt:50000000,shares:1000000},
+  cashflow_calculation:{inputs:{operating_ebit:30000000,historical_tax_rate:.25,right_of_use_additions:10000000,delta_nwc_cashflow:-3000000}},sensitivity:[{parameter:'wacc',change:'+1个百分点',value:60,delta:-10}]}]});
+ const text=root.textContent;assert.match(text,/2,000万 CNY/);assert.match(text,/1,800万 CNY/);assert.match(text,/100万股/);assert.match(text,/25%/);assert.match(text,/1,000万 CNY/);assert.match(text,/-300万 CNY/);
+ assert.match(text,/重算值（HKD\/股）/);assert.doesNotMatch(text,/2,000万 HKD|1,800万 HKD|25 CNY/);
+});
+
+
+test('explicit zero stress overrides are sent and reset restores baseline',async()=>{
+ const {c,nodes,set}=harness();set({...stock(),research_pack_id:'frozen',valuation:{model:'DCF',scenarios:{p50:100}}});
+ c.syncStressControls('DCF');for(const id of ['sGrowth','sWacc','sTerminal'])c.el(id).value='0';
+ for(const id of ['sFcf','sDps','sMultiple'])c.el(id).value='1';
+ let sent;c.fetch=async(url,options)=>{sent=options.body;return{ok:true,json:async()=>({available:false,reason:'test'})};};
+ c.el('sGrowthOverride').checked=true;c.el('sTerminalOverride').checked=true;
+ await c.runStress();assert.equal(sent.get('growth'),'0');assert.equal(sent.get('terminal'),'0');assert.equal(sent.has('wacc'),false);
+ c.resetStress();await c.runStress();assert.equal(sent.has('growth'),false);assert.equal(sent.has('terminal'),false);
+ c.syncVal('sGrowth','sGrowthV');assert.equal(nodes.sGrowthOverride.checked,true);
+ c.syncStressControls('PS');assert.equal(nodes.sGrowthOverride.checked,false);assert.equal(nodes.sGrowthOverride.disabled,true);
+});
+test('stress shows actual stressed prices and signed change',()=>{
+ const {c,nodes}=harness();c.renderStressResult({baseline_scenarios:{neutral_p50:100},stressed_scenarios:{neutral_p50:80},delta:{p50_delta_pct:-20},changed_inputs:['growth 0%']});
+ assert.match(nodes.stressResult.innerHTML,/压力 P50/);assert.match(nodes.stressResult.innerHTML,/>80</);assert.match(nodes.stressResult.innerHTML,/较基线 -20%/);
+});
+test('frozen overview metrics display converted dividend and suppress guessed annualization',()=>{
+ const {c,nodes}=harness(),r=stock();r.data.dividend_yield=null;r.data.roe_basis='年化约 20%';
+ r.overview_metrics={dividend_yield:2.4,dividend_note:'ECB 2026-10-23',roe_basis:'期间需核验，不自动年化'};c.renderOverview(r);
+ assert.match(nodes.overview.innerHTML,/2.4%/);assert.match(nodes.overview.innerHTML,/ECB 2026-10-23/);assert.doesNotMatch(nodes.overview.innerHTML,/年化约/);
+});
+
+test('overview exposes ratio period and method beside values, including old snapshots',()=>{
+ const {c,nodes}=harness(),r=stock();r.data.roe=1;r.data.payout_ratio=.2;
+ c.renderOverview(r);assert.match(nodes.overview.innerHTML,/ROE · 期间待核验/);assert.match(nodes.overview.innerHTML,/参考分红率 · 期间待核验/);
+ r.overview_metrics={roe_label:'净利 / 期末净资产',payout_label:'参考分红率 · TTM',payout_note:'不可与年报利润混算',payout_period:'TTM'};
+ c.renderOverview(r);assert.match(nodes.overview.innerHTML,/净利 \/ 期末净资产/);assert.match(nodes.overview.innerHTML,/不可与年报利润混算/);
+ r.overview_metrics.roe_label='<img src=x>';c.renderOverview(r);assert.doesNotMatch(nodes.overview.innerHTML,/<img src=x>/);
+});

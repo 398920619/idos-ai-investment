@@ -66,6 +66,14 @@ def build(p):
     # Derived financial facts retain the original data mode and reporting period.
     for key,label in [('revenue','收入'),('net_income','归母净利润'),('fcf','自由现金流'),('net_debt','净债务'),('roe','ROE')]:
         if stock.get(key) is not None:
+            if key == 'roe':
+                from overview_metrics import ratio_context
+                context=ratio_context(stock,key)
+                clean.append({'section':'财务质量与资本配置','claim':context['label']+'：'+str(stock[key])+'%；'+context['note'],
+                    'source':context['source'],'as_of':context['period'],'kind':'接口或算术参考值，未独立核验',
+                    'mechanism':'指标期间与平均或期末净资产口径需分别核验','variable':key,'indicator':context['label'],
+                    'falsifier':'发现期间、净资产口径或利润归属不一致时重新核对'})
+                continue
             clean.append({'section':'财务质量与资本配置','claim':label+'：'+str(stock[key]),'source':'原数据接口 / '+str(stock.get('data_source') or '来源未标注'),'as_of':stock.get('report_date'),'kind':'接口值，未独立核验','mechanism':'需结合财报口径与现金流质量复核','variable':key,'indicator':label,'falsifier':'发现口径、归属或时点不一致时重新计算'})
     sections=[]
     for name in SECTIONS:
@@ -97,7 +105,7 @@ def build(p):
             if e.get('counterargument'):lines.append('  反对论点：'+str(e['counterargument']))
         if sec['title']=='估值与反向估值':
             for m in result.get('models',[]):
-                lines+=['### '+m['model'],'定位：'+str(m.get('role') or '待评估')+'；'+str(m.get('suitability_reason') or ''),str(m.get('formula') or m.get('reason') or ''),'基准值：'+(str(m['value'])+' '+str(result.get('currency'))+'/股' if m.get('value') is not None else '未计算：'+str(m.get('reason') or '必要输入不足'))]
+                lines+=['### '+m['model'],'定位：'+str(m.get('role') or '待评估')+'；'+str(m.get('suitability_reason') or ''),str(m.get('formula') or m.get('reason') or ''),'基准值：'+(str(m['value'])+' '+str(m.get('currency') or result.get('currency'))+'/股' if m.get('value') is not None else '未计算：'+str(m.get('reason') or '必要输入不足'))]
                 for s in m.get('scenarios',[]):lines.append('- '+s['label']+'：'+str(s.get('value'))+'；'+str(s.get('reason') or s.get('status')))
                 lines += ['\n| 参数 | 实际值 | 性质 | 来源 / 日期 |','| --- | --- | --- | --- |']
                 for e in m.get('evidence',[]):

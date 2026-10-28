@@ -11,7 +11,7 @@ function renderIndustryModels(result){
     const list=make('div',null,'model-list');
     for(const m of models){
       const row=make('details'),summary=make('summary',m.model);
-      const amount=m.status==='ok'?(window.IDOSDisplay?.money(m.value,result.currency,{perShare:true})??m.value+' '+result.currency+'/股'):m.status==='not_applicable'?'当前业务不适用':'待补条件';
+      const amount=m.status==='ok'?(window.IDOSDisplay?.money(m.value,m.currency||result.currency,{perShare:true})??m.value+' '+(m.currency||result.currency)+'/股'):m.status==='not_applicable'?'当前业务不适用':'待补条件';
       summary.append(make('span',amount,'model-state'));row.append(summary);
       if(m.role||m.suitability_reason)row.append(make('p',[m.role,m.suitability_reason].filter(Boolean).join(' · ')));
       row.append(make('p',m.status==='ok'?(m.basis||m.formula||'查看模型参数及来源'):(m.reason||'条件尚不完整')));

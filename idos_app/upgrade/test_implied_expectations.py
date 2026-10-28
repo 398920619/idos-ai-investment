@@ -42,3 +42,11 @@ class ImpliedExpectationsTests(unittest.TestCase):
         r = self.calc('PB', {'ordinary_bvps': 8}, {'peer_pb': 2})
         self.assertEqual(r['value'], 15)
         self.assertEqual(r['status'], 'solved')
+
+    def test_dcf_negative_lower_equity_still_brackets_positive_price(self):
+        a = {'years': 5, 'growth': .08, 'terminal_growth': .02, 'wacc': .09, 'fcff': 163}
+        r = self.calc('DCF', {'net_debt': 265, 'equity_bridge_adjustment': 87, 'price': 350, 'shares': 9}, a)
+        self.assertEqual(r['status'], 'solved')
+        self.assertLessEqual(r['relative_error'], .001)
+        low = evaluate_base({'sector':'一般', 'currency':'CNY', 'shares':9, 'net_debt':265, 'equity_bridge_adjustment':87}, {**a, 'growth':-.5}, None, locked_route=('一般',['DCF']))['models'][0]
+        self.assertNotEqual(low['status'], 'ok')

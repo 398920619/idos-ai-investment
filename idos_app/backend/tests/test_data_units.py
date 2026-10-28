@@ -19,6 +19,7 @@ class DataUnitTests(unittest.TestCase):
         ak=Mock()
         ak.stock_financial_report_sina.side_effect=lambda stock,symbol:{'利润表':pl,'现金流量表':cf,'资产负债表':bs}[symbol]
         ak.stock_zh_a_gbjg_em.return_value=pd.DataFrame([{'变更日期':'2025-12-18','总股本':26589733140}])
+        self.enterContext(patch.object(d, '_a_share_table', side_effect=lambda code:ak.stock_zh_a_gbjg_em(symbol=code)))
         ak.stock_individual_info_em.return_value=pd.DataFrame()
         ak.stock_dividend_cninfo.return_value=pd.DataFrame([
             {'报告时间':'2025半年报','派息比例':2.2,'除权日':'2025-09-30'},
@@ -35,10 +36,25 @@ class DataUnitTests(unittest.TestCase):
         self.assertEqual(s['total_liab'],263982621036)
         self.assertEqual(s['fcf'],44447218533)
         self.assertAlmostEqual(s['fcf']/s['shares'],1.67159,places=4)
-        self.assertEqual(s['net_debt'],98916028471)
+        self.assertEqual(s['net_debt'],103276634446)
+        self.assertEqual(s['cash'],65576737700)
+        self.assertEqual(s['cash_for_debt_bridge'],61216131725)
         self.assertAlmostEqual(s['dps'],.6)
         r=valuation.run_valuation({**s,'price':34.11})
         self.assertLess(r['dcf']['inputs']['fcf0_per_share'],2)
+
+    def test_zijin_depreciation_total_reconciles_investment_property_without_double_counting(self):
+        values={'REPORT_DATE':'2025-12-31','FA_IR_DEPR':12272132815,
+                'OILGAS_BIOLOGY_DEPR':12211778512,'IR_DEPR':60354303,
+                'IA_AMORTIZE':3731976200,'LPE_AMORTIZE':462020353,'USERIGHT_ASSET_AMORTIZE':211598222,
+                'NETPROFIT':63822189587,'NETCASH_OPERATE':75429516296}
+        for investment,expected in [(60354303,16677727590),(None,None),(10,None)]:
+            with self.subTest(investment=investment):
+                ak,_=self.make_source()
+                ak.stock_cash_flow_sheet_by_yearly_em.return_value=pd.DataFrame([{**values,'IR_DEPR':investment}])
+                with patch.object(d,'_lazy_akshare',return_value=ak):stock=d.fetch_a_fundamentals('601899')
+                self.assertEqual(stock.get('depreciation_amortization'),expected)
+                if expected:self.assertEqual(stock['depreciation_reconciliation']['total'],12272132815)
 
     def test_missing_share_source_never_uses_capital(self):
         ak,_=self.make_source();ak.stock_zh_a_gbjg_em.side_effect=RuntimeError('offline')
@@ -62,4 +78,4 @@ class DataUnitTests(unittest.TestCase):
     def test_small_percent_roe_and_audit(self):
         self.assertAlmostEqual(valuation.derive_growth({'roe':.8,'payout_ratio':.5},.12)[0],.004)
         audit=enhancements.data_audit({'roe':.8,'net_income':8,'equity':1000})
-        self.assertEqual(audit['verification_log'][0]['status'],'pass')
+        self.assertEqual(audit['verification_log'][0]['status'],'info')

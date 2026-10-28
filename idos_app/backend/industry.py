@@ -190,11 +190,11 @@ def industry_card(data: dict, valuation: dict):
         band_note = comparison['comparison_reason']
     if pe and pe_band:
         if pe < pe_band[0]:
-            band_note = f"当前 PE≈{pe} 低于行业中枢 {pe_band}（可能低估或隐含悲观）"
+            band_note = f"当前 PE≈{pe} 低于预设框架带 {pe_band}；该带不是行业统计，不能据此判断低估。"
         elif pe > pe_band[1]:
-            band_note = f"当前 PE≈{pe} 高于行业中枢 {pe_band}（可能高估或高成长溢价）"
+            band_note = f"当前 PE≈{pe} 高于预设框架带 {pe_band}；该带不是行业统计，不能据此判断高估。"
         else:
-            band_note = f"当前 PE≈{pe} 处于行业中枢 {pe_band} 区间"
+            band_note = f"当前 PE≈{pe} 位于预设框架带 {pe_band}；仅供研究提问，不是已核验的合理价格区间。"
     # 红旗扫描（结合该行业 red_flags 与个股特征）
     flags = []
     for rf in prof["red_flags"]:

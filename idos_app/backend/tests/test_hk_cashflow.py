@@ -73,7 +73,7 @@ class HKCashflowTests(unittest.TestCase):
     def test_cross_currency_dividend_yield_is_not_computed(self):
         import data_provider as dp
         fund=dict(self.stock(),dps_currency='CNY')
-        with patch.object(dp,'fetch_quote',return_value={'price':100,'currency':'HKD','name':'测试公司'}),patch.object(dp,'fetch_hk_fundamentals',return_value=fund):
+        with patch('hk_fx.fetch',return_value={'status':'unavailable'}),patch.object(dp,'fetch_quote',return_value={'price':100,'currency':'HKD','name':'测试公司'}),patch.object(dp,'fetch_hk_fundamentals',return_value=fund):
             s=dp.get_stock_data('01234',force_mode='live')
         self.assertIsNone(s['dividend_yield'])
 

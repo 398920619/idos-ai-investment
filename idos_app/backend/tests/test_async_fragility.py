@@ -72,7 +72,7 @@ class AsyncResponsivenessTests(unittest.IsolatedAsyncioTestCase):
     async def test_stock_fetch_for_shock_does_not_block_health(self):
         response = await self.assert_responsive('/api/stock/shock', {'data': {'code': 'FIXTURE', 'military': 2}},
             lambda fn: patch.object(main.data_provider, 'get_stock_data', side_effect=fn), {'price': 30})
-        self.assertEqual(response, main.st.shock_matrix({'military': 2, 'climate': 0, 'economy': 0}, 30))
+        self.assertEqual({k:v for k,v in response.items() if k not in ('currency','base_price','as_of','research_pack_id')}, main.st.shock_matrix({'military': 2, 'climate': 0, 'economy': 0}, 30))
 
     async def test_macro_scenario_does_not_block_health(self):
         result = {'fixture': 'scenario'}

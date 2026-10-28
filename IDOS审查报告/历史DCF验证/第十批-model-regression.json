@@ -1,0 +1,62 @@
+[
+  {
+    "fixture": "00700.json",
+    "unchanged": true,
+    "models": 7
+  },
+  {
+    "fixture": "00883.json",
+    "unchanged": true,
+    "models": 6
+  },
+  {
+    "fixture": "00939.json",
+    "unchanged": true,
+    "models": 8
+  },
+  {
+    "fixture": "01810.json",
+    "unchanged": true,
+    "models": 7
+  },
+  {
+    "fixture": "03690.json",
+    "unchanged": true,
+    "models": 9
+  },
+  {
+    "fixture": "09988.json",
+    "unchanged": true,
+    "models": 8
+  },
+  {
+    "fixture": "09992.json",
+    "unchanged": true,
+    "models": 6
+  },
+  {
+    "fixture": "300750.json",
+    "unchanged": true,
+    "models": 7
+  },
+  {
+    "fixture": "600036.json",
+    "unchanged": true,
+    "models": 8
+  },
+  {
+    "fixture": "600519.json",
+    "unchanged": true,
+    "models": 6
+  },
+  {
+    "fixture": "601318.json",
+    "unchanged": true,
+    "models": 7
+  },
+  {
+    "fixture": "601899.json",
+    "unchanged": true,
+    "models": 6
+  }
+]

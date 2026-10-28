@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend.valuation_currency import currency_context
+from backend.valuation_currency import currency_context, model_currency_context, display_currency_context, convert_model
 
 LABELS = {"equity": "归母净资产", "shares": "总股数", "net_income": "归母净利润", "revenue": "收入", "ebitda": "EBITDA", "net_debt": "净债务", "dps": "每股股利", "fcff": "规范 FCFF", "years": "预测年数", "growth": "预测期增长", "terminal_growth": "永续增长", "wacc": "WACC", "cost_equity": "权益成本", "sustainable_roe": "可持续 ROE", "terminal_roe": "期末 ROE", "peer_pe": "参考 PE", "peer_ps": "参考 PS", "peer_pb": "参考 PB", "target_peg": "目标 PEG", "earnings_growth": "盈利增长", "peer_ev_ebitda": "参考 EV/EBITDA", "cashflow_factor": "现金流比例", "wholesale_price": "同规格批价", "factory_price": "同规格出厂价", "inventory_days": "渠道库存天数", "contract_liability_yoy": "合同负债同比", "source": "渠道数据来源", "observed_at": "核验日期"}
 
@@ -139,9 +139,15 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
         return int(value)
     for model in models:
         role, rationale = suitability(model, stock, a)
-        item = {"model": model, "status": "missing", "value": None, 'role':role, 'suitability_reason':rationale}
-        if not currency['valuation_ready']:
-            item['reason'] = currency['comparison_reason']
+        model_currency = model_currency_context(stock, model)
+        item = {"model": model, "status": "missing", "value": None, 'role':role, 'suitability_reason':rationale, **model_currency}
+        from valuation_review import bridge as bridge_review
+        review=bridge_review(stock,model)
+        if review:item['bridge_review']=review
+        if model in ('PE','PEG'):
+            item['share_basis_note']='归母净利润 / 当前快照股数为每股研究基准，不是披露 EPS；需核验普通股利润归属、库存股和潜在稀释。'
+        if not model_currency['valuation_ready']:
+            item['reason'] = model_currency['comparison_reason']
             results.append(item)
             continue
         if role == '不适用':
@@ -149,9 +155,15 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
             results.append(item)
             continue
         try:
+            if (stock.get('valuation_model_blockers') or {}).get(model):
+                raise ValueError(stock['valuation_model_blockers'][model])
+            from equity_bridge import validate_shares, claims, EV_MODELS
+            if model != 'DDM':validate_shares(stock)
+            if model in EV_MODELS:claims(stock)
             from upgrade.research import advanced_value, ADVANCED
             if model in ADVANCED:
                 item.update(advanced_value(model, stock, a))
+                convert_model(stock,item)
                 results.append(item)
                 continue
             if model not in ("PB-ROE", "RIM", "PE", "PEG", "PS", "PB", "EV/EBITDA", "DCF", "DDM"):
@@ -159,12 +171,10 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                 results.append(item)
                 continue
             if model in ("PB-ROE", "RIM"):
-                if stock.get("ordinary_bvps") is not None:
-                    bv = s("ordinary_bvps", .000001)
-                    bv_basis = "披露的普通股每股净资产"
-                else:
-                    bv = s("equity", .000001) / s("shares", .000001)
-                    bv_basis = "归母净资产 / 总股数（需核查优先股及永续资本影响）"
+                from equity_bridge import ordinary_book
+                bv, bv_basis, book_calculation = ordinary_book(stock)
+                if bv <= 0: raise ValueError('普通股净资产必须为正，不能进行正市净率估值')
+                if book_calculation: item['ordinary_equity_calculation'] = book_calculation
                 roe, r, g = p("sustainable_roe", -.5, 1), p("cost_equity", .001, 1), p("terminal_growth", -.5, .2)
                 if r <= g:
                     raise ValueError("权益成本必须大于永续增长率")
@@ -188,7 +198,12 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                 item["basis"] = bv_basis
                 item["implied_pb"] = value / bv
             elif model in ("PE", "PEG"):
-                eps = s("net_income", .000001) / s("shares", .000001)
+                from equity_bridge import ordinary_income
+                income, income_note = ordinary_income(stock)
+                if income <= 0: raise ValueError('普通股盈利必须为正，不能进行正市盈率估值')
+                eps = income / s("shares", .000001)
+                item['share_basis_note'] = income_note
+                item['ordinary_income'] = income
                 multiple = p("peer_pe", .001, 500) if model == "PE" else p("target_peg", .001, 10) * p("earnings_growth", .000001, 1) * 100
                 item["effective_inputs"] = {"每股盈利": eps, "采用PE": multiple}
                 value = eps * multiple
@@ -198,14 +213,17 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                 value = s("revenue", .000001) / s("shares", .000001) * p("peer_ps", .001, 100)
                 formula = "每股收入 × 参考 PS（市值口径）"
             elif model == "PB":
-                bv=s('ordinary_bvps',.000001) if stock.get('ordinary_bvps') is not None else s('equity',.000001)/s('shares',.000001)
+                from equity_bridge import ordinary_book
+                bv, bv_basis, book_calculation = ordinary_book(stock)
+                if bv <= 0: raise ValueError('普通股净资产必须为正，不能进行正市净率估值')
+                if book_calculation: item['ordinary_equity_calculation'] = book_calculation
                 item["effective_inputs"] = {"每股净资产": bv, "采用PB": p("peer_pb", .001, 100)}
-                item['basis']='披露的普通股每股净资产' if stock.get('ordinary_bvps') is not None else '归母权益/股数；优先股及其他权益工具调整需核验'
+                item['basis']=bv_basis
                 value = bv * p("peer_pb", .001, 100)
                 formula = "每股净资产 × 参考 PB"
             elif model == "EV/EBITDA":
                 item["effective_inputs"] = {"EBITDA": s("ebitda", .000001), "采用EV/EBITDA": p("peer_ev_ebitda", .001, 200), "净债务": s("net_debt"), "股数": s("shares", .000001)}
-                bridge=number(stock.get('equity_bridge_adjustment',0),'其他权益扣减',0)
+                bridge=claims(stock)
                 value = (s("ebitda", .000001) * p("peer_ev_ebitda", .001, 200) - s("net_debt")-bridge) / s("shares", .000001)
                 item['effective_inputs']['其他权益扣减']=bridge
                 formula = "(EBITDA × 参考 EV/EBITDA − 净债务 − 已提供其他权益扣减) / 股数；未提供不代表已核实为零"
@@ -243,11 +261,10 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                         missing=stock.get('calculations',{}).get(calc_key,{}).get('missing',[])
                         from financial_derivation import LABELS as input_labels
                         missing=[input_labels.get(k,k) for k in missing]
+                        alignment=stock.get('calculations',{}).get(calc_key,{}).get('alignment_issues',[])
+                        if alignment:raise ValueError('FCFF输入口径冲突：'+'；'.join(alignment))
                         raise ValueError("FCFF待补："+('、'.join(missing) or '经营EBIT、税率及营运资本变动')+"。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。")
                 else:
-                    from backend.valuation_currency import currency_code
-                    if stock.get('dps_currency') is not None and currency_code(stock['dps_currency']) != currency['currency']:
-                        raise ValueError('股息与估值币种不同，DDM 需先核验年度股息币种与换汇。')
                     base = s("dps", .000001)
                     item["basis"] = stock.get("dividend_basis") or "数据接口提供的每股股利"
                 factor = p("cashflow_factor", 0, 1) if "cashflow_factor" in a else 1
@@ -259,7 +276,7 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                     item['terminal_share']=terminal/(explicit+terminal) if explicit+terminal else None
                     item['forecast_cashflows']=[{'year':t,'cashflow':base*(1+g)**t,'present_value':base*(1+g)**t/(1+r)**t} for t in range(1,n+1)]
                     item['equity_bridge']={'enterprise_value':explicit+terminal,'net_debt':stock.get('net_debt'),'other_claims':stock.get('equity_bridge_adjustment',0),'shares':stock.get('shares'),'note':'净债务或股数未核验时仅展示假设下的企业价值，不将其冒充每股价值。'}
-                bridge=number(stock.get('equity_bridge_adjustment',0),'其他权益扣减',0) if model=='DCF' else 0
+                bridge=claims(stock) if model=='DCF' else 0
                 value = (explicit + terminal - s("net_debt")-bridge) / s("shares", .000001) if model == "DCF" else explicit + terminal
                 if check:
                     item["channel_status"] = "已按情景校正" if adjusted else "财报基础值，未作渠道校正"
@@ -279,15 +296,21 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
             item.update(status="ok", value=round(value, 4), formula=formula)
         except ValueError as exc:
             item["reason"] = str(exc)
+        convert_model(stock,item)
         results.append(item)
-    valid = [item["value"] for item in results if item["status"] == "ok" and item.get('role')=='主要方法候选']
+    currency=display_currency_context(stock)
+    valid = [item["value"] for item in results if item["status"] == "ok" and item.get('role')=='主要方法候选' and item['currency']==currency['currency']]
     divergence = (max(valid) - min(valid)) / min(valid) if len(valid) >= 2 and min(valid) > 0 else None
     warnings = list(check["warnings"]) if check else []
+    warnings.append('增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。')
     warnings.extend(stock.get('data_issues') or [])
-    if stock.get('net_debt_note'):warnings.append(stock['net_debt_note'])
-    if stock.get('equity_bridge_note'):warnings.append(stock['equity_bridge_note'])
-    if stock.get('net_debt_unconfirmed_components'):
-        warnings.append('净债务仍是已取得项目的近似合计，尚未确认：'+'、'.join(stock['net_debt_unconfirmed_components'])+'；缺项没有证明为零，企业价值转股权价值需进一步核验。')
+    from equity_bridge import EV_MODELS
+    if any(m['model'] in EV_MODELS and m.get('role') != '不适用' for m in results):
+        if stock.get('net_debt_note'): warnings.append(stock['net_debt_note'])
+        if stock.get('equity_bridge_note'): warnings.append(stock['equity_bridge_note'])
+        if stock.get('net_debt_unconfirmed_components'):
+            prefix = '净债务采用已取得项目的条件性小计，尚未确认：' if stock.get('net_debt') is not None else '净债务尚无法计算，待核验：'
+            warnings.append(prefix+'、'.join(stock['net_debt_unconfirmed_components'])+'；缺项没有证明为零，企业价值转股权价值需进一步核验。')
     if valid and min(valid) == 0:
         warnings.append("存在零权益情景，不计算以最小值为分母的模型分歧")
     if divergence is not None and divergence > (.3 if category == "白酒" else .5):

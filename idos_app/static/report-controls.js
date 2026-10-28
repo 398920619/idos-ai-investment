@@ -10,7 +10,7 @@
   if(report.version&&report.company?.code){for(const [label,format] of [['导出本版 Word','docx'],['导出本版 PDF','pdf']]){const button=make('button',label);button.onclick=async()=>{button.disabled=true;try{const response=await fetch(options.api+'/api/stock/report/'+format,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:report.company.code,version:report.version})});if(!response.ok){const error=await response.json();throw Error(error.detail||'导出失败');}const url=URL.createObjectURL(await response.blob()),link=make('a');link.href=url;link.download=`IDOS_${report.company.code}_${report.version.slice(0,12)}.${format}`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='已导出所选报告快照，没有更新或重新生成观点。';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}};actions.append(button);}}
   const active=()=>card.isConnected&&options.isCurrent();
   const fetchReport=async(path,body)=>{
-   const id=++request;status.textContent=body?'正在继续未完成步骤，已完成步骤将复用；这次会调用 AI。':'正在读取保存的报告…';
+   const id=++request;status.textContent=!body?'正在读取保存的报告…':path.endsWith('/resume')?'正在继续未完成步骤，已完成步骤将复用；这次会调用 AI。':'正在重新采集公司原文并生成研究；本次会调用 AI，结果返回后保存为新版本。';
    try{const response=await fetch(options.api+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);
     const result=await response.json();if(!active()||id!==request)return;
     if(!response.ok)throw Error(result.detail||'请求未完成');options.onReport(result);
@@ -30,6 +30,13 @@
    }catch(error){if(active())list.textContent=error.message;}
   };actions.append(history);
   const ai=report.ai||{};
+  if(ai.generation_status==='needs_materials'){
+   const notice=make('section');notice.className='report-controls';notice.setAttribute('role','status');
+   notice.append(make('h3','研究尚未生成：没有取得可用的公司原文'),make('p',ai.reason||'本次只取得目录或新闻摘要，尚未启动公司研究与 SWOT/TOWS。'));
+   for(const failure of (report.collection?.failures||[]).slice(0,4))notice.append(make('p',`${failure.source}：${failure.reason}`));
+   if(report.research_pack_id){const retry=make('button','重新采集并生成报告（调用 AI）');retry.onclick=()=>{retry.disabled=true;fetchReport('/api/research/company-report',{...(report.collection?._request||{}),pack_id:report.research_pack_id,use_ai:true}).finally(()=>retry.disabled=false);};notice.append(retry);}
+   card.prepend(notice);
+  }
   if(report.version&&report.company?.code){const tracking=make('details');tracking.append(make('summary','冻结关键研究判断，供到期复盘（最多三项）'),make('p','填写可观察指标及数值，确认后与本报告版本绑定；到期提醒不调用 AI，实际结果需要核验后登记。'));
    const form=make('form'),fields={};
    for(const [key,label,type] of [['thesis','研究判断','text'],['metric','观察指标','text'],['prediction','预计数值','number'],['unit','单位（如亿元、%）','text'],['error_tolerance','允许绝对误差（同单位）','number'],['target_period','指标所属期间','text'],['due_at','复核日期','date'],['source','计划核对的原始来源','text'],['falsifier','什么结果会推翻判断','text']]){const labelNode=make('label',label+'：'),input=make('input');input.type=type;input.required=true;if(type==='number')input.step='any';if(key==='error_tolerance')input.min='0';fields[key]=input;labelNode.append(input);form.append(labelNode,make('br'));}

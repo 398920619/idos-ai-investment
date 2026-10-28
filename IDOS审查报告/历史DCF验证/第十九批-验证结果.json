@@ -1,0 +1,727 @@
+{
+  "batch": 19,
+  "build": "20261027-tencent-capital-19",
+  "scope": "腾讯音乐原始年度未经审计业绩公告中的子集团账面权益分层及2025年UMG接收事件；不代表逐项税基或少数权益估值已补齐",
+  "sources": {
+    "2024": {
+      "period": "2024-12-31",
+      "published_at": "2025-03-18",
+      "page": 15,
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0318/2025031800951.pdf",
+      "hash": "216c21dae419d94da0a49db63b931a831e017f2b8a4ba48036dd653b4f871693",
+      "currency": "CNY",
+      "unit": "million",
+      "audit_status": "unaudited",
+      "holder_components": [
+        2,
+        29035,
+        -520,
+        -550,
+        19845,
+        20051
+      ],
+      "holder_equity": 67863,
+      "nested_nci": 1863,
+      "total_equity": 69726,
+      "deferred_tax_liability": 198,
+      "distribution": null
+    },
+    "2025": {
+      "period": "2025-12-31",
+      "published_at": "2026-03-17",
+      "page": 18,
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031700836.pdf",
+      "hash": "c15aad1b08527c9817eda39aed0e11aae6358d6c54ff17ba312190aab318914f",
+      "currency": "CNY",
+      "unit": "million",
+      "audit_status": "unaudited",
+      "holder_components": [
+        2,
+        29919,
+        -801,
+        -664,
+        22450,
+        29381
+      ],
+      "holder_equity": 80287,
+      "nested_nci": 2763,
+      "total_equity": 83050,
+      "deferred_tax_liability": 504,
+      "distribution": {
+        "month": "2025-03",
+        "received_percent": 2,
+        "reported_gain_billion_cny": 2.37,
+        "page": 9
+      }
+    }
+  },
+  "tests": {
+    "backend": 664,
+    "upgrade": 28,
+    "frontend": 209,
+    "total": 901,
+    "all_passed": true
+  },
+  "regression": {
+    "frozen_models": [
+      {
+        "snapshot": "00700.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            581.5528
+          ],
+          [
+            "PS",
+            "ok",
+            291.6658
+          ],
+          [
+            "DCF",
+            "ok",
+            350.3546
+          ],
+          [
+            "DDM",
+            "ok",
+            86.9821
+          ],
+          [
+            "PEG",
+            "ok",
+            436.1646
+          ],
+          [
+            "PB",
+            "ok",
+            149.2604
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            352.2327
+          ]
+        ]
+      },
+      {
+        "snapshot": "00883.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            24.3853
+          ],
+          [
+            "PE",
+            "ok",
+            60.4069
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            45.3051
+          ],
+          [
+            "PB",
+            "ok",
+            19.8602
+          ]
+        ]
+      },
+      {
+        "snapshot": "00939.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            15.6468
+          ],
+          [
+            "RIM",
+            "ok",
+            15.5796
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            7.1833
+          ],
+          [
+            "PE",
+            "ok",
+            30.4679
+          ],
+          [
+            "PEG",
+            "ok",
+            22.851
+          ],
+          [
+            "PB",
+            "ok",
+            15.569
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "01810.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            37.9663
+          ],
+          [
+            "PS",
+            "ok",
+            62.5362
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            28.4746
+          ],
+          [
+            "PB",
+            "ok",
+            12.1356
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "03690.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PS",
+            "ok",
+            208.4205
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "Forward PE",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PE",
+            "not_applicable",
+            null
+          ],
+          [
+            "PEG",
+            "not_applicable",
+            null
+          ],
+          [
+            "PB",
+            "ok",
+            28.7613
+          ]
+        ]
+      },
+      {
+        "snapshot": "09988.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            125.1464
+          ],
+          [
+            "PS",
+            "ok",
+            181.4501
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            16.2179
+          ],
+          [
+            "PEG",
+            "ok",
+            93.8598
+          ],
+          [
+            "PB",
+            "ok",
+            62.6823
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "09992.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            123.3412
+          ],
+          [
+            "DDM",
+            "ok",
+            45.8357
+          ],
+          [
+            "PE",
+            "ok",
+            225.6078
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            168.3073
+          ],
+          [
+            "PEG",
+            "ok",
+            169.2058
+          ],
+          [
+            "PB",
+            "ok",
+            19.6703
+          ]
+        ]
+      },
+      {
+        "snapshot": "300750.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PEG",
+            "ok",
+            234.0525
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            289.2273
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "ok",
+            413.7114
+          ],
+          [
+            "DDM",
+            "ok",
+            130.3396
+          ],
+          [
+            "PE",
+            "ok",
+            312.07
+          ],
+          [
+            "PB",
+            "ok",
+            72.8527
+          ]
+        ]
+      },
+      {
+        "snapshot": "600036.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            54.2935
+          ],
+          [
+            "RIM",
+            "ok",
+            44.9035
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            32.994
+          ],
+          [
+            "PE",
+            "ok",
+            114.0959
+          ],
+          [
+            "PEG",
+            "ok",
+            85.5719
+          ],
+          [
+            "PB",
+            "ok",
+            43.4348
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "600519.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            921.8205
+          ],
+          [
+            "DDM",
+            "ok",
+            850.7297
+          ],
+          [
+            "PE",
+            "ok",
+            1317.0351
+          ],
+          [
+            "PEG",
+            "ok",
+            987.7763
+          ],
+          [
+            "PB",
+            "ok",
+            195.6975
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            963.1421
+          ]
+        ]
+      },
+      {
+        "snapshot": "601318.json",
+        "unchanged": true,
+        "models": [
+          [
+            "EV/NBV",
+            "planned",
+            null
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            44.1885
+          ],
+          [
+            "PE",
+            "ok",
+            148.8631
+          ],
+          [
+            "PEG",
+            "ok",
+            111.6473
+          ],
+          [
+            "PB",
+            "ok",
+            55.2484
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "601899.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            31.6257
+          ],
+          [
+            "DDM",
+            "ok",
+            9.8197
+          ],
+          [
+            "PE",
+            "ok",
+            38.9438
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            31.8255
+          ],
+          [
+            "PEG",
+            "ok",
+            29.2078
+          ],
+          [
+            "PB",
+            "ok",
+            6.9173
+          ]
+        ]
+      }
+    ],
+    "historical_comparison": "Frozen model snapshots: 12\ntencent DCF unchanged 2\ntencent DDM unchanged 4\nali DCF unchanged 3\nali DDM unchanged 3\nAll regression comparisons passed\n"
+  },
+  "ui": {
+    "tencent_current": "恢复已有快照7/7模型；DCF350.35HKD/股；未刷新行情",
+    "tencent_history": "DDM4年；DCF2年企业价值/每股0年；分别验证2024与2025分层表格，2024没有2025分派事件",
+    "alibaba_history": "DDM3年；DCF3年底稿/企业价值0年/每股0年；与修改前一致",
+    "console_errors": []
+  },
+  "remaining": [
+    "逐项持有主体的投资税基和处置/汇出税负；账面递延税余额不能替代",
+    "年末实际持有份额与最终归母份额；股份接收事件不等于年末持股证明",
+    "每一层少数权益的同日价值及重复包含/抵销关系；账面金额不是公允价值",
+    "完整年末期权估值及其余普通股权益桥接调整"
+  ],
+  "ready_for_per_share": false,
+  "tencent-DCF": [
+    {
+      "year": 2024,
+      "fcff": 146868868762.0349,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "subsidiary_layer_review": {
+        "status": "partial_evidence",
+        "entity": "腾讯音乐集团",
+        "note": "腾讯音乐股东应占权益属于腾讯音乐的全体股东，不等于腾讯控股股东应占权益；其非控股权益属于腾讯音乐下属公司的外部股东，不是腾讯音乐自身外部股东在腾讯集团中的权益。本表只核对账面层次，不与腾讯集团少数权益或投资合计直接相加；各层公允价值、税后归属及合并抵销仍未齐，未按持股比例推算价值。",
+        "ready_for_valuation": false,
+        "holder_equity": 67863000000,
+        "nested_nci": 1863000000,
+        "total_equity": 69726000000,
+        "deferred_tax_liability": 198000000,
+        "investment_tax_basis": null,
+        "disposal_tax": null,
+        "ultimate_tencent_percent": null,
+        "nci_fair_value": null,
+        "distribution": null,
+        "checks": [
+          {
+            "label": "腾讯音乐股东应占权益明细合计",
+            "difference": 0,
+            "status": "matched"
+          },
+          {
+            "label": "股东应占权益加下属公司非控股权益",
+            "difference": 0,
+            "status": "matched"
+          }
+        ],
+        "period": "2024-12-31",
+        "published_at": "2025-03-18",
+        "knowledge_cutoff": "2025-04-08",
+        "currency": "CNY",
+        "original_unit": "CNY_million",
+        "audit_status": "unaudited",
+        "content_hash": "216c21dae419d94da0a49db63b931a831e017f2b8a4ba48036dd653b4f871693",
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0318/2025031800951.pdf#page=15",
+        "publication_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0318/2025031800951.pdf#page=1",
+        "equity_status": "book_reconciled",
+        "tax_status": "book_only",
+        "tax_note": "该递延税负债是腾讯音乐集团整体账面余额，未逐项对应UMG或其他投资；不能据此倒算投资税基、认定免税或推算出售税款。"
+      }
+    },
+    {
+      "year": 2025,
+      "fcff": 163019422483.03873,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "subsidiary_layer_review": {
+        "status": "partial_evidence",
+        "entity": "腾讯音乐集团",
+        "note": "腾讯音乐股东应占权益属于腾讯音乐的全体股东，不等于腾讯控股股东应占权益；其非控股权益属于腾讯音乐下属公司的外部股东，不是腾讯音乐自身外部股东在腾讯集团中的权益。本表只核对账面层次，不与腾讯集团少数权益或投资合计直接相加；各层公允价值、税后归属及合并抵销仍未齐，未按持股比例推算价值。",
+        "ready_for_valuation": false,
+        "holder_equity": 80287000000,
+        "nested_nci": 2763000000,
+        "total_equity": 83050000000,
+        "deferred_tax_liability": 504000000,
+        "investment_tax_basis": null,
+        "disposal_tax": null,
+        "ultimate_tencent_percent": null,
+        "nci_fair_value": null,
+        "distribution": {
+          "month": "2025-03",
+          "received_percent": 2,
+          "reported_gain_billion_cny": 2.37,
+          "page": 9,
+          "measurement_basis": "distribution_event",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031700836.pdf#page=9",
+          "status": "event_only",
+          "year_end_tme_percent": null,
+          "ultimate_tencent_percent": null,
+          "tax_basis": null,
+          "note": "原公告说明2025年3月收到UMG 2%股份，之后直接持有并列为FVOCI；未单列年末实际比例。23.7亿元为公告报告的视同处置收益，不是股份成本、税基、现金收入或年末公允价值。未将2%外推至年末，也未与其他日期的11.45%相减或乘腾讯持股比例。"
+        },
+        "checks": [
+          {
+            "label": "腾讯音乐股东应占权益明细合计",
+            "difference": 0,
+            "status": "matched"
+          },
+          {
+            "label": "股东应占权益加下属公司非控股权益",
+            "difference": 0,
+            "status": "matched"
+          }
+        ],
+        "period": "2025-12-31",
+        "published_at": "2026-03-17",
+        "knowledge_cutoff": "2026-04-09",
+        "currency": "CNY",
+        "original_unit": "CNY_million",
+        "audit_status": "unaudited",
+        "content_hash": "c15aad1b08527c9817eda39aed0e11aae6358d6c54ff17ba312190aab318914f",
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031700836.pdf#page=18",
+        "publication_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031700836.pdf#page=1",
+        "equity_status": "book_reconciled",
+        "tax_status": "book_only",
+        "tax_note": "该递延税负债是腾讯音乐集团整体账面余额，未逐项对应UMG或其他投资；不能据此倒算投资税基、认定免税或推算出售税款。"
+      }
+    }
+  ],
+  "ali-DCF": [
+    {
+      "year": 2024,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "subsidiary_layer_review": null
+    },
+    {
+      "year": 2025,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "subsidiary_layer_review": null
+    },
+    {
+      "year": 2026,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "subsidiary_layer_review": null
+    }
+  ]
+}

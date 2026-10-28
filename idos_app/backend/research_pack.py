@@ -5,7 +5,7 @@ import math
 from datetime import datetime,timezone
 import local_store as store
 
-FIELDS={'price':'股价','shares':'普通股股数','revenue':'营业收入','net_income':'净利润','equity':'净资产','ocf':'经营现金流','capex':'资本支出','fcf':'自由现金流','net_debt':'净债务','roe':'ROE','dps':'每股股利','ebitda':'EBITDA'}
+FIELDS={'ordinary_income_adjustment':'普通股利润归属调整','minority_equity':'少数股东权益','other_equity_instruments':'其他权益工具合计','equity_bridge_adjustment':'其他权益扣减','cash_for_debt_bridge':'附注核对现金','right_of_use_additions':'新增使用权资产','other_equity_distributions':'其他权益工具利润分配','price':'股价','shares':'普通股股数','revenue':'营业收入','net_income':'净利润','equity':'净资产','ocf':'经营现金流','capex':'资本支出','fcf':'自由现金流','net_debt':'净债务','roe':'ROE','dps':'每股股利','ebitda':'EBITDA'}
 
 def applicable_fields(stock):
     if '银行' in str(stock.get('sector','')):
@@ -25,6 +25,11 @@ def build(stock):
            'source_url':p.get('source_url'),'published_at':p.get('published_at'),'retrieved_at':stock.get('fetched_at'),
            'status':'缺失' if not available else '用户修改，未核验' if metric in stock.get('user_overrides',[]) else '离线样例' if stock.get('data_source')=='sample' else '财报推导，口径待核验' if p.get('kind')=='DERIVED_UNVERIFIED' else '接口值，尚未独立核验',
            'raw_reference':p.get('raw_reference'),'raw_tables':stock.get('raw_reports',[]),'kind':'FACT_CANDIDATE','note':'原始表可查，但字段定位、币种及来源冲突仍需核验'}
+        if metric=='dps':e['currency']=stock.get('dps_currency') or e['currency']
+        if metric=='roe':
+            from overview_metrics import ratio_context
+            context=ratio_context(stock,metric)
+            e.update(label=context['label'],period=context['period'],note=context['note'],provider=context['source'])
         e['id']='E-'+hashlib.sha256(json.dumps(e,sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest()[:20];evidence.append(e)
     payload={'schema':'idos-research-pack/1','identity':identity,'stock':stock,'evidence':evidence,'available_fields':[e['metric'] for e in evidence if e['value'] is not None],'missing_fields':[e['metric'] for e in evidence if e['value'] is None],
              'conflicted_fields':[],'conflict_check':'尚未完成同口径多来源核验，空列表不代表没有冲突','coverage_note':'仅统计上列核心字段，不是研究质量或预测可信度','created_at':stock.get('fetched_at') or datetime.now(timezone.utc).isoformat()}

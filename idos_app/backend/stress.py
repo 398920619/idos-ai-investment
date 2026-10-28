@@ -17,21 +17,21 @@ logger = logging.getLogger("idos.stress")
 
 # 三维冲击因子对估值中枢的冲击权重（每 1 级强度对应的折扣%）
 SHOCK_WEIGHTS = {
-    "military": {"label": "军事 / 地缘", "per_level": 0.8, "hedge": "做多黄金 / 避险货币，降低权益整体暴露"},
-    "climate": {"label": "气候 / 资源", "per_level": 0.6, "hedge": "买入石油/农产品看涨期权，关注航运与粮食链"},
-    "economy": {"label": "经济 / 债务", "per_level": 1.0, "hedge": "拉长久期国债 / 降低高负债高耗能制造业仓位"},
+    "military": {"label": "军事 / 地缘", "per_level": 0.8, "hedge": "核验地区收入、供应链集中度及合同币种"},
+    "climate": {"label": "气候 / 资源", "per_level": 0.6, "hedge": "核验原料成本敏感度、保险范围及替代供应"},
+    "economy": {"label": "经济 / 债务", "per_level": 1.0, "hedge": "核验债务到期结构、利率敞口及融资余量"},
 }
 
 
 def run_stress(data: dict, baseline_val: dict, overrides: dict):
     """Replay one immutable baseline through the shared calculator, then apply shocks."""
-    allowed = {'growth', 'wacc', 'terminal', 'fcf_mult', 'dps_mult'}
+    allowed = {'growth', 'wacc', 'terminal', 'fcf_mult', 'dps_mult', 'multiple_mult'}
     if not isinstance(overrides, dict) or set(overrides) - allowed:
         raise ValueError('压力参数仅接受增速、折现率、永续增长和现金流/股息倍数')
     for key, value in overrides.items():
         if value is not None and (isinstance(value, bool) or not math.isfinite(float(value))):
             raise ValueError(f'{key} 必须为有限数值')
-    for key in ('fcf_mult', 'dps_mult'):
+    for key in ('fcf_mult', 'dps_mult', 'multiple_mult'):
         if overrides.get(key) is not None and float(overrides[key]) < 0:
             raise ValueError(f'{key} 不能为负数')
     # Older callers may still supply the retired result shape. Both sides must
@@ -55,6 +55,12 @@ def run_stress(data: dict, baseline_val: dict, overrides: dict):
     d2.update(copy.deepcopy(center.get('stock', {})))
     # assumptions in the result already include the effective base scenario.
     changed = result['changed_inputs']
+    multiple = {'PE':'peer_pe','PS':'peer_ps','PB':'peer_pb','PEG':'target_peg','EV/EBITDA':'peer_ev_ebitda'}.get(model)
+    factor = float(overrides.get('multiple_mult') if overrides.get('multiple_mult') is not None else 1)
+    if factor != 1:
+        if not multiple:raise ValueError(f'{model} 不使用参考倍数冲击')
+        a[multiple] *= factor
+        changed.append(f'参考倍数×{factor:g}')
     support = {'growth': {'DCF', 'DDM'},
                'wacc': {'DCF', 'DDM', '路径DCF', 'PB-ROE', 'RIM'},
                'terminal': {'DCF', 'DDM', '路径DCF', 'PB-ROE', 'RIM'}}
@@ -127,7 +133,9 @@ def shock_matrix(factors: dict, base_price: float):
     rows = []
     total_discount = 0.0
     for key, w in SHOCK_WEIGHTS.items():
-        lvl = int(factors.get(key, 0) or 0)
+        lvl = factors.get(key, 0)
+        if isinstance(lvl, bool) or not isinstance(lvl, int) or not 0 <= lvl <= 10:
+            raise ValueError('冲击强度须为 0 至 10 的整数')
         contrib = lvl * w["per_level"]
         total_discount += contrib
         rows.append({
@@ -139,11 +147,13 @@ def shock_matrix(factors: dict, base_price: float):
     red_alert = any(r["level"] >= 8 for r in rows) or total_discount >= 25
     hedges = sorted({r["hedge"] for r in rows if r["level"] >= 4})
     return {
+        "educational_only": True,
+        "method_note": "固定教学权重：军事/地缘每级 0.8%、气候/资源 0.6%、经济/债务 1%；线性相加，没有按公司敞口或历史数据校准，不是 DCF 重算或价格预测。",
         "rows": rows,
         "total_discount_pct": round(total_discount, 2),
         "stressed_price": stressed_price,
         "red_alert": red_alert,
-        "alert_msg": ("⚠️ 红色预警：存在因子逼近临界阈值，建议立即启动对冲并降低权益暴露。"
-                      if red_alert else "当前冲击强度可控，维持纪律性再平衡。"),
+        "alert_msg": ("教学输入达到预设高强度阈值，不代表公司风险已获验证。"
+                      if red_alert else "当前仅演示所填强度的算术影响；零输入不代表没有风险。"),
         "hedge_suggestions": hedges,
     }

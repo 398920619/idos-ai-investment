@@ -36,7 +36,7 @@ class ResearchV3Tests(unittest.TestCase):
             return model_answer(system,user,validator,**kwargs)
         with patch.object(cr,'get',return_value=pack),patch.object(cr,'collect',return_value={'documents':[doc],'failures':[],'note':'fixture'}),patch.object(ai_client,'structured_chat',side_effect=ai):
             r=cr.company_report({'pack_id':pack['id'],'use_ai':True})
-        self.assertEqual(len(calls),4)
+        self.assertEqual(len(calls),5)
         self.assertTrue(all(v['count']>=1 for v in r['strategy_coverage'].values()))
         self.assertIn('S1 × O1',r['strategy_markdown'])
         self.assertIn('本次资料采集',r['audit_markdown'])
@@ -56,9 +56,9 @@ class ResearchV3Tests(unittest.TestCase):
             self.assertIn('测试象限',r['markdown'])
     def test_history_requires_exact_official_file_and_never_returns_performance(self):
         import historical_research as h
-        with patch.object(h.Path,'exists',return_value=False):
+        with patch.object(h,'verified_document',return_value=False):
             r=h.reconstruct('09992')
-        self.assertFalse(r['operating_history']);self.assertEqual(len(r['skipped_years']),len(h.DISCLOSURES))
+        self.assertFalse(r['operating_history']);self.assertEqual(len(r['skipped_years']),8)
         self.assertNotIn('metrics',r);self.assertIsNone(h.reconstruct('601939'))
 
 if __name__=='__main__':unittest.main()

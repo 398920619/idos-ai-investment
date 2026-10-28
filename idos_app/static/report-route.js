@@ -31,11 +31,32 @@
     url.hash = selection.section || '';
     history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
+  function compareReport(report) {
+    node('reportContextComparison')?.remove?.();
+    let recent=null;
+    try{recent=JSON.parse(sessionStorage.getItem('idos-industry-handoff')||'null');}catch{}
+    if(CURRENT?.data?.code)recent={code:CURRENT.data.code,research_pack_id:CURRENT.research_pack_id,assumptions:CURRENT.valuation?.assumptions||{},comparison_context:{as_of:CURRENT.data.as_of,report_date:CURRENT.data.report_date,price:CURRENT.data.price,quote_currency:CURRENT.data.currency,valuation_currency:CURRENT.valuation?.currency,model:CURRENT.valuation?.model}};
+    if(!recent||recent.code!==report.company?.code||!recent.comparison_context)return;
+    const host=document.createElement('section');host.id='reportContextComparison';host.className='rw-overview';
+    const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;host.append(e);return e;};
+    add('h3','保存报告与最近一次分析：两个独立版本');
+    const saved=report.snapshot?.stock||report.company||{},current=recent.comparison_context;
+    add('p','报告行情：'+(saved.as_of||report.company?.as_of||'未记录')+' · '+(saved.price??'未记录')+' '+(saved.currency||report.company?.currency||'未记录')+'；估值币种 '+(report.valuation?.currency||'未记录'));
+    add('p','最近分析行情：'+(current.as_of||'未记录')+' · '+(current.price??'未记录')+' '+(current.quote_currency||'未记录')+'；估值币种 '+(current.valuation_currency||'未记录'));
+    const old=report.valuation?.assumptions||report.snapshot?.assumptions||{};
+    const labels={growth:'增长率',wacc:'WACC',cost_equity:'权益成本',terminal_growth:'永续增长',peer_pe:'参考PE',sustainable_roe:'可持续ROE'};
+    const formatAssumption=(k,v)=>typeof v==='number'&&Number.isFinite(v)?(v*(k==='peer_pe'?1:100)).toLocaleString('zh-CN',{maximumFractionDigits:6})+(k==='peer_pe'?' 倍':'%'):String(v);
+    const changes=Object.keys(labels).filter(k=>old[k]!=null&&recent.assumptions?.[k]!=null&&Math.abs(old[k]-recent.assumptions[k])>1e-10);
+    if(changes.length)add('p','假设差异（仅对使用该参数的模型生效）：'+changes.map(k=>labels[k]+' '+formatAssumption(k,old[k])+' → '+formatAssumption(k,recent.assumptions[k])).join('；'));
+    add('p','这里展示保存版本，不使用最新行情或汇率改写旧结论。时点、假设或币种不同，数值不能直接当作同一估值比较。');
+    node('report').prepend(host);
+  }
   function selected(selection) {
     DISPLAYED_REPORT = selection.report;
     node('reportSrc').textContent = '保存版本 · ' + selection.version.slice(0, 10);
     if (readonly) node('codeInput').value = selection.code;
     updateUrl(selection);
+    compareReport(selection.report);
   }
   async function ensure(selection = {}) {
     const container = node('report');
@@ -47,6 +68,17 @@
       await reader.ready;
     } else if (selection.code || selection.version) await reader.open(selection);
     return reader;
+  }
+  function recovery(message, code) {
+    const host=node('report');host.replaceChildren();
+    const notice=document.createElement('p');notice.textContent=message;host.append(notice);
+    if(!code||!validCode(code))return;
+    const saved=document.createElement('a');saved.className='btn';saved.textContent='查看该公司的已保存报告（不调用 AI）';
+    saved.href='/analysis?tab=report&code='+encodeURIComponent(code);
+    const full=document.createElement('a');full.className='btn primary';full.textContent='前往完整分析';
+    full.href='/analysis?code='+encodeURIComponent(code)+'&mode=full#analyze';
+    const note=document.createElement('p');note.className='msg';note.textContent='完整分析需点击开始；会更新行情并调用 AI。已有报告保留原日期和假设，不会自动重写。';
+    host.append(saved,full,note);
   }
   async function show(result) {
     const revision = ++displayRevision;
@@ -73,7 +105,10 @@
         try {await ensure({code: code || ''});}
         catch (error) {if (revision === displayRevision) {saved.disabled = false; summary.append(make('p', error.message));}}
       };
-      if (code) summary.append(saved);
+      if (code) {
+        summary.append(saved);
+        const full=make('a','前往完整分析');full.className='btn primary';full.href='/analysis?code='+encodeURIComponent(code)+'&mode=full#analyze';summary.append(full);
+      }
       summary.append(make('p', '已有报告仍保留其原日期、资料和假设；完整研究需要在顶部明确选择完整分析后运行。'));
       const details = make('details', ''); details.append(make('summary', '查看本次快速摘要与计算依据'));
       const body = make('div', ''); body.className = 'rw-markdown';
@@ -90,7 +125,7 @@
     DISPLAYED_REPORT = null;
     if (result.research_report_error) {
       reader?.destroy(); reader = null;
-      node('report').textContent = result.research_report_error;
+      recovery(result.research_report_error,result.data?.code);
       return;
     }
     // Old unsaved text remains an explicitly labelled historical fallback.
@@ -132,7 +167,7 @@
     history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
   function activate() { const selection = reader?.getSelection(); if (selection?.code) updateUrl(selection); }
-  function clear(message = '') { displayRevision++; reader?.destroy(); reader = null; DISPLAYED_REPORT = null; node('report').textContent = message; }
+  function clear(message = '') { displayRevision++; reader?.destroy(); reader = null; DISPLAYED_REPORT = null; recovery(message,CURRENT?.data?.code); }
   window.IDOSReportRoute = {init, show, activate, clear, leaveReadonly, active: () => readonly, routeSelection};
   if (typeof module !== 'undefined' && module.exports) module.exports = {routeSelection};
 })();

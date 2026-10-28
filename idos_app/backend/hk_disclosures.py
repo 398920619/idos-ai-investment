@@ -13,6 +13,14 @@ DOCUMENTS = {'09992': [
 
 def supplement(code, data):
     out = dict(data)
+    if code in ('01810', '09988'):
+        from hk_reviewed_statements import supplement as reviewed_supplement
+        return reviewed_supplement(code, out)
+    if code == '00883':
+        from cnooc_disclosures import supplement as cnooc_supplement
+        return cnooc_supplement(code, out)
+    if code == '00700':
+        return tencent_supplement(out)
     if code != '09992' or out.get('report_date') != '2025-12-31':
         return out
     # Do not combine reviewed annex figures with a conflicting provider statement.
@@ -31,7 +39,7 @@ def supplement(code, data):
             'observation_period':'2025-12-31','published_at':'2026-04-21','value':value,
             'note':'人工核对的指定年度原文，后续年度不可沿用'}
     out['financial_currency'] = out['valuation_currency'] = out['reporting_currency'] = 'CNY'
-    out['currency_note'] = '2025年报报表为人民币千元，接口金额为元；估值先保留人民币，不与港币报价直接比较'
+    out['currency_note'] = '2025年报报表为人民币千元，接口金额为元，财报保留人民币；估值仅在汇率核验通过后换算港币并比较股价。'
     if out.get('shares') is None:
         out['shares'] = out['annual_report_shares']
         provenance['shares'] = {**provenance['annual_report_shares'], 'note':'期末已发行股数，非最新回购后流通股数或摊薄股数'}
@@ -47,11 +55,61 @@ def supplement(code, data):
     if out.get('dps') is None or out.get('dps_currency') != 'CNY':
         out['dps'] = 2.3817
         out['dps_currency'] = 'CNY'
+        out['dps_period'] = '2025 财年末期（建议）'
         out['dividend_basis'] = '2025年报董事会建议末期股息2.3817人民币/股，作为DDM研究起点；不是已支付股息，决议及未来派息率需另核验'
         provenance['dps'] = {'kind':'OFFICIAL_REFERENCE','source':POPMART_ANNUAL+'#page=291',
-            'observation_period':'2025-12-31','note':out['dividend_basis']}
+            'observation_period':'2025-12-31','published_at':'2026-04-21','note':out['dividend_basis']}
     out['field_provenance'] = provenance
     if finite(out.get('minority_equity')):
         out['equity_bridge_adjustment'] = out['minority_equity']
         out['equity_bridge_note'] = '扣除少数股东权益账面值作为研究近似，尚非少数权益公允价值'
+    return out
+
+
+def tencent_supplement(data):
+    """Dated annex fact, checked against the official 2025 annual report.
+
+    English PDF SHA256: 2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98.
+    PDF page 218, Note 19(a), RMB million: additions 6,839 (not closing balance).
+    """
+    from financial_derivation import finite
+    from official_materials import TENCENT_KNOWN_ANNUAL
+    out=dict(data)
+    if out.get('report_date')!='2025-12-31':return out
+    # Require positive issuer/period reconciliation, rather than supplement an
+    # empty or conflicting statement merely because its code matches.
+    checks={'net_income':224842000000,'cash':141041000000,'operating_ebit':241562000000}
+    if not all(finite(out.get(key)) for key in checks):return out
+    for key,expected in checks.items():
+        if abs(out[key]-expected)>max(1000,abs(expected)*.00001):
+            out['data_warnings']=[*out.get('data_warnings',[]),'接口与腾讯2025年报关键金额冲突，暂停附注补充：'+key]
+            return out
+    if out.get('financial_currency')!='CNY':return out
+    provenance=dict(out.get('field_provenance',{}))
+    if out.get('right_of_use_additions') is None:
+        out['right_of_use_additions']=6839000000
+        provenance['right_of_use_additions']={'kind':'OFFICIAL_REFERENCE','source':TENCENT_KNOWN_ANNUAL+'#page=218',
+            'observation_period':'2025-12-31','published_at':'2026-04-09','value':6839000000,
+            'note':'2025年报附注19(a)：新增使用权资产6,839人民币百万元，转换为元；不含土地使用权，后续年度不可沿用'}
+    out['field_provenance']=provenance
+    # Reference amounts are deliberately separate from valuation adjustments.
+    # An investment's carrying amount is not its after-tax distributable value.
+    facts=[('期末已发行股数',9120235999,'股',244),
+           ('回购待注销股份（次年1月注销）',6322000,'股',246),
+           ('奖励计划持股（包含在已发行股数中）',81092614,'股',245),
+           ('联营公司投资账面值',342409000000,'CNY',132),
+           ('合营公司投资账面值',6303000000,'CNY',132),
+           ('非流动定期存款',70302000000,'CNY',132),
+           ('流动定期存款',236801000000,'CNY',132),
+           ('受限现金（不可直接当多余现金）',6977000000,'CNY',132)]
+    out['capital_structure_reference']={'period':'2025-12-31','published_at':'2026-04-09',
+        'content_hash':'2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98',
+        'rows':[{'label':label,'value':value,'unit':unit,'source':TENCENT_KNOWN_ANNUAL+'#page='+str(page)} for label,value,unit,page in facts],
+        'note':'已核对指定年度原文，仅作拆分核验。历史待注销股份不从当前股数再次扣减；奖励持股不等同库存股；账面投资和定期存款未直接加回估值，须排除现金流重复、限制及税负。'}
+    if finite(out.get('minority_equity')) and out.get('equity_bridge_adjustment') is None:
+        out['equity_bridge_adjustment']=out['minority_equity']
+        out['equity_bridge_note']='扣除少数股东权益账面值作为研究近似；未加回长期投资和定期存款，不能视作完整分部估值'
+        provenance['equity_bridge_adjustment']={**(provenance.get('minority_equity') or {}),
+            'source':TENCENT_KNOWN_ANNUAL+'#page=133' if out['minority_equity']==86913000000 else '接口少数股东权益，尚未与原文对齐','observation_period':'2025-12-31','currency':'CNY',
+            'kind':'BOOK_VALUE_APPROXIMATION','note':out['equity_bridge_note']}
     return out

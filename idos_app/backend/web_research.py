@@ -5,8 +5,10 @@ import json
 import os
 import socket
 import ssl
+import time
+import re
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urlsplit, urljoin, urlencode
 from datetime import datetime, timezone
 
 def info():
@@ -17,6 +19,15 @@ def public_target(url):
     if p.scheme!='https' or not p.hostname or p.username or p.password or p.port not in (None,443): raise ValueError('仅允许公开 HTTPS 网页（443端口）')
     addresses=socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM)
     ips={a[4][0] for a in addresses}
+    # Some local network proxies synthesize 198.18/15 addresses for every domain.
+    # Never connect to that range: resolve through authenticated public HTTPS DNS
+    # instead, then apply the same public-IP check and pin the actual destination.
+    fake_range=ipaddress.ip_network('198.18.0.0/15')
+    if ips and all(ipaddress.ip_address(ip) in fake_range for ip in ips):
+        try:ipaddress.ip_address(p.hostname)
+        except ValueError:
+            if re.fullmatch(r'[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+',p.hostname) and not p.hostname.endswith(('.local','.internal','.localhost')):
+                ips=public_dns_addresses(p.hostname)
     if not ips or any(not ipaddress.ip_address(ip).is_global for ip in ips): raise ValueError('拒绝本机、内网及非公开地址')
     return p,sorted(ips)[0]
 
@@ -28,6 +39,30 @@ class PinnedHTTPS(http.client.HTTPSConnection):
         try:self.sock=self._context.wrap_socket(sock,server_hostname=self.host)
         except BaseException:
             sock.close();raise
+
+_DNS_CACHE={}
+def public_dns_addresses(host):
+    cached=_DNS_CACHE.get(host)
+    if cached and cached[0]>time.monotonic():return set(cached[1])
+    for resolver,ip,path in [('cloudflare-dns.com','1.1.1.1','/dns-query'),('dns.google','8.8.8.8','/resolve')]:
+        connection=PinnedHTTPS(resolver,ip)
+        try:
+            connection.request('GET',path+'?'+urlencode({'name':host,'type':'A'}),headers={'Accept':'application/dns-json'})
+            response=connection.getresponse()
+            if response.status!=200:continue
+            raw=response.read(16385)
+            if len(raw)>16384:continue
+            payload=json.loads(raw)
+            if payload.get('Status')!=0:continue
+            addresses={row['data'] for row in payload.get('Answer',[]) if row.get('type')==1}
+            if not addresses or any(not ipaddress.ip_address(value).is_global for value in addresses):continue
+            if len(_DNS_CACHE)>=128:_DNS_CACHE.clear()
+            _DNS_CACHE[host]=(time.monotonic()+60,tuple(addresses))
+            return addresses
+        except (OSError,ValueError,KeyError,TypeError,AttributeError,http.client.HTTPException):
+            continue
+        finally:connection.close()
+    raise ValueError('网络代理返回虚拟地址，公开 DNS 核验未成功；本轮未连接该地址')
 
 def retrieve(url,headers=None,limit=1200000,redirects=3,allow_pdf=False):
     for _ in range(redirects+1):

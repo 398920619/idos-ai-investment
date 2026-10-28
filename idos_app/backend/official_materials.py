@@ -6,6 +6,57 @@ from urllib.parse import urljoin,urlsplit
 from bs4 import BeautifulSoup
 import web_research as web
 
+TENCENT_REPORTS_INDEX='https://www.tencent.com/investors/financial-reports/'
+TENCENT_KNOWN_ANNUAL='https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf'
+
+
+def tencent_links(raw, base=TENCENT_REPORTS_INDEX):
+    """Read report names and years from actual official links, never URL guesses."""
+    found={}
+    for anchor in BeautifulSoup(raw,'html.parser').find_all('a',href=True):
+        label=anchor.get_text(' ',strip=True)
+        match=re.fullmatch(r'(20\d{2})\s+(Annual|Interim)\s+Report',label,re.I)
+        url=urljoin(base,anchor['href']);parts=urlsplit(url)
+        if not match or parts.scheme!='https' or parts.hostname not in ('www.tencent.com','static.www.tencent.com'):continue
+        if not parts.path.lower().endswith('.pdf'):continue
+        year=int(match[1]);annual=match[2].lower()=='annual'
+        found[url]={'title':'腾讯控股 '+label,'url':url,'reporting_period':str(year)+('-12-31' if annual else '-06-30'),
+                    'published_at':None,'provider':'腾讯官方投资者关系网站','kind':'公司年报原文' if annual else '公司中期报告原文'}
+    # One latest annual plus a newer interim. Do not mix their accounting periods.
+    ordered=sorted(found.values(),key=lambda row:row['reporting_period'],reverse=True)
+    annual=next((row for row in ordered if row['reporting_period'].endswith('12-31')),None)
+    interim=next((row for row in ordered if row['reporting_period'].endswith('06-30') and (not annual or row['reporting_period']>annual['reporting_period'])),None)
+    return [row for row in (annual,interim) if row]
+
+
+def tencent_documents():
+    from upgrade.documents_worker import extract_document
+    failures=[];documents=[];items=[]
+    try:
+        final,_,raw=web.retrieve(TENCENT_REPORTS_INDEX,limit=3000000)
+        items=tencent_links(raw,final)
+        if not items:raise ValueError('腾讯官方目录未找到可识别的财报链接')
+    except Exception as exc:failures.append({'source':'腾讯官方财报目录','reason':failure_reason(exc)})
+    fallback=not items
+    if fallback:items=[{'title':'腾讯控股 2025 Annual Report','url':TENCENT_KNOWN_ANNUAL,
+        'reporting_period':'2025-12-31','published_at':'2026-04-09','provider':'腾讯官方投资者关系网站','kind':'公司年报原文'}]
+    for item in items:
+        try:
+            doc=extract_document(item)
+            if doc.get('content_hash')=='2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98':
+                doc.update(published_at='2026-04-09',published_time_hk='17:21',
+                    publication_source='https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&market=SEHK&stockId=1000194659&category=0&from=20260401&to=20260430&searchType=0',
+                    publication_basis='已核验HKEX年报发布记录，并以原文SHA256绑定；不以报告期或网址日期推断')
+            # English version avoids the broken character map in the Chinese PDF.
+            if 'Tencent' not in doc['text'] or not re.search(r'\b(?:business|revenue|financial)\b',doc['text'],re.I):
+                raise ValueError('腾讯财报未提取到可识别正文，不能将乱码作为研究证据')
+            doc.update(discovery_source=TENCENT_REPORTS_INDEX,
+                discovery_status='目录不可用，使用2026-10-26核对的2025年报链接；不保证最新' if fallback else '本轮从官方目录发现',
+                language='en',language_note='引用官方英文版原文，研究结论用中文；年度与中期分别引用')
+            documents.append(doc)
+        except Exception as exc:failures.append({'source':item['title'],'reason':failure_reason(exc)})
+    return {'documents':documents,'failures':failures}
+
 
 def failure_reason(exc):
     """Keep actionable public-source failures without exposing request secrets."""

@@ -16,7 +16,7 @@ from sample_data import get_sample
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(main.app)
-        self.bank = {**get_sample("00939"), "code": "601939", "currency": "CNY", "price": 11.0}
+        self.bank = {**get_sample("00939"), "code": "601939", "report_date": "2025-12-31", "currency": "CNY", "price": 11.0}
 
     def analyze(self, stock, **extra):
         with patch.object(main.data_provider, "get_stock_data", return_value=stock) as provider, patch.object(main.ll, "build_learning_context", return_value={}):

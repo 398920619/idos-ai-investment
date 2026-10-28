@@ -131,7 +131,7 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
     def test_analysis_bank_uses_same_official_supplement_as_page(self):
         from discovery_api import industry_valuation
         from sample_data import get_sample
-        s={**get_sample('00939'),'code':'601939','currency':'CNY'}
+        s={**get_sample('00939'),'code':'601939','report_date':'2025-12-31','currency':'CNY'}
         iv=industry_valuation(s)
         request=self.request(page={'surface':'analysis','stock':s,'assumptions':iv['assumptions'],'channel':iv['input_channel'],'dirty':False})
         result=chat.execute_tool('current_page',{},request)

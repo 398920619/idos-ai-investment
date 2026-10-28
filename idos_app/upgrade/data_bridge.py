@@ -23,6 +23,8 @@ DEFAULTS = {"years": 5, "growth": .08, "terminal_growth": .02, "wacc": .09,
 
 def resolve(query):
     value = str(query).strip()
+    if value in ('腾讯', '腾讯股份', '腾讯控股', '腾讯控股有限公司'):
+        return '00700'
     if value == '特变电工':
         return '600089'
     if value in ("建设银行", "建行", "建设银行A", "建设银行A股"):
@@ -44,31 +46,45 @@ def supplement(stock):
     if re.sub(r'（[AH]股）$','',str(data.get('name',''))).endswith('银行') and '银行' not in str(data.get('sector','')):
         data['sector_original']=data.get('sector')
         data.update(sector='银行',is_financial=True,classification_note='名称识别的银行模型路由；行业接口缺失时避免套用企业FCFF，仍需复核业务性质')
-    date=str(data.get('report_date') or '')
-    if re.fullmatch(r'\d{8}',date):data['report_date']=f'{date[:4]}-{date[4:6]}-{date[6:]}'
+    from input_alignment import report_date
+    if data.get('report_date'):
+        try: data['report_date']=report_date(data['report_date'])
+        except ValueError: pass  # Keep unverified metadata; date-dependent actions validate it separately.
     if data.get("code") in ("601939", "00939"):
-        # Use directly disclosed ordinary BVPS, never infer it by NI / ROE.
-        # CCB annual ordinary BVPS is RMB even for H shares.
-        data.update(sector="银行", is_financial=True, ordinary_bvps=13.24,
-                    valuation_currency="CNY", bank_model_roe=10.04,
+        data.update(sector="银行", is_financial=True)
+    if (data.get("code") in ("601939", "00939")
+            and data.get('report_date') == '2025-12-31'
+            and data.get('financial_currency', 'CNY') == 'CNY'):
+        # A dated reference is not a replacement for newer statements or user inputs.
+        proof = data.setdefault('field_provenance', {})
+        added = []
+        for key, value in [('ordinary_bvps', 13.24), ('bank_model_roe', 10.04)]:
+            if data.get(key) is not None or key in data.get('user_overrides', []) or (proof.get(key) or {}).get('user_supplied'):
+                continue
+            data[key] = value
+            proof[key] = {'value':value, 'source':CCB_REPORT, 'observation_period':'2025-12-31',
+                          'published_at':'2026-03-27', 'currency':'CNY' if key=='ordinary_bvps' else None,
+                          'unit':'元/股' if key=='ordinary_bvps' else '%', 'status':'official_reference'}
+            added.append(key)
+        if added:
+            data.update(financial_currency="CNY", valuation_currency="CNY",
                     bank_model_report_date="2025-12-31", bank_model_source=CCB_SOURCE,
                     bank_model_source_pdf=CCB_REPORT,
-                    bank_model_note="银行模型使用已核验的 2025 年报普通股每股净资产 13.24 元、加权 ROE 10.04%；是固定年报基准，不声称为最新季报。H 股也先按人民币估值，不与港币股价直接比较。")
+                    bank_model_note="仅对匹配 2025 年报的缺失普通股参数补充原文参考；已有值及用户输入保留，具体采用值见字段来源。不用于其他年度。H 股仅在汇率可靠时换算港币。")
     data["default_assumptions"] = dict(DEFAULTS)
     if data.get("bank_model_roe") is not None:
         data["default_assumptions"]["sustainable_roe"] = round(data["bank_model_roe"] / 100, 6)
-    elif data.get("roe") is not None and 0 < data["roe"] < 50:
-        data["default_assumptions"]["sustainable_roe"] = data["roe"] / 100
-    roe, payout = data.get("roe"), data.get("payout_ratio")
-    if roe is not None and payout is not None:
-        data["default_assumptions"]["growth"] = max(0, min(.20, roe / 100 * (1-min(1,max(0,payout)))))
-    data["assumption_note"] = ("以披露 ROE 作可持续 ROE 起点，终期 ROE 10%、权益成本 10%、长期增长 2% 为研究假设，可修改。" if "银行" in data.get("sector", "") else "预测增长沿用旧版 ROE×留存率初值（可用时）；WACC 9%、权益成本 10%、永续增长 2%、参考 PE 20 倍为研究假设，可修改。")
+    from valuation_review import GROWTH_NOTE, assumptions as assumption_basis
+    data['assumption_basis']=assumption_basis(data)
+    data['assumption_note']=GROWTH_NOTE
+    if data.get('bank_model_roe') is not None:
+        data['assumption_note']+=' 可持续 ROE 起点采用已标注年度的普通股 ROE，仍是未来研究假设。'
     provenance=copy.deepcopy(data.get('field_provenance',{}))
     for key in ('price','shares','revenue','net_income','fcf','net_debt','equity','ebitda','roe','dps','payout_ratio','ordinary_bvps','bank_model_roe'):
         if key in provenance:continue
         bank=key in ('ordinary_bvps','bank_model_roe') and data.get('bank_model_source')
         provenance[key]={'value':data.get(key),'source':data.get('bank_model_source_pdf') if bank else data.get('data_source','来源未提供'),
-                         'observation_period':data.get('bank_model_report_date') if bank else data.get('as_of') if key=='price' else data.get('report_date'),
+                         'observation_period':data.get('bank_model_report_date') if bank else (data.get('shares_as_of') or data.get('as_of')) if key=='shares' else data.get('as_of') if key=='price' else data.get('roe_period') if key=='roe' else data.get('payout_period') if key=='payout_ratio' else data.get('dps_period') if key=='dps' else data.get('report_date'),
                          'published_at':None,'fetched_at':data.get('fetched_at'),
                          'status':'missing' if data.get(key) is None else 'official_reference' if bank else 'sample' if data.get('data_source')=='sample' else 'retrieved_unverified'}
     data['field_provenance']=provenance
@@ -76,8 +92,9 @@ def supplement(stock):
 
 
 def sample_stock(code):
-    if code == "601939":
-        data = {"code":code,"name":"建设银行（A股）","market":"A","currency":"CNY","price":None,
+    if code in ("601939", "00939"):
+        data = {"code":code,"name":"建设银行（A股）" if code=='601939' else '建设银行（H股）',
+                "market":"A" if code=='601939' else 'HK',"currency":"CNY" if code=='601939' else 'HKD',"price":None,
                 "report_date":"2025-12-31", "data_source":"official_reference", "notes":["官方年报参考，不含实时股价"]}
     elif code in SAMPLE_STOCKS:
         data = dict(SAMPLE_STOCKS[code], data_source="sample", notes=["原项目静态样例，非实时行情；财务字段未经本次核验"])
@@ -96,7 +113,9 @@ def load_stock(query, mode="auto", refresh=False):
         return sample_stock(code)
     if mode not in ("auto", "live"):
         raise ValueError("数据模式必须为 auto、live 或 sample")
-    cache = BASE / "cache" / f"research-v7-{code}.json"
+    # Older HK snapshots predate the frozen, sourced FX observation.
+    cache_version = 'v17' if code.isdigit() and len(code) == 5 else 'v14' if code.isdigit() and len(code) == 6 else 'v11'
+    cache = BASE / "cache" / f"research-{cache_version}-{code}.json"
     from data_provider import snapshot_availability
     def validated(data):
         if not isinstance(data, dict) or data.get('data_source') != 'live' or data.get('code') != code:
@@ -110,6 +129,12 @@ def load_stock(query, mode="auto", refresh=False):
     if not refresh and cache.exists() and time.time() - cache.stat().st_mtime < 900:
         try:
             data = validated(json.loads(cache.read_text(encoding="utf-8")))
+            # A/H critical-field failures must be retried on the next analysis,
+            # rather than replayed as a successful 15-minute snapshot.
+            if code.isdigit() and len(code) in (5, 6):
+                available=data['data_availability']
+                if not available['quote'] or not available['financials'] or 'shares' not in available['financial_fields']:
+                    raise ValueError('A股/港股缓存缺关键字段，重新读取')
             data["cache_note"] = "最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡"
             return supplement(data)
         except (ValueError, OSError):

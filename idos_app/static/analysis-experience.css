@@ -1,5 +1,6 @@
 /* Extend the existing pale blue/lavender surface without changing its identity. */
 .analysis-summary{padding:24px;margin:24px 0 12px;scroll-margin-top:160px;border-left:4px solid var(--accent)}
+.analysis-summary:empty{display:none}
 .analysis-summary .summary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .analysis-summary h2{font-size:25px;margin:5px 0 10px;color:var(--navy)}
 .summary-eyebrow,.summary-context{font-size:13px;color:#52627d;line-height:1.7;margin:0}
@@ -18,10 +19,14 @@
 #analysisProgress{margin:18px 0;padding:18px 22px;text-align:left;background:#edf2fd;border:1px solid #cad6f0;border-radius:14px;color:#34496f}
 #analysisProgress p{margin:5px 0;line-height:1.6}#analysisElapsed{font-variant-numeric:tabular-nums;font-size:13px}#analysisSlow{margin-top:12px;border-top:1px solid #d1dcf2;padding-top:12px}
 #analysisProgress .row{flex-wrap:wrap}#analysisProgress a{color:#3556a3;text-decoration:underline}
-#analysisNotice,#valuationEditorCard{scroll-margin-top:160px}#analysisNoticeText{line-height:1.7}
+#analysisNotice,#valuationEditorCard,#backtestCard{scroll-margin-top:160px}#analysisNoticeText{line-height:1.7}
+#btModel{max-width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+#btModel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #results .result-toolbar{margin-top:12px}.wizard-nav{overflow-x:auto}.wizard-step{flex-shrink:0}.wizard-pages{min-width:0}
 #pageValuation .val-layout{margin-top:18px}#pageValuation .val-left,#pageValuation .val-right{min-width:0}
 .quantile-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.quantile-table th,.quantile-table td{padding:11px;border-bottom:1px solid var(--line);text-align:right}.quantile-table th:first-child,.quantile-table td:first-child{text-align:left}
 .audit-table-wrap{overflow-x:auto}.audit-table-wrap table{min-width:620px}.audit-table-wrap td{overflow-wrap:anywhere}
 @media(max-width:680px){.analysis-summary{padding:18px}.summary-values{grid-template-columns:1fr}.summary-value strong{font-size:23px}.summary-actions .btn{flex:1;min-width:130px}.analysis-details{padding:14px}.summary-heading h2{font-size:23px}.wizard-step{font-size:12px}#pageValuation .val-layout{display:flex;flex-direction:column}.model-list .model-state{display:block;margin-left:0}}
-@media(max-width:600px){.analysis-summary,#analysisNotice,#valuationEditorCard{scroll-margin-top:18px}}
+@media(max-width:600px){.analysis-summary,#analysisNotice,#valuationEditorCard,#backtestCard{scroll-margin-top:18px}}
+/* Author display rules must not override semantic hidden controls. */
+[hidden]{display:none!important}

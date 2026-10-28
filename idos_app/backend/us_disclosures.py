@@ -64,7 +64,8 @@ def company(code):
     try:rows=download('https://www.sec.gov/files/company_tickers.json')
     except Exception:
         # Verified public identity hint; validate against SEC's company record.
-        hint={'MSFT':789019,'NVDA':1045810}.get(code)
+        # Apple 2025 10-K: /Archives/edgar/data/320193/000032019325000079/
+        hint={'MSFT':789019,'NVDA':1045810,'AAPL':320193}.get(code)
         if hint is None:raise
         record=download(f'https://data.sec.gov/submissions/CIK{hint:010d}.json')
         if code not in [str(t).upper() for t in record.get('tickers',[])]:raise ValueError('SEC 公司身份核验失败')
@@ -101,16 +102,20 @@ def normalize(payload,cik,*,accession=None,period_end=None,as_of=None):
     end,start,acc=anchor['end'],anchor['start'],anchor['accn']
     source=f'https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace("-", "")}/'
     out={'report_date':end,'period_start':start,'published_at':anchor.get('filed'),
-         'report_year':'财年截止 '+end,'financial_currency':'USD','currency':'USD','market':'US',
+         'report_year':'财年截止 '+end,'financial_currency':'USD','financial_units':'元','currency':'USD','market':'US',
          'cashflow_derivation_method':'us_cashflow_bridge','field_provenance':{},'sec_cik':cik,'sec_accession':acc}
     for field,tags in FIELDS.items():
         tag,row=pick(facts,tags,end,None if field in INSTANT_FIELDS else start,acc)
         if row is None:continue
         out[field]=row['val'];out['field_provenance'][field]={'source':source,'tag':tag,'unit':'USD','start':start if row.get('start') else None,'observation_period':end,'published_at':row.get('filed'),'accession':acc,'kind':'SEC_XBRL','value':row['val']}
     out['sec_note']='同一年度、同一申报的标准 XBRL 项目；自定义标签、租赁和非经常项仍需原文核验。'
+    out['cashflow_input_gaps']=[{'field':key,'period':end,'source':source,'checked_tags':FIELDS[key],
+        'reason':'同一申报、同一年度的标准 XBRL 未取得该项；未知不等于零，需核对当期原始披露。'}
+        for key in ('interest_expense','finance_lease_additions','stock_compensation') if key not in out]
     tag,row=pick(facts,['CommonStockDividendsPerShareDeclared'],end,start,acc,'USD/shares')
     if row is not None:
         out['dps']=row['val']
+        out['dps_currency']='USD'
         out['dividend_basis']='SEC 同财年宣告每股股利（USD/股）；不代表未来股利承诺'
         out['field_provenance']['dps']={'source':source,'tag':tag,'unit':'USD/shares','start':start,
             'observation_period':end,'published_at':row.get('filed'),'accession':acc,'kind':'SEC_XBRL','value':row['val']}
@@ -126,6 +131,8 @@ def normalize(payload,cik,*,accession=None,period_end=None,as_of=None):
 def debt_bridge(stock):
     """Retain current debt aggregates without double-counting current maturities."""
     out=dict(stock);provenance=dict(out.get('field_provenance',{}))
+    for key in ('net_debt','net_debt_ex_finance_leases','debt_bridge_components'):
+        out.pop(key,None)
     def valid(k):return isinstance(out.get(k),(int,float)) and not isinstance(out[k],bool) and math.isfinite(out[k]) and out[k]>=0
     current=None;parts={}
     if valid('debt_current'):
@@ -135,6 +142,12 @@ def debt_bridge(stock):
         parts.update(short_debt=out['short_debt'],long_debt_current=out['long_debt_current'])
     if current is not None and valid('long_debt_noncurrent') and valid('cash'):
         parts.update(long_debt_noncurrent=out['long_debt_noncurrent'],cash=out['cash'])
+        from input_alignment import conflicts
+        issues=conflicts(out,[*parts,'finance_lease_liability'])
+        if issues:
+            out['net_debt']=None
+            out['net_debt_note']='债务明细口径冲突：'+'；'.join(issues)
+            return out
         out['net_debt_ex_finance_leases']=current+out['long_debt_noncurrent']-out['cash']
         out['debt_bridge_components']=parts
         if valid('finance_lease_liability'):
@@ -168,6 +181,9 @@ def supplement(stock,code):
         # Never retain an old provider aggregate whose lease coverage differs.
         out['net_debt']=None
         out=debt_bridge(out)
+        if code.upper()=='AAPL':
+            from sec_cashflow_evidence import supplement as supplement_original
+            out=supplement_original(out)
         if code.upper()=='NVDA':
             from us_cashflow_materials import supplement_nvidia
             out=supplement_nvidia(out)

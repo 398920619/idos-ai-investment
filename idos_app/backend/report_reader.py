@@ -57,7 +57,7 @@ def detailed_compose(report):
         if not matrix[key]:lines.append(_strategy_gap(report,key,'待补交叉证据与策略论证；不自动拼接通用建议。'))
     lines+=['\n## 估值如何依赖经营判断','各模型的参数是研究假设；不同方法不能简单平均为目标价。']
     for m in report['valuation']['models']:
-        lines.append('- '+m['model']+'：'+(str(m['value'])+' '+str(report['valuation']['currency'])+'/股' if m.get('value') is not None else str(m.get('reason') or m['status']))+'；'+str(m.get('suitability_reason') or ''))
+        lines.append('- '+m['model']+'：'+(str(m['value'])+' '+str(m.get('currency') or report['valuation']['currency'])+'/股' if m.get('value') is not None else str(m.get('reason') or m['status']))+'；'+str(m.get('suitability_reason') or ''))
     lines+=['\n## 下一步跟踪']
     indicators=list(dict.fromkeys(str(e['indicator']) for s in report['sections'] for e in s['evidence'] if e.get('indicator')))
     lines.extend('- '+x for x in indicators[:8])
@@ -102,7 +102,7 @@ def compose(report):
         lines.append('- '+c['title']+'：'+format(c['value'],',.2f')+' '+str(c.get('unit') or '')+'。'+c['interpretation'])
     lines+=['## 估值成立的条件']
     for m in report['valuation']['models']:
-        if m.get('value') is not None:lines.append('- '+m['model']+'：'+str(m['value'])+' '+str(report['valuation']['currency'])+'/股；'+str(m.get('suitability_reason') or m.get('role') or '研究假设下的条件值'))
+        if m.get('value') is not None:lines.append('- '+m['model']+'：'+str(m['value'])+' '+str(m.get('currency') or report['valuation']['currency'])+'/股；'+str(m.get('suitability_reason') or m.get('role') or '研究假设下的条件值'))
     lines+=['模型参数、情景、币种桥接及无法计算的方法见附录；不将各模型简单平均。','## 跟踪与改变判断']
     follow=select('跟踪指标与下一步研究',3)
     lines.extend(describe(e) for e in follow)
@@ -247,7 +247,9 @@ def frozen_view(report):
     if not financial_currency and stock.get('valuation_currency'):
         financial_currency = stock['valuation_currency']
         financial_currency_basis = '按保存的模型金额口径展示，财报币种未单列，须核对'
+    from valuation_review import report_review
     view = {
+        'research_limitations':report_review(report),
         'schema': 'idos-report-view/1', 'company': company,
         'report_version': report.get('version'), 'created_at': report.get('created_at'),
         'context': {'quote_currency':company.get('currency') or stock.get('currency') or '未记录',
@@ -386,7 +388,7 @@ def _valuation_markdown(valuation):
     lines = ['### 模型条件与价格隐含预期']
     for model in valuation.get('models', []):
         lines.append('**'+str(model.get('model') or '未标注模型')+'**')
-        lines.append('条件估值：'+(str(model['value'])+' '+str(valuation.get('currency') or '')+'/股' if model.get('value') is not None else str(model.get('reason') or '未能计算')))
+        lines.append('条件估值：'+(str(model['value'])+' '+str(model.get('currency') or valuation.get('currency') or '')+'/股' if model.get('value') is not None else str(model.get('reason') or '未能计算')))
         lines.append('适用性：'+str(model.get('suitability_reason') or model.get('role') or model.get('basis') or '须核对业务与参数条件'))
         reverse = model.get('reverse_valuation') or {}
         if reverse.get('explanation'):

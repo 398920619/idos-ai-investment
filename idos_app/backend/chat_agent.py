@@ -43,7 +43,7 @@ TOOLS = [
     tool("peer_reference", "统计指定可比公司的倍数、样本量、均值/中位数及排除原因。", {"target": CODE, "codes": CODES}, ["target", "codes"]),
 ]
 ALLOWED = {t["function"]["name"]: t["function"]["parameters"] for t in TOOLS}
-STOCK_FIELDS = set("code name sector currency valuation_currency financial_currency data_source report_date as_of price shares net_income revenue equity ebitda net_debt dps fcf ordinary_bvps roe payout_ratio default_assumptions user_overrides bank_model_source bank_model_report_date bank_model_note dividend_basis dcf_blocked_reason is_financial".split())
+STOCK_FIELDS = set("code name sector currency valuation_currency financial_currency data_source report_date as_of price shares net_income revenue equity ebitda net_debt dps fcf ordinary_bvps roe payout_ratio default_assumptions user_overrides bank_model_source bank_model_report_date bank_model_note dividend_basis dcf_blocked_reason is_financial bank_model_roe field_provenance enterprise_valuation_blockers equity_bridge_adjustment minority_equity other_equity_instruments other_equity_distributions ordinary_income_adjustment valuation_model_blockers".split())
 PARAMS = set("fcff_path funding_basis years growth terminal_growth wacc cost_equity sustainable_roe terminal_roe peer_pe peer_ps peer_pb target_peg earnings_growth peer_ev_ebitda cashflow_basis cashflow_factor fcff company_type liquor_tier forward_profit forward_years peer_ev_sales terminal_market market_share net_margin future_shares holding_discount corporate_cost_pv realizable_assets total_claims segments pipelines scenarios scenario_probabilities probability_basis evidence simulate_tail".split())
 
 

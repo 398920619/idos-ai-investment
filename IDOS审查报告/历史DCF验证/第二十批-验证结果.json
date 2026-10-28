@@ -1,0 +1,774 @@
+{
+  "batch": 20,
+  "build": "20261027-tencent-capital-20",
+  "scope": "按原始年度补入UMG持有TME的反向权益；不是腾讯最终经济权益或少数权益估值",
+  "sources": {
+    "2024": {
+      "period": "2024-12-31",
+      "published_at": "2025-03-27",
+      "page": 78,
+      "hash": "c3aa0c44e766fb3d7fc3472444928f7f26aabe5d523da5c684b7fcbd25a8c9c9",
+      "url": "https://downloads.ctfassets.net/e66ejtqbaazg/Yt3zzyacZ1VRFc3dcEt85/b9d00d3ac6ffedea5bb01c770e825c8b/UMG_2024_Annual_Report.pdf",
+      "publication_source": "https://www.universalmusic.com/universal-music-group-board-publishes-2024-annual-report-and-agenda-for-2025-annual-general-meeting-of-shareholders/",
+      "notification_date": "2023-06-30",
+      "notifying_holder": "Concerto Partners LLC",
+      "registered_capital_percent": 19.92,
+      "registered_voting_percent": 48.33,
+      "holding_entities": [
+        "Scherzo Investment B.V.",
+        "Concerto Investment B.V."
+      ],
+      "reverse_holding": {
+        "period": "2024-12-31",
+        "holder": "UMG",
+        "investee": "TME",
+        "page": 224,
+        "currency": "EUR",
+        "unit": "million",
+        "interest_percent": 0.79,
+        "carrying_value": 134,
+        "unrealized_gain": 134,
+        "average_purchase_price_status": "not_applicable"
+      },
+      "structure_event": null,
+      "ownership_gap": "财团登记权益未拆分至腾讯、腾讯音乐及其他投资人；不能将财团19.92%全部归属腾讯，也不能使用2025年分派后的结构回填。"
+    },
+    "2025": {
+      "period": "2025-12-31",
+      "published_at": "2026-03-26",
+      "page": 80,
+      "hash": "9b98a385874b9b2226a58dfc36f0924a48628615f5b7d204a92f9ea0ed8e5d9d",
+      "url": "https://assets.ctfassets.net/e66ejtqbaazg/7HObJrt5UDQfjjfKYN454B/201bf057190c5ed4ee185b04a34ec095/UMG_2025_Annual_Report.pdf",
+      "publication_source": "https://www.universalmusic.com/universal-music-group-board-publishes-2025-annual-report-and-agenda-for-2026-annual-general-meeting-of-shareholders/",
+      "notification_date": "2025-05-21",
+      "notifying_holder": "Tencent Holdings Limited",
+      "registered_capital_percent": 11.45,
+      "registered_voting_percent": 39.9,
+      "holding_entities": [
+        "Tencent Mobility Limited",
+        "Tencent Music Entertainment Hong Kong Limited"
+      ],
+      "reverse_holding": {
+        "period": "2025-12-31",
+        "holder": "UMG",
+        "investee": "TME",
+        "page": 235,
+        "currency": "EUR",
+        "unit": "million",
+        "interest_percent": 0.8,
+        "carrying_value": 183,
+        "unrealized_gain": 183,
+        "average_purchase_price_status": "not_applicable"
+      },
+      "structure_event": {
+        "date": "2025-03-26",
+        "note": "Concerto与Scherzo向财团投资人分派UMG股份；该变化仅属于2025年。"
+      },
+      "ownership_gap": "登记总比例包含腾讯音乐持有路径；未取得两条路径的年末实际份额及逐层归属，不能把11.45%直接当作腾讯股东经济权益，也不能把整体都乘腾讯音乐持股比例。"
+    }
+  },
+  "tests": {
+    "backend": 670,
+    "upgrade": 28,
+    "frontend": 211,
+    "total": 909,
+    "all_passed": true
+  },
+  "regression": {
+    "frozen_models": [
+      {
+        "snapshot": "00700.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            581.5528
+          ],
+          [
+            "PS",
+            "ok",
+            291.6658
+          ],
+          [
+            "DCF",
+            "ok",
+            350.3546
+          ],
+          [
+            "DDM",
+            "ok",
+            86.9821
+          ],
+          [
+            "PEG",
+            "ok",
+            436.1646
+          ],
+          [
+            "PB",
+            "ok",
+            149.2604
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            352.2327
+          ]
+        ]
+      },
+      {
+        "snapshot": "00883.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            24.3853
+          ],
+          [
+            "PE",
+            "ok",
+            60.4069
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            45.3051
+          ],
+          [
+            "PB",
+            "ok",
+            19.8602
+          ]
+        ]
+      },
+      {
+        "snapshot": "00939.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            15.6468
+          ],
+          [
+            "RIM",
+            "ok",
+            15.5796
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            7.1833
+          ],
+          [
+            "PE",
+            "ok",
+            30.4679
+          ],
+          [
+            "PEG",
+            "ok",
+            22.851
+          ],
+          [
+            "PB",
+            "ok",
+            15.569
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "01810.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            37.9663
+          ],
+          [
+            "PS",
+            "ok",
+            62.5362
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            28.4746
+          ],
+          [
+            "PB",
+            "ok",
+            12.1356
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "03690.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PS",
+            "ok",
+            208.4205
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "Forward PE",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PE",
+            "not_applicable",
+            null
+          ],
+          [
+            "PEG",
+            "not_applicable",
+            null
+          ],
+          [
+            "PB",
+            "ok",
+            28.7613
+          ]
+        ]
+      },
+      {
+        "snapshot": "09988.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            125.1464
+          ],
+          [
+            "PS",
+            "ok",
+            181.4501
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            16.2179
+          ],
+          [
+            "PEG",
+            "ok",
+            93.8598
+          ],
+          [
+            "PB",
+            "ok",
+            62.6823
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "09992.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            123.3412
+          ],
+          [
+            "DDM",
+            "ok",
+            45.8357
+          ],
+          [
+            "PE",
+            "ok",
+            225.6078
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            168.3073
+          ],
+          [
+            "PEG",
+            "ok",
+            169.2058
+          ],
+          [
+            "PB",
+            "ok",
+            19.6703
+          ]
+        ]
+      },
+      {
+        "snapshot": "300750.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PEG",
+            "ok",
+            234.0525
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            289.2273
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "ok",
+            413.7114
+          ],
+          [
+            "DDM",
+            "ok",
+            130.3396
+          ],
+          [
+            "PE",
+            "ok",
+            312.07
+          ],
+          [
+            "PB",
+            "ok",
+            72.8527
+          ]
+        ]
+      },
+      {
+        "snapshot": "600036.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            54.2935
+          ],
+          [
+            "RIM",
+            "ok",
+            44.9035
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            32.994
+          ],
+          [
+            "PE",
+            "ok",
+            114.0959
+          ],
+          [
+            "PEG",
+            "ok",
+            85.5719
+          ],
+          [
+            "PB",
+            "ok",
+            43.4348
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "600519.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            921.8205
+          ],
+          [
+            "DDM",
+            "ok",
+            850.7297
+          ],
+          [
+            "PE",
+            "ok",
+            1317.0351
+          ],
+          [
+            "PEG",
+            "ok",
+            987.7763
+          ],
+          [
+            "PB",
+            "ok",
+            195.6975
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            963.1421
+          ]
+        ]
+      },
+      {
+        "snapshot": "601318.json",
+        "unchanged": true,
+        "models": [
+          [
+            "EV/NBV",
+            "planned",
+            null
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            44.1885
+          ],
+          [
+            "PE",
+            "ok",
+            148.8631
+          ],
+          [
+            "PEG",
+            "ok",
+            111.6473
+          ],
+          [
+            "PB",
+            "ok",
+            55.2484
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "601899.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            31.6257
+          ],
+          [
+            "DDM",
+            "ok",
+            9.8197
+          ],
+          [
+            "PE",
+            "ok",
+            38.9438
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            31.8255
+          ],
+          [
+            "PEG",
+            "ok",
+            29.2078
+          ],
+          [
+            "PB",
+            "ok",
+            6.9173
+          ]
+        ]
+      }
+    ],
+    "historical_comparison": "Frozen model snapshots: 12\ntencent DCF unchanged 2\ntencent DDM unchanged 4\nali DCF unchanged 3\nali DDM unchanged 3\nAll regression comparisons passed\n"
+  },
+  "ui": {
+    "tencent_current": "恢复快照7/7模型；DCF350.35HKD/股；未刷新行情",
+    "tencent_history": "DDM4年；DCF2年企业价值、每股0年；2024反向持股0.79%、134百万EUR，2025反向持股0.80%、183百万EUR，各自原始年度文件，未自动换汇",
+    "alibaba_history": "DDM3年；DCF3年底稿/企业价值0年/每股0年；与修改前一致",
+    "console_errors": []
+  },
+  "remaining": [
+    "没有取得可补齐逐项税基的新数据：购买价不适用、累计未实现收益和账面递延税均不能当作零税基证明",
+    "未取得年末完整最终归母份额：单向持有链不足，需核验反向持股与不同主体权益范围",
+    "未取得各层少数权益同日公允价值及重叠调整",
+    "年末期权估值及其他普通股权益桥接缺口仍保留"
+  ],
+  "ready_for_per_share": false,
+  "tencent-DCF": [
+    {
+      "year": 2024,
+      "fcff": 146868868762.0349,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "investment_lookthrough_review": {
+        "status": "partial_evidence",
+        "rows": [
+          {
+            "period": "2024-12-31",
+            "published_at": "2025-03-27",
+            "page": 78,
+            "hash": "c3aa0c44e766fb3d7fc3472444928f7f26aabe5d523da5c684b7fcbd25a8c9c9",
+            "url": "https://downloads.ctfassets.net/e66ejtqbaazg/Yt3zzyacZ1VRFc3dcEt85/b9d00d3ac6ffedea5bb01c770e825c8b/UMG_2024_Annual_Report.pdf",
+            "publication_source": "https://www.universalmusic.com/universal-music-group-board-publishes-2024-annual-report-and-agenda-for-2025-annual-general-meeting-of-shareholders/",
+            "notification_date": "2023-06-30",
+            "notifying_holder": "Concerto Partners LLC",
+            "registered_capital_percent": 19.92,
+            "registered_voting_percent": 48.33,
+            "holding_entities": [
+              "Scherzo Investment B.V.",
+              "Concerto Investment B.V."
+            ],
+            "structure_event": null,
+            "ownership_gap": "财团登记权益未拆分至腾讯、腾讯音乐及其他投资人；不能将财团19.92%全部归属腾讯，也不能使用2025年分派后的结构回填。",
+            "entity": "环球音乐 UMG",
+            "status": "registered_interest_only",
+            "source": "https://downloads.ctfassets.net/e66ejtqbaazg/Yt3zzyacZ1VRFc3dcEt85/b9d00d3ac6ffedea5bb01c770e825c8b/UMG_2024_Annual_Report.pdf#page=78",
+            "knowledge_cutoff": "2025-04-08",
+            "actual_year_end_parent_percent": null,
+            "tax_basis": null,
+            "disposal_tax": null,
+            "after_tax_parent_value": null,
+            "noncontrolling_value": null,
+            "ready_for_valuation": false,
+            "tax_gap": "未取得各持有主体的逐项税基、税务管辖及处置／汇出税负；购买成本、账面值和合并递延税均不能替代。",
+            "nci_gap": "未取得财团／中间持有公司／非全资子公司各层外部权益的同日价值及重叠关系；未将账面少数权益、利润分成或持股补数当作估值。",
+            "reverse_holding_review": {
+              "status": "original_year_disclosure",
+              "holder": "UMG",
+              "investee": "TME",
+              "period": "2024-12-31",
+              "interest_percent": 0.79,
+              "carrying_value_eur": 134000000,
+              "unrealized_gain_eur": 134000000,
+              "average_purchase_price": null,
+              "tax_basis": null,
+              "ultimate_tencent_percent": null,
+              "nci_value": null,
+              "net_equity_adjustment": null,
+              "ready_for_valuation": false,
+              "note": "这是UMG持有腾讯音乐的反向权益，金额属于UMG的投资资产，不能视作腾讯股东资产或少数权益扣项。存在双向持有路径，不能简单连乘比例；必须先统一各层权益范围、归属和重叠关系。平均购买价原文na表示不适用，不等于零；累计未实现收益不是税基，也不据此倒算零税基。保留欧元，不与人民币合计或自动换成港币。",
+              "currency": "EUR",
+              "original_unit": "EUR_million",
+              "average_purchase_price_status": "not_applicable",
+              "source": "https://downloads.ctfassets.net/e66ejtqbaazg/Yt3zzyacZ1VRFc3dcEt85/b9d00d3ac6ffedea5bb01c770e825c8b/UMG_2024_Annual_Report.pdf#page=224"
+            }
+          }
+        ],
+        "ready_for_valuation": false,
+        "after_tax_parent_value": null,
+        "noncontrolling_value": null,
+        "note": "以下仅为环球音乐一项投资的持有路径证据，不是全部投资清单。资本权益与投票权分开列示；投票权含协议汇总，不能代替经济权益。AFM按门槛申报，登记比例可能不同于年末实际比例。各层少数权益价值及反向持股仍须单独核验；同一投资若已包含在子公司整体价值中，不再另行重复加回或扣减。",
+        "period": "2024-12-31",
+        "knowledge_cutoff": "2025-04-08"
+      }
+    },
+    {
+      "year": 2025,
+      "fcff": 163019422483.03873,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "investment_lookthrough_review": {
+        "status": "partial_evidence",
+        "rows": [
+          {
+            "period": "2025-12-31",
+            "published_at": "2026-03-26",
+            "page": 80,
+            "hash": "9b98a385874b9b2226a58dfc36f0924a48628615f5b7d204a92f9ea0ed8e5d9d",
+            "url": "https://assets.ctfassets.net/e66ejtqbaazg/7HObJrt5UDQfjjfKYN454B/201bf057190c5ed4ee185b04a34ec095/UMG_2025_Annual_Report.pdf",
+            "publication_source": "https://www.universalmusic.com/universal-music-group-board-publishes-2025-annual-report-and-agenda-for-2026-annual-general-meeting-of-shareholders/",
+            "notification_date": "2025-05-21",
+            "notifying_holder": "Tencent Holdings Limited",
+            "registered_capital_percent": 11.45,
+            "registered_voting_percent": 39.9,
+            "holding_entities": [
+              "Tencent Mobility Limited",
+              "Tencent Music Entertainment Hong Kong Limited"
+            ],
+            "structure_event": {
+              "date": "2025-03-26",
+              "note": "Concerto与Scherzo向财团投资人分派UMG股份；该变化仅属于2025年。"
+            },
+            "ownership_gap": "登记总比例包含腾讯音乐持有路径；未取得两条路径的年末实际份额及逐层归属，不能把11.45%直接当作腾讯股东经济权益，也不能把整体都乘腾讯音乐持股比例。",
+            "entity": "环球音乐 UMG",
+            "status": "registered_interest_only",
+            "source": "https://assets.ctfassets.net/e66ejtqbaazg/7HObJrt5UDQfjjfKYN454B/201bf057190c5ed4ee185b04a34ec095/UMG_2025_Annual_Report.pdf#page=80",
+            "knowledge_cutoff": "2026-04-09",
+            "actual_year_end_parent_percent": null,
+            "tax_basis": null,
+            "disposal_tax": null,
+            "after_tax_parent_value": null,
+            "noncontrolling_value": null,
+            "ready_for_valuation": false,
+            "tax_gap": "未取得各持有主体的逐项税基、税务管辖及处置／汇出税负；购买成本、账面值和合并递延税均不能替代。",
+            "nci_gap": "未取得财团／中间持有公司／非全资子公司各层外部权益的同日价值及重叠关系；未将账面少数权益、利润分成或持股补数当作估值。",
+            "reverse_holding_review": {
+              "status": "original_year_disclosure",
+              "holder": "UMG",
+              "investee": "TME",
+              "period": "2025-12-31",
+              "interest_percent": 0.8,
+              "carrying_value_eur": 183000000,
+              "unrealized_gain_eur": 183000000,
+              "average_purchase_price": null,
+              "tax_basis": null,
+              "ultimate_tencent_percent": null,
+              "nci_value": null,
+              "net_equity_adjustment": null,
+              "ready_for_valuation": false,
+              "note": "这是UMG持有腾讯音乐的反向权益，金额属于UMG的投资资产，不能视作腾讯股东资产或少数权益扣项。存在双向持有路径，不能简单连乘比例；必须先统一各层权益范围、归属和重叠关系。平均购买价原文na表示不适用，不等于零；累计未实现收益不是税基，也不据此倒算零税基。保留欧元，不与人民币合计或自动换成港币。",
+              "currency": "EUR",
+              "original_unit": "EUR_million",
+              "average_purchase_price_status": "not_applicable",
+              "source": "https://assets.ctfassets.net/e66ejtqbaazg/7HObJrt5UDQfjjfKYN454B/201bf057190c5ed4ee185b04a34ec095/UMG_2025_Annual_Report.pdf#page=235"
+            }
+          }
+        ],
+        "ready_for_valuation": false,
+        "after_tax_parent_value": null,
+        "noncontrolling_value": null,
+        "note": "以下仅为环球音乐一项投资的持有路径证据，不是全部投资清单。资本权益与投票权分开列示；投票权含协议汇总，不能代替经济权益。AFM按门槛申报，登记比例可能不同于年末实际比例。各层少数权益价值及反向持股仍须单独核验；同一投资若已包含在子公司整体价值中，不再另行重复加回或扣减。",
+        "period": "2025-12-31",
+        "knowledge_cutoff": "2026-04-09"
+      }
+    }
+  ],
+  "ali-DCF": [
+    {
+      "year": 2024,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "investment_lookthrough_review": null
+    },
+    {
+      "year": 2025,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "investment_lookthrough_review": null
+    },
+    {
+      "year": 2026,
+      "fcff": null,
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "investment_lookthrough_review": null
+    }
+  ]
+}

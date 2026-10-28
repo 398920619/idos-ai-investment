@@ -1,0 +1,459 @@
+{
+  "build": "20261027-tencent-capital-14",
+  "tests": {
+    "backend": 626,
+    "upgrade": 28,
+    "frontend": 197,
+    "total": 851,
+    "failures": 0
+  },
+  "regression": {
+    "frozen_snapshots": 12,
+    "tencent": {
+      "DCF_evidence_years": 2,
+      "DDM_years": 4,
+      "numerical_results_unchanged": true
+    },
+    "alibaba": {
+      "DCF_evidence_years": 3,
+      "DDM_years": 3,
+      "numerical_results_unchanged": true
+    }
+  },
+  "browser": {
+    "tencent_current_snapshot_models": "7/7 (restored snapshot, not fresh quote)",
+    "tencent_2024_verified": [
+      "unavailable source price shown as unknown",
+      "2y 3.389%",
+      "3y 3.274%",
+      "5y 3.485%",
+      "notes adjustment -19385 million CNY"
+    ],
+    "tencent_2025_verified": [
+      "HKEX year-end stock close 599 HKD/share",
+      "2y 2.348%",
+      "3y 2.441%",
+      "5y 2.637%",
+      "7y missing not zero",
+      "notes adjustment -12629 million CNY"
+    ],
+    "alibaba_current_snapshot_models": "5/8 unchanged",
+    "alibaba_history": "3 DDM years, 3 DCF evidence years; no unsupported FCFF",
+    "console_errors": []
+  },
+  "market_evidence": {
+    "2024": {
+      "period": "2024-12-31",
+      "retrieved_on": "2026-10-27",
+      "stock_close": null,
+      "rate_observations": [
+        {
+          "key": "T050303_7天",
+          "period": "2024-12-31",
+          "tenor": "7天",
+          "value": 4.25,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!C8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_30天",
+          "period": "2024-12-31",
+          "tenor": "30天",
+          "value": 3.97,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!D8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_91天",
+          "period": "2024-12-31",
+          "tenor": "91天",
+          "value": 3.92,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!E8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_182天",
+          "period": "2024-12-31",
+          "tenor": "182天",
+          "value": 3.7,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!F8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_273天",
+          "period": "2024-12-31",
+          "tenor": "273天",
+          "value": 3.6,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!G8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_364天",
+          "period": "2024-12-31",
+          "tenor": "364天",
+          "value": 3.52,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!H8696",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_2年",
+          "period": "2024-12-31",
+          "tenor": "2年",
+          "value": 3.389,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!I8696",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_3年",
+          "period": "2024-12-31",
+          "tenor": "3年",
+          "value": 3.274,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!K71",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_5年",
+          "period": "2024-12-31",
+          "tenor": "5年",
+          "value": 3.485,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!L71",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_7年",
+          "period": "2024-12-31",
+          "tenor": "7年",
+          "value": null,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!M71",
+          "status": "not_reported"
+        },
+        {
+          "key": "T10040301_10年",
+          "period": "2024-12-31",
+          "tenor": "10年",
+          "value": null,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!N71",
+          "status": "not_reported"
+        },
+        {
+          "key": "T10040301_15年",
+          "period": "2024-12-31",
+          "tenor": "15年",
+          "value": 3.859,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!O71",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_20年",
+          "period": "2024-12-31",
+          "tenor": "20年",
+          "value": null,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!P71",
+          "status": "not_reported"
+        }
+      ]
+    },
+    "2025": {
+      "period": "2025-12-31",
+      "retrieved_on": "2026-10-27",
+      "stock_close": {
+        "period": "2025-12-31",
+        "value": 599.0,
+        "unit": "HKD_per_share",
+        "currency": "HKD",
+        "code": "00700",
+        "source": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/dqe251231.htm",
+        "content_hash": "52dcf8ef722ee526f1d309e25dfcb3a6b70232fe08d4422834b4e7ab2550b537",
+        "location": "STOCK OPTIONS DAILY MARKET REPORT AS AT 31 DEC 2025 / CLASS TCH / CLOSING PRICE HK$",
+        "status": "observed"
+      },
+      "rate_observations": [
+        {
+          "key": "T050303_7天",
+          "period": "2025-12-31",
+          "tenor": "7天",
+          "value": 2.18,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!C8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_30天",
+          "period": "2025-12-31",
+          "tenor": "30天",
+          "value": 2.16,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!D8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_91天",
+          "period": "2025-12-31",
+          "tenor": "91天",
+          "value": 2.18,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!E8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_182天",
+          "period": "2025-12-31",
+          "tenor": "182天",
+          "value": 2.23,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!F8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_273天",
+          "period": "2025-12-31",
+          "tenor": "273天",
+          "value": 2.21,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!G8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_364天",
+          "period": "2025-12-31",
+          "tenor": "364天",
+          "value": 2.21,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!H8953",
+          "status": "observed"
+        },
+        {
+          "key": "T050303_2年",
+          "period": "2025-12-31",
+          "tenor": "2年",
+          "value": 2.348,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "外汇基金票据／债券指示收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T050303.xls",
+          "content_hash": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc",
+          "location": "T5.3.3!I8953",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_3年",
+          "period": "2025-12-31",
+          "tenor": "3年",
+          "value": 2.441,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!K326",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_5年",
+          "period": "2025-12-31",
+          "tenor": "5年",
+          "value": 2.637,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!L326",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_7年",
+          "period": "2025-12-31",
+          "tenor": "7年",
+          "value": null,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!M326",
+          "status": "not_reported"
+        },
+        {
+          "key": "T10040301_10年",
+          "period": "2025-12-31",
+          "tenor": "10年",
+          "value": 3.043,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!N326",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_15年",
+          "period": "2025-12-31",
+          "tenor": "15年",
+          "value": 3.464,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!O326",
+          "status": "observed"
+        },
+        {
+          "key": "T10040301_20年",
+          "period": "2025-12-31",
+          "tenor": "20年",
+          "value": 3.695,
+          "unit": "percent_per_annum",
+          "currency": "HKD",
+          "basis": "港币政府债券收市参考收益率",
+          "source": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T10040301.xls",
+          "content_hash": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880",
+          "location": "T10.4.3.1 (Benchmark yields)!P326",
+          "status": "observed"
+        }
+      ]
+    }
+  },
+  "capital_adjustments": {
+    "2024": {
+      "status": "disclosed_adjustment",
+      "period": "2024-12-31",
+      "currency": "CNY",
+      "notes_book": 139209000000,
+      "notes_fair_value": 119824000000,
+      "notes_fair_value_minus_book": -19385000000,
+      "complete_equity_adjustment": null,
+      "ready_for_valuation": false,
+      "borrowings_basis": "原年报披露：借款账面金额近似公允价值；不是另行取得的逐笔报价",
+      "borrowings_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=250",
+      "notes_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=251",
+      "note": "票据调整＝披露公允价值－账面金额；若采用公允价值，应用差额替换账面口径，不能把两项相加。此处仅核对该债项，不代表完整净债务或已完成普通股权益桥接。租赁、对冲资产负债、其他索偿权及与现金流的重叠仍需协调，未自动改动估值。"
+    },
+    "2025": {
+      "status": "disclosed_adjustment",
+      "period": "2025-12-31",
+      "currency": "CNY",
+      "notes_book": 136746000000,
+      "notes_fair_value": 124117000000,
+      "notes_fair_value_minus_book": -12629000000,
+      "complete_equity_adjustment": null,
+      "ready_for_valuation": false,
+      "borrowings_basis": "原年报披露：借款账面金额近似公允价值；不是另行取得的逐笔报价",
+      "borrowings_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=258",
+      "notes_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=260",
+      "note": "票据调整＝披露公允价值－账面金额；若采用公允价值，应用差额替换账面口径，不能把两项相加。此处仅核对该债项，不代表完整净债务或已完成普通股权益桥接。租赁、对冲资产负债、其他索偿权及与现金流的重叠仍需协调，未自动改动估值。"
+    }
+  },
+  "source_snapshots": [
+    {
+      "file": "/Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/历史DCF验证/第十四批-原始来源/T050303.xls",
+      "sha256": "54f9708909e76578e627b3cc207508d8bc9f85ac9094cf07c5d6118c0bdfe2cc"
+    },
+    {
+      "file": "/Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/历史DCF验证/第十四批-原始来源/T10040301.xls",
+      "sha256": "87839555535ad6b94bd13aa3eae42e1a6c1b4447ae19aaa0562688633a87b880"
+    },
+    {
+      "file": "/Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/历史DCF验证/第十四批-原始来源/hkex-2025.html",
+      "sha256": "52dcf8ef722ee526f1d309e25dfcb3a6b70232fe08d4422834b4e7ab2550b537"
+    }
+  ],
+  "remaining": [
+    "2024 year-end original exchange close not verified",
+    "reference yields are not a calibrated zero curve",
+    "year-end expected volatility, dividends, early exercise and vesting assumptions need evidence",
+    "tax/ownership/excess cash/NCI/redemption and other claims alignment incomplete",
+    "per-share historical DCF remains unavailable, no invented values or latest data backfill"
+  ]
+}

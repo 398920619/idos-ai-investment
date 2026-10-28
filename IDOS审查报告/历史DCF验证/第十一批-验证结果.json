@@ -1,0 +1,193 @@
+{
+  "build": "20261027-tencent-capital-11",
+  "tests": {
+    "backend": 603,
+    "upgrade": 28,
+    "frontend": 191
+  },
+  "model_regression_stocks": 12,
+  "historical_regression": "Tencent/Ali DCF and DDM values unchanged",
+  "browser": "Tencent default DDM and DCF run, new snapshot table and expanded source details verified; no console errors",
+  "per_share_values": 0,
+  "observations": [
+    {
+      "status": "snapshot_reconciled",
+      "issued_total": 9203175615,
+      "treasury": 0,
+      "pending_cancellation": 10272000,
+      "issued_after_repurchase": 9192903615,
+      "change_from_year_end": -21739338,
+      "award_trust_shares": null,
+      "basic_shares": null,
+      "diluted_shares": null,
+      "valuation_shares": null,
+      "ready_for_per_share": false,
+      "pending_rows": [
+        {
+          "date": "2025-03-24",
+          "shares": 980000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-03-25",
+          "shares": 989000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-03-26",
+          "shares": 990000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-03-27",
+          "shares": 981000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-03-28",
+          "shares": 982000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-03-31",
+          "shares": 1002000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-04-01",
+          "shares": 991000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-04-02",
+          "shares": 996000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-04-03",
+          "shares": 1011000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        },
+        {
+          "date": "2025-04-07",
+          "shares": 1350000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=2"
+        }
+      ],
+      "checks": [
+        {
+          "label": "公告内已发行股数变动",
+          "status": "matched"
+        },
+        {
+          "label": "已发行总数与库存股分类",
+          "status": "matched"
+        },
+        {
+          "label": "待注销明细完整性",
+          "status": "matched"
+        },
+        {
+          "label": "扣减待注销后股数为正",
+          "status": "matched"
+        }
+      ],
+      "note": "公告A栏库存股与B栏回购待注销分开扣除；B栏仍含在A栏已发行总数中。扣减后仅是待核验基数，不是基本／稀释股数。",
+      "cutoff": "2025-04-08",
+      "observed_at": "2025-04-07",
+      "published_at": "2025-04-07",
+      "opening_date": "2025-04-03",
+      "opening_issued": 9202391012,
+      "option_net_issued": 784603,
+      "issued_ex_treasury": 9203175615,
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf",
+      "content_hash": "0f9046977baed5e7e8230063a1384e6a1f56dab34ab3b3710d77e561d9c45dce",
+      "policy_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040701334.pdf#page=3",
+      "publication_basis": "公告第1页呈交日期与港交所发布日一致；保守只采用年报公开日前的原始公告，不采用同日或后来披露。",
+      "remaining": "该公告未给出同日奖励计划持股、未归属奖励及完整期权存量；也未更新同期现金与其他权益调整。不能沿用年末数、不能把期权净发行数当作期权消耗数量。",
+      "change_note": "与财年末的差额仅表示两个已发行股数时点的净变化，不是逐项完整滚动核验，不用于调整年末FCFF或现金余额。"
+    },
+    {
+      "status": "snapshot_reconciled",
+      "issued_total": 9125597636,
+      "treasury": 0,
+      "pending_cancellation": 5642000,
+      "issued_after_repurchase": 9119955636,
+      "change_from_year_end": 5361637,
+      "award_trust_shares": null,
+      "basic_shares": null,
+      "diluted_shares": null,
+      "valuation_shares": null,
+      "ready_for_per_share": false,
+      "pending_rows": [
+        {
+          "date": "2026-03-26",
+          "shares": 590000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-03-27",
+          "shares": 610000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-03-30",
+          "shares": 624000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-03-31",
+          "shares": 621000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-04-01",
+          "shares": 603000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-04-02",
+          "shares": 615000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        },
+        {
+          "date": "2026-04-08",
+          "shares": 1979000,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=2"
+        }
+      ],
+      "checks": [
+        {
+          "label": "公告内已发行股数变动",
+          "status": "matched"
+        },
+        {
+          "label": "已发行总数与库存股分类",
+          "status": "matched"
+        },
+        {
+          "label": "待注销明细完整性",
+          "status": "matched"
+        },
+        {
+          "label": "扣减待注销后股数为正",
+          "status": "matched"
+        }
+      ],
+      "note": "公告A栏库存股与B栏回购待注销分开扣除；B栏仍含在A栏已发行总数中。扣减后仅是待核验基数，不是基本／稀释股数。",
+      "cutoff": "2026-04-09",
+      "observed_at": "2026-04-08",
+      "published_at": "2026-04-08",
+      "opening_date": "2026-04-02",
+      "opening_issued": 9125546916,
+      "option_net_issued": 50720,
+      "issued_ex_treasury": 9125597636,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf",
+      "content_hash": "2ec5c5e06d08e009d9d737efff40a81bc9adbc341e5f04c1000e9bea43add92e",
+      "policy_source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040801737.pdf#page=3",
+      "publication_basis": "公告第1页呈交日期与港交所发布日一致；保守只采用年报公开日前的原始公告，不采用同日或后来披露。",
+      "remaining": "该公告未给出同日奖励计划持股、未归属奖励及完整期权存量；也未更新同期现金与其他权益调整。不能沿用年末数、不能把期权净发行数当作期权消耗数量。",
+      "change_note": "与财年末的差额仅表示两个已发行股数时点的净变化，不是逐项完整滚动核验，不用于调整年末FCFF或现金余额。"
+    }
+  ]
+}

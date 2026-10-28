@@ -14,16 +14,17 @@ def attach(result,s,a,channel,calculate):
     a={**a,**center.get('assumptions',{})}
     result.update(schema_version='idos-valuation/2',valuation_date=s.get('as_of'),target_horizon_years=a.get('forward_years',a.get('years')),unit='每股',snapshot_hash=hashlib.sha256(json.dumps(snapshot,sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest())
     def numeric(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
-    from backend.valuation_currency import currency_context
-    price=s.get('price');shares=s.get('shares');aligned=currency_context(s, result)['price_comparable']
-    def ratio(top,bottom):return top/bottom if numeric(top) and numeric(bottom) and bottom>0 else None
-    cap=price*shares if numeric(price) and numeric(shares) and aligned else None
-    bridge=s.get('equity_bridge_adjustment',0)
-    ev=cap+s['net_debt']+bridge if cap is not None and numeric(s.get('net_debt')) and numeric(bridge) and bridge>=0 else None
-    metrics={'PE':ratio(cap,s.get('net_income')),'PB':ratio(cap,s.get('equity')),'PS':ratio(cap,s.get('revenue')),'EV/EBITDA':ratio(ev,s.get('ebitda')),'EV/Sales':ratio(ev,s.get('revenue'))}
-    if numeric(price) and aligned and numeric(s.get('ordinary_bvps')):metrics['PB']=ratio(price,s['ordinary_bvps'])
+    from equity_bridge import market_multiples
+    market = market_multiples(s)
+    metrics = {model: row['value'] for model, row in market.items()}
     for m in result.get('models',[]):
-        model=m['model'];m['market_metric']={'value':metrics.get('PB' if model in ('PB-ROE','RIM') else model),'basis':'当前价格及所给财务口径计算；非自动保证TTM；缺失或币种不一致不计算','observed_at':s.get('as_of'),'financial_period':s.get('report_date')}
+        model=m['model'];m['market_metric']={'value':metrics.get('PB' if model in ('PB-ROE','RIM') else model),'basis':market.get('PB' if model in ('PB-ROE','RIM') else model,{}).get('reason') or market.get('PB' if model in ('PB-ROE','RIM') else model,{}).get('basis','当前报价及财务口径，来源仍须核验'),'observed_at':s.get('as_of'),'financial_period':s.get('report_date')}
+        if model in ('PB','PB-ROE','RIM') and s.get('other_equity_instruments') is not None:
+            m['market_metric']['basis']+='；普通股净资产与正向估值使用同一扣减口径'
+        if model=='PE' and s.get('other_equity_distributions') is not None:
+            m['market_metric']['basis']+='；利润已扣除同年度其他权益工具分配'
+        if model=='PE' and s.get('ordinary_income_adjustment') is not None:
+            m['market_metric']['basis']+='；按原文普通股利润归属调整，与正向及反向估值一致'
         m['benchmarks']={'industry':None,'historical':None,'note':'未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均'}
         m['sensitivity']=[]
         keys=MODEL_KEYS.get(model,([],[]))[1]

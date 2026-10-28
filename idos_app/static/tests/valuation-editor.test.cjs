@@ -70,6 +70,14 @@ test('point-model focus edits its own assumptions while keeping the supported di
  env.param('peer_ps').value='5';env.param('peer_ps').oninput();await env.control('apply').onclick();
  assert.equal(env.calls[0].body.assumptions.peer_ps,5);assert.equal(env.calls[0].body.model,'DCF');
 });
+test('PS can be explicitly selected for distribution and submits its own model',async()=>{
+ const env=environment(),payload=result();payload.industry_valuation.models.push({model:'PS',status:'ok'});payload.valuation.assumptions.peer_ps=3;
+ env.controller.update(payload,{force:true});
+ assert.ok(env.control('model').children.some(option=>option.value==='PS'));
+ env.control('model').value='PS';env.control('model').onchange();
+ assert.ok(env.param('peer_ps'));assert.equal(env.param('wacc'),undefined);
+ await env.control('apply').onclick();assert.equal(env.calls[0].body.model,'PS');
+});
 test('supplemental tax uses percentage UI and decimal storage',async()=>{
  const env=environment();env.control('field').value='normalized_tax_rate';env.control('field').onchange();
  env.control('field-value').value='25';env.control('field-source').value='年报税率附注';env.control('field-period').value='2025-12-31';env.control('user-supplied').checked=true;
@@ -101,7 +109,7 @@ test('workbench and editor use the same percentage parameter definitions',()=>{
 function handoffEnvironment(handoff,handler){
  const env=environment(),fields={},calls=[];const source=fs.readFileSync(path.join(__dirname,'../../upgrade/app.js'),'utf8');
  const fn=source.slice(source.indexOf('async function restoreHandoff('),source.indexOf('async function load('));
- const context={revision:0,currentStock:null,lastResult:null,editor:env.api,
+ const context={revision:0,currentStock:null,lastResult:null,editor:env.api,reportAvailability(){},
    assumptions:{growth:'增长',wacc:'折现率'},channel:{contract_liability_yoy:'同比',source:'来源'},
    sessionStorage:{getItem:()=>JSON.stringify(handoff)},$:key=>fields[key]||(fields[key]=new Element('input')),
    jsonRequest:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return handler();},
@@ -146,4 +154,37 @@ test('saved-report routes never restore an unrelated valuation snapshot',async()
 test('analysis restore cannot overwrite a later company selection',async()=>{
  const pending=deferred(),env=analysisHandoffEnvironment('?code=A',()=>pending.promise);const restoring=env.ready();
  env.context.ANALYZE_REQUEST++;env.input.value='B';pending.resolve(response(result()));await restoring;assert.equal(env.applied.length,0);
+});
+
+test('cashflow gaps prioritize exact missing components without inventing values or enabling DCF',()=>{
+ const env=environment(),payload=result();payload.data.calculations={fcff_estimate:{missing:['interest_expense','finance_lease_additions']}};
+ payload.industry_valuation.models=[{model:'DCF',status:'missing',reason:'FCFF待补：费用化利息、新增融资租赁资产'},{model:'PE',status:'ok'}];payload.valuation.model='PE';
+ payload.data.cashflow_input_gaps=[{field:'interest_expense',period:'2025-12-31',reason:'未知不等于零',source:'https://www.sec.gov/Archives/example/'}];
+ env.controller.update(payload,{force:true});assert.deepEqual(env.control('field').children.slice(0,2).map(o=>o.value),['interest_expense','finance_lease_additions']);assert.equal(env.control('field-value').value,'');assert.match(env.host.textContent,/非全部租赁或期末余额/);assert.match(env.host.textContent,/未知不等于零/);assert.match(env.host.textContent,/查看该期 SEC 申报/);assert.ok(!env.control('model').children.some(o=>o.value==='DCF'));
+});
+
+test('original filing audit distinguishes verified gaps from retrieval failures and preserves usable models',()=>{
+ const env=environment(),payload=result();
+ payload.data.calculations={fcff_estimate:{missing:['interest_expense','finance_lease_additions']}};
+ payload.data.cashflow_source_audit={fields:{interest_expense:{status:'not_found'}}};
+ payload.industry_valuation.models=[{model:'DCF',status:'missing'},{model:'PE',status:'ok'},{model:'DDM',status:'ok'}];payload.valuation.model='PE';
+ env.controller.update(payload,{force:true});
+ assert.match(env.host.textContent,/原始申报核验已完成/);assert.match(env.host.textContent,/DCF 暂不生成/);
+ assert.ok(env.control('model').children.some(o=>o.value==='DDM'));assert.equal(env.control('field-value').value,'');
+ payload.data.cashflow_source_audit={status:'unavailable',reason:'原始申报核验未完成；可稍后重试'};
+ env.controller.update(payload,{force:true});assert.match(env.host.textContent,/核验未完成/);assert.doesNotMatch(env.host.textContent,/核验已完成/);
+ payload.data.cashflow_source_audit={fields:{interest_expense:{status:'not_found'}}};payload.industry_valuation.models[0].status='ok';
+ env.controller.update(payload,{force:true});assert.doesNotMatch(env.host.textContent,/DCF 暂不生成/);
+});
+
+test('compact A-share date prefills supplement and accepts only the same reporting period',()=>{
+ const env=environment(),payload=result();payload.data.report_date='20251231';env.controller.update(payload,{force:true});
+ env.control('field').value='normalized_tax_rate';env.control('field').onchange();
+ assert.equal(env.control('field-period').value,'2025-12-31');
+ const original={equity:100,financial_currency:'CNY',report_date:'20251231'};
+ const metadata={source:'test-only annual report fixture',period:'2025-12-31',currency:'CNY',user_supplied:true};
+ assert.equal(env.api.annotateFinancialChanges({...original,equity:200},original,['equity'],metadata).equity,200);
+ assert.throws(()=>env.api.annotateFinancialChanges({...original,equity:200},original,['equity'],{...metadata,period:'2024-12-31'}),/期间/);
+ for(const invalid of ['20250230','2025-02-30','unknown','2025'])assert.equal(env.api.reportDate(invalid),'');
+ assert.equal(env.api.reportDate('20261026161450'),'2026-10-26');
 });

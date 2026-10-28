@@ -32,7 +32,7 @@ test('decision map rejects stale comparable flag for different currencies',()=>{
   assert.match(nodes.decisionMap.textContent,/币种|报价/);
   assert.doesNotMatch(nodes.decisionMap.innerHTML,/低估/);
   r.valuation.currency='HKD';c.renderDecisionMap(r);
-  assert.match(nodes.decisionMap.innerHTML,/HKD · 研究参考/);
+  assert.match(nodes.decisionMap.innerHTML,/HKD · 非独立情景预测/);
   r.valuation.currency='UNKNOWN';c.renderDecisionMap(r);
   assert.doesNotMatch(nodes.decisionMap.innerHTML,/低估/);
 });

@@ -19,7 +19,10 @@ from valuation_currency import currency_context
 
 
 def _safe(x):
-    return None if x is None else float(x)
+    try:
+        return float(x) if x is not None and not isinstance(x, bool) and math.isfinite(float(x)) else None
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -42,35 +45,35 @@ def data_audit(data: dict) -> dict:
     dps = _safe(data.get("dps"))
 
     # 交叉验算 1：ROE = 净利润 / 净资产
-    if net_income and equity:
+    if net_income is not None and equity and equity > 0:
         roe_calc = net_income / equity * 100
         if roe_reported is not None:
             diff = abs(roe_calc - roe_reported)
             ok = diff <= 0.5
             logs.append({
-                "check": "ROE 验算",
+                "check": "ROE 口径对照",
                 "formula": "净利润 / 净资产",
                 "computed": round(roe_calc, 4),
                 "reported": roe_reported,
-                "status": "pass" if ok else "warn",
-                "msg": ("一致" if ok else f"偏差 {diff:.4f}，超过 0.5% 阈值，建议人工复核"),
+                "status": "info",
+                "msg": "期末净资产算术对照；披露 ROE 可能使用平均净资产或不同期间，差异不能直接判错",
             })
         else:
-            logs.append({"check": "ROE 验算", "formula": "净利润 / 净资产",
+            logs.append({"check": "ROE 口径对照", "formula": "净利润 / 净资产",
                           "computed": round(roe_calc, 4), "reported": None,
                           "status": "info", "msg": "已据净利润/净资产重算（原始未提供）"})
 
     # 交叉验算 2：每股指标
-    if eps and net_income and shares:
+    if eps is not None and net_income is not None and shares and shares > 0:
         eps_calc = net_income / shares
         diff = abs(eps_calc - eps)
         logs.append({
-            "check": "EPS 验算",
+            "check": "EPS 口径对照",
             "formula": "净利润 / 总股本",
             "computed": round(eps_calc, 4),
             "reported": eps,
-            "status": "pass" if diff <= max(0.05, abs(eps) * 0.05) else "warn",
-            "msg": "一致" if diff <= max(0.05, abs(eps) * 0.05) else f"偏差 {diff:.4f}",
+            "status": "info",
+            "msg": "当前股数算术对照；披露 EPS 使用期间加权平均股数及普通股股东利润，需核验期间和归属，差异不能直接判错",
         })
 
     # 交叉验算 3：单位嗅探（股本异常）
@@ -113,7 +116,7 @@ def data_audit(data: dict) -> dict:
             "eps": eps,
             "dps": dps,
             "roe": roe_reported,
-            "fcf_per_share": round(fcf / shares, 4) if (fcf and shares) else None,
+            "fcf_per_share": round(fcf / shares, 4) if (fcf is not None and shares and shares > 0) else None,
         },
         "units_note": "财报金额："+str(data.get('financial_currency') or data.get('currency') or '待核验')+"；股价："+str(data.get('currency') or '待核验')+"；股数单位：股。币种不同不能直接比较。",
         "verification_log": logs,
@@ -137,12 +140,16 @@ def data_audit(data: dict) -> dict:
 
 
 def _source_api(data: dict) -> str:
+    sources = sorted({str(meta.get('source')) for meta in (data.get('field_provenance') or {}).values()
+                      if isinstance(meta, dict) and meta.get('source')})
+    if sources:
+        return '逐字段来源：' + '；'.join(sources)
     m = data.get("market")
     if m == "HK":
         return "腾讯行情(qt.gtimg.cn) + AKShare 港股年报(stock_financial_hk_report_em)"
     if m == "A":
         return "腾讯行情(qt.gtimg.cn) + 新浪年报(stock_financial_report_sina)"
-    return "数据源未知"
+    return "逐字段来源待核验（快照来源：" + str(data.get("data_source") or "未声明") + "）"
 
 
 # ---------------------------------------------------------------------------
@@ -161,54 +168,40 @@ def dupont_and_cash(data: dict) -> dict:
     res = {"available": False, "items": [], "cash_conversion": None,
            "profit_autopsy": None, "notes": []}
 
-    if not (net_income and revenue and total_assets and equity):
-        res["notes"].append("杜邦三因子所需字段（净利润/营收/总资产/净资产）不全，无法拆解，已跳过。")
+    if net_income is None or any(v is None or v <= 0 for v in (revenue, total_assets, equity)):
+        res["notes"].append("缺少净利润或正的营收、总资产、净资产，暂不拆解。")
         return res
-
-    net_margin = net_income / revenue                       # 净利率
-    asset_turn = revenue / total_assets                     # 资产周转率
-    equity_mult = total_assets / equity                     # 权益乘数
-    roe_rebuilt = net_margin * asset_turn * equity_mult     # 杜邦重建 ROE
-
-    res["available"] = True
-    res["items"] = [
-        {"name": "净利率", "value": round(net_margin, 4),
-         "interpret": "高=产品溢价/费用控制强"},
-        {"name": "资产周转率", "value": round(asset_turn, 4),
-         "interpret": "高=资产运营效率高"},
-        {"name": "权益乘数", "value": round(equity_mult, 4),
-         "interpret": "高=杠杆高、风险上升"},
+    keys = ('net_income', 'revenue', 'total_assets', 'equity')
+    provenance = data.get('field_provenance') or {}
+    for dimension in ('period', 'currency', 'unit'):
+        values = {str((provenance.get(k) or {}).get('observation_period' if dimension == 'period' else dimension) or
+                      (provenance.get(k) or {}).get(dimension) or '') for k in keys}
+        values.discard('')
+        if len(values) > 1:
+            res['notes'].append('输入口径不一致：' + dimension + '，暂不拆解。')
+            return res
+    net_margin, asset_turn, equity_mult = net_income / revenue, revenue / total_assets, total_assets / equity
+    res['available'] = True
+    res['items'] = [
+        {'name': '归母利润 / 收入', 'value': round(net_margin, 4), 'format': 'percent', 'interpret': '不是合并净利率或经营利润率'},
+        {'name': '收入 / 期末总资产', 'value': round(asset_turn, 4), 'interpret': '期末余额近似，未使用平均资产'},
+        {'name': '期末总资产 / 归母净资产', 'value': round(equity_mult, 4), 'interpret': '含少数股东权益影响，不直接判定风险'},
     ]
-    res["roe_rebuilt"] = round(roe_rebuilt * 100, 2)      # 统一百分比口径（22.23 = 22.23%）
-    res["roe_reported"] = (round(roe, 2) if roe is not None and roe > 1
-                          else round(roe * 100, 2) if roe is not None else None)
-
-    # 利润真实性验尸：ROE 上升来自净利率（好）还是权益乘数（杠杆，风险）
-    if equity_mult >= 2.5:
-        driver = "杠杆驱动（权益乘数偏高）"
-        warning = "ROE 含较高杠杆水分，若利率上行或资产质量恶化，ROE 易反向下坠。"
-        res["notes"].append(warning)
-    elif net_margin >= 0.15:
-        driver = "盈利驱动（净利率扎实）"
-        warning = None
+    res['roe_rebuilt'] = round(net_income / equity * 100, 2)
+    res['roe_reported'] = round(roe, 2) if roe is not None else None
+    res['profit_autopsy'] = {'primary_driver': '单期数据不足以判断 ROE 变动驱动', 'equity_multiplier': round(equity_mult, 4), 'warning': None}
+    res['notes'].append('上述乘积为归母净利润 / 期末归母净资产；不等于平均净资产 ROE。期间和单位未逐字段声明时沿用快照，仍需原文核验。')
+    from financial_quality import build_financial_quality
+    quality = build_financial_quality(data)
+    cash = next((c for c in quality['cards'] if c['id'] == 'cash_conversion'), None)
+    gap = next((c for c in quality['gaps'] if c['id'] == 'cash_conversion'), None)
+    if data.get('is_financial'):
+        res['cash_conversion_note'] = '金融企业不采用通用现金转化率评价。'
+    elif cash:
+        res['cash_conversion'] = round(cash['value'], 4)
+        res['cash_conversion_note'] = cash['interpretation']
     else:
-        driver = "周转/均衡驱动"
-        warning = None
-    res["profit_autopsy"] = {
-        "primary_driver": driver,
-        "equity_multiplier": round(equity_mult, 4),
-        "warning": warning,
-    }
-
-    # 现金转化率 = 经营现金流 / 净利润
-    if ocf is not None and net_income:
-        cc = ocf / net_income
-        res["cash_conversion"] = round(cc, 4)
-        if cc < 0.3 and roe is not None and roe > 0.15:
-            res["notes"].append(
-                f"现金转化率仅 {cc:.2f}，但 ROE 达 {roe:.2f}——「纸面利润」风险，系统强制扣分：利润含金量低。")
-        elif cc < 0.7:
-            res["notes"].append(f"现金转化率 {cc:.2f} 偏低，利润兑现为现金的能力一般。")
+        res['cash_conversion_note'] = (gap or {}).get('reason', '合并净利润口径未核验')
     return res
 
 
@@ -310,20 +303,20 @@ def decision_map(valuation: dict, data: dict) -> dict:
     p10 = _safe(sc.get("pessimistic_p10"))
     p50 = _safe(sc.get("neutral_p50"))
     p90 = _safe(sc.get("optimistic_p90"))
-    if not (price and p10 and p50 and p90):
+    if price is None or price <= 0 or any(x is None for x in (p10, p50, p90)):
         return {"available": False, "reason": "情景价缺失。"}
 
     # 阈值：买入线=悲观价(P10)，卖出线=乐观价(P90)
     buy_line = p10
     sell_line = p90
     if price < buy_line:
-        zone, zone_cn = "green", "低于悲观情景价"
+        zone, zone_cn = "green", "低于模拟 P10"
         action = "当前估值假设下价格较低；不能据此推导真实胜率或仓位"
     elif price > sell_line:
-        zone, zone_cn = "red", "高于乐观情景价"
+        zone, zone_cn = "red", "高于模拟 P90"
         action = "当前估值假设下价格较高；需核验增长和折现率"
     else:
-        zone, zone_cn = "yellow", "位于情景区间"
+        zone, zone_cn = "yellow", "位于模拟 P10–P90 区间"
         action = "估值区间不构成持有或仓位指令"
 
     return {
@@ -390,14 +383,14 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
     # 防跌闸（依据杠杆/负债率个性化）
     triggers = []
     if equity_mult and equity_mult >= 2.5:
-        triggers.append("权益乘数≥2.5（高杠杆）：毛利率连续两季下滑 → 立即减仓 50%。")
+        triggers.append("权益乘数较高：结合行业、平均资产和融资结构复核，不能凭单一阈值决定仓位。")
     if debt_ratio and debt_ratio >= 0.6:
-        triggers.append(f"资产负债率 {debt_ratio*100:.0f}%≥60%：任一评级下调或再融资受阻 → 清仓避险。")
+        triggers.append(f"资产负债率 {debt_ratio*100:.0f}%：复核债务期限、流动性及再融资条件；行业差异需单独考虑。")
     if context['price_comparable']:
-        triggers.append("估值跌破悲观价(P10)且基本面无改善 → 触发认错止损，了结头寸。")
+        triggers.append("价格低于模拟 P10 时重新核验模型假设和基本面；分位数不是止损价或交易指令。")
     else:
         triggers.append(context['comparison_reason'])
-    triggers.append("模糊正确决策钟：最长持有观察期 12 个月，到期无论盈亏强制复盘。")
+    triggers.append("建议设置财报更新及重大事件复核节点，观察期限由研究计划决定。")
 
     return {
         "available": True,
@@ -407,5 +400,5 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
         'price_comparable': context['price_comparable'],
         "timeline": timeline,
         "circuit_breakers": triggers,
-        "summary": "本测试为生存推演（非概率预测）：聚焦「如何失败」并预设防跌闸，而非「值多少」。",
+        "summary": "教学压力路径：下表事件及累计下修 7% / 17% / 35% / 50% 是预设示例，没有按本公司经营数据推导，不是事件预测或模型重算。实际参数冲击请使用上方沙盘；防跌闸仅供制定个人复核规则。",
     }

@@ -20,7 +20,7 @@ class UpgradeTests(unittest.TestCase):
         stock=supplement({**get_sample('00939'),'sector':'','name':'中国银行','code':'601988'})
         self.assertEqual(stock['sector'],'银行')
         self.assertTrue(stock['is_financial'])
-        bank=supplement(get_sample('00939'))
+        bank=supplement({**get_sample('00939'),'report_date':'2025-12-31'})
         result=evaluate_base(bank,bank['default_assumptions'])
         pb=next(m for m in result['models'] if m['model']=='PB')
         self.assertEqual(pb['effective_inputs']['每股净资产'],bank['ordinary_bvps'])

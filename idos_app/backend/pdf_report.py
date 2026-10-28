@@ -180,15 +180,18 @@ def _b(v):
     return f"{v/1e9:,.2f}B"
 
 
-def _pct(v, c=2):
-    if v is None:
+def _pct(v, c=2, unit='fraction'):
+    import math
+    if not isinstance(v, (int,float)) or isinstance(v,bool) or not math.isfinite(v):
         return "—"
-    return f"{v*100:.{c}f}%" if abs(v) < 5 else f"{v:.{c}f}%"
+    return f"{v*(1 if unit=='percent' else 100):.{c}f}%"
 
 
 def build_pdf(result):
     """根据分析结果 JSON 生成 PDF，返回 bytes。"""
     data = result.get("data", {}) or {}
+    from overview_metrics import build as overview_metrics
+    ratio_context = overview_metrics(data)
     val = result.get("valuation", {}) or {}
     idos = result.get("idos_report") or {}
     pref = result.get("prefailure") or {}
@@ -287,8 +290,8 @@ def build_pdf(result):
     story.append(Paragraph("二、财务要点", S["CJKH2"]))
     fin = [
         ["营收", _b(data.get("revenue")), "净利润", _b(data.get("net_income"))],
-        ["EPS(每股)", _fmt(data.get("eps")), "ROE", _pct(data.get("roe"))],
-        ["分红率", _pct(data.get("payout_ratio")), "每股股利", _fmt(data.get("dps"))],
+        ["EPS(每股)", _fmt(data.get("eps")), Paragraph(_esc(ratio_context['roe_label']), S['CJKCell']), _pct(data.get("roe"),unit='percent')],
+        [Paragraph(_esc(ratio_context['payout_label']), S['CJKCell']), _pct(data.get("payout_ratio")), "每股股利", _fmt(data.get("dps"))],
         ["股息率", f"{_fmt(data.get('dividend_yield'))}%", "每股FCF", _fmt(data.get("fcf_per_share"))],
         ["自由现金流", _b(data.get("fcf")), "净负债", _b(data.get("net_debt"))],
         ["总股本", f"{_fmt(data.get('shares',0)/1e8 if data.get('shares') else None)}亿", "净资产", _b(data.get("equity"))],
@@ -309,8 +312,8 @@ def build_pdf(result):
 
     # —— 关键比率与口径（用户可自行核对） ——
     ratio_rows = [["指标", "数值", "计算口径 / 说明"],
-                  ["ROE", _pct(data.get("roe")),
-                   _esc(data.get("roe_basis") or "净利 / 净资产")],
+                  [Paragraph(_esc(ratio_context["roe_label"]), S["CJKCell"]), _pct(data.get("roe"),unit='percent'),
+                   Paragraph(_esc(ratio_context["roe_basis"]), S["CJKCell"])],
                   ["PE", _fmt(data.get("pe_ttm")),
                    _esc(data.get("pe_basis") or "总市值 / 归母净利")],
                   ["PB", _fmt(data.get("pb")),

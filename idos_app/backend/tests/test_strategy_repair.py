@@ -40,10 +40,68 @@ class StrategyRepairTests(unittest.TestCase):
         self.collection={'documents':[self.doc],'failures':[],'note':'fixture'}
         self.pack={'id':'a'*64,'stock':{'code':'TEST'},'identity':{'code':'TEST'},'evidence':[]}
 
+    def test_partial_tows_is_resumable_and_missing_type_is_not_marked_complete(self):
+        with patch.object(ai_client,'structured_chat',side_effect=model_answer):
+            base,_=strategy.draft_strategy(self.pack,self.collection,Run(self.pack,self.collection))
+        existing=[e for e in base if e.get('tows_type') not in ('SO','WT')]
+        run=Run(self.pack,self.collection)
+        def omit_wt(system,user,validator,**kwargs):
+            data=json.loads(user)
+            if 'allowed_pairs' in data:
+                data['allowed_pairs']=['SO']
+                return model_answer(system,json.dumps(data),validator,**kwargs)
+            return model_answer(system,user,validator,**kwargs)
+        with patch.object(ai_client,'structured_chat',side_effect=omit_wt):
+            rows,diag=strategy.draft_strategy(self.pack,self.collection,run,requested=(),existing=existing)
+        self.assertTrue(any(e.get('tows_type')=='SO' for e in rows))
+        self.assertFalse(any(e.get('tows_type')=='WT' for e in rows))
+        self.assertEqual(diag['tows_validation']['missing_pairs'],['WT'])
+        self.assertTrue(diag['can_resume'])
+        self.assertEqual(run.data['stages']['strategy_tows']['status'],'needs_review')
+        self.assertIn('未返回',diag['quadrants']['WT']['reason'])
+        for e in existing:
+            self.assertTrue(any(n['claim']==e['claim'] and n.get('tows_type')==e.get('tows_type') for n in rows))
+
     def test_terms_are_not_quantities_but_actual_amounts_remain(self):
         self.assertEqual(numeric_tokens('通过O2O与B2B渠道提供3D产品'),set())
         self.assertEqual(numeric_tokens('O2O收入2025年为19亿元'),numeric_tokens('2025年19亿元'))
         self.assertFalse(numeric_tokens('19').issubset(numeric_tokens('2019')))
+
+    def test_english_retrieval_does_not_turn_independent_directors_into_dependency(self):
+        self.assertFalse(strategy.term_matches('dependent','Independent non-executive directors'))
+        self.assertFalse(strategy.term_matches('depend','Independent directors'))
+        self.assertTrue(strategy.term_matches('dependent','Operations are dependent on one supplier.'))
+        self.assertFalse(strategy.term_matches('subsid','The subsidiary owns these assets.'))
+        self.assertTrue(strategy.term_matches('subsid','The industry receives subsidies.'))
+        doc={**self.doc,'text':('[PDF页 2] Independent non-executive directors and corporate information. '*30)+
+             '[PDF页 22] Included in operating cash flow were large AI-related prepayments for computing infrastructure.'}
+        cards=strategy.source_cards([doc],('W',))
+        self.assertTrue(any('prepayments' in c['quote'] for c in cards))
+        self.assertFalse(any('Independent non-executive directors' in c['quote'] for c in cards))
+
+    def test_semantic_repair_supplements_relevant_premises_and_passes_concrete_feedback(self):
+        with patch.object(ai_client,'structured_chat',side_effect=model_answer):
+            rows,_=strategy.draft_strategy(self.pack,self.collection,Run(self.pack,self.collection))
+        old=[e for e in rows if e.get('tows_type')!='ST']
+        source={'version':'rejected-strategy','company':self.pack['identity'],'snapshot':{'stock':self.pack['stock']},
+            'research_pack_id':self.pack['id'],'collection':self.collection,'sections':[{'title':'SWOT 与 TOWS','evidence':old}],
+            'strategy_audit':[{'tows_type':'ST','decision':'reject','claim':'坏策略','strategy_refs':['S1','T1'],
+                               'reason':'技术效率不能改变法律准入限制'}],'valuation':{'models':[]},'ai':{}}
+        local_store.add_record('report_candidate',source);contexts=[]
+        def answer(system,user,validator,**kwargs):
+            contexts.append(json.loads(user));return model_answer(system,user,validator,**kwargs)
+        with patch.object(ai_client,'structured_chat',side_effect=answer):
+            result=strategy.repair_strategy_report('TEST',source['version'])
+        draft=next(c for c in contexts if 'source_cards' in c)
+        self.assertEqual(draft['requested_quadrants'],['S','T'])
+        tows=next(c for c in contexts if 'allowed_pairs' in c)
+        self.assertEqual(tows['allowed_pairs'],['ST'])
+        self.assertEqual(tows['repair_context'][0]['reason'],'技术效率不能改变法律准入限制')
+        saved=restore_run(result['ai']['research_run_id'])
+        self.assertEqual(saved['strategy_repair_context'],tows['repair_context'])
+        new=result['sections'][0]['evidence']
+        for e in old:self.assertTrue(any(n['claim']==e['claim'] for n in new))
+        self.assertEqual(local_store.records('report_candidate')[-1]['payload'],source)
 
     def test_server_resolves_card_and_ignores_model_quote_and_source(self):
         cards=strategy.source_cards([self.doc]);failed=[]
@@ -71,15 +129,15 @@ class StrategyRepairTests(unittest.TestCase):
                 return {'output':validator('{"reviews":[]}'),'requests':1}
             return model_answer(system,user,validator,**kwargs)
         with patch.object(ai_client,'structured_chat',side_effect=answer):
-            run=Run(self.pack,self.collection);run.data['request_limit']=4
+            run=Run(self.pack,self.collection);run.data['request_limit']=5
             rows,diag=strategy.draft_strategy(self.pack,self.collection,run)
             self.assertEqual(rows,[]);self.assertEqual(len(diag['candidate_claims']),4)
             self.assertTrue(diag['can_resume']);self.assertEqual(diag['quadrants']['S']['status'],'needs_review')
             resumed=Run(self.pack,self.collection,run.id);resumed.data['requests_this_run']=0
             rows,again=strategy.draft_strategy(self.pack,self.collection,resumed)
-        self.assertEqual(calls,['draft','review','review','tows','final'])
+        self.assertEqual(calls,['draft','review','review','final','tows','final'])
         self.assertEqual(len(rows),8);self.assertFalse(again['can_resume'])
-        self.assertEqual(again['ai_requests_this_run'],3)
+        self.assertEqual(again['ai_requests_this_run'],4)
 
     def test_rejection_reason_is_per_candidate_and_does_not_delete_other_candidates(self):
         def answer(system,user,validator,**kwargs):
@@ -95,12 +153,53 @@ class StrategyRepairTests(unittest.TestCase):
         self.assertEqual(diag['quadrants']['SO']['status'],'not_run')
         self.assertIn('公司计划',diag['quadrants']['O']['reason'])
 
+    def test_rejected_premise_is_removed_before_tows_and_remaining_refs_are_rebound(self):
+        contexts=[]
+        def answer(system,user,validator,**kwargs):
+            data=json.loads(user);contexts.append(data)
+            if 'source_cards' in data:
+                original=model_answer(system,user,validator,**kwargs)['output']
+                w=next(e for e in original if e['swot_type']=='W')
+                w['claim']='没有依据的资金压力'
+                original.append({**w,'claim':'可定位的组织约束'})
+                return {'output':validator(json.dumps({'claims':original},ensure_ascii=False)),'requests':1}
+            if data.get('premises_only'):
+                raw={'assessments':[{'audit_id':e['audit_id'],
+                    'decision':'reject' if e['claim']=='没有依据的资金压力' else 'accepted',
+                    'reason':'中性投入不能认定为弱点' if e['claim']=='没有依据的资金压力' else '原文支持'} for e in data['final_items']]}
+                return {'output':validator(json.dumps(raw,ensure_ascii=False)),'requests':1}
+            return model_answer(system,user,validator,**kwargs)
+        with patch.object(ai_client,'structured_chat',side_effect=answer):
+            rows,diag=strategy.draft_strategy(self.pack,self.collection,Run(self.pack,self.collection))
+        tows=next(c for c in contexts if 'allowed_pairs' in c)
+        self.assertEqual(tows['swot']['W1']['claim'],'可定位的组织约束')
+        self.assertNotIn('没有依据的资金压力',json.dumps(tows,ensure_ascii=False))
+        self.assertTrue(any(e.get('tows_type')=='WT' for e in rows))
+        self.assertTrue(any(e.get('stage')=='premise_final' and e.get('decision')=='reject' for e in diag['audit']))
+        self.assertLess(next(i for i,c in enumerate(contexts) if c.get('premises_only')),contexts.index(tows))
+
     def test_request_budget_stops_before_next_model_call(self):
         run=Run(self.pack,self.collection);run.data.update(request_limit=1)
         with patch.object(ai_client,'structured_chat',side_effect=model_answer) as api:
             rows,diag=strategy.draft_strategy(self.pack,self.collection,run)
         self.assertEqual(api.call_count,1);self.assertTrue(diag['budget_exhausted'])
         self.assertTrue(diag['can_resume']);self.assertEqual(len(diag['candidate_claims']),4)
+
+    def test_completing_at_budget_limit_is_not_a_budget_failure(self):
+        run=Run(self.pack,self.collection);run.data['request_limit']=5
+        with patch.object(ai_client,'structured_chat',side_effect=model_answer):
+            rows,diag=strategy.draft_strategy(self.pack,self.collection,run)
+        self.assertEqual(diag['ai_requests_this_run'],5);self.assertFalse(diag['can_resume'])
+        self.assertFalse(diag['budget_exhausted']);self.assertEqual(len(rows),8)
+
+    def test_pdf_bullets_keep_separate_business_facts_as_verbatim_cards(self):
+        first='h By deploying AI in games, we accelerated content production and enhanced marketing efficiency.'
+        second='h Cloud achieved profit at scale due to increased enterprise demand for AI workloads and optimised supply chain.'
+        doc={**self.doc,'text':'[PDF页 6]\n'+first+'\n'+second+'\n'+('Report background. '*30)}
+        cards=strategy.source_cards([doc],('S','O'))
+        self.assertTrue(any(c['quote']==first for c in cards))
+        self.assertTrue(any(c['quote']==second for c in cards))
+        self.assertTrue(all(c['quote'] in doc['text'] for c in cards))
 
     def test_repair_appends_bound_version_preserves_base_and_other_sections(self):
         source={'version':'sourceversion','company':{'code':'TEST','name':'Test'},'created_at':'2026-01-01',

@@ -28,6 +28,37 @@ from service_config import local_origins
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("idos.main")
 
+MODULE_LABELS = {'data_audit': '数据核验', 'dupont': '盈利与现金', 'mfi': '模型敏感性',
+                 'decision_map': '决策地图', 'survival_timeline': '压力生存',
+                 'learning': '学习决策', 'industry': '行业认知', 'industry_quiz': '行业练习',
+                 'prefailure': '风险预演', 'research_report': '公司研究报告'}
+
+
+def optional_module(result, name, compute):
+    """Keep independent results when one secondary module fails; never hide failure."""
+    try:
+        result[name] = compute()
+    except Exception:
+        logger.exception('analysis module failed: %s', name)
+        result.setdefault('module_errors', {})[name] = {
+            'label': MODULE_LABELS.get(name, name), 'status': 'failed',
+            'message': '本模块暂未完成，可重试；其他已完成结果保留。'}
+
+
+def local_modules(result, data, val):
+    from overview_metrics import build as overview_metrics
+    for name, compute in (
+        ('overview_metrics', lambda: overview_metrics(data)),
+        ('data_audit', lambda: enh.data_audit(data)),
+        ('dupont', lambda: enh.dupont_and_cash(data)),
+        ('mfi', lambda: enh.model_fragility(data, val)),
+        ('decision_map', lambda: enh.decision_map(val, data)),
+        ('survival_timeline', lambda: enh.survival_timeline(data, val)),
+        ('industry', lambda: ind.industry_card(data, val)),
+        ('industry_quiz', lambda: ind.get_quiz(data.get('sector'))),
+    ):
+        optional_module(result, name, compute)
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "..", "static")
 
@@ -43,13 +74,13 @@ app.include_router(business_api.router)
 import macro_outlook
 app.include_router(macro_outlook.router)
 
-APP_BUILD='20261021-visual-research-5'
+APP_BUILD='20261027-tencent-capital-20'
 
 @app.get('/api/app-version')
 def app_version():
     import hashlib
     root=Path(__file__).resolve().parents[1];h=hashlib.sha256()
-    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/site-shell.css','static/valuation-editor.js','static/valuation-editor.css','static/display-format.js','static/analysis-experience.css','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html','upgrade/app.js'):
+    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/site-shell.css','static/valuation-editor.js','static/valuation-editor.css','static/display-format.js','static/historical-view.js','static/analysis-experience.css','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html','upgrade/app.js'):
         file=root/name
         if file.is_file():h.update(name.encode());h.update(file.read_bytes())
     return JSONResponse({'build':APP_BUILD,'revision':h.hexdigest(),'label':'图形化公司研究与中美经济趋势'},headers={'Cache-Control':'no-store'})
@@ -59,6 +90,8 @@ async def fresh_pages(request,call_next):
     response=await call_next(request)
     if request.url.path in ('/','/analysis','/studio','/reports','/policy','/economy'):
         response.headers['Cache-Control']='no-store'
+    elif request.url.path.startswith(('/static/', '/workbench/')) and request.url.path.endswith(('.js', '.css')):
+        response.headers['Cache-Control']='no-cache'
     return response
 
 @app.middleware('http')
@@ -82,6 +115,13 @@ def economy_page():
 
 @app.on_event('startup')
 async def start_research_inspector():
+    # Finish native first-context initialization before requests or schedulers
+    # can concurrently invoke AKShare's embedded JavaScript engine.
+    try:
+        from provider_runtime import warmup
+        warmup()
+    except ImportError:
+        logging.getLogger('idos.data').warning('数据接口脚本引擎未安装，相关来源将标为不可用')
     import asyncio
     import research_ops
     app.state.inspector = asyncio.create_task(research_ops.scheduler())
@@ -203,34 +243,18 @@ def analyze(
     }
 
     # —— 文档第一波增强模块（纯本地计算，各自独立容错）——
-    for _name, _fn in (
-        ("data_audit", lambda: enh.data_audit(data)),
-        ("dupont", lambda: enh.dupont_and_cash(data)),
-        ("mfi", lambda: enh.model_fragility(data, val)),
-        ("decision_map", lambda: enh.decision_map(val, data)),
-        ("survival_timeline", lambda: enh.survival_timeline(data, val)),
-    ):
-        try:
-            result[_name] = _fn()
-        except Exception as e:
-            logger.warning("enhancement %s failed: %s", _name, e)
+    local_modules(result, data, val)
 
     # Full company research collects evidence before AI analysis below.
 
     if ai_enabled and include_prefailure:
-        pr = pf.generate_prefailure(data, val)
-        result["prefailure"] = pr
+        optional_module(result, 'prefailure', lambda: pf.generate_prefailure(data, val))
 
     # —— 文档第二波新模块（纯本地计算，不依赖 AI Key）——
     regime_inputs = None
     if rates or inflation or credit:
         regime_inputs = {"rates": rates, "inflation": inflation, "credit": credit}
-    try:
-        result["learning"] = ll.build_learning_context(data, val, regime_inputs)
-        result["industry"] = ind.industry_card(data, val)
-        result["industry_quiz"] = ind.get_quiz(data.get("sector"))
-    except Exception as e:
-        logger.warning("new modules failed: %s", e)
+    optional_module(result, 'learning', lambda: ll.build_learning_context(data, val, regime_inputs))
 
     # Evidence-first report is present in quick mode too; original AI prose remains separate.
     try:
@@ -257,8 +281,12 @@ def analyze(
                             result['research_report']=saved
                             result['research_report_state']='saved'
                             break
-    except (ValueError,TypeError,KeyError) as exc:
-        result['research_report_error']=str(exc)
+    except Exception:
+        logger.exception('company research report failed')
+        result['research_report_error']='公司研究报告暂未完成，请重试生成；本次估值及其他已完成结果保留。'
+        result.setdefault('module_errors', {})['research_report'] = {
+            'label': MODULE_LABELS['research_report'], 'status': 'failed',
+            'message': result['research_report_error']}
     # 保存历史（若带 token）
     token = None
     # token 通过 header 传；这里简单从 form 不取，改由前端另存
@@ -272,13 +300,16 @@ def _supplement_missing_fields(stock, updates, parent_pack_id):
     from datetime import date, datetime, timezone
     from valuation_currency import currency_code
     from financial_derivation import derive
+    from input_alignment import report_date as normalize_report_date
     if not isinstance(updates, list) or len(updates) > 30:
         raise ValueError('补充字段须为列表，最多30项')
     data = copy.deepcopy(stock)
     allowed = {'price','shares','revenue','net_income','equity','ocf','capex','fcf','fcff',
                'net_debt','roe','dps','ebitda','ordinary_bvps','operating_ebit',
+               'minority_equity','other_equity_instruments','equity_bridge_adjustment','other_equity_distributions','cash_for_debt_bridge',
                'normalized_tax_rate','depreciation_amortization','delta_operating_nwc',
-               'right_of_use_additions','financial_currency','currency'}
+               'right_of_use_additions','interest_expense','finance_lease_additions',
+               'stock_compensation','pretax_profit','income_tax_expense','financial_currency','currency'}
     seen = set()
     # Explicitly supplied reporting currency is validated before monetary values.
     for row in sorted(updates, key=lambda x: 0 if isinstance(x,dict) and x.get('field') in ('financial_currency','currency') else 1):
@@ -296,9 +327,9 @@ def _supplement_missing_fields(stock, updates, parent_pack_id):
         except (ValueError, TypeError): raise ValueError('补充字段期间必须为 YYYY-MM-DD') from None
         if observed > date.today(): raise ValueError('实际财务字段的期间不能在未来；预测应填写估值假设')
         if key not in ('price','currency'):
-            report_date = str(data.get('report_date') or '')[:10]
+            report_date = normalize_report_date(data.get('report_date'))
             if report_date and report_date != period: raise ValueError('财务补充期间必须与当前财报期末一致')
-            if not report_date: data.update(report_date=period, report_year=period[:4])
+            data.update(report_date=period, report_year=period[:4])
         value = row.get('value')
         ccy = None
         if key in ('financial_currency','currency'):
@@ -310,7 +341,9 @@ def _supplement_missing_fields(stock, updates, parent_pack_id):
             if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
                 raise ValueError('补充数值必须为有限数字')
             if key in ('price','shares') and value <= 0: raise ValueError('股价与股数必须大于零')
-            if key in ('dps','capex','depreciation_amortization','right_of_use_additions') and value < 0:
+            if key in ('dps','capex','depreciation_amortization','right_of_use_additions',
+                       'interest_expense','finance_lease_additions','stock_compensation',
+                       'other_equity_instruments','other_equity_distributions','equity_bridge_adjustment','cash_for_debt_bridge') and value < 0:
                 raise ValueError('该字段须为非负数：'+key)
             if key == 'normalized_tax_rate' and not 0 <= value <= 1: raise ValueError('税率必须为0至1的小数')
             if key not in ('shares','roe','normalized_tax_rate'):
@@ -322,7 +355,8 @@ def _supplement_missing_fields(stock, updates, parent_pack_id):
         data[key] = value
         data.setdefault('field_provenance', {})[key] = {
             'value':value, 'source':source.strip(), 'observation_period':period,
-            'currency':ccy, 'kind':'USER_SUPPLIED_UNVERIFIED', 'status':'user_supplied_unverified',
+            'currency':ccy, 'unit':'shares' if key=='shares' else '元' if ccy else None,
+            'kind':'USER_SUPPLIED_UNVERIFIED', 'status':'user_supplied_unverified',
             'user_supplied':True, 'parent_research_pack_id':parent_pack_id}
         data['user_overrides'] = list(dict.fromkeys([*data.get('user_overrides',[]),key]))
     if updates:
@@ -339,10 +373,11 @@ def _supplement_missing_fields(stock, updates, parent_pack_id):
         data['eps_current_shares']=income/shares if income is not None and shares and shares>0 else None
         if data.get('eps_reported') is None: data['eps']=data['eps_current_shares']
         data['revenue_per_share']=revenue/shares if revenue is not None and shares and shares>0 else None
-        dividend_currency=data.get('dps_currency') or data.get('financial_currency') or data.get('currency')
-        data['dividend_yield']=dps/price*100 if dps is not None and price and price>0 and dividend_currency==data.get('currency') else None
+        from overview_metrics import build as overview_metrics
+        data['dividend_yield']=overview_metrics(data)['dividend_yield']
         if isinstance(data.get('financials'),dict):
             data['financials']={key:data.get(key,value) for key,value in data['financials'].items()}
+            data['financials']['div_yield']=data['dividend_yield']
         data['data_availability'] = data_provider.snapshot_availability(data)
         data['data_status'] = 'available' if data['data_availability']['quote'] and data['data_availability']['financials'] else 'partial'
     return data
@@ -405,14 +440,13 @@ async def api_recompute(request: Request):
             val['industry_valuation'] = await run_in_threadpool(discovery_api.industry_valuation,data,{'assumptions':assumptions,'channel':channel})
             if body.get('field_updates'): pack_id = (await run_in_threadpool(freeze_pack,data))['id']
             pack = await run_in_threadpool(get,pack_id)
-            mfi = await run_in_threadpool(enh.model_fragility,data,val)
-            return JSONResponse({'data':data,'valuation':val,'industry_valuation':val['industry_valuation'],'mfi':mfi,
+            result = {'data':data,'valuation':val,'industry_valuation':val['industry_valuation'],
                 'default_assumptions':defaults,'research_pack_id':pack_id,'research_pack':pack,
                 'parent_research_pack_id':parent_pack_id if pack_id!=parent_pack_id else None,
-                'missing_fields':pack['missing_fields'],'decision_map':enh.decision_map(val,data),
-                'survival_timeline':enh.survival_timeline(data,val),'data_audit':enh.data_audit(data),
-                'dupont':enh.dupont_and_cash(data),'industry':ind.industry_card(data,val),
-                'industry_quiz':ind.get_quiz(data.get('sector')),'ai_called':False})
+                'missing_fields':pack['missing_fields'],'module_errors':{},'ai_called':False}
+            await run_in_threadpool(local_modules,result,data,val)
+            await run_in_threadpool(optional_module,result,'learning',lambda: ll.build_learning_context(data,val))
+            return JSONResponse(result)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:
             raise HTTPException(400,detail=str(exc)) from exc
     # Compatibility for existing DCF/DDM callers.
@@ -867,6 +901,7 @@ def api_stress(
     terminal: float = Form(None),       # 永续增长 TT %
     fcf_mult: float = Form(None),       # FCF 折损倍数（如 0.7）
     dps_mult: float = Form(None),       # 分红折损倍数
+    multiple_mult: float = Form(None),  # 参考倍数冲击
     research_pack_id: str = Form(""),
     industry_params: str = Form(""),
     valuation_model: str = Form(""),
@@ -899,6 +934,8 @@ def api_stress(
         overrides["fcf_mult"] = fcf_mult
     if dps_mult is not None:
         overrides["dps_mult"] = dps_mult
+    if multiple_mult is not None:
+        overrides["multiple_mult"] = multiple_mult
     try:
         result = st.run_stress(data, val, overrides)
         result['research_pack_id'] = research_pack_id or None
@@ -913,21 +950,28 @@ def api_stress(
 @app.post("/api/stock/shock")
 async def api_shock(
     code: str = Form(...),
-    military: int = Form(0),
-    climate: int = Form(0),
-    economy: int = Form(0),
+    military: int = Form(0, ge=0, le=10),
+    climate: int = Form(0, ge=0, le=10),
+    economy: int = Form(0, ge=0, le=10),
+    research_pack_id: str = Form(""),
 ):
     try:
-        data = await run_in_threadpool(data_provider.get_stock_data, code)
-    except Exception as e:
+        if research_pack_id:
+            from research_pack import get
+            data = (await run_in_threadpool(get, research_pack_id))['stock']
+            if discovery_api.resolve(code) != discovery_api.resolve(data['code']):
+                raise ValueError('研究快照与股票代码不一致')
+        else:
+            data = await run_in_threadpool(data_provider.get_stock_data, code)
+        result = st.shock_matrix({'military': military, 'climate': climate, 'economy': economy}, data.get('price'))
+        result.update(currency=data.get('currency'), base_price=data.get('price'), as_of=data.get('as_of'),
+                      research_pack_id=research_pack_id or None)
+        return JSONResponse(result)
+    except (ValueError, KeyError) as e:
         raise HTTPException(status_code=400, detail=str(e))
-    try:
-        return JSONResponse(st.shock_matrix(
-            {"military": military, "climate": climate, "economy": economy},
-            data.get("price") or 0))
     except Exception as e:
         logger.exception("shock failed")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 # ---------- 行业认知体系（纯本地）----------

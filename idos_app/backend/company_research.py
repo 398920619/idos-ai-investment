@@ -29,6 +29,9 @@ def numeric_tokens(text):
 
 def official(stock):
     from official_materials import failure_reason
+    if stock['code']=='00700':
+        from official_materials import tencent_documents
+        return tencent_documents()
     if stock['code']=='NVDA':
         from official_materials import nvidia_documents
         return nvidia_documents()

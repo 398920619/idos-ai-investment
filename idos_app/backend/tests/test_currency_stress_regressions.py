@@ -83,8 +83,10 @@ class CurrencyRegressionTests(unittest.TestCase):
     def test_dividends_in_a_different_currency_are_not_mislabeled(self):
         result = evaluate_base(stock(dps=3, dps_currency='USD'), DEFAULTS)
         ddm = next(m for m in result['models'] if m['model'] == 'DDM')
-        self.assertEqual(ddm['status'], 'missing')
-        self.assertIn('币种', ddm['reason'])
+        self.assertEqual(ddm['status'], 'ok')
+        self.assertEqual(ddm['currency'], 'USD')
+        self.assertEqual(result['currency'], 'CNY')
+        self.assertFalse(ddm['price_comparable'])
 
     def test_yfinance_preserves_reporting_currency_and_missing_currency(self):
         for financial_currency in ['CNY', None]:

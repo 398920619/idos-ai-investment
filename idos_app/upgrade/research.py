@@ -56,6 +56,9 @@ def special_route(s, a):
 
 
 def advanced_value(model, s, a):
+    from equity_bridge import claims, validate_shares, EV_MODELS
+    validate_shares(s)
+    other_claims=claims(s) if model in EV_MODELS else 0
     def p(k, lo=None, hi=None): return num(a.get(k), k, lo, hi)
     def st(k, lo=None): return num(s.get(k), k, lo)
     shares = st("shares", .000001)
@@ -74,7 +77,7 @@ def advanced_value(model, s, a):
         if flow<=0:raise ValueError('终期必须有正的规范FCFF，不能用负终值伪装稳定经营')
         terminal=flow*(1+g)/(r-g)/(1+r)**len(path)
         future=p('future_shares',shares)
-        bridge=num(s.get('equity_bridge_adjustment',0),'其他权益扣减',0)
+        bridge=other_claims
         value=(total+terminal-st('net_debt')-bridge)/future
         formula='逐年FCFF现值 + 终值现值 − 当前净债务，除以明确的摊薄股数；融资可得性与稀释为用户假设。亏损不自动禁止DCF。'
         detail={'years':detail,'terminal_pv':terminal,'net_debt':s.get('net_debt'),'diluted_shares':future,'funding_basis':a['funding_basis']}
@@ -90,8 +93,8 @@ def advanced_value(model, s, a):
         formula = "未来归母净利润 / 对应股数 × 未来 PE / (1+权益成本)^年数；未计中间股利。PEG 先反推 PE，终值倒推用市场规模×份额×净利率。"
         detail = {"未来净利润": profit, "采用PE": multiple, "对应股数": shares, "折现年数": n, "权益成本": r}
     elif model == "EV/Sales":
-        value = (st("revenue", .000001)*p("peer_ev_sales", .001, 100)-st("net_debt"))/shares
-        formula = "(收入 × EV/Sales − 净债务) / 股数；需核查少数股东及租赁口径"
+        value = (st("revenue", .000001)*p("peer_ev_sales", .001, 100)-st("net_debt")-other_claims)/shares
+        formula = "(收入 × EV/Sales − 净债务 − 已提供的其他权益扣减) / 股数；租赁口径仍需核验"
     elif model == "重置成本":
         value = (p("realizable_assets", 0)-p("total_claims", 0))/shares
         formula = "(逐项核验的可变现资产 − 全部优先索偿额) / 股数；这是资产回收情景，不是账面资产直接保底"
@@ -113,8 +116,8 @@ def advanced_value(model, s, a):
             pv = amount*m/(1+r)**n
             detail.append({"name": part["name"], "enterprise_value_pv": pv, "source": part["source"]})
             total += pv
-        value = (total*(1-p("holding_discount", 0, .9))-p("corporate_cost_pv", 0)-st("net_debt"))/shares
-        formula = "[各分部 EV 现值之和 × (1−控股折价) − 总部成本现值 − 集团净债务] / 股数；净债务只扣一次，未计期间分配"
+        value = (total*(1-p("holding_discount", 0, .9))-p("corporate_cost_pv", 0)-st("net_debt")-other_claims)/shares
+        formula = "[各分部 EV 现值之和 × (1−控股折价) − 总部成本现值 − 集团净债务 − 已提供的其他权益扣减] / 股数；各项扣一次，未计期间分配"
     elif model == "rNPV":
         pipes = a.get("pipelines")
         if not isinstance(pipes, list) or not 1 <= len(pipes) <= 20:
@@ -137,8 +140,8 @@ def advanced_value(model, s, a):
                 pv += (prob*num(row.get("success_fcff"), "成功条件下FCFF")-num(row.get("expected_cost"), "概率加权预期研发成本", 0))/(1+r)**t
             total += pv
             detail.append({"name": pipe["name"], "pipeline_pv": pv, "success_probability": prob, "source": pipe["source"]})
-        value = (total-p("corporate_cost_pv", 0)-st("net_debt"))/shares
-        formula = "Σ逐年(成功概率×成功条件下FCFF − 已概率加权研发成本)/(1+WACC)^t，减总部成本和净债务后除股数；不另加峰值销售或未列终值"
+        value = (total-p("corporate_cost_pv", 0)-st("net_debt")-other_claims)/shares
+        formula = "Σ逐年(成功概率×成功条件下FCFF − 已概率加权研发成本)/(1+WACC)^t，减总部成本、净债务和已提供的其他权益扣减后除股数；各项扣一次，不另加峰值销售或未列终值"
     if not isfinite(value): raise ValueError("模型计算溢出")
     return {"status": "ok", "value": round(max(0, value), 4), "unfloored_value": round(value, 4), "formula": formula, "effective_inputs": detail, "basis": "前瞻输入由用户提供，非已核验机构共识；权益负值按有限责任下限 0 展示，负的桥接结果另列"}
 
@@ -149,11 +152,21 @@ def evidence(s, a, model):
     if model == "DCF" and a.get("fcff") is not None: sk = ["shares", "net_debt"]
     elif model == 'DCF' and s.get('fcff') is not None: sk = ['fcff', 'shares', 'net_debt']
     elif model == 'DCF' and a.get('cashflow_basis')=='derived': sk = ['fcff_estimate', 'shares', 'net_debt']
+    if model in ('PB','PB-ROE','RIM') and s.get('ordinary_bvps') is None and s.get('other_equity_instruments') is not None:
+        sk = ['equity','other_equity_instruments','shares']
+    if model in ('PE','PEG'):
+        sk = [*sk, *[key for key in ('ordinary_income_adjustment','other_equity_distributions') if s.get(key) is not None]]
+    if model in ('DCF','EV/EBITDA'):
+        sk = list(dict.fromkeys([*sk, 'equity_bridge_adjustment']))
     rows = []
     for k in sk:
         bank = k == "ordinary_bvps" and s.get("bank_model_source")
         changed = k in s.get("user_overrides", [])
         rows.append({"key": k, "value": s.get(k), "kind": "用户改写，未核验" if changed else "官方固定年报" if bank else ("演示样例" if s.get("data_source")=="sample" else s.get("data_source", "来源未标注")), "source": "工作台输入" if changed else s.get("bank_model_source") if bank else "静态或虚构样例，不是本次接口取得的市场事实" if s.get("data_source")=="sample" else "原 data_provider 接口；不等于逐字段已核验", "as_of": s.get("bank_model_report_date") if bank and not changed else s.get("report_date"), "reason": "本模型财务输入；金额、周期、归属及币种必须一致"})
+        meta=(s.get('field_provenance') or {}).get(k) or {}
+        if meta.get('source') and s.get('data_source')!='sample':rows[-1]['source']=meta['source']
+        rows[-1]['as_of']=meta.get('observation_period') or meta.get('period') or (s.get('as_of') if k=='shares' else rows[-1]['as_of'])
+        if k=='shares':rows[-1]['reason']='该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。'
     supplied = a.get("evidence", {})
     if not isinstance(supplied, dict): raise ValueError("evidence 必须为对象")
     for k in ak:
@@ -162,8 +175,9 @@ def evidence(s, a, model):
         default = s.get("default_assumptions", {}).get(k)
         origin = "默认研究假设" if k in s.get("default_assumptions", {}) and a.get(k) == default else "用户输入假设"
         reason = "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数"
-        if k == "sustainable_roe" and a.get(k) == default: reason = "以接口/固定年报 ROE 为起点；历史 ROE 不保证可持续"
-        elif k == "growth" and a.get(k) == default: reason = "沿用默认值或 ROE×留存率初值，不是盈利预测共识"
+        if k == "sustainable_roe" and a.get(k) == default:
+            reason = "以标注年度普通股 ROE 为研究起点；历史 ROE 不保证未来可持续" if s.get('bank_model_source') else "未校准的研究假设；不自动使用期间不明的接口 ROE"
+        elif k == "growth" and a.get(k) == default: reason = "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报"
         elif not k.startswith("peer_"): reason = "研究者假设；需以财报、预测或资本成本估计单独论证"
         historical_bank_roe = k == "sustainable_roe" and a.get(k) == default and s.get("bank_model_source")
         rows.append({"key": k, "value": a.get(k), "kind": origin, "source": str(note.get("source") or (s["bank_model_source"]+"；仅支持历史ROE，不证明未来可持续" if historical_bank_roe else "无外部取值证据")), "as_of": str(note.get("as_of") or (s.get("bank_model_report_date") if historical_bank_roe else "未提供")), "reason": str(note.get("reason") or reason), "verification": "用户填写来源仅作记录，系统未独立核验" if note else "unverified"})
@@ -239,11 +253,11 @@ def enrich(s, a, channel, calculate):
         m["scenarios"] = []
         for key, label, result, ss, aa in outcomes:
             item = next((x for x in result["models"] if x["model"] == m["model"]), {})
-            m["scenarios"].append({"key": key, "label": label, "value": item.get("value"), "status": item.get("status", "missing"), "reason": item.get("reason"), "effective_inputs": item.get("effective_inputs"), "probability": weights.get(key) if weights else None, "inputs": evidence(ss, aa, m["model"])})
+            m["scenarios"].append({"key": key, "label": label, "currency": item.get("currency"), "calculation_currency":item.get("calculation_currency"), "fx_conversion":item.get("fx_conversion"), "original_value":item.get("original_value"), "value": item.get("value"), "status": item.get("status", "missing"), "reason": item.get("reason"), "effective_inputs": item.get("effective_inputs"), "probability": weights.get(key) if weights else None, "inputs": evidence(ss, aa, m["model"])})
         regular = m["scenarios"][:3]
         if all(x["status"] == "ok" for x in regular) and not regular[0]["value"] <= regular[1]["value"] <= regular[2]["value"]:
             base["warnings"].append(m["model"]+" 情景值未按悲观≤中性≤乐观排列：请检查联动假设；系统保留真实计算值，不强行排序标签")
-        m["weighted_value"] = round(sum(x["value"]*weights[x["key"]] for x in regular), 4) if weights and all(x["status"] == "ok" for x in regular) else None
+        m["weighted_value"] = round(sum(x["value"]*weights[x["key"]] for x in regular), 4) if weights and all(x["status"] == "ok" and x.get("currency")==m.get("currency") for x in regular) else None
         m["distribution"] = {"status": "not_calibrated", "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"}
     base["scenario_note"] = "默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。"
     base["probability_basis"] = a.get("probability_basis") or "未提供概率，不计算加权期望；三情景并不自动各占三分之一"

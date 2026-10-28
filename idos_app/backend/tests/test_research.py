@@ -95,7 +95,8 @@ class ResearchTests(unittest.TestCase):
         from discovery_api import legacy_valuation
         with patch("valuation.run_valuation", side_effect=AssertionError("must not call legacy")):
             result = legacy_valuation({**self.s, "fcf": 100, "price": 10})
-        self.assertEqual(result["model"], "NONE")
+        self.assertEqual(result["model"], "EV/EBITDA")
+        self.assertIsNotNone(result["scenarios"])
         self.assertIn("Forward PE", result["selection"]["applicable"])
 
     def test_base_override_is_displayed_value(self):

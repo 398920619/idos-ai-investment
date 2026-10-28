@@ -1,0 +1,389 @@
+{
+  "build": "20261027-tencent-capital-16",
+  "verified_on": "2026-10-27",
+  "per_share_status": "incomplete",
+  "correction": "附注28混合资产项目之外，附注4.1已披露互换资产负债；修复此前遗漏及未单列互换价值的过时提示。",
+  "tests": {
+    "backend": 638,
+    "upgrade": 28,
+    "frontend": 202,
+    "total_passed": 868,
+    "failures": 0,
+    "frozen_model_snapshots_unchanged": 12,
+    "history_unchanged": [
+      "腾讯DCF 2年条件性企业价值",
+      "腾讯DDM 4年",
+      "阿里DCF 3年底稿",
+      "阿里DDM 3年"
+    ]
+  },
+  "browser": {
+    "tencent_current": "恢复快照7/7模型；DCF350.35HKD/股，未刷新行情",
+    "tencent_2024": "互换资产456百万元CNY；原年报未列负债行，不采用2025比较栏回填零。授予日参数297.53HKD、2.55–3.52%、0.39%、38–39%分开展示。",
+    "tencent_2025": "互换资产15、非流动资产0、非流动负债48，已披露项目差额−33百万元CNY；不是完整权益调整。授予日参数525.62HKD、2.51–3.19%、0.48–0.49%、38–39%。",
+    "alibaba": "DDM3年、DCF3年底稿正常，无腾讯数据串入",
+    "console_errors": []
+  },
+  "remaining": [
+    "年末期权定价零息曲线与复利口径",
+    "年末预期波动率、未来股息、提前行权及离职估计依据",
+    "与FCFF费用一致的奖励和稀释价值处理",
+    "投资税基及税后归母价值、可分配现金、少数权益与赎回负债重叠",
+    "完整对冲调整与融资计量、归属及税负的协调"
+  ],
+  "annual_evidence": {
+    "2024": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+      "sha256": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134",
+      "published_at": "2025-04-08",
+      "grant_pricing_review": {
+        "status": "grant_date_only",
+        "measurement_basis": "grant_date",
+        "stock_price_hkd": 297.53,
+        "risk_free_percent": [
+          2.55,
+          3.52
+        ],
+        "dividend_yield_percent": [
+          0.39,
+          0.39
+        ],
+        "expected_volatility_percent": [
+          38,
+          39
+        ],
+        "ready_for_year_end_valuation": false,
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=245",
+        "note": "原文明确采用二项式模型，在各授予日计量。波动率参考公司股票平均每日交易价格波动；未披露可重建的样本窗口、年末更新值或逐批提前行权参数。以上不是年末参数，不取区间中点，不用于补齐年末估值。"
+      },
+      "interest_swap_review": {
+        "status": "disclosed_components",
+        "period": "2024-12-31",
+        "currency": "CNY",
+        "current_asset": 336000000,
+        "noncurrent_asset": 120000000,
+        "asset_fair_value": 456000000,
+        "noncurrent_liability": null,
+        "disclosed_asset_less_noncurrent_liability": null,
+        "other_mixed_asset_remainder": 3850000000,
+        "notional": 15455000000,
+        "net_equity_adjustment": null,
+        "ready_for_valuation": false,
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=170",
+        "liability_note": "原2024年报此表未列负债行，保留未知；未拿2025年报比较栏回填零。",
+        "note": "互换资产已包含于附注28衍生工具及其他，负债属于相关金融负债；明细不与合计重复加减。资产减已披露非流动负债仅核对已披露项目，不表示全部对冲、税后归母价值或估值净债务。名义本金及全年公允价值变动不是期末价值，加权对冲利率也不是员工期权无风险利率。"
+      },
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产计量分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产流动性分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "利率互换名义本金：附注4.1与28一致",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "互换流动资产不超过其他金融流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动资产不超过其他金融非流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换资产包含于衍生工具及其他资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ],
+      "errors": [],
+      "ready_for_per_share": false,
+      "valuation_net_debt": null,
+      "common_equity_value": null,
+      "valuation_shares": null
+    },
+    "2025": {
+      "url": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+      "sha256": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+      "published_at": "2026-04-09",
+      "grant_pricing_review": {
+        "status": "grant_date_only",
+        "measurement_basis": "grant_date",
+        "stock_price_hkd": 525.62,
+        "risk_free_percent": [
+          2.51,
+          3.19
+        ],
+        "dividend_yield_percent": [
+          0.48,
+          0.49
+        ],
+        "expected_volatility_percent": [
+          38,
+          39
+        ],
+        "ready_for_year_end_valuation": false,
+        "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=253",
+        "note": "原文明确采用二项式模型，在各授予日计量。波动率参考公司股票平均每日交易价格波动；未披露可重建的样本窗口、年末更新值或逐批提前行权参数。以上不是年末参数，不取区间中点，不用于补齐年末估值。"
+      },
+      "interest_swap_review": {
+        "status": "disclosed_components",
+        "period": "2025-12-31",
+        "currency": "CNY",
+        "current_asset": 15000000,
+        "noncurrent_asset": 0,
+        "asset_fair_value": 15000000,
+        "noncurrent_liability": 48000000,
+        "disclosed_asset_less_noncurrent_liability": -33000000,
+        "other_mixed_asset_remainder": 3806000000,
+        "notional": 8411000000,
+        "net_equity_adjustment": null,
+        "ready_for_valuation": false,
+        "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=177",
+        "liability_note": "原2025年报单列非流动负债，非流动资产原文横线表示零；字段未通过核验时仍保留缺失。流动负债未单列，已披露项目差额不是完整对冲净调整。",
+        "note": "互换资产已包含于附注28衍生工具及其他，负债属于相关金融负债；明细不与合计重复加减。资产减已披露非流动负债仅核对已披露项目，不表示全部对冲、税后归母价值或估值净债务。名义本金及全年公允价值变动不是期末价值，加权对冲利率也不是员工期权无风险利率。"
+      },
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产计量分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融资产流动性分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "利率互换名义本金：附注4.1与28一致",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "互换流动资产不超过其他金融流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动资产不超过其他金融非流动资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换非流动负债不超过其他金融非流动负债",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "互换资产包含于衍生工具及其他资产",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ],
+      "errors": [],
+      "ready_for_per_share": false,
+      "valuation_net_debt": null,
+      "common_equity_value": null,
+      "valuation_shares": null
+    }
+  }
+}

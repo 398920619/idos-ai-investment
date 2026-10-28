@@ -11,9 +11,30 @@ def currency_code(value):
     return value if re.fullmatch(r'[A-Z]{3}', value) else None
 
 
+def model_currency_context(stock, model):
+    """DDM consumes per-share dividends, independently of statement currency.
+
+    Preserve its explicitly declared original currency; never invent an FX rate.
+    All enterprise/profit/book models continue to use financial currency.
+    """
+    if model == 'DDM' and 'dps_currency' in stock:
+        stock = {**stock, 'financial_currency': stock['dps_currency'],
+                 'valuation_currency': stock['dps_currency']}
+    return currency_context(stock)
+
+
 def currency_context(stock, valuation=None):
     """Keep historical unitless calculator calls usable, but never price-compare them."""
     valuation = valuation or {}
+    # A result explicitly carries its conversion; validate it against the frozen
+    # source snapshot instead of confusing display HKD with financial CNY.
+    if valuation.get('fx_conversion',{}).get('status')=='converted':
+        context=display_currency_context(stock,valuation.get('model'))
+        if context.get('fx_conversion')==valuation['fx_conversion'] and context['currency']==valuation.get('currency'):
+            if valuation.get('price_comparable') is False:context['price_comparable']=False
+            return context
+    if valuation.get("model") == "DDM" and "dps_currency" in stock:
+        stock = {**stock, "financial_currency": stock["dps_currency"], "valuation_currency": stock["dps_currency"]}
     quote = currency_code(stock.get('currency') or valuation.get('quote_currency'))
     raw = stock.get('valuation_currency', stock.get('financial_currency', stock.get('currency')))
     if 'currency' in valuation:
@@ -46,3 +67,35 @@ def currency_context(stock, valuation=None):
     return {'currency': value_currency or 'UNKNOWN', 'quote_currency': quote or 'UNKNOWN',
             'valuation_ready': ready, 'price_comparable': bool(comparable),
             'comparison_reason': reason}
+
+
+def display_currency_context(stock, model=None):
+    context=model_currency_context(stock,model) if model else currency_context(stock)
+    original=context['currency']
+    context={**context,'calculation_currency':original}
+    if stock.get('market')!='HK' or context['quote_currency']!='HKD' or original=='HKD' or not context['valuation_ready']:
+        return context
+    from hk_fx import conversion
+    fx=conversion(stock,original)
+    context['fx_conversion']=fx
+    if fx['status']=='converted':
+        price=stock.get('price')
+        comparable=isinstance(price,(int,float)) and not isinstance(price,bool) and math.isfinite(price) and price>0
+        context.update(currency='HKD',price_comparable=comparable,
+                       comparison_reason='' if comparable else '缺少有效现价，不能比较现价。')
+    else:context.update(price_comparable=False,comparison_reason=fx['reason'])
+    return context
+
+
+def convert_model(stock, item):
+    """Convert only final per-share outputs; detailed inputs remain original currency."""
+    context=display_currency_context(stock,item.get('model'))
+    item.update(context)
+    fx=context.get('fx_conversion',{})
+    if item.get('status')=='ok' and fx.get('status')=='converted':
+        item['original_value']=item['value']
+        item['value']=round(item['value']*fx['rate'],4)
+        if item.get('baseline_value') is not None:
+            item['original_baseline_value']=item['baseline_value']
+            item['baseline_value']=round(item['baseline_value']*fx['rate'],4)
+    return item

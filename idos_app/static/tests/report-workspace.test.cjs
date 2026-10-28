@@ -19,11 +19,29 @@ function detail(code,version){const r=report(code,version);return {report:r,view
 const catalog=(...rows)=>({companies:rows.map(([code,versions])=>({code,name:code,version_count:versions.length,versions:versions.map(version=>({version,created_at:'2026-10-20',reviewable:false}))}))});
 function setup(fetcher){const body=new Element('body'),downloads=[],calls=[],businessLoads=[];const context={window:{IDOSBusinessWorkspace:{mount(host,options){return {load:async(code,version,s={})=>{businessLoads.push({code,version,...s});options.onSelect(s.businessVersion||null);},destroy(){}};} }},URL:class extends URL{static createObjectURL(){return 'blob:test';}static revokeObjectURL(){}},URLSearchParams,setTimeout:()=>0,document:{body,createElement(tag){const e=new Element(tag);if(tag==='a')e.click=()=>downloads.push({href:e.href,download:e.download});return e;}},fetch:async(url,options={})=>{calls.push({url:String(url),options});return fetcher(String(url),options);}};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../report-workspace.js'),'utf8'),context);const host=new Element('div');return {api:context.window.IDOSReportWorkspace,context,host,calls,downloads,businessLoads};}
 
+test('uncollected report shows a direct recovery action without pretending AI already ran',async()=>{
+ const missing=detail('00700','old');missing.report.research_pack_id='frozen-tencent';missing.report.ai={generation_status:'needs_materials',reason:'未取得公司原文'};missing.report.collection={failures:[{source:'腾讯年报',reason:'连接超时'}]};
+ const env=setup((url,options)=>url==='/api/report-center'?response(catalog(['00700',['old','new']])):options.method==='POST'?response({version:'new'}):response(url.includes('version=new')?detail('00700','new'):missing));
+ const controller=env.api.mount(env.host,{code:'00700',version:'old'});await controller.ready;
+ assert.match(env.host.querySelector('[data-rw="notice"]').textContent,/研究尚未生成.*未取得公司原文/);assert.match(env.host.querySelector('[data-rw="resume"]').textContent,/腾讯年报：连接超时/);
+ const button=env.host.querySelector('[data-rw-operation="regenerate"]');assert.ok(button);await button.onclick();
+ const posts=env.calls.filter(c=>c.options.method==='POST');assert.equal(posts.length,1);assert.equal(posts[0].url,'/api/research/company-report');assert.equal(JSON.parse(posts[0].options.body).pack_id,'frozen-tencent');assert.equal(controller.getSelection().version,'new');
+});
+
 test('historical report opens without quotes or AI; all strategy groups and exact failure reasons remain visible',async()=>{
  const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):detail('09992','old')));const selected=[];const controller=env.api.mount(env.host,{code:'09992',version:'old',onSelect:s=>selected.push(s)});await controller.ready;
  assert.equal(controller.getSelection().version,'old');assert.ok(selected.at(-1).report);assert.equal(env.calls.length,2);assert.ok(env.calls.every(x=>!x.options.method));
  assert.equal(env.host.querySelector('[data-rw="strategy"]').children.length,8);assert.match(env.host.textContent,/调用超时，未完成威胁审核/);assert.match(env.host.textContent,/T · 威胁/);assert.ok(!env.host.querySelectorAll('[href]').some(x=>String(x.href).startsWith('javascript:')));
  assert.equal(env.businessLoads[0].code,'09992');
+});
+
+test('quality gaps identify the actual source and claim without changing frozen research',async()=>{
+ const d=detail('00700','old');d.view.research_limitations={note:'待核验',items:[],issues:[{title:'年报日期',missing:['发布日期'],action:'核对交易所',source:'javascript:bad()'},{title:'经营论点',missing:['替代解释'],action:'补证据'}]};
+ const before=JSON.stringify(d),env=setup(url=>response(url==='/api/report-center'?catalog(['00700',['old']]):d));
+ const controller=env.api.mount(env.host,{code:'00700',version:'old'});await controller.ready;
+ assert.match(env.host.textContent,/逐项待核验清单（2项）/);assert.match(env.host.textContent,/经营论点/);
+ assert.equal(JSON.stringify(d),before);assert.ok(env.calls.every(x=>!x.options.method));
+ assert.ok(!env.host.querySelectorAll('[href]').some(x=>String(x.href).startsWith('javascript:')));
 });
 
 test('a late report response cannot replace a newer selected company',async()=>{
@@ -192,4 +210,9 @@ test('destroy cleans the elapsed timer and an uncertain network outcome never au
  const reader=env.api.mount(env.host,{code:'A',version:'a'});await reader.ready;const request=env.host.querySelector('[data-rw="materials"]').children[0].onclick();await new Promise(setImmediate);
  assert.equal(clock.active.size,1);reader.destroy();assert.equal(clock.active.size,0);reject(Error('连接中断'));await request;
  assert.equal(env.host.children.length,0);assert.equal(env.calls.filter(call=>call.options.method==='POST').length,1);
+});
+
+test('semantic TOWS rejection selects its premise categories while retaining existing results',async()=>{
+ const env=setup((url,options)=>{if(url==='/api/report-center')return response(catalog(['00700',['old']]));if(options.method==='POST')return {ok:false,json:async()=>({detail:'test stops after request'})};const d=detail('00700','old');for(const key of ['W','O','T'])d.view.strategy[key]=[{claim:key+'已保存观点'}];d.report.strategy_diagnostics.quadrants.ST={status:'semantic_rejected',reason:'技术效率不能改变法律准入限制'};return response(d);});
+ const controller=env.api.mount(env.host,{code:'00700',version:'old'});await controller.ready;const repair=env.host.querySelector('[data-rw="strategy-repair"]');await repair.children.at(-1).onclick();const sent=JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body);assert.deepEqual(sent.quadrants,['S','T']);assert.equal(controller.getSelection().version,'old');assert.match(repair.textContent,/结合退回原因补证/);
 });

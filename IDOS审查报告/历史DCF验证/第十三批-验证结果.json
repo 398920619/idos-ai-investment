@@ -1,0 +1,344 @@
+{
+  "build": "20261027-tencent-capital-13",
+  "tests": {
+    "backend": 617,
+    "upgrade": 28,
+    "frontend": 195,
+    "failed": 0
+  },
+  "frozen_model_snapshots": 12,
+  "history_regression": [
+    {
+      "case": "tencent-DCF",
+      "coverage": {
+        "requested_years": 8,
+        "financial_rows": 2,
+        "reconciled_share_rows": 2,
+        "enterprise_values": 2,
+        "hkd_enterprise_values": 2,
+        "per_share_values": 0,
+        "strategy_eligible_years": 0
+      },
+      "numerical_results_unchanged_from_batch12": true
+    },
+    {
+      "case": "tencent-DDM",
+      "coverage": {
+        "requested_years": 8,
+        "financial_rows": 4,
+        "per_share_values": 4,
+        "issued_share_rows": 4,
+        "historical_fx_rows": 4,
+        "strategy_eligible_years": 0
+      },
+      "numerical_results_unchanged_from_batch12": true
+    },
+    {
+      "case": "ali-DCF",
+      "coverage": {
+        "requested_years": 8,
+        "financial_rows": 3,
+        "reconciled_share_rows": 0,
+        "enterprise_values": 0,
+        "hkd_enterprise_values": 0,
+        "per_share_values": 0,
+        "strategy_eligible_years": 0
+      },
+      "numerical_results_unchanged_from_batch12": true
+    },
+    {
+      "case": "ali-DDM",
+      "coverage": {
+        "requested_years": 8,
+        "financial_rows": 3,
+        "per_share_values": 3,
+        "issued_share_rows": 3,
+        "historical_fx_rows": 3,
+        "strategy_eligible_years": 0
+      },
+      "numerical_results_unchanged_from_batch12": true
+    }
+  ],
+  "browser": {
+    "restored_tencent_models": "7/7",
+    "historical_DDM_years": 4,
+    "historical_DCF_enterprise_years": 2,
+    "historical_DCF_per_share_years": 0,
+    "errors": [],
+    "screenshots": [
+      "第十三批-期权期限核验.png",
+      "第十三批-年末权利价值核查.png"
+    ],
+    "interaction": "重新运行DDM和DCF，展开2025年度资本底稿、期权批次表，核对数值和原文链接"
+  },
+  "capital": [
+    {
+      "year": 2024,
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+      "content_hash": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134",
+      "option_terms": {
+        "status": "terms_reconciled",
+        "period": "2024-12-31",
+        "reviewed_rows": 149,
+        "outstanding_rows": 122,
+        "outstanding": 109221125,
+        "weighted_strike_hkd": 349.17614812610657,
+        "weighted_remaining_years": 2.9037135143961827,
+        "earliest_expiry": "2025-01-15",
+        "latest_expiry": "2031-08-14",
+        "year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "note": "逐行变动、五项合计、行权价区间及加权行权价已与附注35核对。合同剩余年限按期末存续数量加权、实际天数除以365.25计算，不是预期行权年限，也未从年末重新计算7年。",
+        "remaining": "准确行权价、到期日和批次归属条款已补齐；仍缺与年末匹配的定价输入及归属／提前行权估计。未把当年授予日公允价值、内在价值或全额行权所得当作年末权利价值。",
+        "vesting_note": "批次条款并不披露每个子批次剩余未行权数量；未将首次可行权日等同全数已归属，也未按当前剩余总数重新平均分批。"
+      },
+      "rights_value_review": {
+        "option_year_end_fair_value": null,
+        "award_year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "option_grant_date_fv_hkd": 104.71,
+        "award_grant_date_fv_hkd": 330.66,
+        "cash_settled_long_term_cny": 1992000000,
+        "cash_settled_current_cny": null,
+        "cash_settled_policy_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf#page=157",
+        "note": "权益结算工具披露的是授予日估值；现金结算负债采用报告期末公允价值，但只确认已取得服务对应的部分。长期现金结算余额属于长期应付款明细，不能再与该合计相加；其他应付款未单列其流动部分，保留未知。"
+      },
+      "current_claims_status": "categories_reconciled",
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+      "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+      "option_terms": {
+        "status": "terms_reconciled",
+        "period": "2025-12-31",
+        "reviewed_rows": 129,
+        "outstanding_rows": 95,
+        "outstanding": 77706770,
+        "weighted_strike_hkd": 367.56145428911793,
+        "weighted_remaining_years": 3.290033290146364,
+        "earliest_expiry": "2026-04-03",
+        "latest_expiry": "2032-11-13",
+        "year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "note": "逐行变动、五项合计、行权价区间及加权行权价已与附注35核对。合同剩余年限按期末存续数量加权、实际天数除以365.25计算，不是预期行权年限，也未从年末重新计算7年。",
+        "remaining": "准确行权价、到期日和批次归属条款已补齐；仍缺与年末匹配的定价输入及归属／提前行权估计。未把当年授予日公允价值、内在价值或全额行权所得当作年末权利价值。",
+        "vesting_note": "批次条款并不披露每个子批次剩余未行权数量；未将首次可行权日等同全数已归属，也未按当前剩余总数重新平均分批。"
+      },
+      "rights_value_review": {
+        "option_year_end_fair_value": null,
+        "award_year_end_fair_value": null,
+        "ready_for_valuation": false,
+        "option_grant_date_fv_hkd": 176.35,
+        "award_grant_date_fv_hkd": 565.02,
+        "cash_settled_long_term_cny": 4123000000,
+        "cash_settled_current_cny": null,
+        "cash_settled_policy_source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=164",
+        "note": "权益结算工具披露的是授予日估值；现金结算负债采用报告期末公允价值，但只确认已取得服务对应的部分。长期现金结算余额属于长期应付款明细，不能再与该合计相加；其他应付款未单列其流动部分，保留未知。"
+      },
+      "current_claims_status": "categories_reconciled",
+      "checks": [
+        {
+          "label": "已发行股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "回购待注销股数变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励计划持股变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "未行权期权变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权与净发行股数",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "期权行权价区间数量合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "已授出未转交奖励变动",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "奖励转交与信托计划转交交叉核验",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "可行权期权不超过未行权总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "已归属未转交奖励不超过未转交总数",
+          "status": "matched",
+          "difference": null
+        },
+        {
+          "label": "非流动FVPL投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "非流动FVOCI投资分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS加权股数调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "年度EPS归母利润调整",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "递延税负债抵销后列报",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他应付款及预提费用分类合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "长期应付款明细合计",
+          "status": "matched",
+          "difference": 0
+        },
+        {
+          "label": "其他金融负债明细合计",
+          "status": "matched",
+          "difference": 0
+        }
+      ]
+    }
+  ],
+  "reviewed_option_rows": 278,
+  "cohort_ledger_sha256": "17b1002ea6a3c234007942bd8df68943f938604107997907b80d61b269ae2ec7",
+  "remaining": [
+    "年末期权定价输入与归属／提前行权估计、各归属子批次剩余数量仍未核验",
+    "奖励及子公司激励的年末权利价值、现金结算流动部分未完整披露",
+    "投资税后归母价值、少数权益及其他索偿与现金流的重叠仍待调整"
+  ],
+  "boundary": "各年用原始文件，不用后来年报比较数或最新数据回填；授予日公允价值及合同期限不等于年末权利价值；未生成未经核验的每股DCF"
+}

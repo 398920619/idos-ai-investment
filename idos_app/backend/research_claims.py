@@ -87,7 +87,7 @@ def _draft(pack,collection,run):
     import ai_client
     from research_quality import reusable_strategy
     rich=substantive_documents(collection['documents'])
-    if not rich:return [],{'reason':'仅取得目录、新闻线索或短摘录，尚不足以形成公司研究；未调用 AI 反复补写','generation_status':'needs_materials','batches':[]}
+    if not rich:return [],{'reason':'仅取得目录、新闻线索或短摘录，尚不足以形成公司研究；未调用 AI 反复补写','generation_status':'needs_materials','pipeline_version':'evidence/5','batches':[]}
     by_id={d['id']:d for d in collection['documents'] if not d.get('metadata_only')}
     rejected=[];excluded=[];batches=[];evidence=[]
     financial={'id':'F-'+pack['id'][:20],'title':'本次财务接口快照（未独立核验）','published_at':pack['stock'].get('report_date'),

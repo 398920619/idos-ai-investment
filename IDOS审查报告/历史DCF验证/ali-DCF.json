@@ -1,0 +1,555 @@
+{
+  "status": "historical_reconstruction",
+  "reconstruction_model": "DCF",
+  "market": "HK",
+  "code": "09988",
+  "currency": "HKD",
+  "operating_history": [
+    {
+      "year": 2024,
+      "report_date": "2024-03-31",
+      "published_at": "2024-05-23",
+      "published_time_hk": null,
+      "currency": "CNY",
+      "valuation_currency": "HKD",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf",
+      "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51",
+      "publication_source": "https://www.sec.gov/Archives/edgar/data/1577552/000119312524145954/d842337d6k.htm",
+      "inputs": {
+        "ocf": 182593000000.0,
+        "ppe_land_cash": 32087000000.0,
+        "intangible_cash": 842000000.0,
+        "mixed_depreciation": 26640000000.0,
+        "depreciation": 23344000000.0,
+        "amortization": 17864000000.0
+      },
+      "field_provenance": {
+        "ocf": {
+          "value": 182593000000.0,
+          "page": 261,
+          "label": "经营活动现金净额",
+          "original_value": 182593,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=261",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        },
+        "ppe_land_cash": {
+          "value": 32087000000.0,
+          "page": 262,
+          "label": "土地使用权、物业及设备购置",
+          "original_value": 32087,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=262",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        },
+        "intangible_cash": {
+          "value": 842000000.0,
+          "page": 262,
+          "label": "无形资产购置（2025年原文为破折号）",
+          "original_value": 842,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=262",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        },
+        "mixed_depreciation": {
+          "value": 26640000000.0,
+          "page": 261,
+          "label": "折旧、物业设备减值及土地经营租赁费用合计（不能代替折旧）",
+          "original_value": 26640,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=261",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        },
+        "depreciation": {
+          "value": 23344000000.0,
+          "page": 309,
+          "label": "物业及设备折旧（附注单独披露）",
+          "original_value": 23344,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=309",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        },
+        "amortization": {
+          "value": 17864000000.0,
+          "page": 261,
+          "label": "无形资产及授权版权摊销",
+          "original_value": 17864,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2024-03-31",
+          "published_at": "2024-05-23",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=261",
+          "content_hash": "ba12844dd05ffa6e8fd26d978e059528b0f55c3935fff66139803b26e4749c51"
+        }
+      },
+      "capex": 32929000000.0,
+      "capex_components": [
+        "ppe_land_cash",
+        "intangible_cash"
+      ],
+      "issued_shares": 19469126956,
+      "shares_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf#page=257",
+      "shares": null,
+      "net_debt": null,
+      "fcff": null,
+      "fcff_calculation": null,
+      "original_enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "fx": {
+        "status": "available",
+        "from_currency": "CNY",
+        "to_currency": "HKD",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+        "reference_date": "2024-05-23",
+        "rate": 1.0780982987731782,
+        "date": "2024-05-22",
+        "provider": "欧洲央行 ECB",
+        "formula": "1 CNY = 8.4538 / 7.8414 HKD",
+        "content_hash": "c96cec78d34d05827f8d43367cfc69885b12d16fc2676e622606c43fd4d628a0",
+        "fetched_at": "2026-10-27T05:51:29.280708+00:00",
+        "note": "采用披露日前最近一条ECB同日交叉参考汇率，非成交价。当前取得的官方历史序列，并非当日下载存档；不据此认证交易收益。"
+      },
+      "status": "inputs_incomplete",
+      "missing": [
+        "虽已分离物业设备折旧，土地经营租赁费用与减值仍未逐项拆分，不能将现金流表混合项作为折旧加回",
+        "营运资金变动包含长期授权版权、所得税和其他资产负债；经营再投资及租赁口径尚未完成对齐",
+        "经营利润、非现金减值、经营税率与非经营现金流尚未形成完整桥接；经营现金流减资本支出不等同FCFF",
+        "普通股权益桥接未完成：需核验同期全部融资负债（含租赁）、可用现金及非经营资产价值；不直接采用公司净现金指标",
+        "少数股东权益及其他优先索偿尚未完成价值口径调整，不能用账面值或零值代替",
+        "已发行股数仅为原始资料；库存股、待注销回购及奖励计划持股尚未核验，不能直接作为每股DCF分母"
+      ],
+      "basis": "只展示原始报表已核验字段；混合折旧项与纯折旧分开，不硬凑FCFF。",
+      "model_role": "固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号"
+    },
+    {
+      "year": 2025,
+      "report_date": "2025-03-31",
+      "published_at": "2025-06-26",
+      "published_time_hk": null,
+      "currency": "CNY",
+      "valuation_currency": "HKD",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf",
+      "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c",
+      "publication_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf",
+      "inputs": {
+        "ocf": 163509000000.0,
+        "ppe_land_cash": 85972000000.0,
+        "intangible_cash": 0.0,
+        "mixed_depreciation": 29260000000.0,
+        "depreciation": 24515000000.0,
+        "amortization": 13199000000.0
+      },
+      "field_provenance": {
+        "ocf": {
+          "value": 163509000000.0,
+          "page": 61,
+          "label": "经营活动现金净额",
+          "original_value": 163509,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=61",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        },
+        "ppe_land_cash": {
+          "value": 85972000000.0,
+          "page": 61,
+          "label": "土地使用权、物业及设备购置",
+          "original_value": 85972,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=61",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        },
+        "intangible_cash": {
+          "value": 0.0,
+          "page": 61,
+          "label": "无形资产购置（2025年原文为破折号）",
+          "original_value": 0,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=61",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        },
+        "mixed_depreciation": {
+          "value": 29260000000.0,
+          "page": 61,
+          "label": "折旧、物业设备减值及土地经营租赁费用合计（不能代替折旧）",
+          "original_value": 29260,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=61",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        },
+        "depreciation": {
+          "value": 24515000000.0,
+          "page": 104,
+          "label": "物业及设备折旧（附注单独披露）",
+          "original_value": 24515,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=104",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        },
+        "amortization": {
+          "value": 13199000000.0,
+          "page": 61,
+          "label": "无形资产及授权版权摊销",
+          "original_value": 13199,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2025-03-31",
+          "published_at": "2025-06-26",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=61",
+          "content_hash": "c3d80fc23a5d036f629168f71dc1f3ae04e1aed9b95cd4b03d55d5e45bab361c"
+        }
+      },
+      "capex": 85972000000.0,
+      "capex_components": [
+        "ppe_land_cash",
+        "intangible_cash"
+      ],
+      "issued_shares": 18474235708,
+      "shares_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf#page=57",
+      "shares": null,
+      "net_debt": null,
+      "fcff": null,
+      "fcff_calculation": null,
+      "original_enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "fx": {
+        "status": "available",
+        "from_currency": "CNY",
+        "to_currency": "HKD",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+        "reference_date": "2025-06-26",
+        "rate": 1.0941473380603293,
+        "date": "2025-06-25",
+        "provider": "欧洲央行 ECB",
+        "formula": "1 CNY = 9.1044 / 8.321 HKD",
+        "content_hash": "c96cec78d34d05827f8d43367cfc69885b12d16fc2676e622606c43fd4d628a0",
+        "fetched_at": "2026-10-27T05:51:29.280708+00:00",
+        "note": "采用披露日前最近一条ECB同日交叉参考汇率，非成交价。当前取得的官方历史序列，并非当日下载存档；不据此认证交易收益。"
+      },
+      "status": "inputs_incomplete",
+      "missing": [
+        "虽已分离物业设备折旧，土地经营租赁费用与减值仍未逐项拆分，不能将现金流表混合项作为折旧加回",
+        "营运资金变动包含长期授权版权、所得税和其他资产负债；经营再投资及租赁口径尚未完成对齐",
+        "经营利润、非现金减值、经营税率与非经营现金流尚未形成完整桥接；经营现金流减资本支出不等同FCFF",
+        "普通股权益桥接未完成：需核验同期全部融资负债（含租赁）、可用现金及非经营资产价值；不直接采用公司净现金指标",
+        "少数股东权益及其他优先索偿尚未完成价值口径调整，不能用账面值或零值代替",
+        "已发行股数仅为原始资料；库存股、待注销回购及奖励计划持股尚未核验，不能直接作为每股DCF分母"
+      ],
+      "basis": "只展示原始报表已核验字段；混合折旧项与纯折旧分开，不硬凑FCFF。",
+      "model_role": "固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号"
+    },
+    {
+      "year": 2026,
+      "report_date": "2026-03-31",
+      "published_at": "2026-06-18",
+      "published_time_hk": null,
+      "currency": "CNY",
+      "valuation_currency": "HKD",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+      "publication_source": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526274928/d133513d6k.htm",
+      "inputs": {
+        "ocf": 76213000000.0,
+        "ppe_land_cash": 126063000000.0,
+        "intangible_cash": 874000000.0,
+        "mixed_depreciation": 37067000000.0,
+        "depreciation": 34963000000.0,
+        "amortization": 10051000000.0
+      },
+      "field_provenance": {
+        "ocf": {
+          "value": 76213000000.0,
+          "page": 190,
+          "label": "经营活动现金净额",
+          "original_value": 76213,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        },
+        "ppe_land_cash": {
+          "value": 126063000000.0,
+          "page": 190,
+          "label": "土地使用权、物业及设备购置",
+          "original_value": 126063,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        },
+        "intangible_cash": {
+          "value": 874000000.0,
+          "page": 190,
+          "label": "无形资产购置（2025年原文为破折号）",
+          "original_value": 874,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        },
+        "mixed_depreciation": {
+          "value": 37067000000.0,
+          "page": 190,
+          "label": "折旧、物业设备减值及土地经营租赁费用合计（不能代替折旧）",
+          "original_value": 37067,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        },
+        "depreciation": {
+          "value": 34963000000.0,
+          "page": 238,
+          "label": "物业及设备折旧（附注单独披露）",
+          "original_value": 34963,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        },
+        "amortization": {
+          "value": 10051000000.0,
+          "page": 190,
+          "label": "无形资产及授权版权摊销",
+          "original_value": 10051,
+          "original_unit": "人民币百万元",
+          "unit": "元",
+          "currency": "CNY",
+          "scope": "合并",
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+        }
+      },
+      "capex": 126937000000.0,
+      "capex_components": [
+        "ppe_land_cash",
+        "intangible_cash"
+      ],
+      "issued_shares": 18580374278,
+      "shares_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+      "shares": null,
+      "net_debt": null,
+      "fcff": null,
+      "fcff_calculation": null,
+      "original_enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "enterprise_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "dcf_scenarios": {
+        "悲观": null,
+        "中性": null,
+        "乐观": null,
+        "压力": null
+      },
+      "fx": {
+        "status": "available",
+        "from_currency": "CNY",
+        "to_currency": "HKD",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+        "reference_date": "2026-06-18",
+        "rate": 1.1591851842397478,
+        "date": "2026-06-17",
+        "provider": "欧洲央行 ECB",
+        "formula": "1 CNY = 9.0821 / 7.8349 HKD",
+        "content_hash": "c96cec78d34d05827f8d43367cfc69885b12d16fc2676e622606c43fd4d628a0",
+        "fetched_at": "2026-10-27T05:51:29.280708+00:00",
+        "note": "采用披露日前最近一条ECB同日交叉参考汇率，非成交价。当前取得的官方历史序列，并非当日下载存档；不据此认证交易收益。"
+      },
+      "status": "inputs_incomplete",
+      "missing": [
+        "虽已分离物业设备折旧，土地经营租赁费用与减值仍未逐项拆分，不能将现金流表混合项作为折旧加回",
+        "营运资金变动包含长期授权版权、所得税和其他资产负债；经营再投资及租赁口径尚未完成对齐",
+        "经营利润、非现金减值、经营税率与非经营现金流尚未形成完整桥接；经营现金流减资本支出不等同FCFF",
+        "普通股权益桥接未完成：需核验同期全部融资负债（含租赁）、可用现金及非经营资产价值；不直接采用公司净现金指标",
+        "少数股东权益及其他优先索偿尚未完成价值口径调整，不能用账面值或零值代替",
+        "已发行股数仅为原始资料；库存股、待注销回购及奖励计划持股尚未核验，不能直接作为每股DCF分母"
+      ],
+      "basis": "只展示原始报表已核验字段；混合折旧项与纯折旧分开，不硬凑FCFF。",
+      "model_role": "固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号"
+    }
+  ],
+  "skipped_years": [
+    {
+      "year": 2019,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2020,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2021,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2022,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    },
+    {
+      "year": 2023,
+      "missing": [
+        "尚无在该可知时点已核验的原始年度DCF底稿；不采用后来年报比较数或最新数据回填"
+      ]
+    }
+  ],
+  "assumptions": {
+    "years": 5,
+    "terminal_growth": 0.02,
+    "cashflow_basis": "derived",
+    "scenarios": {
+      "悲观": {
+        "growth": 0.02,
+        "wacc": 0.12
+      },
+      "中性": {
+        "growth": 0.05,
+        "wacc": 0.1
+      },
+      "乐观": {
+        "growth": 0.08,
+        "wacc": 0.09
+      },
+      "压力": {
+        "growth": -0.05,
+        "wacc": 0.14
+      }
+    },
+    "scope": "各年使用相同研究参数，不代表当年WACC或市场预期；未按事后价格优化"
+  },
+  "coverage": {
+    "requested_years": 8,
+    "financial_rows": 3,
+    "enterprise_values": 0,
+    "hkd_enterprise_values": 0,
+    "per_share_values": 0,
+    "strategy_eligible_years": 0
+  },
+  "note": "财报保留人民币；企业价值仅以披露日前可靠历史汇率换算为港币。企业价值不等于每股价值。缺少权益桥接时不输出每股DCF，也不以DDM替代。",
+  "strategy_blockers": [
+    "历史普通股权益桥接及每股估值尚未完成",
+    "拆股、现金及实物分派、披露后成交价格和交易成本尚未对齐，不计算策略收益或胜率"
+  ]
+}

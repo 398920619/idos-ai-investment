@@ -19,7 +19,7 @@
  }
  const svg=(w,h,title,content)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title>${content}</svg>`;
  function scenarioRows(valuation={}){
-  return (valuation.models||[]).map(m=>({model:m.model,currency:m.currency||valuation.currency,scenarios:(m.scenarios||[]).filter(s=>finite(s.value)&&(s.status==null||s.status==='ok')).map(s=>({key:s.key,label:s.label||labels[s.key]||s.key,value:s.value})),status:m.status,reason:m.reason})).filter(m=>m.currency===valuation.currency&&m.scenarios.length);
+  return (valuation.models||[]).map(m=>({model:m.model,currency:m.currency||valuation.currency,scenarios:(m.scenarios||[]).filter(s=>finite(s.value)&&(s.status==null||s.status==='ok')&&(!s.currency||s.currency===(m.currency||valuation.currency))).map(s=>({key:s.key,label:s.label||labels[s.key]||s.key,value:s.value})),status:m.status,reason:m.reason})).filter(m=>m.currency===valuation.currency&&m.scenarios.length);
  }
  function comparablePrice(valuation={}){return valuation.price_comparable===true&&Boolean(valuation.currency)&&valuation.currency===valuation.quote_currency&&finite(valuation.price)?valuation.price:null;}
  function scenarioHtml(valuation={},width=720){
@@ -86,10 +86,17 @@
   return {destroy(){observer?.disconnect();}};
  }
  function mountValuation(host,valuation={}){
-  const scenarios=document.createElement('section');scenarios.className='report-chart';host.append(scenarios);const controllers=[responsive(scenarios,w=>scenarioHtml(valuation,w))];
-  const available=(valuation.models||[]).filter(m=>valuation.currency&&(m.currency||valuation.currency)===valuation.currency&&(m.sensitivity||[]).some(s=>finite(s.delta)));
-  if(available.length){const section=document.createElement('section');section.className='report-chart';const label=document.createElement('label');label.textContent='敏感性模型 ';const select=document.createElement('select');select.setAttribute('aria-label','敏感性模型');for(const [i,m] of available.entries()){const option=document.createElement('option');option.value=String(i);option.textContent=m.model;select.append(option);}label.append(select);const canvas=document.createElement('div');section.append(label,canvas);host.append(section);let current=0,controller=responsive(canvas,w=>sensitivityHtml(available[current],valuation.currency,w));select.onchange=()=>{current=Number(select.value);controller.destroy();canvas.replaceChildren();controller=responsive(canvas,w=>sensitivityHtml(available[current],valuation.currency,w));};controllers.push({destroy(){controller.destroy();}});}
-  const dcf=(valuation.models||[]).find(m=>m.model==='DCF'&&m.forecast_cashflows?.length);if(dcf){const section=document.createElement('section');section.className='report-chart';host.append(section);controllers.push(responsive(section,w=>cashflowHtml(dcf,dcf.cashflow_calculation?.currency||dcf.currency||valuation.currency,w)));}
+  const controllers=[];
+  const currencies=[...new Set([valuation.currency,...(valuation.models||[]).filter(m=>m.status==='ok').map(m=>m.currency||valuation.currency)].filter(Boolean))];
+  for(const currency of currencies){
+   const scenarios=document.createElement('section');scenarios.className='report-chart';host.append(scenarios);
+   const models=(valuation.models||[]).filter(m=>(m.currency||valuation.currency)===currency);
+   const group={...valuation,currency,models,price_comparable:currency===valuation.currency?valuation.price_comparable:models.some(m=>m.price_comparable===true)};
+   controllers.push(responsive(scenarios,w=>scenarioHtml(group,w)));
+  }
+  const available=(valuation.models||[]).filter(m=>(m.currency||valuation.currency)&&(m.sensitivity||[]).some(s=>finite(s.delta)));
+  if(available.length){const section=document.createElement('section');section.className='report-chart';const label=document.createElement('label');label.textContent='敏感性模型 ';const select=document.createElement('select');select.setAttribute('aria-label','敏感性模型');for(const [i,m] of available.entries()){const option=document.createElement('option');option.value=String(i);option.textContent=m.model+' · '+(m.currency||valuation.currency);select.append(option);}label.append(select);const canvas=document.createElement('div');section.append(label,canvas);host.append(section);let current=0,controller=responsive(canvas,w=>sensitivityHtml(available[current],available[current].currency||valuation.currency,w));select.onchange=()=>{current=Number(select.value);controller.destroy();canvas.replaceChildren();controller=responsive(canvas,w=>sensitivityHtml(available[current],available[current].currency||valuation.currency,w));};controllers.push({destroy(){controller.destroy();}});}
+  const dcf=(valuation.models||[]).find(m=>m.model==='DCF'&&m.forecast_cashflows?.length);if(dcf){const section=document.createElement('section');section.className='report-chart';host.append(section);controllers.push(responsive(section,w=>cashflowHtml(dcf,dcf.cashflow_calculation?.currency||dcf.calculation_currency||dcf.currency||valuation.currency,w)));}
   return {destroy(){controllers.forEach(c=>c.destroy());}};
  }
  function mountFinancial(host,quality){host.classList.add('report-chart');return responsive(host,w=>financialHtml(quality,w));}

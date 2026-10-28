@@ -106,8 +106,12 @@ class HKDividendQualityTests(unittest.TestCase):
         self.assertIsNone(result['dividend_annual']['amount'])
         value = evaluate(dict(result, currency='HKD', price=100), bridge.DEFAULTS)
         ddm = next(model for model in value['models'] if model['model'] == 'DDM')
-        self.assertNotEqual(ddm['status'], 'ok')
-        self.assertIsNone(ddm['value'])
+        self.assertEqual(ddm['status'], 'ok')
+        self.assertEqual(ddm['currency'], 'HKD')
+        self.assertEqual(value['currency'], 'CNY')
+        self.assertTrue(ddm['price_comparable'])
+        self.assertIn('TTM', ddm['basis'])
+        self.assertEqual(result['financial_units'], '元')
 
 
 class ProviderAvailabilityTests(unittest.TestCase):
@@ -164,7 +168,7 @@ class BridgeCacheAvailabilityTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
-        self.cache = self.base / 'cache' / 'research-v7-AAPL.json'
+        self.cache = self.base / 'cache' / 'research-v11-AAPL.json'
         self.patch = patch.object(bridge, 'BASE', self.base)
         self.patch.start()
         self.addCleanup(self.patch.stop)

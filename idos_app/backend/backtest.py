@@ -174,8 +174,11 @@ def run_backtest(code: str, market: str = "US", years: int = 8,
         if model!='DCF':raise ValueError('美股历史重建当前支持DCF；不能以其他模型替代')
         from us_historical import reconstruct
         return reconstruct(code.upper(),years=years)
-    if market=='HK' and code=='09992':
-        if model!='DDM':raise ValueError('泡泡玛特当前已核验历史材料支持DDM重建；历史DCF输入仍待补齐')
+    if market=='HK' and code in ('00700','09992','09988'):
+        if model=='DCF' and code in ('00700','09988'):
+            from hk_historical_dcf import reconstruct
+            return reconstruct(code,years=years)
+        if model!='DDM':raise ValueError('已核验港股历史材料当前支持DDM重建；不会用DDM替代DCF，历史DCF输入仍待补齐')
         from historical_research import reconstruct
         return reconstruct(code,years=years)
     if market == "HK":
@@ -214,35 +217,17 @@ def _backtest_hk(code: str, years: int, horizon_months: int, margin: float, mc_r
     bars = _hk_monthly(code)
     if not bars or len(bars) < 24:
         return {"error": "未获取到 %s 的历史月K线（腾讯港股接口失败）" % code}
-    if not fhist.get("shares"):
-        return {"error": "未获取到 %s 的已发行股本（TTM 指标缺失），无法做前复权口径回测" % code}
-
     hist = fhist["history"]
-    # 现金转化率：最新年报 FCF/NI，历年视为稳定
-    latest = hist[-1]
-    ni_now = latest.get("net_income") or 0.0
-    fcf_now = latest.get("fcf")
-    fcf_conv = (fcf_now / ni_now) if (fcf_now and ni_now > 0) else 0.85
-    fcf_conv = max(0.05, min(fcf_conv, 1.5))
-    # 名称与行业：优先取行情快照（保证与前端顶部一致）
-    _hk_name = fhist.get("name") or ("港股 %s" % code)
-    _hk_sector = None
-    try:
-        snap = get_stock_data(code)
-        _hk_name = snap.get("name") or _hk_name
-        _hk_sector = snap.get("sector")
-    except Exception:
-        pass
-
+    # Every denominator and cash-flow input must belong to the historical row.
+    # Current snapshots have no role in historical reconstruction.
     return _backtest_core(
-        code=code, name=_hk_name, currency="HKD",
-        bars=bars, hist=hist, shares=fhist["shares"],
-        payout=fhist.get("payout_ratio") or 0.0, fcf_conv=fcf_conv,
+        code=code, name=fhist.get("name") or ("港股 %s" % code), currency="HKD",
+        bars=bars, hist=hist, shares=None,
+        payout=None, fcf_conv=None,
         net_debt=None, is_fin=False,
         years=years, horizon_months=horizon_months, margin=margin, mc_runs=mc_runs,
-        data_source="AKShare(东财)港股年报 + 腾讯港股月K(前复权)%s" % (
-            "；人民币财报按即期汇率换算港币" if fhist.get("reporting_currency") == "CNY" else ""),
-        sector=_hk_sector, report_year=hist[-1]["year"],model=model)
+        data_source="AKShare(东财)港股年报（保留原币） + 腾讯港股月K(前复权)；跨币种需另核验当时汇率",
+        sector=None, report_year=hist[-1]["year"],model=model)
 
 
 def _backtest_core(code, name, currency, bars, hist, shares, payout, fcf_conv,
