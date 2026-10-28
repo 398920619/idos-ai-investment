@@ -1,0 +1,31 @@
+{
+  "record_id": "175315",
+  "notification_date": "2025-05-21",
+  "archived_at": "2025-05-25",
+  "reviewed_at": "2026-10-28",
+  "source": "https://archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175315",
+  "capture_kind": "browser_accessibility_transcript_of_official_archive_not_original_html",
+  "capture_sha256": "c2629db0494a85eb79ce098b191bcb9105e244b85575431aa8f3fb610180fd39",
+  "issuer": "Universal Music Group N.V.",
+  "notifying_holder": "Tencent Holdings Limited",
+  "unit": "ordinary_shares_and_votes",
+  "rows": [
+    {
+      "holder": "Tencent Mobility Limited",
+      "shares": 173483443,
+      "votes": 173483443
+    },
+    {
+      "holder": "Tencent Music Entertainment Hong Kong Limited",
+      "shares": 36031379,
+      "votes": 36031379
+    },
+    {
+      "holder": "Relationship agreement (Concerto, Scherzo, Vivendi, Compagnie de Cornouaille, Bollore)",
+      "shares": 0,
+      "votes": 520536741
+    }
+  ],
+  "capital_percent": 11.45,
+  "voting_percent": 39.9
+}

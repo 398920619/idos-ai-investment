@@ -60,9 +60,27 @@ def news(stock):
 
 def filings(stock):
     exe=BASE/'.venv/Scripts/python.exe'
-    process=subprocess.run([str(exe) if exe.exists() else sys.executable,str(BASE/'documents_worker.py'),stock['code']],capture_output=True,text=True,encoding='utf-8',timeout=100)
-    result=json.loads(process.stdout)
-    if process.returncode or not isinstance(result,dict) or 'documents' not in result:raise ValueError('财报研报采集未完成')
+    timed_out=False
+    try:
+        process=subprocess.run([str(exe) if exe.exists() else sys.executable,str(BASE/'documents_worker.py'),stock['code'],'--progress'],capture_output=True,text=True,encoding='utf-8',timeout=240)
+        output=process.stdout;failed=bool(process.returncode)
+    except subprocess.TimeoutExpired as exc:
+        output=exc.stdout or '';failed=timed_out=True
+    if isinstance(output,bytes):output=output.decode('utf-8',errors='replace')
+    result=None
+    # A killed worker can leave a partial final line. Keep its last complete
+    # checkpoint instead of throwing away already extracted company filings.
+    for line in reversed(output.splitlines()):
+        try:candidate=json.loads(line)
+        except ValueError:continue
+        if isinstance(candidate,dict) and isinstance(candidate.get('documents'),list):
+            result=candidate;break
+    if result is None:raise ValueError('财报研报采集超时，尚无可保留正文' if timed_out else '财报研报采集未完成')
+    if failed:
+        reason='采集进程超时' if timed_out else '采集进程中断'
+        pending=result.get('pending_documents',[])
+        result.setdefault('failures',[]).append({'source':'财报与券商研报',
+            'reason':reason+'；已保留完成材料，未读文件仍是缺口'+('：'+'、'.join(pending) if pending else '')})
     return result
 
 

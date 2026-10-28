@@ -51,4 +51,6 @@ def attach(result,s,a,channel,calculate):
         return v
     for m in result.get('models',[]):
         for key in ('market_metric','sensitivity','reverse_valuation'):m[key]=rounded(m[key])
+    from upgrade.research_review import review
+    result['research_review'] = review(s, a, result, channel, calculate)
     return result

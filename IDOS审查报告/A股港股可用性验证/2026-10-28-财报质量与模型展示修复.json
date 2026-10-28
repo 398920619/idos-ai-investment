@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-28",
+  "build": "20261028-research-quality-31",
+  "scope": [
+    "财报更新提示：已核验公告目录与当前期间比对，不冒充全市场实时扫描",
+    "盈利质量：原币财务指标、年度利润调节表、现金支出差额；不生成可持续利润",
+    "模型分层：主要方法候选、条件性参考、辅助比较及数据缺口",
+    "单变量敏感性：原模型重算，包含不适用结果；报告及导出保留同一快照"
+  ],
+  "tests": {
+    "backend": 728,
+    "upgrade": 28,
+    "frontend": 232,
+    "total": 988,
+    "result": "passed"
+  },
+  "regression": {
+    "frozen_stock_snapshots_unchanged": 12,
+    "historical_unchanged": [
+      "腾讯DCF",
+      "腾讯DDM",
+      "阿里DCF",
+      "阿里DDM"
+    ]
+  },
+  "browser": {
+    "阿里": {
+      "usable_models": 5,
+      "PE20_HKD": 125.21,
+      "PE15_HKD": 93.91,
+      "restored_PE": 20,
+      "freshness": "2026-06-30季度披露晚于模型2026-03-31年度期间",
+      "profit_bridge": "营业利润501.50亿CNY → 合并净利润1021.27亿 → 归母1035.92亿 → 普通股1059.04亿；原文页面183",
+      "cash_difference_CNY": -50724000000
+    },
+    "紫金矿业": {
+      "usable_models": 6,
+      "DCF_CNY": 31.63,
+      "EV_EBITDA_CNY": 31.83
+    },
+    "腾讯": {
+      "current_DCF_HKD": 350.54,
+      "historical_per_share_gap": "未修改"
+    },
+    "建设银行": {
+      "usable_models": 6,
+      "verified": [
+        "PB-ROE",
+        "RIM",
+        "DDM",
+        "敏感性展示"
+      ]
+    },
+    "report": "新报告中心显示同一诊断与敏感性；实际点击HTML下载成功，导出包含更新提示、盈利质量和敏感性"
+  },
+  "remaining": [
+    "公告目录不是完整实时披露扫描；阿里新季度未并入年度模型",
+    "可持续利润、行业参考倍数与折现率仍待可靠口径和校准",
+    "本次新生成阿里报告WO因外部机会与同业务传导证据不足被语义核验拒绝；没有放宽核验或编造论点",
+    "阿里每股DCF、EV/EBITDA、SOTP及腾讯历史每股DCF原有缺口仍保留"
+  ],
+  "new_candidate_report": "4a214ca6e82e276ac162ae21425073e2b8977c1f22be752e29c433c68e36e589",
+  "prior_eight_quadrant_report_preserved": "e376c4ed34d7147f7a5ae5e5fde08f5e198c589eaa7706209f466c08877909a4",
+  "screenshots": [
+    "2026-10-28-财报更新与盈利质量.png",
+    "2026-10-28-报告敏感性验证.png"
+  ]
+}

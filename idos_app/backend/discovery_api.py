@@ -1,5 +1,6 @@
 """Integrated discovery routes and deterministic industry valuation context."""
 import sys
+import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -215,6 +216,52 @@ def get_stock(query: str = "601939", mode: str = "live", refresh: bool = False):
         return {**stock,'research_pack_id':pack['id'],'research_data_status':{'available':pack['available_fields'],'missing':pack['missing_fields']}}
     except ValueError as exc:
         raise HTTPException(400, detail=str(exc)) from exc
+
+@router.get('/api/financial-updates/discover')
+def discover_financial_updates(code:str,refresh:bool=False,period:str=""):
+    from filing_updates import discover
+    try:
+        from filing_updates import discovery_freshness
+        import local_store
+        scan=discover(code,refresh)
+        scan_id=local_store.add_record('disclosure_scan',scan)
+        return {**scan,'scan_id':scan_id,'freshness':discovery_freshness({'report_date':period},scan)}
+    except ValueError as exc:raise HTTPException(400,detail=str(exc)) from exc
+
+
+async def financial_update_body(request):
+    import json
+    raw=await request.body()
+    if len(raw)>65536:raise HTTPException(413,detail='更新参数不能超过64KB')
+    try:
+        body=json.loads(raw)
+        if not isinstance(body,dict):raise ValueError('需要更新参数对象')
+        return body
+    except (ValueError,TypeError):raise HTTPException(400,detail='更新参数必须为有效JSON对象') from None
+
+
+@router.post('/api/financial-updates/preview')
+async def preview_financial_update(request:Request):
+    require_local_origin(request)
+    from filing_updates import preview
+    body=await financial_update_body(request)
+    if not isinstance(body,dict) or not isinstance(body.get('base_pack_id'),str):raise HTTPException(400,detail='请选择当前财报快照')
+    if not all(isinstance(body.get(k),dict) for k in ('assumptions','channel')):raise HTTPException(400,detail='请传入当前估值假设和渠道参数后预览')
+    try:return await run_in_threadpool(preview,body['base_pack_id'],body.get('assumptions'),body.get('channel'))
+    except ValueError as exc:raise HTTPException(400,detail=str(exc)) from exc
+
+
+@router.post('/api/financial-updates/confirm')
+async def confirm_financial_update(request:Request):
+    require_local_origin(request)
+    from filing_updates import confirm
+    body=await financial_update_body(request)
+    if not isinstance(body,dict) or not all(isinstance(body.get(k),str) for k in ('id','base_pack_id')):raise HTTPException(400,detail='缺少更新预览及原快照')
+    if not all(isinstance(body.get(k),dict) for k in ('assumptions','channel')):raise HTTPException(400,detail='请按当前参数重新预览后确认')
+    try:return await run_in_threadpool(confirm,body['id'],body['base_pack_id'],body.get('assumptions'),body.get('channel'))
+    except ValueError as exc:raise HTTPException(409,detail=str(exc)) from exc
+    except (OSError,sqlite3.Error):raise HTTPException(503,detail='更新保存未完成，当前页面数据保留，请稍后重新核对') from None
+
 
 @router.get('/api/research/packs/{rid}')
 def research_pack(rid:str):

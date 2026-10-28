@@ -8,6 +8,7 @@ from copy import deepcopy
 from datetime import date
 import math
 from historical_research import verified_document
+from tencent_umg_registration import audit as registration_audit
 
 RECORDS = {
     2024: {
@@ -32,6 +33,8 @@ RECORDS = {
         'notification_date':'2025-05-21', 'notifying_holder':'Tencent Holdings Limited',
         'registered_capital_percent':11.45, 'registered_voting_percent':39.90,
         'holding_entities':['Tencent Mobility Limited','Tencent Music Entertainment Hong Kong Limited'],
+        'year_end_statement':dict(period='2025-12-31',page=163,holder='Tencent Holdings Limited',
+            basis='indirect_via_two_subsidiaries',precision='approximate',interest_percent=11.45),
         'reverse_holding':dict(period='2025-12-31',holder='UMG',investee='TME',page=235,
             currency='EUR',unit='million',interest_percent=0.80,carrying_value=183,
             unrealized_gain=183,average_purchase_price_status='not_applicable'),
@@ -42,6 +45,32 @@ RECORDS = {
 NOTE = ('以下仅为环球音乐一项投资的持有路径证据，不是全部投资清单。资本权益与投票权分开列示；'
         '投票权含协议汇总，不能代替经济权益。AFM按门槛申报，登记比例可能不同于年末实际比例。'
         '各层少数权益价值及反向持股仍须单独核验；同一投资若已包含在子公司整体价值中，不再另行重复加回或扣减。')
+
+
+def year_end_statement_review(record, period, url):
+    """Annual governance narrative is an approximate group holding, not a ledger.
+
+    Called after the original report's publication and PDF integrity checks.
+    Never derive exact shares, a path split, or ultimate ownership from this.
+    """
+    result=dict(status='unavailable',period=period,approximate_group_percent=None,
+        exact_year_end_shares=None,actual_year_end_parent_percent=None,
+        tax_basis=None,noncontrolling_value=None,ready_for_valuation=False,
+        note='公司治理披露的集团持股约数不能替代最终归母比例或各路径的年末实际股数。'
+             '不能据此确认5月申报股数延续至年末，不能反推精确股数或直接扣除腾讯音乐外部股东比例。'
+             'UMG的金融工具递延税为多项投资汇总，不能分摊倒算该投资税基；各层少数权益仍须统一范围及消除重复。')
+    if (not isinstance(record,dict) or period!='2025-12-31' or record.get('period')!=period
+            or record.get('page')!=163 or record.get('holder')!='Tencent Holdings Limited'
+            or record.get('basis')!='indirect_via_two_subsidiaries'
+            or record.get('precision')!='approximate'
+            or type(record.get('interest_percent')) not in (int,float)
+            or record['interest_percent']!=11.45):
+        result['reason']='年末约数说明的年度、主体或口径未通过核验'
+        return result
+    result.update(status='approximate_year_end_statement',approximate_group_percent=11.45,
+        source=url+'#page=163',tax_scope_source=url+'#page=218')
+    result['note']='年报董事独立性说明以2025年末为背景，称腾讯通过两家子公司间接持有约11.45%；'+result['note']
+    return result
 
 
 def reverse_holding_review(record, period, url):
@@ -111,6 +140,9 @@ def audit(disclosure):
                  tax_gap='未取得各持有主体的逐项税基、税务管辖及处置／汇出税负；购买成本、账面值和合并递延税均不能替代。',
                  nci_gap='未取得财团／中间持有公司／非全资子公司各层外部权益的同日价值及重叠关系；未将账面少数权益、利润分成或持股补数当作估值。')
         r['reverse_holding_review']=reverse_holding_review(r.pop('reverse_holding',None),r['period'],r['url'])
+        if year == 2025:
+            r['registration_review']=registration_audit(year,cutoff.isoformat())
+            r['year_end_statement_review']=year_end_statement_review(r.pop('year_end_statement',None),r['period'],r['url'])
         result.update(status='partial_evidence',rows=[r],period=period.isoformat(),knowledge_cutoff=cutoff.isoformat())
     except (KeyError,TypeError,ValueError,OverflowError) as exc:
         result['reason']=str(exc)

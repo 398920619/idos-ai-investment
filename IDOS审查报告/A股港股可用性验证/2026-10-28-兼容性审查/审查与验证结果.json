@@ -1,0 +1,192 @@
+{
+  "build": "20261028-compat-review-36",
+  "reviewed_on": "2026-10-28",
+  "timezone": "Asia/Shanghai",
+  "scope": "A股港股取数缓存、快照恢复、财务来源时点、盈利质量诊断、工作台与深度分析衔接；保留现有估值公式、默认假设、模型路由及历史报告",
+  "findings": [
+    {
+      "priority": "P1",
+      "issue": "数据供应器输出无时区取数时间，和缓存的时区校验不兼容，成功取数可能被当作失败并退回旧快照",
+      "fix": "在生成新时间戳时记录本机实际时区，不改写旧记录、不猜测财务时点",
+      "file": "idos_app/backend/data_provider.py",
+      "line": 1533
+    },
+    {
+      "priority": "P1",
+      "issue": "单条损坏JSON或异常字段结构会打断旧快照恢复，掩盖其他有效记录",
+      "fix": "数据库查询先判断JSON有效性，逐条校验结构和财报日期，跳过损坏记录；保留原有24小时及公司、币种、期间限制",
+      "file": "idos_app/backend/recent_snapshot.py",
+      "line": 24
+    },
+    {
+      "priority": "P2",
+      "issue": "缺少独立股数日期时，补充来源档案误用行情时间，造成每股分母时点看似已核验",
+      "fix": "只采用股份来源自身的日期；缺失则保持未核验，不改变股数数值或已有冻结报告",
+      "file": "idos_app/upgrade/data_bridge.py",
+      "line": 89
+    },
+    {
+      "priority": "P2",
+      "issue": "现金流诊断未排除两项同为百万元/亿元单位或同为非法起点，可能把未换算金额按元展示差额",
+      "fix": "仅在已归一化金额单位、有效且先于期末的共同起点下生成差额；不改变估值引擎或原始金额",
+      "file": "idos_app/upgrade/research_review.py",
+      "line": 83
+    },
+    {
+      "priority": "P2",
+      "issue": "相同旧快照提醒重复显示、部分财务字段暴露英文内部键名，港股财务编辑提示与原币逻辑不一致",
+      "fix": "来源卡去除同文重复提示并保留错误强调；翻译现有字段标签；说明财报原币、股价与股息币种分别保留",
+      "file": "idos_app/upgrade/app.js",
+      "line": 26
+    },
+    {
+      "priority": "P2",
+      "issue": "网关返回非JSON错误页时，界面只显示JSON解析异常",
+      "fix": "保留正常JSON协议，非JSON失败显示HTTP状态及可重试提示",
+      "file": "idos_app/upgrade/app.js",
+      "line": 29
+    }
+  ],
+  "regressions": {
+    "backend": 775,
+    "frontend": 250,
+    "upgrade": 28,
+    "total": 1053,
+    "all_passed": true,
+    "diff_check_passed": true,
+    "syntax_checks_passed": true
+  },
+  "compatibility": {
+    "fixed_input_cases": {
+      "00700": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PE",
+          "PS",
+          "DCF",
+          "DDM",
+          "PEG",
+          "PB",
+          "EV/EBITDA"
+        ],
+        "fixture_kind": "原有实际接口快照（固定输入比较）"
+      },
+      "00939": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PB-ROE",
+          "RIM",
+          "PB"
+        ],
+        "fixture_kind": "已有离线样例，仅用于兼容性测试"
+      },
+      "09988": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PE",
+          "PS",
+          "DDM",
+          "PEG",
+          "PB"
+        ],
+        "fixture_kind": "原有实际接口快照（固定输入比较）"
+      },
+      "300750": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PEG",
+          "DDM",
+          "PE"
+        ],
+        "fixture_kind": "已有离线样例，仅用于兼容性测试"
+      },
+      "601899": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "DCF",
+          "DDM",
+          "PE",
+          "EV/EBITDA",
+          "PEG",
+          "PB"
+        ],
+        "fixture_kind": "原有实际接口快照（固定输入比较）"
+      },
+      "601939": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PB-ROE",
+          "RIM",
+          "DDM",
+          "PE",
+          "PEG",
+          "PB"
+        ],
+        "fixture_kind": "原有实际接口快照（固定输入比较）"
+      },
+      "AAPL": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PE",
+          "PS",
+          "DDM",
+          "PEG"
+        ],
+        "fixture_kind": "已有离线样例，仅用于兼容性测试"
+      },
+      "MSFT": {
+        "model_statuses_equal": true,
+        "model_values_equal": true,
+        "calculable_models": [
+          "PE",
+          "PS",
+          "DDM",
+          "PEG"
+        ],
+        "fixture_kind": "已有离线样例，仅用于兼容性测试"
+      }
+    },
+    "saved_report_records_checked": 40,
+    "existing_saved_report_hashes_unchanged": true,
+    "allowed_metadata_differences": "腾讯和阿里缺少独立股份时点时改为期间未单列；新快照指纹随修正后的来源元数据变化。金额、参数、模型状态和模型结果均一致。"
+  },
+  "actual_browser_verification": [
+    {
+      "company": "紫金矿业 601899",
+      "result": "实际取数并显示6个模型；WACC改为1%时DCF给出适用域提示，其他模型仍可计算；恢复9%后DCF恢复"
+    },
+    {
+      "company": "腾讯控股 00700",
+      "result": "实际取数显示7个模型；读取已有报告并确认17个表格可渲染；导出核验JSON；带入相同快照与假设进入深度分析，DCF分布和分位数表有1000/1000有效样本"
+    },
+    {
+      "company": "阿里巴巴 09988",
+      "result": "实际取数显示5个正常模型；盈利质量保留负507.24亿CNY现金差额，利润桥接正常；年度更新预览为unchanged，当前数据未被替换"
+    },
+    {
+      "company": "建设银行 601939",
+      "result": "PB-ROE、RIM及其他适用权益模型正常；通用企业DCF与EV/EBITDA仍按既有规则标为不适用"
+    },
+    {
+      "result": "本轮读取的页面控制台未发现警告或错误；白底、浅灰、蓝色及表格风格保留"
+    }
+  ],
+  "source_notes": "页面新取数使用实际接口，不用合成数据补业务缺口；新汇率观察为欧洲央行2026-10-28参考汇率，与固定旧快照的报价/汇率差异不算模型算法改变。",
+  "remaining_limits": [
+    "腾讯历史每股DCF按既定要求保留资料缺口，本轮未改动",
+    "阿里每股DCF、EV/EBITDA与SOTP仍缺可靠的权益和现金流桥接口径，不强行生成结果",
+    "完整TTM及全市场披露发现仍未覆盖；目录线索不等于年度财务更新",
+    "本轮未重新调用AI生成新报告，也未逐一实操所有市场和全部辅助页面；不能据此宣称所有潜在缺陷已消除"
+  ],
+  "evidence_files": [
+    "阿里盈利质量实测.png",
+    "腾讯DCF分布实测.png"
+  ]
+}

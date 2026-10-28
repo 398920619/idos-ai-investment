@@ -1,0 +1,108 @@
+{
+  "build": "20261028-ah-models-29",
+  "date": "2026-10-28",
+  "changes": [
+    "已核对EBITDA可展示企业价值中间情景；保持每股结果缺失状态，不加入每股图表或价格比较",
+    "债务原文按同年同币种独立列示，不自动生成净债务；无重大融资租赁不等于零",
+    "SOTP一次展示分部、净债务、总部成本及折价缺项；不使用EBITA替代EBITDA",
+    "港币总额、财报原币及汇率来源日期分列；未核验汇率不硬换",
+    "限制报告策略的业务范围，拦截天猫商品需求被外推为版权采购需求；补入年报AI需求证据卡",
+    "旧分析页面恢复快照不再显示为本次实时结果"
+  ],
+  "tests": {
+    "backend": 712,
+    "upgrade": 28,
+    "frontend": 228,
+    "total": 968,
+    "result": "passed"
+  },
+  "regression": {
+    "frozen_model_snapshots": 12,
+    "result": "unchanged",
+    "historical_unchanged": [
+      "腾讯DCF",
+      "腾讯DDM",
+      "阿里DCF",
+      "阿里DDM"
+    ]
+  },
+  "browser": {
+    "ali": {
+      "available_per_share_models": 5,
+      "ev_multiple_10_total_HKD_100million": 11196.2316,
+      "ev_multiple_8_total_HKD_100million": 8956.9852,
+      "other_five_values_unchanged": true,
+      "restored_multiple": 10,
+      "debt_table_expanded": true,
+      "sotp_conditions_expanded": true
+    },
+    "zijin": {
+      "available_models": 6,
+      "DCF": "可计算",
+      "EV/EBITDA": "可计算"
+    },
+    "tencent": {
+      "available_models": 7,
+      "valuation_currency": "HKD",
+      "historical_per_share_DCF": "保留原缺口"
+    }
+  },
+  "report": {
+    "version": "bb0de4c8e15889fb8d37f5b7669463f9cb90fdb905f545e1c314be050f562b89",
+    "coverage": {
+      "S": {
+        "count": 3,
+        "status": "已有论证待核验"
+      },
+      "W": {
+        "count": 2,
+        "status": "已有论证待核验"
+      },
+      "O": {
+        "count": 3,
+        "status": "已有论证待核验"
+      },
+      "T": {
+        "count": 3,
+        "status": "已有论证待核验"
+      },
+      "SO": {
+        "count": 1,
+        "status": "已有论证待核验"
+      },
+      "ST": {
+        "count": 1,
+        "status": "已有论证待核验"
+      },
+      "WO": {
+        "count": 0,
+        "status": "复核拒绝；机会原文限定天猫商品与购物需求，不能据此建立版权采购或内容供给需求；须另找同业务机会证据，条件措辞不能替代证据。"
+      },
+      "WT": {
+        "count": 1,
+        "status": "已有论证待核验"
+      }
+    },
+    "status": "策略7/8，WO未通过业务范围核验；保留缺口",
+    "notice": "此前自动复核曾接受不成立的业务桥接；人工复核发现后加入防护，新版本不接受该策略。旧版本保留为历史记录。"
+  },
+  "sources": [
+    {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "period": "2026-03-31",
+      "pages": [
+        185,
+        190,
+        203,
+        238
+      ],
+      "scope": "年报账面债务、租赁描述、纯折旧摊销；不得等同最终股权扣减"
+    }
+  ],
+  "remaining": [
+    "阿里WO仍无通过审查的同业务策略，不强制填满",
+    "阿里每股DCF及EV/EBITDA仍缺少一致口径权益桥接等条件",
+    "SOTP需要分部EBITDA及有来源的倍数、总部成本、折价假设",
+    "腾讯历史每股DCF按用户要求保留缺口，本轮不修改相关计算"
+  ]
+}

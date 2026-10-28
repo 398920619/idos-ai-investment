@@ -32,7 +32,7 @@ def analytical_rows(stock):
         if gap<0:
             add('SWOT 与 TOWS','W：本期经营现金流不足以覆盖资本支出；不能仅凭这一期断言企业长期经营失败。',swot_type='W',
                 mechanism='持续缺口可能增加融资需求；新增产能回报需跟踪',variable='FCFF、净债务、稀释',indicator='连续年度现金缺口和项目回报',falsifier='扩产投产后现金流足以覆盖维护及扩张支出')
-            add('SWOT 与 TOWS','WT 条件策略：若融资收紧且现金缺口持续，评估分期投资和非核心资产处置；融资收紧尚未被本快照证实。',tows_type='WT',
+            add('失败路径与反对证据','待验证压力情景：若融资收紧且现金缺口持续，评估分期投资和非核心资产处置；融资收紧尚未被本快照证实。',
                 mechanism='已知现金缺口×假设融资压力，减少外部融资依赖',variable='资本开支、融资成本',indicator='债务到期结构、授信与项目回收',falsifier='融资条件稳定且项目回报经验证高于资本成本')
             add('失败路径与反对证据','需要检验：项目回报低于资本成本→现金缺口持续→债务或稀释增加。当前是待验证风险路径，不是已发生事实。',
                 mechanism='投资回报与融资压力传导',variable='ROIC、净债务',indicator='项目投产进度、利用率、利息负担',falsifier='新增项目产生覆盖资本成本的可持续现金回报')
@@ -55,7 +55,7 @@ def build(p):
     clean=[]
     for e in evidence:
         if not isinstance(e,dict) or e.get('section') not in SECTIONS or not e.get('claim') or not e.get('source'):raise ValueError('证据需章节、主张、来源')
-        clean.append({k:e.get(k) for k in ('section','claim','source','as_of','kind','mechanism','variable','indicator','falsifier','management_topic','evidence_ids','swot_type','tows_type','supporting_quote','counterargument','strategy_refs','claim_type','citation_check','semantic_check','counterargument_kind','counter_evidence_ids','counter_quote','argument','review_status','page_anchors','candidate_id','evidence_card_ids','review_decision','review_reason','strategy_ref','strategy_refs_original')})
+        clean.append({k:e.get(k) for k in ('section','claim','source','as_of','kind','mechanism','variable','indicator','falsifier','management_topic','evidence_ids','swot_type','tows_type','supporting_quote','counterargument','strategy_refs','claim_type','citation_check','semantic_check','counterargument_kind','counter_evidence_ids','counter_quote','argument','review_status','page_anchors','candidate_id','evidence_card_ids','review_decision','review_reason','strategy_ref','strategy_refs_original','premise_quotes','final_review_decision','final_review_reason','reused_from','reuse_check','review_metadata_recovered_from_audit')})
     clean.extend(analytical_rows(stock))
     for e in clean:
         if e['section']=='管理层与公司治理' and e.get('management_topic') not in MANAGEMENT:

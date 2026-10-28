@@ -100,6 +100,8 @@ def compose(report):
     lines+=['## 财务计算与研究缺口']
     for c in report.get('financial_quality',{}).get('cards',[])[:5]:
         lines.append('- '+c['title']+'：'+format(c['value'],',.2f')+' '+str(c.get('unit') or '')+'。'+c['interpretation'])
+    from upgrade.research_review import markdown as review_markdown
+    lines += review_markdown(report['valuation'].get('research_review'))
     lines+=['## 估值成立的条件']
     for m in report['valuation']['models']:
         if m.get('value') is not None:lines.append('- '+m['model']+'：'+str(m['value'])+' '+str(m.get('currency') or report['valuation']['currency'])+'/股；'+str(m.get('suitability_reason') or m.get('role') or '研究假设下的条件值'))
@@ -385,7 +387,8 @@ def _item_markdown(item):
 
 
 def _valuation_markdown(valuation):
-    lines = ['### 模型条件与价格隐含预期']
+    from upgrade.research_review import markdown as review_markdown
+    lines = review_markdown(valuation.get('research_review')) + ['### 模型条件与价格隐含预期']
     for model in valuation.get('models', []):
         lines.append('**'+str(model.get('model') or '未标注模型')+'**')
         lines.append('条件估值：'+(str(model['value'])+' '+str(model.get('currency') or valuation.get('currency') or '')+'/股' if model.get('value') is not None else str(model.get('reason') or '未能计算')))

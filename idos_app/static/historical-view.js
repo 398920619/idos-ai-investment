@@ -225,6 +225,29 @@
               ['腾讯股东最终经济权益','未核验'],['逐项投资税基与处置税款','未核验'],['各层少数权益价值','未核验']]);
             if(r.structure_event)detail.append(make('p',`${r.structure_event.date}：${r.structure_event.note}`));
             for(const text of [r.ownership_gap,r.tax_gap,r.nci_gap])detail.append(make('p',text));
+            if(r.year_end_statement_review){
+              const h=r.year_end_statement_review;detail.append(make('h4','年末持股说明（公司治理披露，约数）'));
+              if(h.status==='approximate_year_end_statement'){
+                table(detail,['核查项目','原文口径与核验状态'],[
+                  ['说明对应日期',h.period],
+                  ['腾讯经两家子公司间接持有UMG',Number.isFinite(h.approximate_group_percent)?'约 '+percent(h.approximate_group_percent):'未取得'],
+                  ['两条路径的年末实际股数','未核验；不沿用5月申报数量'],
+                  ['最终归母份额／逐项税基／少数权益价值','未核验；未用于每股DCF']]);
+                const ref=make('p');link(ref,'年报年末持股说明',h.source);link(ref,'投资税项汇总口径',h.tax_scope_source);detail.append(ref,make('p',h.note));
+              }else detail.append(make('p',h.reason||'年末持股说明未通过核验。'));
+            }
+            if(r.registration_review){
+              const h=r.registration_review;detail.append(make('h4','监管申报股数拆分（申报时点，非年末持股）'));
+              if(h.status==='archived_notification_only'){
+                detail.append(make('p',`申报时点：${h.notification_date}；已公开的存档日期：${h.archived_at}。本地留存为已人工核验的历史页面文本。`));
+                const count=v=>Number.isSafeInteger(v)&&v>=0?number(v,0):'未取得';
+                table(detail,['持有路径／权利','UMG普通股（股）','投票权（票）'],[
+                  ...(h.rows||[]).map(x=>[x.holder,count(x.shares),count(x.votes)]),
+                  ['申报合计（不是最终归母数量）',count(h.registered_shares),count(h.registered_votes)]]);
+                const ref=make('p');link(ref,'AFM原始历史存档',h.source);detail.append(ref);
+              }else detail.append(make('p',h.reason||'监管历史股数未通过核验，未采用当前登记回填。'));
+              detail.append(make('p',h.note));
+            }
             if(r.reverse_holding_review){
               const h=r.reverse_holding_review;detail.append(make('h4','反向持股：UMG持有腾讯音乐（原币 EUR）'));
               if(h.status==='original_year_disclosure'){

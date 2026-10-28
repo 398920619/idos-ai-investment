@@ -137,7 +137,10 @@ def latest(code,mode=None):
         rows=[r for r in rows if complete(r) and not r.get('ai',{}).get('can_resume')]
     if not rows:return None
     result=dict(rows[0])
-    result['display_notice']=('最新保存的研究尝试。' if mode=='latest_attempt' else '最近结构完整的研究快照；不代表事实及结论已独立核验。')
+    original_notice=result.get('display_notice','')
+    result['display_notice']=('最新保存的研究尝试。' if mode=='latest_attempt' else '最近可复核的保存版本；使用生成时快照，不代表当前行情或结论已独立核验。')
+    if original_notice:result['display_notice']+=' '+original_notice
+    elif not complete(result):result['display_notice']+=' 本次仍有研究缺口，请查看逐项原因。'
     if result.get('ai',{}).get('pipeline_version')!='evidence/5':
         result['display_notice']+=' 旧流程生成，尚未按当前规则重新复核。'
     return result

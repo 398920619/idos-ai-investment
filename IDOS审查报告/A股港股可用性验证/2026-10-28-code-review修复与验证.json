@@ -1,0 +1,269 @@
+{
+  "build": "20261028-review-fixes-35",
+  "scope": "取数缓存、候选发布、期间/币种元数据、更新API、页面异步状态和服务守护；不代表对全部代码作出无缺陷保证",
+  "findings": [
+    {
+      "priority": "P1",
+      "problem": "候选与正式快照使用相同内容ID，INSERT OR IGNORE可能让正式快照不可读或暴露候选",
+      "fix": "候选独立ID命名空间，兼容旧候选碰撞，禁止自动升级未确认记录",
+      "files": [
+        "backend/research_pack.py"
+      ]
+    },
+    {
+      "priority": "P1",
+      "problem": "缓存排序可被缺失或无时区取数时间绕过；新取数仍可能退回较早财报期；损坏旧缓存可能导致异常",
+      "fix": "确认要求有效带时区取数时间，统一UTC比较；拒绝财报期回退；正常替换损坏缓存",
+      "files": [
+        "upgrade/data_bridge.py"
+      ]
+    },
+    {
+      "priority": "P1",
+      "problem": "先写正式缓存后升级数据库候选，数据库写失败时可能留下不一致发布结果",
+      "fix": "先在事务中校验并升级候选，再发布缓存；发布失败回滚；存储故障返回503且不泄漏路径",
+      "files": [
+        "backend/filing_updates.py",
+        "backend/discovery_api.py"
+      ]
+    },
+    {
+      "priority": "P2",
+      "problem": "异常情景类型、嵌套覆盖或NaN参数可能触发服务端异常，并在报错前取数",
+      "fix": "取数前验证参数结构与有限数值",
+      "files": [
+        "backend/filing_updates.py"
+      ]
+    },
+    {
+      "priority": "P2",
+      "problem": "更新接口未限制请求体大小，损坏JSON不能稳定返回客户端错误",
+      "fix": "限制64KB；非法JSON/对象返回400，过大返回413",
+      "files": [
+        "backend/discovery_api.py"
+      ]
+    },
+    {
+      "priority": "P1",
+      "problem": "明确提供但无效的字段报告日期会被当作没有期间而跳过",
+      "fix": "无效日期明确阻止候选应用",
+      "files": [
+        "backend/filing_updates.py"
+      ]
+    },
+    {
+      "priority": "P2",
+      "problem": "股数与每股股息没有时点时，证据档案自动写为财报期末",
+      "fix": "采用股数实际时点与股息独立期间，未知保持空白",
+      "files": [
+        "backend/research_pack.py"
+      ]
+    },
+    {
+      "priority": "P1",
+      "problem": "雷达以总结果币种标注全部模型，混合原币/HKD结果可能标错单位",
+      "fix": "优先采用每个模型自己的币种",
+      "files": [
+        "backend/research_pack.py"
+      ]
+    },
+    {
+      "priority": "P2",
+      "problem": "确认后重算期间切换公司，旧完成消息仍可覆盖新公司状态；表单解析错误发生在try外",
+      "fix": "完成状态更新前再次核对公司对象；参数读取纳入错误处理并恢复按钮",
+      "files": [
+        "upgrade/app.js",
+        "static/filing-updates.js"
+      ]
+    },
+    {
+      "priority": "P1",
+      "problem": "HTTP已退出而后台线程保持进程存活时，守护进程不会恢复服务",
+      "fix": "启动30秒宽限后连续三次HTTP检查失败才回收自己的子进程并按原有限重启策略恢复",
+      "files": [
+        "service_supervisor.py"
+      ]
+    }
+  ],
+  "all_listed_findings_fixed": true,
+  "tests": {
+    "backend_full_regression": 767,
+    "additional_backend_cases_after_full_regression": 4,
+    "frontend": 247,
+    "upgrade": 28,
+    "distinct_total": 1046,
+    "additional_cases": [
+      "旧财报期回退保护",
+      "损坏旧缓存恢复",
+      "存活但HTTP失效子进程恢复",
+      "短暂HTTP故障不误重启"
+    ],
+    "targeted_update_tests": 31,
+    "targeted_supervisor_tests": 14,
+    "logs": [
+      "/tmp/idos-review35-backend-final.log",
+      "/tmp/idos-review35-front.log",
+      "/tmp/idos-review35-upgrade.log",
+      "/tmp/idos-review35-targeted.log",
+      "/tmp/idos-review35-recovery.log"
+    ]
+  },
+  "service_validation": [
+    {
+      "code": "601899",
+      "period": "2025-12-31",
+      "source": "既有真实接口快照（本次未刷新财报）",
+      "models": [
+        {
+          "model": "DCF",
+          "status": "ok",
+          "value": 31.6257,
+          "currency": "CNY"
+        },
+        {
+          "model": "DDM",
+          "status": "ok",
+          "value": 9.8197,
+          "currency": "CNY"
+        },
+        {
+          "model": "PE",
+          "status": "ok",
+          "value": 38.9438,
+          "currency": "CNY"
+        },
+        {
+          "model": "EV/EBITDA",
+          "status": "ok",
+          "value": 31.8255,
+          "currency": "CNY"
+        },
+        {
+          "model": "PEG",
+          "status": "ok",
+          "value": 29.2078,
+          "currency": "CNY"
+        },
+        {
+          "model": "PB",
+          "status": "ok",
+          "value": 6.9173,
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "code": "00700",
+      "period": "2025-12-31",
+      "source": "既有真实接口快照（本次未刷新财报）",
+      "models": [
+        {
+          "model": "PE",
+          "status": "ok",
+          "value": 581.8572,
+          "currency": "HKD"
+        },
+        {
+          "model": "PS",
+          "status": "ok",
+          "value": 291.8185,
+          "currency": "HKD"
+        },
+        {
+          "model": "DCF",
+          "status": "ok",
+          "value": 350.538,
+          "currency": "HKD"
+        },
+        {
+          "model": "DDM",
+          "status": "ok",
+          "value": 86.9821,
+          "currency": "HKD"
+        },
+        {
+          "model": "PEG",
+          "status": "ok",
+          "value": 436.3929,
+          "currency": "HKD"
+        },
+        {
+          "model": "PB",
+          "status": "ok",
+          "value": 149.3386,
+          "currency": "HKD"
+        },
+        {
+          "model": "EV/EBITDA",
+          "status": "ok",
+          "value": 352.417,
+          "currency": "HKD"
+        }
+      ]
+    },
+    {
+      "code": "09988",
+      "period": "2026-03-31",
+      "source": "既有真实接口快照（本次未刷新财报）",
+      "models": [
+        {
+          "model": "PE",
+          "status": "ok",
+          "value": 125.2119,
+          "currency": "HKD"
+        },
+        {
+          "model": "PS",
+          "status": "ok",
+          "value": 181.5451,
+          "currency": "HKD"
+        },
+        {
+          "model": "DCF",
+          "status": "missing",
+          "value": null,
+          "currency": "HKD"
+        },
+        {
+          "model": "SOTP",
+          "status": "missing",
+          "value": null,
+          "currency": "HKD"
+        },
+        {
+          "model": "DDM",
+          "status": "ok",
+          "value": 16.2179,
+          "currency": "HKD"
+        },
+        {
+          "model": "PEG",
+          "status": "ok",
+          "value": 93.909,
+          "currency": "HKD"
+        },
+        {
+          "model": "PB",
+          "status": "ok",
+          "value": 62.7151,
+          "currency": "HKD"
+        },
+        {
+          "model": "EV/EBITDA",
+          "status": "missing",
+          "value": null,
+          "currency": "HKD"
+        }
+      ]
+    }
+  ],
+  "browser_validation": {
+    "complete": false,
+    "reason": "本地浏览器使用仍被Work设置禁用；用户找不到设置入口，已请求当前设置窗口截图，尚未收到。未绕过限制或复用旧截图冒充本轮页面验证。"
+  },
+  "remaining": [
+    "实时上游连通性和公告覆盖限制",
+    "季度/中期TTM可靠拼接尚未扩展",
+    "既有模型和历史每股DCF的公开数据缺口未硬补"
+  ]
+}

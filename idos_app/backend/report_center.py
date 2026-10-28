@@ -33,7 +33,7 @@ def catalog():
                 'financial_period': c.get('report_date'), 'as_of': c.get('as_of'),
                 'currency': c.get('currency'), 'record_kind': kind,
                 'status': report.get('quality_gate', {}).get('status', '历史快照'),
-                'reviewable': research_quality.complete(report),
+                'reviewable': research_quality.complete(report) and not report.get('ai',{}).get('can_resume'),
                 'can_resume': bool(report.get('ai', {}).get('can_resume')),
                 'pipeline_version': report.get('ai', {}).get('pipeline_version', '旧流程'),
             })
@@ -41,6 +41,8 @@ def catalog():
         row['versions'].sort(key=lambda v: v.get('created_at') or '', reverse=True)
         row['latest_at'] = row['versions'][0].get('created_at')
         row['version_count'] = len(row['versions'])
+        row['latest_attempt_version']=row['versions'][0]['version']
+        row['latest_reviewable_version']=next((v['version'] for v in row['versions'] if v['reviewable']),None)
     return {'companies': sorted(grouped.values(), key=lambda r: r.get('latest_at') or '', reverse=True),
             'note': '此目录直接读取本机已保存的报告，打开和导出不会更新数据或调用 AI。'}
 

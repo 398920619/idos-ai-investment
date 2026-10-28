@@ -8,6 +8,7 @@ function renderIndustryModels(result){
     const card=make('section',null,'card industry-model-card');
     const models=result.models||[],count=models.filter(m=>m.status==='ok').length;
     card.append(make('h3','模型适用性与数据缺口 · '+result.category),make('p',`${count} / ${models.length} 项模型可计算。展开某一项查看理由；不同模型不作简单平均。`,'msg'));
+    window.IDOSResearchReview?.render(card,result);window.IDOSResearchReview?.summary(card,result);window.IDOSResearchReview?.sensitivity(card,result);
     const list=make('div',null,'model-list');
     for(const m of models){
       const row=make('details'),summary=make('summary',m.model);

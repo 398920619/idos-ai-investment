@@ -1,0 +1,505 @@
+{
+  "build": "20261028-ah-recovery-28",
+  "scope": "A/H non-historical reliability; Tencent historical per-share DCF left unchanged",
+  "tests": {
+    "backend": 703,
+    "upgrade": 28,
+    "frontend": 225,
+    "passed": 956
+  },
+  "regression": "Frozen model snapshots: 12\ntencent DCF unchanged 2\ntencent DDM unchanged 4\nali DCF unchanged 3\nali DDM unchanged 3\nAll regression comparisons passed\n",
+  "initial_live_smoke": [
+    {
+      "code": "600519",
+      "seconds": 39.7,
+      "models": [
+        [
+          "DCF",
+          "ok",
+          921.8205
+        ],
+        [
+          "DDM",
+          "ok",
+          850.7297
+        ],
+        [
+          "PE",
+          "ok",
+          1317.0351
+        ],
+        [
+          "PEG",
+          "ok",
+          987.7763
+        ],
+        [
+          "PB",
+          "ok",
+          195.6975
+        ],
+        [
+          "EV/EBITDA",
+          "ok",
+          963.1421
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 1781,
+      "errors": {},
+      "period": "2025-12-31",
+      "quote": "20261028161454"
+    },
+    {
+      "code": "601899",
+      "seconds": 39.0,
+      "models": [
+        [
+          "DCF",
+          "ok",
+          31.6257
+        ],
+        [
+          "DDM",
+          "ok",
+          9.8197
+        ],
+        [
+          "PE",
+          "ok",
+          38.9438
+        ],
+        [
+          "EV/EBITDA",
+          "ok",
+          31.8255
+        ],
+        [
+          "PEG",
+          "ok",
+          29.2078
+        ],
+        [
+          "PB",
+          "ok",
+          6.9173
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 1771,
+      "errors": {},
+      "period": "2025-12-31",
+      "quote": "20261028161442"
+    },
+    {
+      "code": "600036",
+      "seconds": 39.4,
+      "models": [
+        [
+          "PB-ROE",
+          "ok",
+          54.2935
+        ],
+        [
+          "RIM",
+          "ok",
+          44.9035
+        ],
+        [
+          "DCF",
+          "not_applicable",
+          null
+        ],
+        [
+          "DDM",
+          "ok",
+          32.994
+        ],
+        [
+          "PE",
+          "ok",
+          114.0959
+        ],
+        [
+          "PEG",
+          "ok",
+          85.5719
+        ],
+        [
+          "PB",
+          "ok",
+          43.4348
+        ],
+        [
+          "EV/EBITDA",
+          "not_applicable",
+          null
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 1769,
+      "errors": {},
+      "period": "2025-12-31",
+      "quote": "20261028161453"
+    },
+    {
+      "code": "00700",
+      "seconds": 16.3,
+      "models": [
+        [
+          "PE",
+          "missing",
+          null
+        ],
+        [
+          "PS",
+          "missing",
+          null
+        ],
+        [
+          "DCF",
+          "missing",
+          null
+        ],
+        [
+          "DDM",
+          "ok",
+          86.9821
+        ],
+        [
+          "PEG",
+          "missing",
+          null
+        ],
+        [
+          "PB",
+          "missing",
+          null
+        ],
+        [
+          "EV/EBITDA",
+          "missing",
+          null
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 734,
+      "errors": {},
+      "period": null,
+      "quote": "2026/10/28 16:08:30"
+    },
+    {
+      "code": "09988",
+      "seconds": 0.1,
+      "models": [
+        [
+          "PE",
+          "ok",
+          125.2119
+        ],
+        [
+          "PS",
+          "ok",
+          181.5451
+        ],
+        [
+          "DCF",
+          "missing",
+          null
+        ],
+        [
+          "SOTP",
+          "missing",
+          null
+        ],
+        [
+          "DDM",
+          "ok",
+          16.2179
+        ],
+        [
+          "PEG",
+          "ok",
+          93.909
+        ],
+        [
+          "PB",
+          "ok",
+          62.7151
+        ],
+        [
+          "EV/EBITDA",
+          "missing",
+          null
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 1620,
+      "errors": {},
+      "period": "2026-03-31",
+      "quote": "2026/10/28 16:08:28"
+    },
+    {
+      "code": "00939",
+      "seconds": 15.8,
+      "models": [
+        [
+          "PB-ROE",
+          "missing",
+          null
+        ],
+        [
+          "RIM",
+          "missing",
+          null
+        ],
+        [
+          "DCF",
+          "missing",
+          null
+        ],
+        [
+          "DDM",
+          "ok",
+          7.1833
+        ],
+        [
+          "PE",
+          "missing",
+          null
+        ],
+        [
+          "PEG",
+          "missing",
+          null
+        ],
+        [
+          "PB",
+          "missing",
+          null
+        ],
+        [
+          "EV/EBITDA",
+          "missing",
+          null
+        ]
+      ],
+      "report_state": "preview",
+      "report_chars": 733,
+      "errors": {},
+      "period": null,
+      "quote": "2026/10/28 16:08:29"
+    }
+  ],
+  "HK_sequential_recheck": {
+    "00700": {
+      "data_status": "available",
+      "report_date": "2025-12-31",
+      "models": [
+        {
+          "model": "PE",
+          "status": "ok",
+          "value": 581.8572
+        },
+        {
+          "model": "PS",
+          "status": "ok",
+          "value": 291.8185
+        },
+        {
+          "model": "DCF",
+          "status": "ok",
+          "value": 350.538
+        },
+        {
+          "model": "DDM",
+          "status": "ok",
+          "value": 86.9821
+        },
+        {
+          "model": "PEG",
+          "status": "ok",
+          "value": 436.3929
+        },
+        {
+          "model": "PB",
+          "status": "ok",
+          "value": 149.3386
+        },
+        {
+          "model": "EV/EBITDA",
+          "status": "ok",
+          "value": 352.417
+        }
+      ]
+    },
+    "00939": {
+      "data_status": "available",
+      "report_date": "2025-12-31",
+      "models": [
+        {
+          "model": "PB-ROE",
+          "status": "ok",
+          "value": 15.655
+        },
+        {
+          "model": "RIM",
+          "status": "ok",
+          "value": 15.5877
+        },
+        {
+          "model": "DCF",
+          "status": "not_applicable",
+          "value": null
+        },
+        {
+          "model": "DDM",
+          "status": "ok",
+          "value": 7.1833
+        },
+        {
+          "model": "PE",
+          "status": "ok",
+          "value": 30.4839
+        },
+        {
+          "model": "PEG",
+          "status": "ok",
+          "value": 22.863
+        },
+        {
+          "model": "PB",
+          "status": "ok",
+          "value": 15.5771
+        },
+        {
+          "model": "EV/EBITDA",
+          "status": "not_applicable",
+          "value": null
+        }
+      ]
+    }
+  },
+  "pdf_verification": {
+    "zijin": {
+      "documents": [
+        {
+          "title": "紫金矿业:紫金矿业集团股份有限公司2026年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608211828279957_1.pdf",
+          "published_at": "2026-08-22",
+          "content_hash": "af22e05b898521d5345ade60355b4b81cd8579f2b207133868324ab44c33a1fc",
+          "full_page_index": true
+        },
+        {
+          "title": "紫金矿业:紫金矿业集团股份有限公司2025年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603201820676006_1.pdf",
+          "published_at": "2026-03-21",
+          "content_hash": "01819e1c7daad939d1779a8aa729f50f02151192e609cb28c2c405634a8f343d",
+          "full_page_index": true
+        },
+        {
+          "title": "2026年三季报点评报告：量价齐升业绩再创新高，铜金锂接续曲线清晰",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202610271831038106_1.pdf",
+          "published_at": "2026-10-27",
+          "content_hash": "36e33bed6f50e277e5d8497d8f2471754bc9520395a2c0044be3781520c99056",
+          "full_page_index": true
+        },
+        {
+          "title": "金铜锂主导，重要增量项目建设展示“紫金速度”",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202608251828391221_1.pdf",
+          "published_at": "2026-08-25",
+          "content_hash": "0755104c1a2ca5c814ee67f0db45979cd350423143043e9e407eb53ca17ccda4",
+          "full_page_index": true
+        },
+        {
+          "title": "半年报点评：二季度扣非利润表现亮眼，内增外拓强化多元化布局",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202608241828361779_1.pdf",
+          "published_at": "2026-08-24",
+          "content_hash": "39082ac8536a285d17a3c75e73cfd03127fd48438554f85505e4f0f2bd402178",
+          "full_page_index": true
+        },
+        {
+          "title": "2025年三季报深度点评：业绩再创新高，黄金板块迎来重估",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202510201765616790_1.pdf",
+          "published_at": "2025-10-20",
+          "content_hash": "3af87ee4a4e9751f77bd0fd59e5625be3b40fe6c0195dedf32c854fddbbb5c02",
+          "full_page_index": true
+        }
+      ],
+      "failures": []
+    },
+    "ali": {
+      "documents": [
+        {
+          "title": "阿里巴巴2026财年年报（截至2026-03-31）",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "full_page_index": true
+        }
+      ],
+      "failures": []
+    }
+  },
+  "ali_report": {
+    "version": "1313ee57adb552ac6c50e48e19ca03562b8757953440704fefedf95369032498",
+    "quality_gate": {
+      "schema": "research-quality/2",
+      "status": "incomplete",
+      "core_status": "ready_for_review",
+      "strategy_status": "incomplete",
+      "missing": [],
+      "checks": [
+        {
+          "name": "商业模式与价值链",
+          "passed": true,
+          "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+        },
+        {
+          "name": "行业、竞争与市场边界",
+          "passed": true,
+          "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+        },
+        {
+          "name": "管理层与公司治理",
+          "passed": true,
+          "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+        },
+        {
+          "name": "财务质量与资本配置",
+          "passed": true,
+          "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+        },
+        {
+          "name": "失败路径与反对证据",
+          "passed": true,
+          "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+        },
+        {
+          "name": "数据时点与财务期间",
+          "passed": true
+        },
+        {
+          "name": "估值结果或明确阻断原因",
+          "passed": true
+        }
+      ],
+      "strategy_missing": [
+        "WO"
+      ],
+      "note": "研究问题与证据链达到最低审阅条件不等于研究结论可靠；SWOT/TOWS 缺项单独列示，不以填满八格代替研究质量。"
+    },
+    "evidence_cards": 93
+  },
+  "browser_verified": [
+    "Ali forced refresh: corrected EBITDA; five available models; accounting blockers retained",
+    "Ali report generated and saved as candidate; annual-report source readable; WO remains unverified",
+    "Tencent seven current models; recalculation unchanged"
+  ],
+  "remaining": [
+    "Ali DCF/EV-EBITDA cash-flow and common-equity bridge gaps",
+    "Ali report WO evidence validation gap",
+    "External HK financial source intermittent SSL failures; recent snapshot recovery only within 24h, no cross-period mixing",
+    "Scanned PDF pages still require OCR; real password/restricted extraction not bypassed"
+  ]
+}

@@ -1,0 +1,193 @@
+			454 AXWebArea Resultaat uit register substantiële deelnemingen en bruto shortposities, URL: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175315
+				455 container
+					456 link Description: Go to content, Value: afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175315#skipcontent
+					457 container
+						458 content list
+							459 link Description: EN (ENGLISH), Value: javascript:void(null);
+							460 link Description: NL (NEDERLANDS (NEDERLAND)), Value: javascript:void(null);
+						461 container domeinlinks
+							462 content list
+								463 container
+									464 link Description: VOOR DE SECTOR, Value: javascript:void(null);
+								465 container
+									466 link Description: CONSUMENTEN, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/consumenten
+								467 container
+									468 link Description: WERKEN BIJ DE AFM, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://werkenbijdeafm.nl/
+					469 container
+						470 link Description: AFM thuis, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector
+						471 container Description: Hoofdmenu, ID: wcag-menu
+							472 menu
+								473 Voor de sector
+									474 link (collapsed) Description: Voor de sector, Value: javascript:void(null);, Secondary Actions: Expand
+								475 Thema's
+									476 link (collapsed) Description: Thema's, Value: javascript:void(null);, Secondary Actions: Expand
+								477 Registers
+									478 link (collapsed) Description: Registers, Value: javascript:void(null);, Secondary Actions: Expand
+							479 menu
+								480 Actueel
+									481 link Description: Actueel, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/actueel
+								482 Over de AFM
+									483 link Description: Over de AFM, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/over-de-afm
+								484 Contact
+									485 link Description: Contact, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/contact
+								486 Portaal
+									487 link Description: Portaal, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://portaal.afm.nl/
+						488 pop up button (collapsed) Description: Toggle Zoeken, Secondary Actions: Expand
+							489 image Header zoeken
+					490 container paneermeel
+						491 content list
+							492 container
+								493 link Description: Voor de Sector, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector
+							494 container
+								495 link Description: Registers, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers
+							496 container
+								497 link Description: Meldingenregisters, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters
+							498 container
+								499 link Description: Substantiële deelnemingen en bruto shortposities, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen
+							500 link Description: Resultaat uit register substantiële deelnemingen en bruto shortposities, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details
+					501 heading Tencent Holdings Limited - Universal Music Group N.V. - Hilversum, Value: 1
+						502 text Tencent Holdings Limited - Universal Music Group N.V. - Hilversum
+					503 text Hieronder vindt u informatie uit het register substantiële deelnemingen en bruto shortposities. Deze informatie is door de organisatie verstrekt.
+					504 container
+						505 button Linkedin delen
+							506 image Linkedin delen
+						507 button Deel Twitter
+							508 image Deel Twitter
+						509 button Deel Facebook
+							510 image Deel Facebook
+						511 button RSS delen
+							512 image RSS delen
+						513 button E-mail delen
+							514 image E-mail delen
+					515 container
+						516 text Datum meldingsplicht 21 mei 2025
+					517 container
+						518 text Meldingsplichtige Tencent Holdings Limited
+					519 container
+						520 text Uitgevende instelling Universal Music Group N.V.
+					521 container
+						522 text Plaats Hilversum
+					523 link Description: Vorige register resultaat, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175314
+					524 link Description: Volgende register resultaat, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175128
+					525 heading Verdeling in aantallen (longpositie), Value: 2
+						526 text Verdeling in aantallen (longpositie)
+					527 table
+						528 row
+							529 cell
+								530 text Soort aandeel
+							531 cell
+								532 text Aantal aandelen
+							533 cell
+								534 text Aantal stemmen
+							535 cell
+								536 text Kapitaalbelang
+							537 cell
+								538 text Stemrecht
+							539 cell
+								540 text Wijze van beschikken
+							541 cell
+								542 text Afwikkeling
+						543 row
+							544 cell
+								545 text Gewoon aandeel
+							546 cell
+								547 text 173.483.443,00
+							548 cell
+								549 text 173.483.443,00
+							550 cell
+								551 text Reëel
+							552 cell
+								553 text Reëel
+							554 cell
+								555 text Middellijk
+								556 text (Tencent Mobility Limited)
+						557 row
+							558 cell
+								559 text Gewoon aandeel
+							560 cell
+								561 text 36.031.379,00
+							562 cell
+								563 text 36.031.379,00
+							564 cell
+								565 text Reëel
+							566 cell
+								567 text Reëel
+							568 cell
+								569 text Middellijk
+								570 text (Tencent Music Entertainment Hong Kong Limited)
+						571 row
+							572 cell
+								573 text Gewoon aandeel
+							574 cell
+								575 text 0,00
+							576 cell
+								577 text 520.536.741,00
+							578 cell
+								579 text Reëel
+							580 cell
+								581 text Reëel
+							582 cell
+								583 text Middellijk
+								584 text (via relationship agreement with Concerto Investment B.V., Scherzo Investment B.V., Vivendi SE, Compagnie de Cornouaille and Bollore SE)
+					585 heading Procentuele verdeling (longpositie), Value: 2
+						586 text Procentuele verdeling (longpositie)
+					587 table
+						588 row
+							589 cell
+								590 text Soort aandeel
+							591 cell
+								592 text Totale deelneming
+							593 cell
+								594 text Rechtstreeks reëel
+							595 cell
+								596 text Rechtstreeks potentieel
+							597 cell
+								598 text Middellijk reëel
+							599 cell
+								600 text Middellijk potentieel
+						601 row
+							602 cell
+								603 text Kapitaalbelang
+							604 cell
+								605 text 11,45 %
+							606 cell
+								607 text 0,00 %
+							608 cell
+								609 text 0,00 %
+							610 cell
+								611 text 11,45 %
+							612 cell
+								613 text 0,00 %
+						614 row
+							615 cell
+								616 text Stemrecht
+							617 cell
+								618 text 39,90 %
+							619 cell
+								620 text 0,00 %
+							621 cell
+								622 text 0,00 %
+							623 cell
+								624 text 39,90 %
+							625 cell
+								626 text 0,00 %
+					627 text Datum laatste update: 25 mei 2025
+					628 container voettekst link 1
+						629 content list
+							630 link Description: Archief, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://afm.archiefweb.eu/#archive
+							631 link Description: Over de AFM, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/over-de-afm
+							632 link Description: Contact, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/contact
+							633 link Description: Werken bij de AFM, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://werkenbijdeafm.nl/
+					634 container voettekst link 2
+						635 content list
+							636 link Description: Over deze website, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/over-de-afm/over-deze-website
+							637 link Description: Privacy, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/over-de-afm/over-deze-website/privacy
+							638 link Description: Cookiebeleid, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/over-de-afm/over-deze-website/cookiebeleid
+					639 content list
+						640 link Description: Twitter (opent in een nieuw venster), Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://twitter.com/AutoriteitFM
+						641 link Description: Facebook (opent in een nieuw venster), Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.facebook.com/AutoriteitFM
+						642 link Description: Linkedin (opent in een nieuw venster), Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.linkedin.com/company/autoriteit-financiele-markten
+						643 link Description: Feed (opent in een nieuw venster), Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/rss-feed/nieuws-professionals
+					644 link Description: Voettekst AFM Home, Value: archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector
+					645 text De AFM maakt zich sterk voor eerlijke en transparante financiële markten. Als onafhankelijke gedragstoezichthouder dragen wij bij aan duurzaam financieel welzijn in Nederland.
+					646 text © Copyright AFM 2025 - alle rechten voorbehouden

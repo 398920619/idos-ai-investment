@@ -327,3 +327,25 @@ test('unverified reverse holding cannot show cached values or remove other regis
  const box=new Element('div');setup().renderHkDcfHistory(box,{operating_history:[{capital_audit:{investment_lookthrough_review:{status:'partial_evidence',rows:[{entity:'UMG',period:'2024-12-31',published_at:'2025-03-27',knowledge_cutoff:'2025-04-08',notification_date:'2023-06-30',registered_capital_percent:19.92,registered_voting_percent:48.33,reverse_holding_review:{status:'unavailable',carrying_value_eur:134e6,interest_percent:.79,reason:'反向持股口径未通过核验'}}]}}}]});
  const text=box.text();assert.match(text,/19.92%/);assert.match(text,/反向持股口径未通过核验/);assert.doesNotMatch(text,/134|0.79%|NaN|null|undefined/);
 });
+
+test('archived registry separates shares from agreement votes and labels the observation date',()=>{
+ const box=new Element('div');setup().renderHkDcfHistory(box,{operating_history:[{capital_audit:{investment_lookthrough_review:{status:'partial_evidence',rows:[{entity:'UMG',period:'2025-12-31',published_at:'2026-03-26',knowledge_cutoff:'2026-04-09',notification_date:'2025-05-21',registration_review:{status:'archived_notification_only',notification_date:'2025-05-21',archived_at:'2025-05-25',registered_shares:209514822,registered_votes:730051563,rows:[{holder:'Tencent Mobility Limited',shares:173483443,votes:173483443},{holder:'Tencent Music Entertainment Hong Kong Limited',shares:36031379,votes:36031379},{holder:'Relationship agreement',shares:0,votes:520536741}],source:'https://archief21.archiefweb.eu/archives/20250525/afm',note:'协议投票权不计入股份合计'}}]}}}]});
+ const text=box.text();for(const t of ['申报时点，非年末持股','2025-05-25','173,483,443','36,031,379','520,536,741','209,514,822','730,051,563','不是最终归母数量','UMG普通股（股）','投票权（票）'])assert.ok(text.includes(t),t);
+ const cells=box.all('tr').find(r=>r.text().includes('Relationship agreement')).all('td');assert.equal(cells[1].textContent,'0');
+ assert.doesNotMatch(text,/NaN|null|undefined/);
+});
+test('failed archive capture cannot display stale registered counts',()=>{
+ const box=new Element('div');setup().renderHkDcfHistory(box,{operating_history:[{capital_audit:{investment_lookthrough_review:{status:'partial_evidence',rows:[{entity:'UMG',period:'2025-12-31',published_at:'2026-03-26',knowledge_cutoff:'2026-04-09',notification_date:'2025-05-21',registered_capital_percent:11.45,registration_review:{status:'unavailable',reason:'历史页面留存校验失败',registered_shares:209514822,rows:[{holder:'stale',shares:173483443,votes:173483443}]}}]}}}]});
+ assert.match(box.text(),/11.45%|历史页面留存校验失败/);assert.doesNotMatch(box.text(),/173,483,443|209,514,822|stale|NaN|null|undefined/);
+});
+
+test('year-end governance statement stays approximate and does not promote registered shares to year-end facts',()=>{
+ const box=new Element('div');setup().renderHkDcfHistory(box,{operating_history:[{capital_audit:{investment_lookthrough_review:{status:'partial_evidence',rows:[{entity:'UMG',period:'2025-12-31',published_at:'2026-03-26',knowledge_cutoff:'2026-04-09',notification_date:'2025-05-21',year_end_statement_review:{status:'approximate_year_end_statement',period:'2025-12-31',approximate_group_percent:11.45,source:'https://example.com/2025.pdf#page=163',tax_scope_source:'https://example.com/2025.pdf#page=218',note:'集团约数不是最终归母比例'}}]}}}]});
+ const text=box.text();for(const t of ['公司治理披露，约数','约 11.45%','不沿用5月申报数量','未用于每股DCF','集团约数不是最终归母比例'])assert.ok(text.includes(t),t);
+ assert.ok(box.all('a').some(a=>a.href.endsWith('#page=163')));assert.doesNotMatch(text,/NaN|null|undefined/);
+});
+test('failed year-end statement hides rejected percentages while retaining registered evidence',()=>{
+ const box=new Element('div');setup().renderHkDcfHistory(box,{operating_history:[{capital_audit:{investment_lookthrough_review:{status:'partial_evidence',rows:[{entity:'UMG',period:'2025-12-31',published_at:'2026-03-26',knowledge_cutoff:'2026-04-09',notification_date:'2025-05-21',registered_capital_percent:11.45,year_end_statement_review:{status:'unavailable',approximate_group_percent:99,reason:'口径未通过核验',note:'失效的旧说明仍声称持有约99%',source:'https://example.com/rejected.pdf#page=163'}}]}}}]});
+ assert.match(box.text(),/11.45%/);assert.match(box.text(),/口径未通过核验/);assert.doesNotMatch(box.text(),/99%|NaN|null|undefined/);
+ assert.ok(!box.all('a').some(a=>a.href.includes('rejected.pdf')));
+});

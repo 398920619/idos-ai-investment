@@ -162,6 +162,24 @@ class ServiceRecoveryTests(unittest.TestCase):
         with supervisor.service_lock() as acquired:
             self.assertTrue(acquired)
 
+    def test_live_child_without_http_is_restarted_after_grace_and_three_failures(self):
+        child=mock.Mock(pid=12345);child.poll.return_value=None
+        with mock.patch.object(supervisor.time,'monotonic',side_effect=[0,5,15,31,41,51]),mock.patch.object(supervisor.time,'sleep'),mock.patch('start_background.healthy',return_value=False),mock.patch.object(supervisor,'stop_child') as stop:
+            supervisor.watch_child(child,8012)
+        stop.assert_called_once_with(child,grace=0)
+        self.assertFalse(json.loads(supervisor.STATE.read_text())['health_verified'])
+
+    def test_http_recovery_resets_failures_and_does_not_restart_healthy_child(self):
+        child=mock.Mock(pid=12345);child.poll.return_value=None;values=iter([False,False,True,False])
+        def healthy(port):
+            value=next(values)
+            if not value and supervisor.STATE.exists():supervisor.STOP.write_text('stop')
+            return value
+        with mock.patch.object(supervisor.time,'monotonic',side_effect=[0,31,41,51,61]),mock.patch.object(supervisor.time,'sleep'),mock.patch('start_background.healthy',side_effect=healthy),mock.patch.object(supervisor,'stop_child') as stop:
+            supervisor.watch_child(child,8012)
+        stop.assert_not_called()
+        self.assertTrue(json.loads(supervisor.STATE.read_text())['health_verified'])
+
 
 if __name__ == '__main__':
     unittest.main()

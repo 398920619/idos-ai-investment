@@ -1,38 +1,55 @@
 """Public report discovery and bounded PDF text extraction in a killable worker."""
 import sys,json,re,hashlib,io,time
 from pathlib import Path
-from datetime import date,timedelta
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
 import web_research as web
 
+PDF_MAX_BYTES = 96 * 1024 * 1024
+PDF_MAX_PAGES = 1500
+CACHE_ROOT = Path(__file__).resolve().parent / 'cache/public-disclosures'
+
+
+def open_reader(raw):
+    from pypdf import PdfReader
+    from pypdf.constants import UserAccessPermissions
+    reader = PdfReader(io.BytesIO(raw))
+    if reader.is_encrypted:
+        # Some public PDFs have an owner password but open normally without a
+        # reader password. Respect the document's text-extraction permission.
+        if not reader.decrypt(''):
+            raise ValueError('PDF需要打开密码，未尝试猜测或绕过')
+        if not (reader.user_access_permissions or 0) & UserAccessPermissions.EXTRACT:
+            raise ValueError('PDF不允许提取正文，保留来源供人工阅读')
+    if len(reader.pages) > PDF_MAX_PAGES:
+        raise ValueError('PDF超过1500页读取上限，保留来源供分批核验')
+    return reader
+
 
 def extract_document(item):
-    from pypdf import PdfReader
     url=item['url'];raw=None;cache_used=False
     expected=item.get('expected_sha256')
-    index=Path(__file__).resolve().parent/'cache/public-disclosures'/('url-'+hashlib.sha256(url.encode()).hexdigest()+'.json')
+    index=CACHE_ROOT/('url-'+hashlib.sha256(url.encode()).hexdigest()+'.json')
     if not expected and index.exists():
         try:
             entry=json.loads(index.read_text(encoding='utf-8'))
             if 0<=time.time()-entry['fetched_at']<86400:expected=entry['sha256']
         except (ValueError,KeyError,TypeError):pass
-    cache=Path(__file__).resolve().parent/'cache/public-disclosures'/((expected or 'unverified')+'.pdf')
+    cache=CACHE_ROOT/((expected or 'unverified')+'.pdf')
     if expected and re.fullmatch(r'[a-f0-9]{64}',expected) and cache.exists():
-        if cache.stat().st_size<=18000000:
+        if cache.stat().st_size<=PDF_MAX_BYTES:
             candidate=cache.read_bytes()
             if hashlib.sha256(candidate).hexdigest()==expected:raw=candidate;cache_used=True
     if raw is None:
-        url,kind,raw=web.retrieve(url,limit=18000000,allow_pdf=True)
+        url,kind,raw=web.retrieve(url,limit=PDF_MAX_BYTES,allow_pdf=True)
         if expected:
             if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('官方文件内容发生变化，需重新核验指定年度补充数据')
             cache.parent.mkdir(parents=True,exist_ok=True);cache.write_bytes(raw)
     if not raw.startswith(b'%PDF'):raise ValueError('来源未返回PDF正文')
     digest=hashlib.sha256(raw).hexdigest()
-    archive=Path(__file__).resolve().parent/'cache/public-disclosures'/(digest+'.pdf')
+    archive=CACHE_ROOT/(digest+'.pdf')
     archive.parent.mkdir(parents=True,exist_ok=True);archive.write_bytes(raw)
     if not cache_used:index.write_text(json.dumps({'sha256':digest,'fetched_at':time.time()}),encoding='utf-8')
-    reader=PdfReader(io.BytesIO(raw))
-    if reader.is_encrypted:raise ValueError('PDF加密，未绕过访问限制')
+    reader=open_reader(raw)
     keywords=['管理层','董事','治理','主营','分行业','分产品','竞争','风险','折旧','摊销','现金流','资本','盈利预测','管理層','業務','風險','競爭','激勵','現金流','IP','revenue','governance','business','risk factors','competition','customer','supply','director','compensation','cash flow','stock-based','export']
     from document_library import archive
     library=archive(reader,digest)
@@ -67,46 +84,43 @@ def extract_document(item):
             'kind':item['kind']+'；PDF文字已提取，尚未独立核验'}
 
 
-def run(code):
+def run(code, progress=None):
     from hk_disclosures import DOCUMENTS
     from free_research import directory as discover,select_reports
     candidates=list(DOCUMENTS.get(code,[]));failures=[];directory=[]
-    today=date.today()
     try:
         directory=discover(code);candidates.extend(select_reports(directory))
         if not directory:failures.append({'source':'免费研报目录','reason':'本次未发现匹配记录，不代表没有研报'})
     except Exception as e:failures.append({'source':'券商研报目录','reason':type(e).__name__})
     if re.fullmatch(r'\d{6}',code):
-        import akshare as ak
-    else:ak=None
-    try:
-        rows=ak.stock_individual_notice_report(security=code,symbol='财务报告',
-            begin_date=(today-timedelta(days=540)).strftime('%Y%m%d'),end_date=today.strftime('%Y%m%d')).sort_values('公告日期',ascending=False).to_dict('records')
-        annual=0
-        for r in rows:
-            title=str(r.get('公告标题',''))
-            if str(r.get('代码')).zfill(6)!=code or '摘要' in title or not re.search(r'(年度报告|半年度报告)',title):continue
-            if any(w in title for w in ['取消','提示','英文']):continue
-            match=re.search(r'/(AN\d+)\.html',r.get('网址',''))
-            if not match:continue
-            candidates.insert(annual,{'title':title,'url':'https://pdf.dfcfw.com/pdf/H2_'+match[1]+'_1.pdf',
-                'published_at':str(r['公告日期']),'provider':'公司公告 / 东方财富公开镜像','kind':'公司披露文件镜像，需核对发行人及报告期'})
-            annual+=1
-            if annual>=2:break
-    except Exception as e:
-        if ak is not None:failures.append({'source':'公司财报目录','reason':type(e).__name__})
-    docs=[]
-    for item in candidates[:6]:
+        from a_share_disclosures import documents as company_documents
+        try:
+            filings=company_documents(code)
+            candidates=filings+candidates
+            if not filings:failures.append({'source':'公司财报目录','reason':'本次近期公告未发现匹配的年报或半年报全文，不代表没有披露'})
+        except Exception as e:
+            from official_materials import failure_reason
+            failures.append({'source':'公司财报目录','reason':failure_reason(e)})
+    docs=[];selected=candidates[:6]
+    def snapshot():
+        pending=[{**item,'text':'正文尚未读取，不得根据标题推断结论','metadata_only':True}
+                 for item in selected[len(docs):]]
+        return {'documents':docs+pending,'failures':list(failures),'directory':directory[:30],
+                'pending_documents':[item['title'] for item in selected[len(docs):]]}
+    if progress:progress(snapshot())
+    for item in selected:
         try:docs.append(extract_document(item))
         except Exception as e:
             failures.append({'source':item['title'],'reason':str(e) if isinstance(e,ValueError) else type(e).__name__})
             docs.append({**item,'text':'仅取得目录，正文读取失败；不得根据标题推断结论','metadata_only':True})
-    return {'documents':docs,'failures':failures,'directory':directory[:30]}
+        if progress:progress(snapshot())
+    return snapshot()
 
 
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     from data_bridge import clean
-    try:print(json.dumps(clean(run(sys.argv[1])),ensure_ascii=False,default=str,allow_nan=False))
+    emit=lambda result:print(json.dumps(clean(result),ensure_ascii=False,default=str,allow_nan=False),flush=True)
+    try:emit(run(sys.argv[1],emit if '--progress' in sys.argv[2:] else None))
     except Exception as e:
         print(json.dumps({'error':type(e).__name__}));sys.exit(1)

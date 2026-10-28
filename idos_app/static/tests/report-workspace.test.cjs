@@ -216,3 +216,17 @@ test('semantic TOWS rejection selects its premise categories while retaining exi
  const env=setup((url,options)=>{if(url==='/api/report-center')return response(catalog(['00700',['old']]));if(options.method==='POST')return {ok:false,json:async()=>({detail:'test stops after request'})};const d=detail('00700','old');for(const key of ['W','O','T'])d.view.strategy[key]=[{claim:key+'已保存观点'}];d.report.strategy_diagnostics.quadrants.ST={status:'semantic_rejected',reason:'技术效率不能改变法律准入限制'};return response(d);});
  const controller=env.api.mount(env.host,{code:'00700',version:'old'});await controller.ready;const repair=env.host.querySelector('[data-rw="strategy-repair"]');await repair.children.at(-1).onclick();const sent=JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body);assert.deepEqual(sent.quadrants,['S','T']);assert.equal(controller.getSelection().version,'old');assert.match(repair.textContent,/结合退回原因补证/);
 });
+
+test('latest attempt and latest reviewable are explicit read-only choices',async()=>{
+ const data=catalog(['09988',['new','good']]);data.companies[0].versions[1].reviewable=true;
+ const env=setup(url=>response(url==='/api/report-center'?data:detail('09988',new URL(url,'http://local').searchParams.get('version'))));
+ const c=env.api.mount(env.host,{code:'09988',version:'new'});await c.ready;
+ await env.host.querySelectorAll('[data-rw-version-choice]')[1].onclick();assert.equal(c.getSelection().version,'good');assert.match(env.host.textContent,/较早快照/);
+ await env.host.querySelectorAll('[data-rw-version-choice]')[0].onclick();assert.equal(c.getSelection().version,'new');assert.ok(env.calls.every(call=>!call.options.method));
+});
+test('no reviewable report disables the choice without switching company',async()=>{
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09988',['candidate']]):detail('09988','candidate')));
+ const c=env.api.mount(env.host,{code:'09988'});await c.ready;
+ assert.equal(env.host.querySelectorAll('[data-rw-version-choice]')[1].disabled,true);
+ assert.match(env.host.textContent,/尚无符合条件/);assert.equal(c.getSelection().code,'09988');
+});

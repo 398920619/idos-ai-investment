@@ -119,6 +119,29 @@ def wait_for_stop(timeout=30):
         time.sleep(min(.25, remaining))
 
 
+def watch_child(child,port):
+    """A live process can outlast its HTTP server while worker threads finish."""
+    from start_background import healthy
+    started=time.monotonic();next_probe=started+5;failures=0;verified=False
+    while child.poll() is None and not STOP.exists():
+        time.sleep(1)
+        current=time.monotonic()
+        if current<next_probe:continue
+        next_probe=current+10
+        if healthy(port):
+            failures=0
+            if not verified:
+                state('process_running',port=port,child_pid=child.pid,health_verified=True)
+                verified=True
+        elif current-started>=30:
+            failures+=1
+            if failures>=3:
+                state('unresponsive',port=port,child_pid=child.pid,health_verified=False,
+                      reason='Three failed HTTP checks after startup grace; restarting managed child')
+                stop_child(child,grace=0)
+                return
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=parse_port,
@@ -155,8 +178,7 @@ def main(argv=None):
                 state('process_running', port=args.port, child_pid=child.pid,
                       health_verified=False)
                 print('IDOS child started: ' + str(child.pid), flush=True)
-                while child.poll() is None and not STOP.exists():
-                    time.sleep(1)
+                watch_child(child,args.port)
                 if STOP.exists():
                     stop_child(child)
                     state('stopped', port=args.port, child_pid=child.pid,

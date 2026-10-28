@@ -142,6 +142,7 @@ class AHBatchOneTests(unittest.TestCase):
                 with self.subTest(code=code, missing=missing), tempfile.TemporaryDirectory() as tmp:
                     base=Path(tmp);(base/'cache').mkdir()
                     good={'code':code, 'data_source':'live', 'price':100, 'shares':1000, 'net_income':500,
+                          'report_date':'2025-12-31', 'financial_currency':'CNY',
                           'shares_as_of':'2026-09-24', 'as_of':'2026-10-26'}
                     old=dict(good)
                     if missing:old[missing]=None

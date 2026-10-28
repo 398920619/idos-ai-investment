@@ -94,7 +94,8 @@ class EngineTests(unittest.TestCase):
         from unittest.mock import patch
         from data_bridge import load_stock
         import subprocess
-        with patch("data_bridge.subprocess.run",side_effect=subprocess.TimeoutExpired("test",65)):
+        with patch("data_bridge.subprocess.run",side_effect=subprocess.TimeoutExpired("test",65)), \
+             patch("recent_snapshot.recover", return_value=None):
             with self.assertRaisesRegex(ValueError,"65"):
                 load_stock("601939","live",refresh=True)
             fallback=load_stock("601939","auto",refresh=True)

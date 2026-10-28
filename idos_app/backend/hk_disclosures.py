@@ -10,6 +10,16 @@ DOCUMENTS = {'09992': [
      'scan_pages':list(range(1,76))+list(range(120,145))+[222,223,226,287,291,299,300,301]},
 ]}
 
+# A pinned, dated primary document also belongs in report collection. An IR
+# navigation page or broker directory cannot stand in for its financial text.
+from hk_reviewed_statements import DOCUMENTS as REVIEWED_STATEMENTS
+_ali=REVIEWED_STATEMENTS['09988']
+DOCUMENTS['09988']=[{'title':'阿里巴巴2026财年年报（截至2026-03-31）',
+    'url':_ali['url'],'published_at':_ali['published_at'],
+    'reporting_period':_ali['period'],'provider':'香港交易所公司披露',
+    'kind':'指定财年公司年报原文；不代表最新中期业绩',
+    'expected_sha256':_ali['sha256'],'required_pages':[183,185,186,190,191,238]}]
+
 
 def supplement(code, data):
     out = dict(data)

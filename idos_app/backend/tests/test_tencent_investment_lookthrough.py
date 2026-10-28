@@ -96,3 +96,40 @@ class LookthroughTests(unittest.TestCase):
         self.assertIsNone(r['actual_year_end_parent_percent']);self.assertIsNone(r['tax_basis'])
         for key in ('valuation_net_debt','valuation_shares','common_equity_value'):self.assertIsNone(a[key])
         self.assertFalse(a['ready_for_per_share'])
+
+    def test_approximate_year_end_statement_does_not_prove_exact_or_ultimate_ownership(self):
+        row=self.run_audit(self.doc(2025))['rows'][0]
+        r=row['year_end_statement_review']
+        self.assertEqual(r['status'],'approximate_year_end_statement')
+        self.assertEqual(r['approximate_group_percent'],11.45)
+        self.assertTrue(r['source'].endswith('#page=163'))
+        for key in ('exact_year_end_shares','actual_year_end_parent_percent','tax_basis','noncontrolling_value'):
+            self.assertIsNone(r[key])
+        self.assertFalse(r['ready_for_valuation'])
+        self.assertEqual(row['registration_review']['registered_shares'],209514822)
+        self.assertNotIn('year_end_statement_review',self.run_audit(self.doc(2024))['rows'][0])
+
+    def test_wrong_year_precision_or_holder_rejects_only_year_end_statement(self):
+        for key,value in [('period','2024-12-31'),('page',80),('holder','Tencent Music'),
+                          ('precision','exact'),('basis','ultimate_parent'),('interest_percent',None),
+                          ('interest_percent',True),('interest_percent',float('nan'))]:
+            records=deepcopy(look.RECORDS);records[2025]['year_end_statement'][key]=value
+            with patch.object(look,'RECORDS',records):row=self.run_audit(self.doc(2025))['rows'][0]
+            self.assertEqual(row['year_end_statement_review']['status'],'unavailable')
+            self.assertIsNone(row['year_end_statement_review']['approximate_group_percent'])
+            self.assertNotIn('11.45',row['year_end_statement_review']['note'])
+            self.assertEqual(row['registration_review']['registered_shares'],209514822)
+            self.assertEqual(row['reverse_holding_review']['interest_percent'],.8)
+
+    def test_year_end_narrative_still_requires_annual_publication_and_original_file(self):
+        d=self.doc(2025);d['published_at']='2026-03-25'
+        self.assertEqual(self.run_audit(d)['rows'],[])
+        with patch.object(look,'verified_document',return_value=False):
+            self.assertEqual(look.audit(self.doc(2025))['rows'],[])
+
+    def test_missing_narrative_does_not_imply_zero_group_holding(self):
+        for value in (None,{},[],0):
+            records=deepcopy(look.RECORDS);records[2025]['year_end_statement']=value
+            with patch.object(look,'RECORDS',records):row=self.run_audit(self.doc(2025))['rows'][0]
+            self.assertEqual(row['year_end_statement_review']['status'],'unavailable')
+            self.assertIsNone(row['year_end_statement_review']['approximate_group_percent'])

@@ -3,9 +3,11 @@ import copy
 import json
 import math
 import re
+import sqlite3
 import subprocess
 import sys
 import time
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -84,7 +86,7 @@ def supplement(stock):
         if key in provenance:continue
         bank=key in ('ordinary_bvps','bank_model_roe') and data.get('bank_model_source')
         provenance[key]={'value':data.get(key),'source':data.get('bank_model_source_pdf') if bank else data.get('data_source','来源未提供'),
-                         'observation_period':data.get('bank_model_report_date') if bank else (data.get('shares_as_of') or data.get('as_of')) if key=='shares' else data.get('as_of') if key=='price' else data.get('roe_period') if key=='roe' else data.get('payout_period') if key=='payout_ratio' else data.get('dps_period') if key=='dps' else data.get('report_date'),
+                         'observation_period':data.get('bank_model_report_date') if bank else (data.get('shares_as_of') or data.get('shares_reported_as_of')) if key=='shares' else data.get('as_of') if key=='price' else data.get('roe_period') if key=='roe' else data.get('payout_period') if key=='payout_ratio' else data.get('dps_period') if key=='dps' else data.get('report_date'),
                          'published_at':None,'fetched_at':data.get('fetched_at'),
                          'status':'missing' if data.get(key) is None else 'official_reference' if bank else 'sample' if data.get('data_source')=='sample' else 'retrieved_unverified'}
     data['field_provenance']=provenance
@@ -107,7 +109,7 @@ def stock_list():
     return [sample_stock("601939")] + [sample_stock(code) for code in SAMPLE_STOCKS]
 
 
-def load_stock(query, mode="auto", refresh=False):
+def load_stock(query, mode="auto", refresh=False, *, cache_write=True):
     code = resolve(query)
     if mode == "sample":
         return sample_stock(code)
@@ -117,6 +119,14 @@ def load_stock(query, mode="auto", refresh=False):
     cache_version = 'v17' if code.isdigit() and len(code) == 5 else 'v14' if code.isdigit() and len(code) == 6 else 'v11'
     cache = BASE / "cache" / f"research-{cache_version}-{code}.json"
     from data_provider import snapshot_availability
+    from recent_snapshot import has_statements, recover
+    ah = code.isdigit() and len(code) in (5, 6)
+    def previous(reason, current=None):
+        try:
+            recovered = recover(code, reason, current) if ah else None
+            return supplement(recovered) if recovered else None
+        except (ValueError, OSError, sqlite3.Error):
+            return None
     def validated(data):
         if not isinstance(data, dict) or data.get('data_source') != 'live' or data.get('code') != code:
             raise ValueError('原接口或缓存未返回匹配公司的实时数据')
@@ -131,9 +141,9 @@ def load_stock(query, mode="auto", refresh=False):
             data = validated(json.loads(cache.read_text(encoding="utf-8")))
             # A/H critical-field failures must be retried on the next analysis,
             # rather than replayed as a successful 15-minute snapshot.
-            if code.isdigit() and len(code) in (5, 6):
+            if ah:
                 available=data['data_availability']
-                if not available['quote'] or not available['financials'] or 'shares' not in available['financial_fields']:
+                if not available['quote'] or not has_statements(data):
                     raise ValueError('A股/港股缓存缺关键字段，重新读取')
             data["cache_note"] = "最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡"
             return supplement(data)
@@ -150,17 +160,18 @@ def load_stock(query, mode="auto", refresh=False):
             if '10013' in process.stderr:detail='运行环境禁止网络连接；请使用本机启动器启动服务，不是缺少AI密钥'
             raise ValueError(detail)
         data = validated(json.loads(process.stdout))
-        cache.parent.mkdir(exist_ok=True)
-        import os,tempfile
-        fd,temp=tempfile.mkstemp(dir=cache.parent,suffix='.tmp')
-        try:
-            with os.fdopen(fd,'w',encoding='utf-8') as out:out.write(json.dumps(data,ensure_ascii=False,allow_nan=False))
-            os.replace(temp,cache)
-        finally:
-            if os.path.exists(temp):os.unlink(temp)
+        if ah and not has_statements(data):
+            reason = '本次接口未取得完整财报、股数或财报币种'
+            recovered = previous(reason, data)
+            if recovered:return recovered
+            data['data_status']='partial'
+            data['fetch_warning']=reason+'；仅保留实际取得的数据，不使用其他年度或样例补齐。'
+        if cache_write:publish_stock(data)
         return supplement(data)
     except (subprocess.TimeoutExpired, ValueError, OSError) as exc:
         reason = "原数据接口超过 65 秒未返回" if isinstance(exc, subprocess.TimeoutExpired) else str(exc)
+        recovered = previous(reason)
+        if recovered:return recovered
         if mode == "live":
             raise ValueError(reason) from None
         data = sample_stock(code)
@@ -178,3 +189,49 @@ def clean(value):
     if isinstance(value,float) and not math.isfinite(value):
         return None
     return value
+
+
+def publish_stock(stock, *, require_timestamp=False):
+    """Publish only approved snapshots; never roll a newer source fetch backward."""
+    import os,tempfile
+    code=resolve(stock.get('code',''))
+    if stock.get('data_source')!='live' or stock.get('snapshot_recovery'):
+        raise ValueError('只能发布完整的实时接口快照')
+    version='v17' if code.isdigit() and len(code)==5 else 'v14' if code.isdigit() and len(code)==6 else 'v11'
+    cache=BASE/'cache'/f'research-{version}-{code}.json'
+    cache.parent.mkdir(exist_ok=True)
+    with _publication_lock:
+        def timestamp(value):
+            try:
+                parsed=datetime.fromisoformat(value.replace('Z','+00:00'))
+                if parsed.tzinfo is None:raise ValueError('取数时间缺少时区')
+                return parsed.astimezone(timezone.utc)
+            except (ValueError,TypeError,AttributeError):raise ValueError('快照取数时间缺失或无效，请重新取数') from None
+        before=after=None
+        old={}
+        if stock.get('fetched_at') or require_timestamp:after=timestamp(stock.get('fetched_at'))
+        if cache.exists():
+            try:
+                old=json.loads(cache.read_text())
+                if not isinstance(old,dict):old={}
+                before=timestamp(old.get('fetched_at'))
+            except (TypeError,ValueError):pass
+        if before is not None and after is None:raise ValueError('新快照缺少可靠取数时间，不能覆盖已有快照')
+        if before is not None and after is not None and before>after:
+            raise ValueError('已有更新的正式快照，请重新预览')
+        if cache.exists():
+            from input_alignment import report_date
+            try:old_period=report_date(old.get('report_date'))
+            except (ValueError,AttributeError):old_period=''
+            try:new_period=report_date(stock.get('report_date'))
+            except ValueError:new_period=''
+            if old_period and (not new_period or new_period<old_period):
+                raise ValueError('新取数的财报期间较早或未知，保留已有正式财报')
+        fd,tmp=tempfile.mkstemp(dir=cache.parent,suffix='.tmp')
+        try:
+            with os.fdopen(fd,'w',encoding='utf-8') as out:out.write(json.dumps(stock,ensure_ascii=False,allow_nan=False))
+            os.replace(tmp,cache)
+        finally:
+            if os.path.exists(tmp):os.unlink(tmp)
+
+_publication_lock=threading.Lock()

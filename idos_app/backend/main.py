@@ -74,13 +74,13 @@ app.include_router(business_api.router)
 import macro_outlook
 app.include_router(macro_outlook.router)
 
-APP_BUILD='20261027-tencent-capital-20'
+APP_BUILD='20261028-compat-review-36'
 
 @app.get('/api/app-version')
 def app_version():
     import hashlib
     root=Path(__file__).resolve().parents[1];h=hashlib.sha256()
-    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/site-shell.css','static/valuation-editor.js','static/valuation-editor.css','static/display-format.js','static/historical-view.js','static/analysis-experience.css','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html','upgrade/app.js'):
+    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/site-shell.css','static/valuation-editor.js','static/valuation-progress.js','static/valuation-progress.css','static/research-review.js','static/filing-updates.js','static/integration.js','static/research-review.css','static/valuation-editor.css','static/display-format.js','static/historical-view.js','static/analysis-experience.css','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html','upgrade/app.js'):
         file=root/name
         if file.is_file():h.update(name.encode());h.update(file.read_bytes())
     return JSONResponse({'build':APP_BUILD,'revision':h.hexdigest(),'label':'图形化公司研究与中美经济趋势'},headers={'Cache-Control':'no-store'})

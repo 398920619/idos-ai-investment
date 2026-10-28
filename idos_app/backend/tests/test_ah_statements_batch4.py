@@ -31,7 +31,7 @@ class StatementBatch4Tests(unittest.TestCase):
         self.assertEqual(r['fcf'],-50724000000)
         self.assertEqual(r['net_income'],103592000000)
         self.assertEqual(ordinary_income(r)[0],105904000000)
-        self.assertEqual(len(r['statement_corrections']),2)
+        self.assertEqual(len(r['statement_corrections']),3)
         self.assertEqual(r['field_provenance']['equity']['provider_value'],1068731000000)
         self.assertEqual(s,before)
         self.assertEqual(supplement('09988',r),r)
@@ -72,6 +72,10 @@ class StatementBatch4Tests(unittest.TestCase):
                 field_provenance={k:{'kind':'DERIVED_UNVERIFIED'} for k in ('fcff','fcff_estimate','ebitda')}))
             r=derive(s)
             for k in ('fcff','fcff_estimate','ebitda'):
+                if code=='09988' and k=='ebitda':
+                    self.assertEqual(r[k],95164000000)
+                    self.assertEqual(r['calculations'][k]['calculated_value'],95164000000)
+                    continue
                 self.assertIsNone(r[k])
                 self.assertIn('口径待核验',r['calculations'][k]['status'])
                 self.assertNotIn('新增使用权',r['calculations'][k]['formula'])
@@ -79,7 +83,7 @@ class StatementBatch4Tests(unittest.TestCase):
             rows=evaluate_base(r,DEFAULTS,locked_route=('一般',['DCF','路径DCF','EV/EBITDA','PE']))['models']
             for row in rows[:3]:
                 self.assertNotEqual(row['status'],'ok')
-                self.assertEqual(row['reason'],r['cashflow_review_reason'])
+                self.assertEqual(row['reason'],r['valuation_model_blockers'][row['model']])
             self.assertEqual(rows[-1]['status'],'ok')
             self.assertIsNone(simulate(r,model='DCF',runs=2)['scenarios'])
 
@@ -102,6 +106,32 @@ class StatementBatch4Tests(unittest.TestCase):
         self.assertEqual(r['status'],'solved')
         self.assertAlmostEqual(r['forward_price'],100,places=3)
         self.assertEqual(r['value'],90000000000)
+
+    def test_alibaba_depreciation_is_split_without_unlocking_equity_valuation(self):
+        source=statement();source.pop('code')  # fundamentals fetch has no outer quote yet
+        fixed=supplement('09988',source);result=derive(fixed)
+        self.assertEqual(result['depreciation_amortization'],45014000000)
+        self.assertEqual(result['ebitda'],95164000000)
+        self.assertEqual(len(result['field_provenance']['depreciation_amortization']['sources']),2)
+        self.assertIsNone(result.get('fcff_estimate'))
+        self.assertIsNone(result.get('net_debt'))
+        self.assertIn('权益',result['valuation_model_blockers']['EV/EBITDA'])
+        self.assertEqual(supplement('09988',fixed),fixed)
+
+    def test_unreviewed_or_user_da_does_not_unlock_ebitda(self):
+        for changes in ({'depreciation_amortization':123},
+                        {'depreciation_amortization':45014000000,'user_overrides':['depreciation_amortization']},
+                        {'depreciation_amortization':None,'user_overrides':['depreciation_amortization']}):
+            result=derive(supplement('09988',statement(**changes)))
+            self.assertFalse(result['ebitda_scope_verified'])
+            self.assertIsNone(result.get('ebitda'))
+
+    def test_alibaba_report_collection_uses_matching_primary_document(self):
+        from hk_disclosures import DOCUMENTS as reports
+        item=reports['09988'][0]
+        self.assertEqual(item['expected_sha256'],DOCUMENTS['09988']['sha256'])
+        self.assertEqual(item['reporting_period'],'2026-03-31')
+        self.assertIn(238,item['required_pages'])
 
     def test_chat_keeps_income_adjustment_and_model_scope(self):
         import chat_agent

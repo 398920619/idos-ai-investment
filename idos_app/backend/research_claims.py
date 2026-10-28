@@ -85,7 +85,6 @@ def validate_claims(raw,by_id,rejected,excluded,sections=None):
 
 def _draft(pack,collection,run):
     import ai_client
-    from research_quality import reusable_strategy
     rich=substantive_documents(collection['documents'])
     if not rich:return [],{'reason':'仅取得目录、新闻线索或短摘录，尚不足以形成公司研究；未调用 AI 反复补写','generation_status':'needs_materials','pipeline_version':'evidence/5','batches':[]}
     by_id={d['id']:d for d in collection['documents'] if not d.get('metadata_only')}
@@ -124,13 +123,16 @@ def _draft(pack,collection,run):
             lambda raw:validate_claims(raw,by_id,rejected,excluded,['行业、竞争与市场边界']))
         batches.append(peer);evidence.extend(peer.get('output') or [])
     from strategy_research import draft_strategy
-    cached=[] if deep else reusable_strategy(pack['stock']['code'],collection['documents'],pipeline_version='evidence/5')
-    if cached:
-        evidence.extend(cached)
-        strategy={'schema':'strategy-diagnostics/1','quadrants':{k:{'status':'available','reason':'复用相同正文指纹的既有观点；仍待独立核验','evidence_count':sum(e.get('swot_type')==k or e.get('tows_type')==k for e in cached)} for k in ('S','W','O','T','SO','ST','WO','WT')},'candidate_claims':[],'audit':[],'source_cards':[],'strategy_version':'strategy/6','can_resume':False}
-    else:
-        strategy_rows,strategy=draft_strategy(pack,collection,run)
-        evidence.extend(strategy_rows)
+    from strategy_reuse import reusable_fragments
+    if 'strategy_seed' not in run.data:
+        run.data['strategy_seed']=[] if deep else reusable_fragments(pack['stock']['code'],collection['documents'],pack['stock'])
+        run.save()
+    cached=run.data['strategy_seed']
+    requested=[k for k in ('S','W','O','T') if not any(e.get('swot_type')==k for e in cached)]
+    strategy_rows,strategy=draft_strategy(pack,collection,run,requested=requested,existing=cached)
+    strategy['reused_claim_count']=sum(bool(e.get('reused_from')) for e in strategy_rows)
+    strategy['reused_from_versions']=list(dict.fromkeys(e['reused_from'] for e in strategy_rows if e.get('reused_from')))
+    evidence.extend(strategy_rows)
     evidence=list({(e['section'],e['claim'],e.get('swot_type'),e.get('tows_type')):e for e in evidence}.values())
     return evidence,{'batches':[{k:v for k,v in b.items() if k!='output'} for b in batches],
         'reason':'已生成有来源的研究候选；引文定位不等于完整主张通过语义核验' if evidence else '材料已读取，仍有未形成有效观点的步骤；见逐项诊断',
@@ -146,6 +148,8 @@ def draft(pack,collection,*,resume_run_id=None):
     run=Run(pack,collection,resume_run_id)
     if not run.lock.acquire(blocking=False):raise ValueError('该研究任务正在运行，请等待完成')
     try:
+        run.data['requests_this_run']=0
+        run.save()
         working=copy.deepcopy(collection)
         evidence,ai=_draft(pack,working,run)
         # Keep derived source cards available to report assembly and its audit trail.

@@ -264,7 +264,7 @@ function renderAnalysisSummary(r){
   const comparison=priceComparison(r),currency=v.currency||d.financial_currency;
   const p50=v.scenarios?.p50??v.scenarios?.neutral_p50;
   box.innerHTML=`<div class="summary-heading"><div><p class="summary-eyebrow">本次分析 · ${escapeHtml(CURRENT_DISPLAYED_AT)}</p><h2>${escapeHtml(d.name||d.code)} <span class="badge gray">${escapeHtml(d.code)}</span></h2></div><span class="summary-state">${status}</span></div>
-    <p class="summary-context">财务期间 ${escapeHtml(d.report_date||d.report_year||'未取得')} · 行情时点 ${escapeHtml(d.as_of||'未取得')} · ${d.data_source==='sample'?'离线样例':d.data_source==='live'?'接口数据，来源仍需核验':'来源待核验'}</p>
+    <p class="summary-context">财务期间 ${escapeHtml(d.report_date||d.report_year||'未取得')} · 行情时点 ${escapeHtml(d.as_of||'未取得')} · ${d.snapshot_recovery?'已保存快照，本次刷新未完成':d.data_source==='sample'?'离线样例':d.data_source==='live'?'接口数据，来源仍需核验':'来源待核验'}</p>
     <div class="summary-values"><div class="summary-value"><span class="label">当前报价</span><strong>${escapeHtml(displayMoney(d.price,d.currency,true))}</strong><small>以报价时点为准</small></div>
     <div class="summary-value"><span class="label">${escapeHtml(v.model||'未选模型')} · 确定性基准</span><strong>${escapeHtml(displayMoney(v.deterministic_value,currency,true))}</strong><small>当前假设下的模型结果</small></div>
     <div class="summary-value"><span class="label">模拟中位数 P50</span><strong>${escapeHtml(displayMoney(p50,currency,true))}</strong><small>参数模拟，未经收益概率校准</small></div></div>
@@ -322,7 +322,7 @@ function renderOverview(r){
       <p class="msg"><b>分红率口径：</b>${escapeHtml(metrics?.payout_note||'指标期间与利润归属待核验，不自动视为本页年报分红率。')} ${escapeHtml(metrics?.payout_period||'期间待核验')}</p>
       <p class="msg"><b>ROE 口径：</b>${escapeHtml(metrics?.roe_basis||'接口指标期间及平均净资产口径待核验，不自动年化。')}</p>
       ${d.pe_basis||d.pb_basis?`<p class="msg" style="margin-top:2px">📐 <b>估值口径：</b>${escapeHtml(d.pe_basis||'')}${d.pe_basis&&d.pb_basis?'　':''}${escapeHtml(d.pb_basis||'')}</p>`:''}
-      <p class="msg">数据来源：<b>${d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${escapeHtml(d.sector||'—')}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).map(escapeHtml).join('；') }</span></p></details>
+      <p class="msg">数据来源：<b>${d.snapshot_recovery?'已保存的接口快照（非本次实时结果，时点见下方）':d.data_source==='live'?'实时数据（腾讯行情；财务接口及逐字段来源'+(d.sec_cik?'，含 SEC 同期披露':'')+'）':'离线样例（网络不可用时演示）'}</b>${d.report_year? '　年报年份：'+d.report_year : ''}　行业：${escapeHtml(d.sector||'—')}${d.reporting_currency && d.reporting_currency!==d.financial_currency? '　财报币种：'+d.reporting_currency+'→'+d.financial_currency : ''}<br><span style="color:#888">${ (d.notes||[]).map(escapeHtml).join('；') }</span></p></details>
     </div>`;
 
   const sel=v.selection||{};

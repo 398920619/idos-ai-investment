@@ -1,0 +1,578 @@
+{
+  "review_round": 22,
+  "review_date": "2026-10-28",
+  "production_build": "20261028-tencent-capital-22",
+  "code_changed": true,
+  "result": "补齐AFM历史申报时点的UMG两条路径股数及协议投票权；不将申报股数当作年末实际持股，不解锁每股DCF。",
+  "new_evidence": {
+    "record_id": "175315",
+    "notification_date": "2025-05-21",
+    "archived_at": "2025-05-25",
+    "reviewed_at": "2026-10-28",
+    "source": "https://archief21.archiefweb.eu/archives/archiefweb/20250525042727/https://www.afm.nl/nl-nl/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175315",
+    "capture_kind": "browser_accessibility_transcript_of_official_archive_not_original_html",
+    "capture_sha256": "c2629db0494a85eb79ce098b191bcb9105e244b85575431aa8f3fb610180fd39",
+    "issuer": "Universal Music Group N.V.",
+    "notifying_holder": "Tencent Holdings Limited",
+    "unit": "ordinary_shares_and_votes",
+    "rows": [
+      {
+        "holder": "Tencent Mobility Limited",
+        "shares": 173483443,
+        "votes": 173483443
+      },
+      {
+        "holder": "Tencent Music Entertainment Hong Kong Limited",
+        "shares": 36031379,
+        "votes": 36031379
+      },
+      {
+        "holder": "Relationship agreement (Concerto, Scherzo, Vivendi, Compagnie de Cornouaille, Bollore)",
+        "shares": 0,
+        "votes": 520536741
+      }
+    ],
+    "capital_percent": 11.45,
+    "voting_percent": 39.9
+  },
+  "verification": {
+    "official_archive_browser_verified": true,
+    "archived_at": "2025-05-25",
+    "first_publication_date": null,
+    "capture_format": "浏览器可访问性文本转录，不是原始HTML",
+    "network_fetch": "普通HTTP读取返回403；证据来自实际浏览器打开的官方历史存档，不使用403响应作为资料",
+    "current_registry": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=175315",
+    "current_registry_not_used_as_historical_source": true
+  },
+  "guards": [
+    "2025年申报不得回填2024年或其他年度",
+    "截止日早于2025-05-25不展示该存档数字",
+    "底稿或浏览器留存缺失/修改时仅该项降级",
+    "协议投票权不计入股数",
+    "不会将UMG股数当作腾讯普通股分母",
+    "新增资料不改变估值及权益桥接完整性判定"
+  ],
+  "tests": {
+    "backend": 676,
+    "upgrade": 28,
+    "frontend": 213,
+    "total": 917,
+    "all_passed": true,
+    "initial_failure_and_fix": "页面入口版本号不一致；统一所有入口后全量后端测试通过"
+  },
+  "regression": {
+    "frozen_models": [
+      {
+        "snapshot": "00700.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            581.5528
+          ],
+          [
+            "PS",
+            "ok",
+            291.6658
+          ],
+          [
+            "DCF",
+            "ok",
+            350.3546
+          ],
+          [
+            "DDM",
+            "ok",
+            86.9821
+          ],
+          [
+            "PEG",
+            "ok",
+            436.1646
+          ],
+          [
+            "PB",
+            "ok",
+            149.2604
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            352.2327
+          ]
+        ]
+      },
+      {
+        "snapshot": "00883.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            24.3853
+          ],
+          [
+            "PE",
+            "ok",
+            60.4069
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            45.3051
+          ],
+          [
+            "PB",
+            "ok",
+            19.8602
+          ]
+        ]
+      },
+      {
+        "snapshot": "00939.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            15.6468
+          ],
+          [
+            "RIM",
+            "ok",
+            15.5796
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            7.1833
+          ],
+          [
+            "PE",
+            "ok",
+            30.4679
+          ],
+          [
+            "PEG",
+            "ok",
+            22.851
+          ],
+          [
+            "PB",
+            "ok",
+            15.569
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "01810.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            37.9663
+          ],
+          [
+            "PS",
+            "ok",
+            62.5362
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PEG",
+            "ok",
+            28.4746
+          ],
+          [
+            "PB",
+            "ok",
+            12.1356
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "03690.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PS",
+            "ok",
+            208.4205
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ],
+          [
+            "Forward PE",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "missing",
+            null
+          ],
+          [
+            "PE",
+            "not_applicable",
+            null
+          ],
+          [
+            "PEG",
+            "not_applicable",
+            null
+          ],
+          [
+            "PB",
+            "ok",
+            28.7613
+          ]
+        ]
+      },
+      {
+        "snapshot": "09988.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PE",
+            "ok",
+            125.1464
+          ],
+          [
+            "PS",
+            "ok",
+            181.4501
+          ],
+          [
+            "DCF",
+            "missing",
+            null
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            16.2179
+          ],
+          [
+            "PEG",
+            "ok",
+            93.8598
+          ],
+          [
+            "PB",
+            "ok",
+            62.6823
+          ],
+          [
+            "EV/EBITDA",
+            "missing",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "09992.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            123.3412
+          ],
+          [
+            "DDM",
+            "ok",
+            45.8357
+          ],
+          [
+            "PE",
+            "ok",
+            225.6078
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            168.3073
+          ],
+          [
+            "PEG",
+            "ok",
+            169.2058
+          ],
+          [
+            "PB",
+            "ok",
+            19.6703
+          ]
+        ]
+      },
+      {
+        "snapshot": "300750.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PEG",
+            "ok",
+            234.0525
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            289.2273
+          ],
+          [
+            "SOTP",
+            "missing",
+            null
+          ],
+          [
+            "DCF",
+            "ok",
+            413.7114
+          ],
+          [
+            "DDM",
+            "ok",
+            130.3396
+          ],
+          [
+            "PE",
+            "ok",
+            312.07
+          ],
+          [
+            "PB",
+            "ok",
+            72.8527
+          ]
+        ]
+      },
+      {
+        "snapshot": "600036.json",
+        "unchanged": true,
+        "models": [
+          [
+            "PB-ROE",
+            "ok",
+            54.2935
+          ],
+          [
+            "RIM",
+            "ok",
+            44.9035
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            32.994
+          ],
+          [
+            "PE",
+            "ok",
+            114.0959
+          ],
+          [
+            "PEG",
+            "ok",
+            85.5719
+          ],
+          [
+            "PB",
+            "ok",
+            43.4348
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "600519.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            921.8205
+          ],
+          [
+            "DDM",
+            "ok",
+            850.7297
+          ],
+          [
+            "PE",
+            "ok",
+            1317.0351
+          ],
+          [
+            "PEG",
+            "ok",
+            987.7763
+          ],
+          [
+            "PB",
+            "ok",
+            195.6975
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            963.1421
+          ]
+        ]
+      },
+      {
+        "snapshot": "601318.json",
+        "unchanged": true,
+        "models": [
+          [
+            "EV/NBV",
+            "planned",
+            null
+          ],
+          [
+            "DCF",
+            "not_applicable",
+            null
+          ],
+          [
+            "DDM",
+            "ok",
+            44.1885
+          ],
+          [
+            "PE",
+            "ok",
+            148.8631
+          ],
+          [
+            "PEG",
+            "ok",
+            111.6473
+          ],
+          [
+            "PB",
+            "ok",
+            55.2484
+          ],
+          [
+            "EV/EBITDA",
+            "not_applicable",
+            null
+          ]
+        ]
+      },
+      {
+        "snapshot": "601899.json",
+        "unchanged": true,
+        "models": [
+          [
+            "DCF",
+            "ok",
+            31.6257
+          ],
+          [
+            "DDM",
+            "ok",
+            9.8197
+          ],
+          [
+            "PE",
+            "ok",
+            38.9438
+          ],
+          [
+            "EV/EBITDA",
+            "ok",
+            31.8255
+          ],
+          [
+            "PEG",
+            "ok",
+            29.2078
+          ],
+          [
+            "PB",
+            "ok",
+            6.9173
+          ]
+        ]
+      }
+    ],
+    "history": "Frozen model snapshots: 12\ntencent DCF unchanged 2\ntencent DDM unchanged 4\nali DCF unchanged 3\nali DDM unchanged 3\nAll regression comparisons passed\n"
+  },
+  "ui": {
+    "tencent_current": "恢复已有快照，7/7模型可计算，DCF350.35HKD/股；行情未刷新",
+    "tencent_history": "DDM4年；DCF2年条件性企业价值、每股0年；2025年底稿内新监管股数表与来源链接显示正常",
+    "alibaba_history": "DDM3年；DCF3年底稿、0年企业价值/每股，与基线一致",
+    "console_errors": []
+  },
+  "remaining_evidence_required": [
+    "逐项投资在各持有主体的税基、适用税务处理及处置/汇出路径",
+    "同一财年末的完整实际权益链，包括交叉持股及最终普通股股东归属",
+    "同一计量日期和范围下各层少数权益价值及重叠/抵销核验",
+    "仍未齐备的年末激励权利估值与其他权益调整"
+  ],
+  "ready_for_per_share": false
+}

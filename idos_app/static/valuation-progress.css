@@ -1,0 +1,10 @@
+.model-progress{padding:16px!important;margin:16px 0;border:1px solid #dfe6f2;border-radius:12px;background:#f7f9fe;min-width:0;overflow-wrap:anywhere}
+.model-progress h4{margin:0 0 12px;color:#34496f;font-size:15px}
+.model-progress p{margin:8px 0;line-height:1.7}
+.model-progress>p:first-of-type{font-size:20px;font-weight:650;color:#34496f;font-variant-numeric:tabular-nums}
+.model-progress details{margin-top:14px}.model-progress summary{cursor:pointer;line-height:1.7;color:#48628e}
+.model-progress table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.model-progress th,.model-progress td{padding:9px 10px;border-bottom:1px solid #dfe6f2;text-align:right;vertical-align:top}
+.model-progress th:first-child,.model-progress td:first-child{text-align:left}
+.model-progress th{background:#edf2fb;color:#34496f;font-weight:600}
+.model-progress a{color:#3556a3;text-decoration:underline}

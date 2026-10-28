@@ -1,0 +1,143 @@
+{
+  "build": "20261028-update-consistency-34",
+  "fixed": [
+    "预览不写正式缓存；候选使用独立记录类型，普通读取和故障恢复不可选中",
+    "确认时核对快照、有效期和相同估值参数，正式发布禁止覆盖更新的缓存",
+    "当前页面披露检查同步模型提示；估值和导出使用保存的同一目录检查记录；历史报告数据不变",
+    "使用当前假设与渠道参数，按与工作台相同的财报推导及情景基准检查模型可用性",
+    "异步发现晚于估值响应或用户修改报告期时，避免覆盖不匹配期间的提示"
+  ],
+  "tests": {
+    "backend": 756,
+    "frontend": 245,
+    "upgrade": 28,
+    "total": 1029,
+    "all_passed": true,
+    "logs": "/tmp/idos-update34"
+  },
+  "actual_http_checks": [
+    {
+      "code": "00700",
+      "period": "2025-12-31",
+      "candidate_status": "blocked",
+      "cache_untouched": true,
+      "candidate_isolated": true,
+      "current_context": {
+        "assumptions": {
+          "years": 5,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "wacc": 0.09,
+          "cost_equity": 0.1,
+          "sustainable_roe": 0.12,
+          "terminal_roe": 0.1,
+          "peer_pe": 20,
+          "peer_ps": 3,
+          "peer_pb": 1,
+          "target_peg": 1,
+          "earnings_growth": 0.15,
+          "peer_ev_ebitda": 10,
+          "cashflow_basis": "derived"
+        },
+        "channel": {}
+      },
+      "freshness_synchronized": true,
+      "available_models": [
+        "PE",
+        "PS",
+        "DCF",
+        "DDM",
+        "PEG",
+        "PB",
+        "EV/EBITDA"
+      ],
+      "failures": [
+        "网络代理返回虚拟地址，公开 DNS 核验未成功；本轮未连接该地址"
+      ]
+    },
+    {
+      "code": "09988",
+      "period": "2026-03-31",
+      "candidate_status": "blocked",
+      "cache_untouched": true,
+      "candidate_isolated": true,
+      "current_context": {
+        "assumptions": {
+          "years": 5,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "wacc": 0.09,
+          "cost_equity": 0.1,
+          "sustainable_roe": 0.12,
+          "terminal_roe": 0.1,
+          "peer_pe": 20,
+          "peer_ps": 3,
+          "peer_pb": 1,
+          "target_peg": 1,
+          "earnings_growth": 0.15,
+          "peer_ev_ebitda": 10,
+          "cashflow_basis": "derived"
+        },
+        "channel": {}
+      },
+      "freshness_synchronized": true,
+      "available_models": [
+        "PE",
+        "PS",
+        "DDM",
+        "PEG",
+        "PB"
+      ],
+      "failures": [
+        "网络代理返回虚拟地址，公开 DNS 核验未成功；本轮未连接该地址"
+      ]
+    },
+    {
+      "code": "601899",
+      "period": "2025-12-31",
+      "candidate_status": "blocked",
+      "cache_untouched": true,
+      "candidate_isolated": true,
+      "current_context": {
+        "assumptions": {
+          "years": 5,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "wacc": 0.09,
+          "cost_equity": 0.1,
+          "sustainable_roe": 0.12,
+          "terminal_roe": 0.1,
+          "peer_pe": 20,
+          "peer_ps": 3,
+          "peer_pb": 1,
+          "target_peg": 1,
+          "earnings_growth": 0.15,
+          "peer_ev_ebitda": 10,
+          "cashflow_basis": "derived"
+        },
+        "channel": {}
+      },
+      "freshness_synchronized": true,
+      "available_models": [
+        "DCF",
+        "DDM",
+        "PE",
+        "EV/EBITDA",
+        "PEG",
+        "PB"
+      ],
+      "failures": [
+        "公开来源连接或读取超时；本轮未取得正文"
+      ]
+    }
+  ],
+  "browser_verification": {
+    "completed": false,
+    "reason": "浏览器服务返回 Local browser use is disabled in Work settings；已提供官方设置开启说明，等待用户启用。未通过其他方式绕过设置。"
+  },
+  "scope_limits": [
+    "本轮真实上游连接失败，候选均被阻止；保留原始保存快照，未硬补财报或汇率",
+    "完整年度替换与确认发布分支由临时库及隔离缓存测试验证，本轮未在浏览器重走",
+    "其他港股公告覆盖、TTM拼接、既有模型可靠数据缺口尚未扩展"
+  ]
+}

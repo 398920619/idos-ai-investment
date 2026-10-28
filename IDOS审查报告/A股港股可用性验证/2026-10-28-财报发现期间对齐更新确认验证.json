@@ -1,0 +1,72 @@
+{
+  "build": "20261028-financial-updates-33",
+  "implemented": [
+    "A股最近540天最新100条公告，识别年报、半年报、一季报和三季报；既有研究采集默认范围不变",
+    "腾讯官方年报及中报目录自动发现；阿里官方财报和季度材料目录自动发现",
+    "阿里非自然年度识别；目录更新日不当作披露日期",
+    "原始三表同年度记录、港股年度起止和原币元数据校验；季度、半年报和年末资产时点分别处理",
+    "不可变候选快照、新旧值及期间对照、明确确认后整体应用；历史研究报告不改写",
+    "行情/汇率更新单独提示；失败不伪造汇率；缺口或既有可计算模型丢条件时阻止替换",
+    "切换公司、编辑输入、预览过期和错误快照保护；手动财务及逐年预测不跨期自动沿用"
+  ],
+  "tests": {
+    "backend": 751,
+    "frontend": 243,
+    "upgrade": 28,
+    "total": 1022,
+    "frozen_model_snapshots": 12,
+    "historical_regression": [
+      "腾讯 DCF 2项一致",
+      "腾讯 DDM 4项一致",
+      "阿里 DCF 3项一致",
+      "阿里 DDM 3项一致"
+    ],
+    "logs": "/tmp/idos-update33",
+    "api_guards": {
+      "missing_preview_body": 400,
+      "unknown_confirmation": 409,
+      "unrelated_origin": 403
+    }
+  },
+  "actual_browser": [
+    {
+      "code": "09988",
+      "financial_period": "2026-03-31",
+      "models_available": 5,
+      "observation": "发现2026-06季度官方材料；核对年度数据返回unchanged，不替换年报，旧刷新按钮进入预览流程"
+    },
+    {
+      "code": "00700",
+      "financial_period": "2025-12-31",
+      "models_available": 7,
+      "observation": "发现2026-06中报；年度数据核对未变。随后遇到一次ECB SSLError，保留原币并暂停比较；真实来源重试成功后页面出现quote_only待确认，实际点击确认后恢复港币重算",
+      "after_confirm": {
+        "DCF_HKD": 350.54,
+        "PE_HKD": 581.86,
+        "financial_period_unchanged": true,
+        "fx_source": "欧洲央行 ECB",
+        "fx_date": "2026-10-27"
+      }
+    },
+    {
+      "code": "601899",
+      "financial_period": "2025-12-31",
+      "models_available": 6,
+      "observation": "发现2026年三季报、半年报、一季报；当前模型保持完整2025年报。预览期间将PE20改21后，旧响应提示输入已改变并不应用；已恢复PE20重算",
+      "DCF_CNY": 31.63,
+      "EV_EBITDA_CNY": 31.83
+    }
+  ],
+  "limits": [
+    "其他港股尚未接入自动公告目录，页面明确未覆盖，不声称财报已最新",
+    "本批不将季度、中期直接年化或合成TTM；未取得新的完整年度输入时保留原模型",
+    "官网目录不能证明完整覆盖或独立审计；发布日期未核验仍为空",
+    "实际样本本次没有新的可替换年度财务值；完整年度差异确认、过期和阻断分支通过隔离自动测试；实际页面走通了汇率差异确认"
+  ],
+  "screenshot": "2026-10-28-财报发现与更新确认.png",
+  "sources": {
+    "tencent": "https://www.tencent.com/investors/financial-reports/",
+    "alibaba": "https://www.alibabagroup.com/en-US/ir-financial-reports-financial-results",
+    "a_share": "公司公告 / 东方财富公开镜像；具体原文链接保留在页面与discovery记录"
+  }
+}

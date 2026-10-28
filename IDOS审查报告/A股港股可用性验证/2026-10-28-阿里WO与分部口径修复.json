@@ -1,0 +1,113 @@
+{
+  "build": "20261028-ali-models-30",
+  "date": "2026-10-28",
+  "scope": "阿里WO、DCF/EV/EBITDA/SOTP；不改变腾讯历史每股DCF",
+  "fixed": [
+    "弱点检索补入真实经营投入与利润取舍，避免预付款条目挤占全部材料",
+    "同业务证据配对提示保留原编号，仅辅助生成，不替代语义审核",
+    "无原文或证据编号的本地观察不再冒充策略引文，避免引用处理异常误报AI失败",
+    "SOTP独立支持ADJUSTED_EBITA，须匹配EV/ADJUSTED_EBITA及来源、期间、原币；不沿用EBITDA倍数",
+    "阿里同年四分部和利润调节表已接入；保留亏损及抵销，不填假预测或零扣减"
+  ],
+  "report": {
+    "version": "e376c4ed34d7147f7a5ae5e5fde08f5e198c589eaa7706209f466c08877909a4",
+    "WO_status": "reviewed_strategy_hypothesis",
+    "WO_refs": [
+      "W3",
+      "O2"
+    ],
+    "coverage": "8/8",
+    "manual_review": "同属云智能集团投入压力与外部AI需求，作为未来小规模试验假设；不宣称执行效果已证实",
+    "unrelated_sections_unchanged": true,
+    "original_valuation_snapshot_unchanged": true
+  },
+  "verified_reference": {
+    "period": "2026-03-31",
+    "currency": "CNY",
+    "metric": "ADJUSTED_EBITA",
+    "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=254",
+    "reconciliation_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=255",
+    "published_at": "2026-06-18",
+    "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+    "rows": [
+      {
+        "id": "china_commerce",
+        "name": "中国电商集团",
+        "revenue": 554217000000,
+        "amount": 107509000000
+      },
+      {
+        "id": "international_commerce",
+        "name": "国际数字商业集团",
+        "revenue": 144170000000,
+        "amount": -2051000000
+      },
+      {
+        "id": "cloud",
+        "name": "云智能集团",
+        "revenue": 158132000000,
+        "amount": 14265000000
+      },
+      {
+        "id": "others",
+        "name": "其他业务",
+        "revenue": 254367000000,
+        "amount": -35737000000
+      }
+    ],
+    "reconciliation": [
+      {
+        "name": "分部经调整 EBITA 合计",
+        "amount": 83986000000
+      },
+      {
+        "name": "未分配项目（本期费用，不是总部成本现值）",
+        "amount": -5150000000
+      },
+      {
+        "name": "分部间抵销",
+        "amount": -2420000000
+      },
+      {
+        "name": "集团经调整 EBITA",
+        "amount": 76416000000
+      },
+      {
+        "name": "非现金股权激励费用",
+        "amount": -11180000000
+      },
+      {
+        "name": "无形资产摊销及减值",
+        "amount": -5079000000
+      },
+      {
+        "name": "商誉减值及其他",
+        "amount": -10007000000
+      },
+      {
+        "name": "集团经营利润",
+        "amount": 50150000000
+      }
+    ],
+    "notice": "原文为经调整 EBITA，不能作为 EBITDA；收入包含分部间交易。两项亏损保留负号，不得删掉或按零计值。未分配费用、抵销、股权激励及减值需在估值中明确处理，不能将本期费用直接视为现值。"
+  },
+  "not_unlocked": {
+    "DCF": "规范现金流、再投资预测及普通股权益桥接未完成；不把当期负现金差额翻正或混用经营租赁与融资租赁",
+    "EV/EBITDA": "企业价值中间结果可算；净债务/可转债、夹层及少数权益等扣减仍未完成估值口径核验",
+    "SOTP": "披露数据已补齐和对账，仍需分部匹配倍数、亏损业务的有来源估值、未分配成本/抵销/股权激励处理及集团权益桥接；不自动输出每股结果"
+  },
+  "validation": {
+    "backend_tests": 720,
+    "upgrade_tests": 28,
+    "frontend_tests": 229,
+    "total": 977,
+    "result": "pass",
+    "frozen_model_regressions": 12,
+    "historical_regressions": "腾讯/阿里DCF和DDM均不变",
+    "browser": {
+      "alibaba": "重算后PE/PS/DDM/PEG/PB五项结果不变；分部表和对账表可展开；WO可查看W3/O2原始论证",
+      "zijin": "6项模型，DCF与EV/EBITDA正常",
+      "tencent": "当前7项模型正常，展示HKD/股；历史每股DCF保留原缺口"
+    }
+  }
+}

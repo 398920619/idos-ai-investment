@@ -1530,7 +1530,7 @@ def get_stock_data(raw_code: str, upload_text: str = None, force_mode: str = Non
     for key,label in [('quote_fetch_attempts','行情'),('shares_fetch_attempts','股数')]:
         if data.get(key,1)>1:notes.append(f'{label}数据经 {data[key]} 次请求取得；使用本次成功返回值')
     data["notes"] = notes
-    data["fetched_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+    data["fetched_at"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 
     # 衍生指标
     price = _to_float(data.get('price'))

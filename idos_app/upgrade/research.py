@@ -107,14 +107,36 @@ def advanced_value(model, s, a):
             if not isinstance(part, dict) or not part.get("name") or part["name"] in names or not part.get("source"):
                 raise ValueError("分部名称必须唯一，且提供来源")
             names.add(part["name"])
-            if part.get("metric") != "EBITDA":
-                raise ValueError("当前 SOTP 仅接受统一 EV 口径的 EBITDA 分部，避免 PE 股权价值与 EV 混加、重复减债")
-            amount = num(part.get("amount"), "分部EBITDA", 0)
-            m = num(part.get("multiple"), "分部EV/EBITDA", .001, 200)
+            metric=part.get('metric')
+            if metric not in ('EBITDA','ADJUSTED_EBITA'):
+                raise ValueError('SOTP 需明确 EBITDA 或 ADJUSTED_EBITA 企业价值口径，不能混入 PE 股权价值')
+            if metric=='ADJUSTED_EBITA':
+                if part.get('multiple_metric')!='EV/ADJUSTED_EBITA' or not str(part.get('multiple_source') or '').strip():
+                    raise ValueError('经调整 EBITA 必须配套 EV/ADJUSTED_EBITA 倍数及单独取值依据，不能复用 EV/EBITDA')
+                if part.get('currency') != (s.get('financial_currency') or s.get('currency')) or part.get('period') != s.get('report_date'):
+                    raise ValueError('分部经调整 EBITA 必须注明与当前财报一致的期间和原币')
+                ref=s.get('segment_disclosure_reference') or {}
+                required={row['id'] for row in ref.get('rows',[])}
+                if required and (len(parts)!=len(required) or {row.get('reference_id') for row in parts} != required):
+                    raise ValueError('SOTP 必须覆盖原文全部分部，不能只保留盈利业务而省略亏损业务')
+                original=next((row for row in ref.get('rows',[]) if row['id']==part.get('reference_id')),None)
+                if original:
+                    if part.get('amount_basis')=='forecast':
+                        if num(part.get('years'),'分部预测年数',0,15)<=0 or not str(part.get('forecast_source') or '').strip():
+                            raise ValueError('分部前瞻盈利须注明未来年数与预测依据，不得覆盖原文亏损')
+                    elif part.get('amount')!=original['amount']:
+                        raise ValueError('分部当期经调整 EBITA 与原文不符；预测必须单独注明，不得改写已披露金额')
+            amount = num(part.get('amount'), '分部'+metric)
+            if metric=='ADJUSTED_EBITA' and amount<=0:
+                raise ValueError('零或亏损分部不能用正利润倍数硬算或归零；需有依据的未来盈利或独立估值方法')
+            if amount<0:raise ValueError('分部EBITDA不能为负数')
+            m = num(part.get('multiple'), '分部EV/'+metric, .001, 200)
             n = num(part.get("years"), "分部折现年数", 0, 15)
             r = num(part.get("discount_rate"), "分部WACC", .001, 1)
             pv = amount*m/(1+r)**n
-            detail.append({"name": part["name"], "enterprise_value_pv": pv, "source": part["source"]})
+            detail.append({"name": part["name"], "enterprise_value_pv": pv, "source": part["source"],
+                           "metric":metric,"amount":amount,"multiple":m,"multiple_source":part.get('multiple_source'),
+                           "period":part.get('period'),"currency":part.get('currency')})
             total += pv
         value = (total*(1-p("holding_discount", 0, .9))-p("corporate_cost_pv", 0)-st("net_debt")-other_claims)/shares
         formula = "[各分部 EV 现值之和 × (1−控股折价) − 总部成本现值 − 集团净债务 − 已提供的其他权益扣减] / 股数；各项扣一次，未计期间分配"

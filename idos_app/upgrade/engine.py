@@ -1,6 +1,7 @@
 """Isolated, deterministic valuation preview. Rates use fractions; ROE uses percent.
 
-All monetary inputs must use the quote currency and the same reporting basis.
+Financial inputs retain their statement currency and reporting basis.
+Quote and dividend currencies remain explicit; valuation conversion uses sourced FX.
 No inferred book equity, peer multiples, channel observations or clinical probabilities.
 """
 from math import isfinite
@@ -296,6 +297,13 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
             item.update(status="ok", value=round(value, 4), formula=formula)
         except ValueError as exc:
             item["reason"] = str(exc)
+            from valuation_progress import enterprise_stage, missing_conditions
+            item['missing_conditions']=missing_conditions(model,stock,a,str(exc))
+            if model=='SOTP' and stock.get('segment_disclosure_reference'):
+                item['segment_reference']=stock['segment_disclosure_reference']
+            if model=='EV/EBITDA':
+                progress=enterprise_stage(stock,a)
+                if progress:item['enterprise_stage']=progress
         convert_model(stock,item)
         results.append(item)
     currency=display_currency_context(stock)
