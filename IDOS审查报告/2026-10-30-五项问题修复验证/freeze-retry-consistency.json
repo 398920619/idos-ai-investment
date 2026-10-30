@@ -1,0 +1,6 @@
+{
+  "identical_records_requests_and_audits": true,
+  "freeze_records_added_by_two_retries": 0,
+  "successful_initial_freeze_records": 1,
+  "returned_original_id": true
+}

@@ -121,12 +121,14 @@ def _sentiment(text: str) -> str:
 def _credibility(source: str, kind: str) -> str:
     if kind == "manual":
         return "用户录入"
-    s = str(source or "")
-    if any(k in s for k in ("证券", "基金", "研究所", "国际", "Capital", "Securities")):
-        return "券商"
+    s = str(source or "").strip()
     if any(k in s for k in ("证券时报", "上海证券报", "中国证券报", "新华社", "人民日报",
                             "央视", "财联社", "第一财经", "经济观察报", "21世纪")):
         return "权威媒体"
+    # The report collector explicitly identifies broker research. News source
+    # names such as 国际金融报/Capital cannot establish that identity alone.
+    if kind == 'report' or re.search(r'(证券(?:股份有限公司|有限公司|研究所|研究)?|\bsecurities)\s*$', s, re.I):
+        return "券商"
     if any(k in s for k in ("东方财富", "同花顺", "新浪", "网易", "腾讯", "凤凰")):
         return "门户财经"
     if s:
@@ -299,6 +301,12 @@ def list_records(code: str, kind: str = "", days: int = 180, limit: int = 200) -
         mets = [dict(r) for r in c.execute(
             "SELECT * FROM metrics WHERE code=? AND date>=? ORDER BY date DESC, id DESC LIMIT ?",
             (str(code), since, int(limit)))]
+    # Old automatic news labels may contain the former broad-keyword error.
+    # Reclassify only the returned view; preserve stored content, user labels
+    # and frozen report snapshots.
+    for note in notes:
+        if note.get('kind') == 'news' and note.get('credibility') != '用户录入':
+            note['credibility'] = _credibility(note.get('source'), 'news')
     return {"code": code, "notes": notes, "metrics": mets, "count": len(notes) + len(mets)}
 
 

@@ -6,6 +6,7 @@
 不依赖任何外部 AI Key。
 """
 import logging
+import math
 
 logger = logging.getLogger("idos.industry")
 
@@ -180,10 +181,16 @@ def industry_card(data: dict, valuation: dict):
     # 估值带对照：优先用 EPS 算 PE；EPS 缺失则用东方财富的 pe_ttm 兜底
     price = data.get("price")
     eps = data.get("eps")
-    from valuation_currency import currency_context
-    comparison = currency_context(data)
-    pe = round(price / eps, 1) if (eps and price and comparison['price_comparable']) else data.get("pe_ttm")
-    p50 = (valuation.get("scenarios") or {}).get("neutral_p50")
+    from valuation_currency import display_currency_context
+    # EPS stays in financial currency. Reuse the same frozen, validated FX as
+    # the valuation display; never divide an HKD quote by a CNY EPS directly.
+    comparison = display_currency_context(data)
+    fx = comparison.get('fx_conversion', {})
+    valid = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    eps_display = eps * fx['rate'] if valid(eps) and fx.get('status') == 'converted' else eps
+    use_eps = bool(valid(eps_display) and eps_display and valid(price) and price > 0 and comparison['price_comparable'])
+    pe = round(price / eps_display, 1) if use_eps else data.get("pe_ttm")
+    if not valid(pe): pe = None
     pe_band = prof["pe_band"]
     band_note = ""
     if pe is None and not comparison['price_comparable']:
@@ -195,6 +202,9 @@ def industry_card(data: dict, valuation: dict):
             band_note = f"当前 PE≈{pe} 高于预设框架带 {pe_band}；该带不是行业统计，不能据此判断高估。"
         else:
             band_note = f"当前 PE≈{pe} 位于预设框架带 {pe_band}；仅供研究提问，不是已核验的合理价格区间。"
+    if fx.get('status') == 'converted':
+        pe_note = 'EPS按同一快照参考汇率换算后比较' if use_eps else '行业PE未用财报EPS换算'
+        band_note += f" 财报保留 {fx['from_currency']} 原币，估值展示 HKD；{pe_note}：1 {fx['from_currency']} = {fx['rate']:.6f} HKD，{fx['provider']}，日期 {fx['date']}。参考汇率非可成交汇率。"
     # 红旗扫描（结合该行业 red_flags 与个股特征）
     flags = []
     for rf in prof["red_flags"]:
@@ -207,11 +217,14 @@ def industry_card(data: dict, valuation: dict):
         "industry": prof["name"],
         "pe_band": pe_band, "pb_band": prof["pb_band"], "ps_band": prof["ps_band"],
         "current_pe": pe, "band_note": band_note,
+        "current_pe_basis": '报价 / 已取得EPS（EPS期间与盈利口径仍须核对）' if use_eps else '接口PE-TTM（如有；非财报EPS直接换算）',
         "key_drivers": prof["key_drivers"],
         "cycle_indicators": prof["cycle_indicators"],
         "red_flags": flags,
         "representative": prof["representative"],
         "currency": cur,
+        "calculation_currency": comparison.get('calculation_currency'),
+        "fx_conversion": fx or None,
         # 产品/核心 IP 维度分析（仅知识库配置了该行业的才有）
         "product_analysis": prof.get("product_analysis"),
         "sector_original": data.get("sector_original"),

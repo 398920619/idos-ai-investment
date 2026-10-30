@@ -1,0 +1,4325 @@
+[
+  {
+    "page": "home",
+    "url": "http://127.0.0.1:8012/",
+    "elements": [
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "IDOS 研究工作台",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "发现与估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "公司研究",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#risk",
+        "id": "",
+        "label": "组合风险",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "经济预测",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/policy",
+        "id": "",
+        "label": "全球政策",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#radar",
+        "id": "",
+        "label": "机会雷达",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#valuation",
+        "id": "",
+        "label": "智能估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "query",
+        "label": "公司名称或股票代码",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dataMode",
+        "label": "仅实时数据\n离线样品 / 官方年报参考",
+        "options": [
+          {
+            "label": "仅实时数据",
+            "value": "live"
+          },
+          {
+            "label": "离线样品 / 官方年报参考",
+            "value": "sample"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "search",
+        "label": "获取数据并估值",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "exampleBank",
+        "label": "查看建设银行",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "exampleLiquor",
+        "label": "查看贵州茅台",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "forceRefresh",
+        "label": "检查数据更新",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "buildReport",
+        "label": "采集资料并生成研究报告",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "查看最近可复核版本",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "查看最新研究尝试",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "reportAI",
+        "label": "使用已配置 AI 分析资料（耗用 API tokens）",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "stock",
+        "label": "建设银行（A股） · 601939\n贵州茅台 · 600519\n五粮液 · 000858\n宁德时代 · 300750\n招商银行 · 600036\n中国平安 · 601318\n腾讯控股 · 00700\n美团-W · 03690\n建设银行（H股） · 00939\n大秦铁路 · 601006\n苹果公司 Apple · AAPL\n微软 Microsoft · MSFT\n特斯拉 Tesla · TSLA",
+        "options": [
+          {
+            "label": "建设银行（A股） · 601939",
+            "value": "601939"
+          },
+          {
+            "label": "贵州茅台 · 600519",
+            "value": "600519"
+          },
+          {
+            "label": "五粮液 · 000858",
+            "value": "000858"
+          },
+          {
+            "label": "宁德时代 · 300750",
+            "value": "300750"
+          },
+          {
+            "label": "招商银行 · 600036",
+            "value": "600036"
+          },
+          {
+            "label": "中国平安 · 601318",
+            "value": "601318"
+          },
+          {
+            "label": "腾讯控股 · 00700",
+            "value": "00700"
+          },
+          {
+            "label": "美团-W · 03690",
+            "value": "03690"
+          },
+          {
+            "label": "建设银行（H股） · 00939",
+            "value": "00939"
+          },
+          {
+            "label": "大秦铁路 · 601006",
+            "value": "601006"
+          },
+          {
+            "label": "苹果公司 Apple · AAPL",
+            "value": "AAPL"
+          },
+          {
+            "label": "微软 Microsoft · MSFT",
+            "value": "MSFT"
+          },
+          {
+            "label": "特斯拉 Tesla · TSLA",
+            "value": "TSLA"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_years",
+        "label": "预测年数",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_growth",
+        "label": "预测期增长（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_terminal_growth",
+        "label": "永续增长（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_wacc",
+        "label": "WACC（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_cost_equity",
+        "label": "权益成本（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_sustainable_roe",
+        "label": "可持续 ROE（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_terminal_roe",
+        "label": "期末 ROE（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_peer_pe",
+        "label": "参考 PE",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_peer_ps",
+        "label": "参考 PS",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_peer_pb",
+        "label": "参考 PB",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_target_peg",
+        "label": "目标 PEG",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_earnings_growth",
+        "label": "盈利增长（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_peer_ev_ebitda",
+        "label": "参考 EV/EBITDA",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_fcff",
+        "label": "规范 FCFF",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_forward_profit",
+        "label": "前瞻归母净利润",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_forward_years",
+        "label": "前瞻年数",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_peer_ev_sales",
+        "label": "参考 EV/Sales",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_terminal_market",
+        "label": "终期市场规模",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_market_share",
+        "label": "终期市场份额（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_net_margin",
+        "label": "终期净利率（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_future_shares",
+        "label": "终期摊薄股数",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_holding_discount",
+        "label": "控股折价（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_corporate_cost_pv",
+        "label": "总部成本现值",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_realizable_assets",
+        "label": "可变现资产",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "a_total_claims",
+        "label": "优先索偿额",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "检查 / 修改财务数据",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_price",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_ordinary_bvps",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_shares",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_net_income",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_revenue",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_equity",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_ebitda",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_net_debt",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_dps",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_fcf",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_operating_ebit",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_normalized_tax_rate",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_depreciation_amortization",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_capex",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "f_delta_operating_nwc",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "financialSource",
+        "label": "例如：2025 年报，第 123 页",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "financialPeriod",
+        "label": "date",
+        "tag": "input",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "financialCurrency",
+        "label": "CNY / HKD / USD",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "financialUser",
+        "label": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "liquorTier",
+        "label": "高端\n次高端\n区域",
+        "options": [
+          {
+            "label": "高端",
+            "value": "高端"
+          },
+          {
+            "label": "次高端",
+            "value": "次高端"
+          },
+          {
+            "label": "区域",
+            "value": "区域"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "补充白酒渠道数据，查看校正前后差异",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_wholesale_price",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_factory_price",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_inventory_days",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_contract_liability_yoy",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_source",
+        "label": "text",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "c_observed_at",
+        "label": "date",
+        "tag": "input",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "cashflowBasis",
+        "label": "财报推导 FCFF 研究起点（待规范化）\n规范 FCFF（经营项和税率需核验）\n旧版近似值，仅用于对照",
+        "options": [
+          {
+            "label": "财报推导 FCFF 研究起点（待规范化）",
+            "value": "derived"
+          },
+          {
+            "label": "规范 FCFF（经营项和税率需核验）",
+            "value": "strict"
+          },
+          {
+            "label": "旧版近似值，仅用于对照",
+            "value": "legacy"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "逐年现金流预测：允许先负后正",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "enablePath",
+        "label": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFlow0",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathSource0",
+        "label": "收入、利润率、投资及营运资本依据",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFlow1",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathSource1",
+        "label": "收入、利润率、投资及营运资本依据",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFlow2",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathSource2",
+        "label": "收入、利润率、投资及营运资本依据",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFlow3",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathSource3",
+        "label": "收入、利润率、投资及营运资本依据",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFlow4",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathSource4",
+        "label": "收入、利润率、投资及营运资本依据",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathFunding",
+        "label": "TEXTAREA",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pathShares",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "shock",
+        "label": "基准 100%\n现金流 / 股利下降 2%\n现金流 / 股利下降 10%",
+        "options": [
+          {
+            "label": "基准 100%",
+            "value": "1"
+          },
+          {
+            "label": "现金流 / 股利下降 2%",
+            "value": "0.98"
+          },
+          {
+            "label": "现金流 / 股利下降 10%",
+            "value": "0.9"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "取值依据：核验可比公司倍数",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "peerCodes",
+        "label": "可比公司代码",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fetchPeers",
+        "label": "button",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "亏损 / 转型模型与情景设置",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "companyType",
+        "label": "SELECT",
+        "options": [
+          {
+            "label": "自动识别（亏损或PE>200触发）",
+            "value": "auto"
+          },
+          {
+            "label": "SaaS",
+            "value": "SaaS"
+          },
+          {
+            "label": "高折旧制造",
+            "value": "高折旧制造"
+          },
+          {
+            "label": "生物科技",
+            "value": "生物科技"
+          },
+          {
+            "label": "早期科技",
+            "value": "早期科技"
+          },
+          {
+            "label": "转型",
+            "value": "转型"
+          },
+          {
+            "label": "资产型",
+            "value": "资产型"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "advancedParams",
+        "label": "高级估值参数",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "advancedExample",
+        "label": "button",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "simulateTail",
+        "label": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "calculate",
+        "label": "按当前假设重新计算",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "reset",
+        "label": "恢复本次接口数据",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "export",
+        "label": "导出本次核验 JSON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "legacy",
+        "label": "继续深度分析 →",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "refresh",
+        "label": "扫描输入的自选池",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "从A股市场筛选候选",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "scanCodes",
+        "label": "自选池代码（逗号分隔，最多30只）",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sector",
+        "label": "全部行业银行白酒/消费新能源/电池保险互联网/平台互联网/本地生活公用事业/铁路消费电子/科技软件/云计算汽车/新能源",
+        "options": [
+          {
+            "label": "全部行业",
+            "value": ""
+          },
+          {
+            "label": "银行",
+            "value": "银行"
+          },
+          {
+            "label": "白酒/消费",
+            "value": "白酒/消费"
+          },
+          {
+            "label": "新能源/电池",
+            "value": "新能源/电池"
+          },
+          {
+            "label": "保险",
+            "value": "保险"
+          },
+          {
+            "label": "互联网/平台",
+            "value": "互联网/平台"
+          },
+          {
+            "label": "互联网/本地生活",
+            "value": "互联网/本地生活"
+          },
+          {
+            "label": "公用事业/铁路",
+            "value": "公用事业/铁路"
+          },
+          {
+            "label": "消费电子/科技",
+            "value": "消费电子/科技"
+          },
+          {
+            "label": "软件/云计算",
+            "value": "软件/云计算"
+          },
+          {
+            "label": "汽车/新能源",
+            "value": "汽车/新能源"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "limit",
+        "label": "5\n10\n20",
+        "options": [
+          {
+            "label": "5",
+            "value": "5"
+          },
+          {
+            "label": "10",
+            "value": "10"
+          },
+          {
+            "label": "20",
+            "value": "20"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "onlySaved",
+        "label": "仅看已关注",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "扫描范围与规则",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio",
+        "id": "",
+        "label": "研究与升级中心 ↗",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "AI 对话",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "收起",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "研究设置（可选）",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "工具数据模式",
+        "options": [
+          {
+            "label": "实时查询，失败不回退样例",
+            "value": "live"
+          },
+          {
+            "label": "演示样例，仅用于体验",
+            "value": "sample"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "允许AI按需读取当前页面研究输入",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "本次回答使用我确认保存的长期记忆",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "历史对话",
+        "options": [
+          {
+            "label": "新对话",
+            "value": "b8cd17e47ec24e74a06d7663eeaaba68"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "新对话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "重命名",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "删除会话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "导出",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "聊天问题",
+        "tag": "textarea",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "发送",
+        "tag": "button",
+        "type": "submit",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "停止生成",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "重试上一条",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "新建空白对话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "page": "reports",
+    "url": "http://127.0.0.1:8012/analysis?tab=report",
+    "elements": [
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "ID\nIDOS\n研究工作台",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "发现与估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "公司研究",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#risk",
+        "id": "",
+        "label": "组合风险",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "经济预测",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/policy",
+        "id": "",
+        "label": "全球政策",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#analyze",
+        "id": "",
+        "label": "深度分析",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "javascript:showPayment()",
+        "id": "",
+        "label": "升级 / 支付",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "登录",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "注册",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "codeInput",
+        "label": "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "完整（估值+报告+辩论）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "快速（仅估值）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fileInput",
+        "label": "📎\n上传补充材料（财报/笔记）",
+        "tag": "input",
+        "type": "file",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "补充研报出处（可选）",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "researchInstitution",
+        "label": "机构／作者（用户提供，待核验）",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "researchDate",
+        "label": "研报发布日期",
+        "tag": "input",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "researchSource",
+        "label": "原始来源链接",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "analyzeBtn",
+        "label": "开始分析",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "查看已保存的 IDOS 报告（不调用 AI） →",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "analysisPreviousWhileLoading",
+        "label": "先查看上次结果",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "另页查看已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "analysisRetry",
+        "label": "重试当前输入",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "analysisPrevious",
+        "label": "查看上次结果",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "pdfBtn",
+        "label": "⬇ 下载 PDF 分析报告",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "btBtn",
+        "label": "📈 历史回测",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "expandAllBtn",
+        "label": "全部展开",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "1① 概览审计",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "2② 估值分布",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "3③ 压力生存",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "4④ 行业认知",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "5⑤ 专家辩论",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "6⑥ 研究复盘",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "7⑦ IDOS 报告",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "8⑧ 独立专家研究",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "9⑨ 宏观关联",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "10⑩ 数据记录",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "核对财务字段与原始来源",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "财务质量、现金转化与折现率敏感性",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "recomputeBtn",
+        "label": "♻ 用以上参数重算估值",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "resetParamsBtn",
+        "label": "复位默认",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "btModel",
+        "label": "历史研究模型",
+        "options": [
+          {
+            "label": "默认（港股 DDM／美股 DCF）",
+            "value": ""
+          },
+          {
+            "label": "DCF · 企业现金流",
+            "value": "DCF"
+          },
+          {
+            "label": "DDM · 普通股股息",
+            "value": "DDM"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "btRunBtn",
+        "label": "运行历史回测",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sGrowthOverride",
+        "label": "覆盖预测期增速",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sGrowth",
+        "label": "覆盖后的预测期增长百分比",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sWaccOverride",
+        "label": "覆盖贴现率",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sWacc",
+        "label": "覆盖后的贴现率百分比",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sTerminalOverride",
+        "label": "覆盖永续增长",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sTerminal",
+        "label": "覆盖后的永续增长百分比",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sFcf",
+        "label": "FCF 折损 (×)1.0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sDps",
+        "label": "分红折损 (×)1.0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "sMultiple",
+        "label": "参考倍数冲击 (×)1.0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "运行压力重算",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "复位",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "kMilitary",
+        "label": "军事 / 地缘 (0-10)0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "kClimate",
+        "label": "气候 / 资源 (0-10)0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "kEconomy",
+        "label": "经济 / 债务 (0-10)0",
+        "tag": "input",
+        "type": "range",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "运行三维冲击推演",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "复位",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "✕ 关闭",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "提交并评分",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "关闭",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "前往独立专家研究",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "正在读取本地目录…",
+        "options": [
+          {
+            "label": "正在读取本地目录…",
+            "value": "正在读取本地目录…"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "报告版本",
+        "options": [],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "刷新目录",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "继续等待",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "离开等待，继续阅读",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "完整日期、币种依据与版本标识",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "下载与分享这份保存报告",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "主报告 · 八个关键问题完整报告 · 含核验附录",
+        "options": [
+          {
+            "label": "主报告 · 八个关键问题",
+            "value": "main"
+          },
+          {
+            "label": "完整报告 · 含核验附录",
+            "value": "full"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "下载 HTML",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "下载 PDF",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "下载 Word",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "研究审阅条件与执行状态",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "补充公开资料与采集状态",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "经营模型 · 商业画布、市场规模与三个 UE 状态",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "新建经营研究",
+        "options": [
+          {
+            "label": "新建经营研究",
+            "value": ""
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "修改研究假设 · 商业画布、三个 UE 与市场规模",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "计算并检查假设",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "计算并保存经营版本",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "导出含经营模型 HTML",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "导出含经营模型 PDF",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "",
+        "label": "导出含经营模型 Word",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "补全未完成策略（调用 AI）",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "策略候选的审核与退回记录",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "来源目录与全文提取状态",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "原始计算与证据记录",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "expLoadBtn",
+        "label": "🧠 运行专家研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "expMaterialsBtn",
+        "label": "补充公开原文资料（不调用 AI）",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "👥 投资方法参考 ",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "expCatalogRetry",
+        "label": "重新加载清单",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "进入经济预测 →",
+        "tag": "a",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhCollectBtn",
+        "label": "📥 采集新闻/研报",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhKind",
+        "label": "\n                    全部类型\n                    新闻\n                    券商研报\n                    一手观察\n                  ",
+        "options": [
+          {
+            "label": "全部类型",
+            "value": ""
+          },
+          {
+            "label": "新闻",
+            "value": "news"
+          },
+          {
+            "label": "券商研报",
+            "value": "report"
+          },
+          {
+            "label": "一手观察",
+            "value": "manual"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhDays",
+        "label": "\n                    近 90 天\n                    近 180 天\n                    近 1 年\n                  ",
+        "options": [
+          {
+            "label": "近 90 天",
+            "value": "90"
+          },
+          {
+            "label": "近 180 天",
+            "value": "180"
+          },
+          {
+            "label": "近 1 年",
+            "value": "365"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhTitle",
+        "label": "标题",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhContent",
+        "label": "内容",
+        "tag": "textarea",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhDate",
+        "label": "date",
+        "tag": "input",
+        "type": "date",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhSource",
+        "label": "来源（本人到店/朋友转述…）",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhUrl",
+        "label": "原文链接（可选）",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "＋ 存入证据库",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhMetric",
+        "label": "指标名，例：产品二手溢价率 / 渠道库存天数 / 客户集中度",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhValue",
+        "label": "数值",
+        "tag": "input",
+        "type": "number",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhUnit",
+        "label": "单位 %/家/万件",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "dhMDate",
+        "label": "date",
+        "tag": "input",
+        "type": "date",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "＋ 记录",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "上一步",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "下一步",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "authTab",
+        "label": "hidden",
+        "tag": "input",
+        "type": "hidden",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "authUser",
+        "label": "设置或输入用户名",
+        "tag": "input",
+        "type": "text",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "authPwd",
+        "label": "密码",
+        "tag": "input",
+        "type": "password",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "提交",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "取消",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "关闭",
+        "tag": "button",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": "/studio",
+        "id": "",
+        "label": "研究与升级中心 ↗",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "AI 对话",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "收起",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "研究设置（可选）",
+        "tag": "summary",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "工具数据模式",
+        "options": [
+          {
+            "label": "实时查询，失败不回退样例",
+            "value": "live"
+          },
+          {
+            "label": "演示样例，仅用于体验",
+            "value": "sample"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "允许AI按需读取当前页面研究输入",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "本次回答使用我确认保存的长期记忆",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "历史对话",
+        "options": [
+          {
+            "label": "新对话",
+            "value": "b8cd17e47ec24e74a06d7663eeaaba68"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "新对话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "重命名",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "删除会话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "导出",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "聊天问题",
+        "tag": "textarea",
+        "type": null,
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "发送",
+        "tag": "button",
+        "type": "submit",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "停止生成",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "重试上一条",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "新建空白对话",
+        "tag": "button",
+        "type": "button",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "page": "studio",
+    "url": "http://127.0.0.1:8012/studio",
+    "elements": [
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "IDOS 研究工作台",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "发现与估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "公司研究",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#risk",
+        "id": "",
+        "label": "组合风险",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "经济预测",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/policy",
+        "id": "",
+        "label": "全球政策",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#reports",
+        "id": "",
+        "label": "证据报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#risk",
+        "id": "",
+        "label": "组合风险预算",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#memory",
+        "id": "",
+        "label": "长期记忆",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "inspectionEnabled",
+        "label": "启用本地规则巡检",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "inspectionMinutes",
+        "label": "间隔（分钟）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "saveInspection",
+        "label": "保存设置",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "inspect",
+        "label": "立即诊断 · 不调用 AI",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "其他建议、已决定事项与历史问题",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "工程工具 · 文字修补候选、验收与回滚",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "reportCode",
+        "label": "公司代码",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "reportMode",
+        "label": "实时，失败明确提示\n演示样品",
+        "options": [
+          {
+            "label": "实时，失败明确提示",
+            "value": "live"
+          },
+          {
+            "label": "演示样品",
+            "value": "sample"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "loadReport",
+        "label": "载入公司",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "核对财务、假设与渠道输入",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "reportInput",
+        "label": "TEXTAREA",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eSection",
+        "label": "一页研究结论\n商业模式与价值链\n行业、竞争与市场边界\n产品、地区、渠道与经营驱动\n管理层与公司治理\n财务质量与资本配置\nSWOT 与 TOWS\n估值与反向估值\n失败路径与反对证据\n跟踪指标与下一步研究\n来源、假设与版本",
+        "options": [
+          {
+            "label": "一页研究结论",
+            "value": "一页研究结论"
+          },
+          {
+            "label": "商业模式与价值链",
+            "value": "商业模式与价值链"
+          },
+          {
+            "label": "行业、竞争与市场边界",
+            "value": "行业、竞争与市场边界"
+          },
+          {
+            "label": "产品、地区、渠道与经营驱动",
+            "value": "产品、地区、渠道与经营驱动"
+          },
+          {
+            "label": "管理层与公司治理",
+            "value": "管理层与公司治理"
+          },
+          {
+            "label": "财务质量与资本配置",
+            "value": "财务质量与资本配置"
+          },
+          {
+            "label": "SWOT 与 TOWS",
+            "value": "SWOT 与 TOWS"
+          },
+          {
+            "label": "估值与反向估值",
+            "value": "估值与反向估值"
+          },
+          {
+            "label": "失败路径与反对证据",
+            "value": "失败路径与反对证据"
+          },
+          {
+            "label": "跟踪指标与下一步研究",
+            "value": "跟踪指标与下一步研究"
+          },
+          {
+            "label": "来源、假设与版本",
+            "value": "来源、假设与版本"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eTopic",
+        "label": "董事长、CEO、CFO及任期\n持股、激励、稀释与利益冲突\n历史承诺与实际兑现\n并购、回购、分红和扩产回报\n关联交易、审计与披露\n核心人员变动与接班梯队\n人才培养和创始人依赖",
+        "options": [
+          {
+            "label": "董事长、CEO、CFO及任期",
+            "value": "董事长、CEO、CFO及任期"
+          },
+          {
+            "label": "持股、激励、稀释与利益冲突",
+            "value": "持股、激励、稀释与利益冲突"
+          },
+          {
+            "label": "历史承诺与实际兑现",
+            "value": "历史承诺与实际兑现"
+          },
+          {
+            "label": "并购、回购、分红和扩产回报",
+            "value": "并购、回购、分红和扩产回报"
+          },
+          {
+            "label": "关联交易、审计与披露",
+            "value": "关联交易、审计与披露"
+          },
+          {
+            "label": "核心人员变动与接班梯队",
+            "value": "核心人员变动与接班梯队"
+          },
+          {
+            "label": "人才培养和创始人依赖",
+            "value": "人才培养和创始人依赖"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eClaim",
+        "label": "主张",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eSource",
+        "label": "来源链接 / 文件页码",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eDate",
+        "label": "数据所属日期",
+        "tag": "input",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eMechanism",
+        "label": "经营机制",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eVariable",
+        "label": "影响变量",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eIndicator",
+        "label": "观察指标",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "eFalsifier",
+        "label": "推翻条件",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "addEvidence",
+        "label": "加入待核验证据",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "buildReport",
+        "label": "生成可复核报告",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "exportReport",
+        "label": "导出 Markdown 与版本",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "exportSnapshot",
+        "label": "导出完整快照 JSON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "printReport",
+        "label": "打印 / 保存 PDF",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "本机已保存的报告",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "riskExample",
+        "label": "载入明确标注的虚构演示",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "资金基数",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "统一计价币种",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "持有期",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "换出股票代码（留空为现金加仓）",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "压力假设依据",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "现有现金（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "需要保留现金（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "组合压力损失预算（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "单公司上限（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "行业上限（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "国家上限（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "按流动性允许新增（%）",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "目标股票代码",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "目标行业",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "目标国家",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "＋ 添加持仓",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "＋ 添加情景",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "高级：查看或导入组合 JSON",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "riskInput",
+        "label": "TEXTAREA",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "importRisk",
+        "label": "BUTTON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "calculateRisk",
+        "label": "计算可行上限",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fThesis",
+        "label": "论点",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fMetric",
+        "label": "观察指标",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fPeriod",
+        "label": "目标期",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fDue",
+        "label": "复核日期",
+        "tag": "input",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fPrediction",
+        "label": "预测值",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fTolerance",
+        "label": "可容忍绝对误差",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fSource",
+        "label": "证据来源",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fVersion",
+        "label": "模型 / 参数版本",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fEvaluation",
+        "label": "评价标准",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "fSnapshot",
+        "label": "数据与参数快照",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "freeze",
+        "label": "冻结研究判断",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "feedbackCategory",
+        "label": "数据错误\n引用错误\n参数错误\n操作失败\n研究价值",
+        "options": [
+          {
+            "label": "数据错误",
+            "value": "数据错误"
+          },
+          {
+            "label": "引用错误",
+            "value": "引用错误"
+          },
+          {
+            "label": "参数错误",
+            "value": "参数错误"
+          },
+          {
+            "label": "操作失败",
+            "value": "操作失败"
+          },
+          {
+            "label": "研究价值",
+            "value": "研究价值"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "feedbackText",
+        "label": "问题与复现证据",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "saveFeedback",
+        "label": "保存反馈，供巡检复核",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "memoryText",
+        "label": "研究偏好或需要长期保留的说明",
+        "tag": "textarea",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "memoryConfirm",
+        "label": "我确认将以上内容存为长期记忆",
+        "tag": "input",
+        "type": "checkbox",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "saveMemory",
+        "label": "确认保存",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "page": "economy",
+    "url": "http://127.0.0.1:8012/economy",
+    "elements": [
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "IDOS",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "发现与估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "公司研究",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#risk",
+        "id": "",
+        "label": "组合风险",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "经济预测",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/policy",
+        "id": "",
+        "label": "全球政策",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "reloadMacro",
+        "label": "读取最新已采集结果",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#macro-observation",
+        "id": "",
+        "label": "中美时钟",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#macroReader",
+        "id": "",
+        "label": "增长与通胀展望",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "#macro-transmission",
+        "id": "",
+        "label": "行业传导",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "条件冲击推演 · 假设变化如何传导",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroGdp",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroCpi",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroRate",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroFx",
+        "label": "number",
+        "tag": "input",
+        "type": "number",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroCompany",
+        "label": "text",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroSector",
+        "label": "text",
+        "tag": "input",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroScenarioRun",
+        "label": "submit",
+        "tag": "button",
+        "type": "submit",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroScenarioReset",
+        "label": "button",
+        "tag": "button",
+        "type": "button",
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "宏观报告 · 保存、读取与导出",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroReportBuild",
+        "label": "BUTTON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "macroReportRead",
+        "label": "BUTTON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": true,
+        "href": null,
+        "id": "macroReportExport",
+        "label": "BUTTON",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "page": "policy",
+    "url": "http://127.0.0.1:8012/policy",
+    "elements": [
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "IDOS",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/",
+        "id": "",
+        "label": "发现与估值",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis",
+        "id": "",
+        "label": "公司研究",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#risk",
+        "id": "",
+        "label": "组合风险",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#review",
+        "id": "",
+        "label": "研究复盘",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#feedback",
+        "id": "",
+        "label": "问题反馈",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/analysis?tab=report",
+        "id": "",
+        "label": "已保存报告",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/economy",
+        "id": "",
+        "label": "经济预测",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/policy",
+        "id": "",
+        "label": "全球政策",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "/studio#upgrades",
+        "id": "",
+        "label": "问题诊断",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "refresh",
+        "label": "更新官方资料",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "country",
+        "label": "全部国家\n美国\n中国\n德国\n日本\n英国\n印度\n法国\n俄罗斯\n意大利\n加拿大\n巴西\n西班牙",
+        "options": [
+          {
+            "label": "全部国家",
+            "value": ""
+          },
+          {
+            "label": "美国",
+            "value": "USA"
+          },
+          {
+            "label": "中国",
+            "value": "CHN"
+          },
+          {
+            "label": "德国",
+            "value": "DEU"
+          },
+          {
+            "label": "日本",
+            "value": "JPN"
+          },
+          {
+            "label": "英国",
+            "value": "GBR"
+          },
+          {
+            "label": "印度",
+            "value": "IND"
+          },
+          {
+            "label": "法国",
+            "value": "FRA"
+          },
+          {
+            "label": "俄罗斯",
+            "value": "RUS"
+          },
+          {
+            "label": "意大利",
+            "value": "ITA"
+          },
+          {
+            "label": "加拿大",
+            "value": "CAN"
+          },
+          {
+            "label": "巴西",
+            "value": "BRA"
+          },
+          {
+            "label": "西班牙",
+            "value": "ESP"
+          }
+        ],
+        "tag": "select",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "question",
+        "label": "例如：融资成本变化会影响哪些企业？需要核对哪些条件？",
+        "tag": "input",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "货币政策",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "产业政策",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "其他待分类",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "id": "",
+        "label": "打开官方来源",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+        "id": "",
+        "label": "FOMC 政策声明（原文标题待核验）",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/index.htm",
+        "id": "",
+        "label": "打开官方来源",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918b.pdf",
+        "id": "",
+        "label": "(Reference) Change in the Guideline for Money Market Operations (September 2026 MPM) [PDF 197KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+        "id": "",
+        "label": "Change in the Guideline for Money Market Operations [PDF 204KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260731a.pdf",
+        "id": "",
+        "label": "Statement on Monetary Policy [PDF 160KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616d.pdf",
+        "id": "",
+        "label": "(Reference) Plan for the Outright Purchases of JGBs (June 2026 MPM) [PDF 130KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616c.pdf",
+        "id": "",
+        "label": "(Reference) Change in the Guideline for Money Market Operations (June 2026 MPM) [PDF 110KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616b.pdf",
+        "id": "",
+        "label": "Plan for the Outright Purchases of Japanese Government Bonds [PDF 109KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+        "id": "",
+        "label": "Change in the Guideline for Money Market Operations [PDF 187KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf",
+        "id": "",
+        "label": "Statement on Monetary Policy [PDF 92KB]",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+        "id": "",
+        "label": "打开官方来源",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026101916082228353/index.html",
+        "id": "",
+        "label": "中国人民银行等多部门印发《关于金融支持建设北京（京津冀）、上海（长三角...",
+        "tag": "a",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "阅读正文并研究（AI）",
+        "tag": "button",
+        "type": null,
+        "visible": true
+      },
+      {
+        "disabled": false,
+        "href": null,
+        "id": "",
+        "label": "国家研究优先级与 GDP 依据",
+        "tag": "summary",
+        "type": null,
+        "visible": true
+      }
+    ]
+  }
+]

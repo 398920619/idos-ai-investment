@@ -1,0 +1,22 @@
+{
+  "compared_files": 270,
+  "modified_existing_files": [
+    "idos_app/backend/data_hub.py",
+    "idos_app/backend/industry.py",
+    "idos_app/backend/main.py",
+    "idos_app/static/index.html",
+    "idos_app/static/styles.css",
+    "idos_app/static/app.js",
+    "idos_app/upgrade/index.html",
+    "idos_app/upgrade/app.js"
+  ],
+  "calculation_modules_unchanged": {
+    "idos_app/backend/valuation.py": true,
+    "idos_app/backend/unified_valuation.py": true,
+    "idos_app/backend/valuation_currency.py": true,
+    "idos_app/backend/hk_fx.py": true,
+    "idos_app/upgrade/engine.py": true,
+    "idos_app/upgrade/data_bridge.py": true,
+    "idos_app/backend/portfolio_risk.py": true
+  }
+}

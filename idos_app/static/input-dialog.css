@@ -1,0 +1,14 @@
+.idos-input-dialog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;border:1px solid #dce4f1;border-radius:18px;background:#fff;color:#21324c;box-shadow:0 18px 70px #17243a33;font:15px/1.6 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+.idos-input-dialog::backdrop{background:#17243a66}
+.idos-input-dialog h2{margin:0 0 12px;font-size:22px;color:#17243a}
+.idos-input-dialog p{margin:8px 0;color:#52647e;overflow-wrap:anywhere}
+.idos-input-dialog label{display:flex;flex-direction:column;gap:6px;margin:14px 0;color:#52647e}
+.idos-input-dialog input,.idos-input-dialog textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px 12px;border:1px solid #aebdd3;border-radius:9px;background:#fbfcff;color:#21324c}
+.idos-input-dialog textarea{resize:vertical;min-height:110px;max-height:45dvh}
+.idos-input-dialog .idos-input-dialog-error{min-height:1.6em;color:#b62b42}
+.idos-input-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.idos-input-dialog button{font:inherit;border:1px solid #bdcce2;border-radius:10px;padding:9px 18px;margin:0;background:#f2f5fb;color:#21324c;cursor:pointer}
+.idos-input-dialog button.idos-input-dialog-primary{background:#2461eb;border-color:#2461eb;color:#fff}
+.idos-input-dialog :focus-visible{outline:3px solid #729df7;outline-offset:2px}
+.idos-input-dialog button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.idos-input-dialog{padding:20px}}

@@ -1,0 +1,86 @@
+{
+  "records": [
+    {
+      "id": "1803b9efa2ef465e8d6f3b18d429dba7",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA隔离复盘流程：不是投资预测",
+        "metric": "QA计数（非财务数据）",
+        "target_period": "QA-2099",
+        "due_at": "2099-12-01T23:59:59+08:00",
+        "prediction": 0,
+        "error_tolerance": 0,
+        "source": "QA隔离测试夹具，不是真实资料",
+        "model_version": "QA-review-draft-45",
+        "evaluation": "只验证输入与冻结流程，不核验金融结论",
+        "data_snapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+        "frozen_at": "2026-10-29T07:37:45.914014+00:00",
+        "snapshot_hash": "885a1872c3539840cad2d82c7222be2fa1e33490c129f1ac8c1a728d5cd30f7b"
+      },
+      "created_at": "2026-10-29T07:37:45.914415+00:00",
+      "updated_at": "2026-10-29T07:37:45.914419+00:00"
+    },
+    {
+      "id": "687eb6afc3234c5d8377d9e7ebd0d6f1",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA请求中旧版本：仅用于隔离测试",
+        "metric": "QA计数（非财务数据）",
+        "target_period": "QA-2099",
+        "due_at": "2099-12-01T23:59:59+08:00",
+        "prediction": 0,
+        "error_tolerance": 0,
+        "source": "QA隔离测试夹具，不是真实资料",
+        "model_version": "QA-review-draft-45",
+        "evaluation": "只验证输入与冻结流程，不核验金融结论",
+        "data_snapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+        "frozen_at": "2026-10-29T07:39:01.420640+00:00",
+        "snapshot_hash": "52b37c4a9bdfa9e5dc2f3a0d4f2bda3d23314306531f4a008cb5c3faab22e0a3"
+      },
+      "created_at": "2026-10-29T07:39:01.421831+00:00",
+      "updated_at": "2026-10-29T07:39:01.421848+00:00"
+    },
+    {
+      "id": "3cf9ce1cedde46579f6b979ab944e5e6",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA成功提交但列表失败：独立测试",
+        "metric": "QA计数（非财务数据）",
+        "target_period": "QA-2099",
+        "due_at": "2099-12-01T23:59:59+08:00",
+        "prediction": -3,
+        "error_tolerance": 0,
+        "source": "QA隔离测试夹具，不是真实资料",
+        "model_version": "QA-review-draft-45",
+        "evaluation": "只验证输入与冻结流程，不核验金融结论",
+        "data_snapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+        "frozen_at": "2026-10-29T07:39:23.649416+00:00",
+        "snapshot_hash": "7419dea607c1004ceeafa5fe96b9b41ad8eef22507e22124b11c1705cecbcab1"
+      },
+      "created_at": "2026-10-29T07:39:23.649819+00:00",
+      "updated_at": "2026-10-29T07:39:23.649823+00:00"
+    }
+  ],
+  "freeze_audits": [
+    {
+      "action": "freeze",
+      "target": "1803b9efa2ef465e8d6f3b18d429dba7",
+      "payload": "{\"snapshot_hash\": \"885a1872c3539840cad2d82c7222be2fa1e33490c129f1ac8c1a728d5cd30f7b\"}",
+      "created_at": "2026-10-29T07:37:45.915139+00:00"
+    },
+    {
+      "action": "freeze",
+      "target": "687eb6afc3234c5d8377d9e7ebd0d6f1",
+      "payload": "{\"snapshot_hash\": \"52b37c4a9bdfa9e5dc2f3a0d4f2bda3d23314306531f4a008cb5c3faab22e0a3\"}",
+      "created_at": "2026-10-29T07:39:01.423915+00:00"
+    },
+    {
+      "action": "freeze",
+      "target": "3cf9ce1cedde46579f6b979ab944e5e6",
+      "payload": "{\"snapshot_hash\": \"7419dea607c1004ceeafa5fe96b9b41ad8eef22507e22124b11c1705cecbcab1\"}",
+      "created_at": "2026-10-29T07:39:23.650763+00:00"
+    }
+  ],
+  "draft_restoration_submissions": 0,
+  "successful_manual_submissions": 3
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "DR-01",
+    "title": "诊断取消不提交、按钮和焦点恢复",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-01.json"
+  },
+  {
+    "id": "DR-02",
+    "title": "诊断安排开发保存空意见",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-02.json"
+  },
+  {
+    "id": "DR-03",
+    "title": "诊断继续修改保存多行意见",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-03.json"
+  },
+  {
+    "id": "DR-04",
+    "title": "诊断暂缓移入其他建议",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-04.json"
+  },
+  {
+    "id": "DR-05",
+    "title": "诊断拒绝保存",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-05.json"
+  },
+  {
+    "id": "DR-06",
+    "title": "诊断确认已解决保存复核依据",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-06.json"
+  },
+  {
+    "id": "DR-07",
+    "title": "长期记忆取消不写入",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-07.json"
+  },
+  {
+    "id": "DR-08",
+    "title": "长期记忆空内容拦截",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-08.json"
+  },
+  {
+    "id": "DR-09",
+    "title": "长期记忆多行编辑保存",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-09.json"
+  },
+  {
+    "id": "DR-10",
+    "title": "长期记忆删除确认提示",
+    "status": "通过",
+    "scope": "仅打开及取消，不执行最终动作",
+    "evidence": "case-10.json"
+  },
+  {
+    "id": "DR-11",
+    "title": "长期记忆删除取消保留记录",
+    "status": "通过",
+    "scope": "仅打开及取消，不执行最终动作",
+    "evidence": "case-11.json"
+  },
+  {
+    "id": "DR-12",
+    "title": "候选意见取消不改变版本",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-12.json"
+  },
+  {
+    "id": "DR-13",
+    "title": "候选继续修改记录保存",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-13.json"
+  },
+  {
+    "id": "DR-14",
+    "title": "候选暂缓记录保存",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-14.json"
+  },
+  {
+    "id": "DR-15",
+    "title": "候选拒绝记录保存",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-15.json"
+  },
+  {
+    "id": "DR-16",
+    "title": "回滚确认可打开但未执行最终动作",
+    "status": "通过",
+    "scope": "仅打开及取消，不执行最终动作",
+    "evidence": "case-16.json"
+  },
+  {
+    "id": "DR-17",
+    "title": "P1复盘必填检查未回退",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-17.json"
+  },
+  {
+    "id": "DR-18",
+    "title": "原风险演示显式计算",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-18.json"
+  },
+  {
+    "id": "DR-20",
+    "title": "后退恢复全部动态输入",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-20.json"
+  },
+  {
+    "id": "DR-21",
+    "title": "刷新恢复未完成行、零和负值",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-21.json"
+  },
+  {
+    "id": "DR-22",
+    "title": "不完整草稿不能计算",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-22.json"
+  },
+  {
+    "id": "DR-23",
+    "title": "改代码不丢压力损失",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-23.json"
+  },
+  {
+    "id": "DR-24",
+    "title": "删除行刷新后不复活",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-24.json"
+  },
+  {
+    "id": "DR-25",
+    "title": "非法JSON刷新保留文本但不覆盖表单",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-25.json"
+  },
+  {
+    "id": "DR-26",
+    "title": "非法JSON显式导入失败不改已有字段",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-26.json"
+  },
+  {
+    "id": "DR-27",
+    "title": "独立标签不加载另一标签组合",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-27.json"
+  },
+  {
+    "id": "DR-28",
+    "title": "各标签币种草稿独立",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-28.json"
+  },
+  {
+    "id": "DR-29",
+    "title": "合法JSON导入后计算结果保持",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-29.json"
+  },
+  {
+    "id": "DR-30",
+    "title": "真实断连时保留记忆输入并可重试",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-30.json"
+  },
+  {
+    "id": "DR-31",
+    "title": "网络恢复后重试成功",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-31.json"
+  },
+  {
+    "id": "DR-32",
+    "title": "聊天删除确认可打开",
+    "status": "通过",
+    "scope": "仅打开及取消，不执行最终动作",
+    "evidence": "case-32.json"
+  },
+  {
+    "id": "DR-33",
+    "title": "聊天删除取消保留会话并恢复焦点",
+    "status": "通过",
+    "scope": "仅打开及取消，不执行最终动作",
+    "evidence": "case-33.json"
+  },
+  {
+    "id": "DR-34",
+    "title": "原聊天重命名保存正常",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-34.json"
+  },
+  {
+    "id": "DR-36",
+    "title": "多行弹窗键盘焦点限定",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-36.json"
+  },
+  {
+    "id": "DR-37",
+    "title": "多行弹窗Escape取消",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-37.json"
+  },
+  {
+    "id": "DR-38",
+    "title": "实际390px多行弹窗布局",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-38.json"
+  },
+  {
+    "id": "DR-39",
+    "title": "实际390px风险草稿布局",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-39.json"
+  },
+  {
+    "id": "DR-40",
+    "title": "结构错误JSON不再部分清空表单",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-40.json"
+  },
+  {
+    "id": "DR-41",
+    "title": "结构错误JSON刷新后原组合仍保留",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-41.json"
+  },
+  {
+    "id": "DR-42",
+    "title": "前进后退往返不丢风险草稿",
+    "status": "通过",
+    "scope": "见证据中的实际操作结果",
+    "evidence": "case-42.json"
+  },
+  {
+    "id": "LIMIT-1",
+    "title": "长期记忆最终删除",
+    "status": "未测试",
+    "scope": "不可恢复删除或正式文件操作；本轮不执行最终动作。通用弹窗提交与接口绑定另有自动化回归。",
+    "evidence": null
+  },
+  {
+    "id": "LIMIT-2",
+    "title": "聊天会话最终删除",
+    "status": "未测试",
+    "scope": "不可恢复删除或正式文件操作；本轮不执行最终动作。通用弹窗提交与接口绑定另有自动化回归。",
+    "evidence": null
+  },
+  {
+    "id": "LIMIT-3",
+    "title": "工程候选正式启用",
+    "status": "未测试",
+    "scope": "不可恢复删除或正式文件操作；本轮不执行最终动作。通用弹窗提交与接口绑定另有自动化回归。",
+    "evidence": null
+  },
+  {
+    "id": "LIMIT-4",
+    "title": "工程候选实际回滚",
+    "status": "未测试",
+    "scope": "不可恢复删除或正式文件操作；本轮不执行最终动作。通用弹窗提交与接口绑定另有自动化回归。",
+    "evidence": null
+  }
+]

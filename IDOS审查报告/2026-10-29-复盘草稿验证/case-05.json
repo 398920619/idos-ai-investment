@@ -1,0 +1,24 @@
+{
+  "name": "前进后退再刷新完整草稿恢复",
+  "fields": {
+    "fDue": "2099-12-01",
+    "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+    "fMetric": "QA计数（非财务数据）",
+    "fPeriod": "QA-2099",
+    "fPrediction": "0",
+    "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+    "fSource": "QA隔离测试夹具，不是真实资料",
+    "fThesis": "QA隔离复盘流程：不是投资预测",
+    "fTolerance": "0",
+    "fVersion": "QA-review-draft-45"
+  },
+  "notice": "",
+  "records": "",
+  "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+  "sameFields": true,
+  "risk": [
+    "DEMO-B",
+    "DEMO-A",
+    "QA-RISK-ISOLATED"
+  ]
+}

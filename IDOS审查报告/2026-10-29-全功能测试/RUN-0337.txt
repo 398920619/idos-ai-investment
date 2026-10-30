@@ -1,0 +1,1608 @@
+- banner:
+  - link "IDOS":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 未来展望 · 现实证据 · 后续检验
+  - heading "经济预测" [level=1]
+  - paragraph: 先看中美经济方向，再看增长与通胀的历史和未来。点开图旁依据，核对日期、口径与来源。
+  - button "读取最新已采集结果"
+  - status: 已读取。同一份宏观快照集中展示；季度路径、历史检验与修订单独切换。机构出版物已标注发布日期，尚未核对的年份不会补造。
+  - navigation "经济图表目录":
+    - link "中美时钟":
+      - /url: "#macro-observation"
+    - link "增长与通胀展望":
+      - /url: "#macroReader"
+    - link "行业传导":
+      - /url: "#macro-transmission"
+  - heading "中美经济时钟 · 增长 × 通胀动量" [level=2]
+  - paragraph: 两国按各自口径并排观察，不比较点的远近。增长放缓不等于衰退，通胀回落不等于物价下降。
+  - figure "中国增长与通胀动量。增长变化-0.10，通胀变化-0.40个百分点。":
+    - generic: 中国
+    - generic: 增长下行／通胀下行
+    - generic: 通胀动能变化 ↑
+    - text: 增长下行
+    - text: 通胀上行
+    - text: 增长上行
+    - text: 通胀上行
+    - text: 增长下行
+    - text: 通胀下行
+    - text: 增长上行
+    - text: 通胀下行
+    - generic: "+0.63"
+    - generic: −0.63
+    - generic: "0"
+    - generic "中国：增长变化 -0.10；通胀变化 -0.40 个百分点":
+      - generic: 中国
+    - generic: ← 增长减速 增长动能变化（百分点） 增长加速 →
+    - generic: 增长 -0.10 个百分点
+    - generic: 通胀 -0.40 个百分点
+    - generic: 保存水平 · GDP累计同比 4.60% · 2026Q3（累计同比）
+    - generic: CPI同比 0.90% · 2026-09（窗口末月）
+    - paragraph: 灰色带：±0.1个百分点描述性横盘区，并非统计显著性。
+    - generic "观察窗口与定位依据"
+  - figure "美国增长与通胀动量。增长变化-0.30，通胀变化-0.36个百分点。":
+    - generic: 美国
+    - generic: 增长下行／通胀下行 · 通胀信号分化
+    - generic: 通胀动能变化 ↑
+    - text: 增长下行
+    - text: 通胀上行
+    - text: 增长上行
+    - text: 通胀上行
+    - text: 增长下行
+    - text: 通胀下行
+    - text: 增长上行
+    - text: 通胀下行
+    - generic: "+0.63"
+    - generic: −0.63
+    - generic: "0"
+    - generic "美国：增长变化 -0.30；通胀变化 -0.36 个百分点":
+      - generic: 美国
+    - generic: ← 增长减速 增长动能变化（百分点） 增长加速 →
+    - generic: 增长 -0.30 个百分点
+    - generic: 通胀 -0.36 个百分点
+    - generic: 保存水平 · 实际GDP季度环比折年率 2.20% · 2026Q2
+    - generic: CPI同比 3.74% · 2026-09（窗口末月）
+    - paragraph: 灰色带：±0.1个百分点描述性横盘区，并非统计显著性。
+    - generic "观察窗口与定位依据"
+  - generic "当前数值、来源和趋势计算明细"
+  - heading "美国政策事实" [level=3]
+  - paragraph:
+    - text: 2026-10-28 · 维持
+    - text: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent
+  - link "官方公告":
+    - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+  - paragraph: 政策事实独立于趋势象限；最新政策行动以上述公告为准。
+  - text: 国家
+  - combobox "国家":
+    - option "中国" [selected]
+    - option "美国"
+  - text: 指标
+  - combobox "指标":
+    - option "GDP · 全年实际增长" [selected]
+    - option "CPI · 全年平均涨幅"
+  - paragraph: 统计计算生成 2026/10/22 12:59:16 · 机构参照核对 2026-10-20 · official-outlooks/20261020.2
+  - navigation "宏观研究视图":
+    - button "未来年度展望"
+    - button "季度与月份"
+    - button "历史能力检验"
+    - button "预测修订与历史" [pressed]
+  - heading "中国GDP累计同比" [level=2]
+  - generic "指标口径、统计截期与回测摘要"
+  - heading "同一目标期的预测修订" [level=3]
+  - paragraph: 首次保存，没有上轮预测可比较
+  - paragraph: 暂无可比较的同目标期。
+  - heading "真正保存后发生的结果 · 0点" [level=3]
+  - paragraph: 只评价新观察值进入本机以前已保存的预测；首次运行没有可结算记录。官方首次公布版本未接入，不能把本机首见值称为官方初值。
+  - paragraph: 暂无可结算记录；不把历史回填成当时预测。
+  - generic "全部统计预测保存版本（6）"
+  - paragraph: 旧数值不覆盖。打开历史版本仅读取；不会附上当前机构参照冒充当时信息。
+  - list:
+    - button "2026/10/28 21:18:40"
+    - text: · damped-ar1-rolling/20261020.2
+    - button "2026/10/28 19:08:51"
+    - text: · damped-ar1-rolling/20261020.2
+    - button "2026/10/28 17:12:57"
+    - text: · damped-ar1-rolling/20261020.2
+    - button "2026/10/25 18:28:03"
+    - text: · damped-ar1-rolling/20261020.2
+    - button "2026/10/23 23:38:31"
+    - text: · damped-ar1-rolling/20261020.2
+    - button "2026/10/22 12:59:16"
+    - text: · damped-ar1-rolling/20261020.2
+  - paragraph: 已读取旧版本，没有重算或调用AI。
+  - paragraph: 历史统计快照 2026/10/22 12:59:16；没有附加今天的机构预测，不代表最新判断。
+  - article:
+    - heading "中国GDP累计同比" [level=2]
+    - paragraph: 最新观察期 2026Q3 · 获取 2026/10/22 12:59:04 · 已获取，尚未独立核验
+    - paragraph: 同期限检查：5个期限中，4个未优于上一期不变基线。这里只描述本样本。
+    - paragraph: 2026年全年估计
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 5.35%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2027年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 6.15%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2028年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 6.22%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 三年共用说明 · IDOS主判断：尚未建立经独立年度验证的主预测。
+    - paragraph: 未附机构参照版本；本机统计对照不等于可靠主预测。 年度误差尚未独立验证；季度回测成绩不能证明未来两年准确。
+    - generic "季度 / 月份路径：目标年、公布值与统计对照"
+    - generic "历史能力检验与计算记录"
+    - paragraph: 观察序列来源：国家统计局，经 AKShare macro_china_gdp 聚合 · 本次下载历史；历史发布版本未核验
+  - article:
+    - heading "美国实际GDP" [level=2]
+    - paragraph: 最新观察期 2026Q2 · 获取 2026/10/22 12:59:15 · 已从接口取得，仍须核对口径
+    - paragraph: 同期限检查：5个期限中，0个未优于上一期不变基线。这里只描述本样本。
+    - paragraph: 2026年全年估计
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 2.30%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2027年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 2.59%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2028年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 2.61%
+    - generic: 统计条件预测 · 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 三年共用说明 · IDOS主判断：尚未建立经独立年度验证的主预测。
+    - paragraph: 未附机构参照版本；本机统计对照不等于可靠主预测。 年度误差尚未独立验证；季度回测成绩不能证明未来两年准确。
+    - generic "季度 / 月份路径：目标年、公布值与统计对照"
+    - generic "历史能力检验与计算记录"
+    - paragraph:
+      - text: 观察序列来源：
+      - link "https://fred.stlouisfed.org/graph/?id=GDPC1":
+        - /url: https://fred.stlouisfed.org/graph/?id=GDPC1
+      - text: · 本次下载的最新修订历史；历史可见版本未接入
+  - article:
+    - heading "中国CPI同比" [level=2]
+    - paragraph: 最新观察期 2026-09 · 获取 2026/10/22 12:59:04 · 已获取，尚未独立核验
+    - paragraph: 同期限检查：7个期限中，1个未优于上一期不变基线。这里只描述本样本。
+    - paragraph: 2026年全年估计
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 0.83%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2027年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 0.74%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2028年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 0.72%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 三年共用说明 · IDOS主判断：尚未建立经独立年度验证的主预测。
+    - paragraph: 未附机构参照版本；本机统计对照不等于可靠主预测。 年度误差尚未独立验证；季度回测成绩不能证明未来两年准确。
+    - generic "季度 / 月份路径：目标年、公布值与统计对照"
+    - generic "历史能力检验与计算记录"
+    - paragraph: 观察序列来源：国家统计局，经 AKShare macro_china_cpi 聚合 · 本次下载历史；历史发布版本未核验
+  - article:
+    - heading "美国总体CPI同比" [level=2]
+    - paragraph: 最新观察期 2026-09 · 获取 2026/10/22 12:59:16 · 已从接口取得，仍须核对口径
+    - paragraph: 同期限检查：7个期限中，1个未优于上一期不变基线。这里只描述本样本。
+    - paragraph: 2026年全年估计
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 3.84%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2027年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 4.11%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 2028年年度展望
+    - paragraph: 本版未收录该年可核对的机构原始预测，不能沿用上年值。
+    - text: 本机统计对照 · 非主判断
+    - strong: 暂不可计算
+    - generic: 缺少可比水平/指数 · 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比
+    - generic: 另列十二月同比 4.26%（不是全年平均）
+    - generic "统计假设、敏感性与缺口"
+    - paragraph: 三年共用说明 · IDOS主判断：尚未建立经独立年度验证的主预测。
+    - paragraph: 未附机构参照版本；本机统计对照不等于可靠主预测。 年度误差尚未独立验证；季度回测成绩不能证明未来两年准确。
+    - generic "季度 / 月份路径：目标年、公布值与统计对照"
+    - generic "历史能力检验与计算记录"
+    - paragraph:
+      - text: 观察序列来源：
+      - link "https://fred.stlouisfed.org/graph/?id=CPIAUCNS":
+        - /url: https://fred.stlouisfed.org/graph/?id=CPIAUCNS
+      - text: · 本次下载的最新修订历史；历史可见版本未接入
+  - generic "来源版本、更新时间与运行状态"
+  - heading "行业因子传导" [level=2]
+  - heading "行业 × 因子 β 热图" [level=3]
+  - paragraph: 蓝色：β>0，同向 · 紫色：β<0，反向 · 浅灰：β=0；色深表示绝对值，格内保留数值。
+  - paragraph: 颜色不能直接解释为受益或受损。方向取决于 β × 因子变动；冲击反向时影响方向也反转。
+  - table:
+    - rowgroup:
+      - row "行业 GDP +1个百分点 CPI +1个百分点 利率 +100基点 人民币贬值 +1%":
+        - columnheader "行业"
+        - columnheader "GDP +1个百分点"
+        - columnheader "CPI +1个百分点"
+        - columnheader "利率 +100基点"
+        - columnheader "人民币贬值 +1%"
+    - rowgroup:
+      - row "银行 +0.80 -0.20 +1.20 -0.10":
+        - cell "银行"
+        - cell "+0.80"
+        - cell "-0.20"
+        - cell "+1.20"
+        - cell "-0.10"
+      - row "保险 +0.60 +0.10 +0.80 -0.20":
+        - cell "保险"
+        - cell "+0.60"
+        - cell "+0.10"
+        - cell "+0.80"
+        - cell "-0.20"
+      - row "房地产 +0.50 -0.30 -1.00 +0.10":
+        - cell "房地产"
+        - cell "+0.50"
+        - cell "-0.30"
+        - cell "-1.00"
+        - cell "+0.10"
+      - row "白酒/消费 +0.60 -0.90 -0.30 -0.20":
+        - cell "白酒/消费"
+        - cell "+0.60"
+        - cell "-0.90"
+        - cell "-0.30"
+        - cell "-0.20"
+      - row "半导体/科技 +1.20 -0.50 -0.80 +0.60":
+        - cell "半导体/科技"
+        - cell "+1.20"
+        - cell "-0.50"
+        - cell "-0.80"
+        - cell "+0.60"
+      - row "软件/云计算 +1.00 -0.60 -1.10 +0.30":
+        - cell "软件/云计算"
+        - cell "+1.00"
+        - cell "-0.60"
+        - cell "-1.10"
+        - cell "+0.30"
+      - row "互联网/平台 +1.10 -0.40 -0.70 +0.20":
+        - cell "互联网/平台"
+        - cell "+1.10"
+        - cell "-0.40"
+        - cell "-0.70"
+        - cell "+0.20"
+      - row "新能源/电池 +1.30 -0.60 -0.90 +0.50":
+        - cell "新能源/电池"
+        - cell "+1.30"
+        - cell "-0.60"
+        - cell "-0.90"
+        - cell "+0.50"
+      - row "汽车/新能源 +1.40 -0.50 -0.60 +0.70":
+        - cell "汽车/新能源"
+        - cell "+1.40"
+        - cell "-0.50"
+        - cell "-0.60"
+        - cell "+0.70"
+      - row "医药 +0.50 -0.10 -0.40 +0.10":
+        - cell "医药"
+        - cell "+0.50"
+        - cell "-0.10"
+        - cell "-0.40"
+        - cell "+0.10"
+      - row "公用事业/铁路 +0.30 +0.20 -0.50 -0.30":
+        - cell "公用事业/铁路"
+        - cell "+0.30"
+        - cell "+0.20"
+        - cell "-0.50"
+        - cell "-0.30"
+      - row "能源/石油 +0.40 +0.90 +0.20 +0.30":
+        - cell "能源/石油"
+        - cell "+0.40"
+        - cell "+0.90"
+        - cell "+0.20"
+        - cell "+0.30"
+      - row "潮玩/盲盒/Z世代 +1.00 -0.70 -1.20 +0.80":
+        - cell "潮玩/盲盒/Z世代"
+        - cell "+1.00"
+        - cell "-0.70"
+        - cell "-1.20"
+        - cell "+0.80"
+  - paragraph: 当前系数来自产品方案设定，未经历史回归及样本外校准。这是条件研究工具，不是实测预测能力。
+  - generic "常见冲击的研究假说与传导限制"
+  - generic "条件冲击推演 · 假设变化如何传导"
+  - generic "宏观报告 · 保存、读取与导出"
+  - paragraph: 按本次可取得的观察快照与机构出版物生成，不调用AI。机构版本与统计快照分别保存，旧报告不会因打开而重新生成。
+  - button "生成并保存宏观报告"
+  - button "读取最近保存报告"
+  - button "导出 Markdown"
+  - status: 保存快照 · 2026-10-29T02:19:15.229625+00:00；机构参照不等于已实现数据。
+  - article:
+    - heading "中美经济观察与年度展望" [level=1]
+    - paragraph: 报告生成时间：2026-10-29T02:19:15.229625+00:00
+    - heading "年度展望与判断状态" [level=2]
+    - paragraph: IDOS尚未建立通过独立年度验证的主预测；机构展望与本机统计对照分别展示，不合成为未经验证的共识。
+    - paragraph: 机构预测不是已实现数据。本机固定AR路径仅为统计对照；年度能力尚未独立验证。
+    - paragraph: 机构来源版本：official-outlooks/20261020.2；核对时间：2026-10-20
+    - paragraph: 这是本次核对并随软件保存的机构出版物版本，不是实时机构接口；本地六小时检查仅更新原有宏观观测与统计预测。新增机构版本需另行核对收录。
+    - paragraph: 未收录年份表示本版本尚未取得可核对原始数值，不代表机构没有发布；不延用上年数值，也不从第三方转载补齐。
+    - heading "中国GDP" [level=3]
+    - table:
+      - rowgroup:
+        - row "目标年份 机构预测（非实际值） 本机统计对照（非主判断） 口径与缺口":
+          - columnheader "目标年份"
+          - columnheader "机构预测（非实际值）"
+          - columnheader "本机统计对照（非主判断）"
+          - columnheader "口径与缺口"
+      - rowgroup:
+        - row "2026年 IMF 4.50%（发布 2026-10-13）；OECD 4.50%（发布 2026-09-23）；世界银行 4.20%（发布 2026-06-11；较旧出版物，并非最新观点） 5.35% 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比":
+          - cell "2026年"
+          - cell "IMF 4.50%（发布 2026-10-13）；OECD 4.50%（发布 2026-09-23）；世界银行 4.20%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "5.35%"
+          - cell "全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比"
+        - row "2027年 IMF 4.00%（发布 2026-10-13）；OECD 4.20%（发布 2026-09-23）；世界银行 4.30%（发布 2026-06-11；较旧出版物，并非最新观点） 6.15% 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比":
+          - cell "2027年"
+          - cell "IMF 4.00%（发布 2026-10-13）；OECD 4.20%（发布 2026-09-23）；世界银行 4.30%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "6.15%"
+          - cell "全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比"
+        - row "2028年 世界银行 4.20%（发布 2026-06-11；较旧出版物，并非最新观点） 6.22% 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比":
+          - cell "2028年"
+          - cell "世界银行 4.20%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "6.22%"
+          - cell "全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比"
+    - heading "美国GDP" [level=3]
+    - table:
+      - rowgroup:
+        - row "目标年份 机构预测（非实际值） 本机统计对照（非主判断） 口径与缺口":
+          - columnheader "目标年份"
+          - columnheader "机构预测（非实际值）"
+          - columnheader "本机统计对照（非主判断）"
+          - columnheader "口径与缺口"
+      - rowgroup:
+        - row "2026年 IMF 2.30%（发布 2026-10-13）；OECD 2.20%（发布 2026-09-23）；世界银行 2.20%（发布 2026-06-11；较旧出版物，并非最新观点） 2.30% 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速":
+          - cell "2026年"
+          - cell "IMF 2.30%（发布 2026-10-13）；OECD 2.20%（发布 2026-09-23）；世界银行 2.20%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "2.30%"
+          - cell "全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速"
+        - row "2027年 IMF 2.30%（发布 2026-10-13）；OECD 2.10%（发布 2026-09-23）；世界银行 2.10%（发布 2026-06-11；较旧出版物，并非最新观点） 2.59% 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速":
+          - cell "2027年"
+          - cell "IMF 2.30%（发布 2026-10-13）；OECD 2.10%（发布 2026-09-23）；世界银行 2.10%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "2.59%"
+          - cell "全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速"
+        - row "2028年 世界银行 2.00%（发布 2026-06-11；较旧出版物，并非最新观点） 2.61% 全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速":
+          - cell "2028年"
+          - cell "世界银行 2.00%（发布 2026-06-11；较旧出版物，并非最新观点）"
+          - cell "2.61%"
+          - cell "全年实际GDP同比%=当年四季可比GDP水平均值/上年四季水平均值−1；未平均折年增速"
+    - heading "中国CPI全年平均" [level=3]
+    - table:
+      - rowgroup:
+        - row "目标年份 机构预测（非实际值） 本机统计对照（非主判断） 口径与缺口":
+          - columnheader "目标年份"
+          - columnheader "机构预测（非实际值）"
+          - columnheader "本机统计对照（非主判断）"
+          - columnheader "口径与缺口"
+      - rowgroup:
+        - row "2026年 IMF 1.00%（发布 2026-10-13）；OECD 1.40%（发布 2026-09-23） 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.83%，不是全年平均":
+          - cell "2026年"
+          - cell "IMF 1.00%（发布 2026-10-13）；OECD 1.40%（发布 2026-09-23）"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.83%，不是全年平均"
+        - row "2027年 IMF 1.40%（发布 2026-10-13）；OECD 1.90%（发布 2026-09-23） 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.74%，不是全年平均":
+          - cell "2027年"
+          - cell "IMF 1.40%（发布 2026-10-13）；OECD 1.90%（发布 2026-09-23）"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.74%，不是全年平均"
+        - row "2028年 本版未收录可核对机构原值 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.72%，不是全年平均":
+          - cell "2028年"
+          - cell "本版未收录可核对机构原值"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 0.72%，不是全年平均"
+    - heading "美国CPI全年平均" [level=3]
+    - table:
+      - rowgroup:
+        - row "目标年份 机构预测（非实际值） 本机统计对照（非主判断） 口径与缺口":
+          - columnheader "目标年份"
+          - columnheader "机构预测（非实际值）"
+          - columnheader "本机统计对照（非主判断）"
+          - columnheader "口径与缺口"
+      - rowgroup:
+        - row "2026年 IMF 3.60%（发布 2026-10-13）；OECD 3.60%（发布 2026-09-23） 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 3.84%，不是全年平均":
+          - cell "2026年"
+          - cell "IMF 3.60%（发布 2026-10-13）；OECD 3.60%（发布 2026-09-23）"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 3.84%，不是全年平均"
+        - row "2027年 IMF 2.80%（发布 2026-10-13）；OECD 2.60%（发布 2026-09-23） 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 4.11%，不是全年平均":
+          - cell "2027年"
+          - cell "IMF 2.80%（发布 2026-10-13）；OECD 2.60%（发布 2026-09-23）"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 4.11%，不是全年平均"
+        - row "2028年 本版未收录可核对机构原值 不可计算 全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 4.26%，不是全年平均":
+          - cell "2028年"
+          - cell "本版未收录可核对机构原值"
+          - cell "不可计算"
+          - cell "全年CPI平均涨幅%=当年12个月指数均值/上年12个月指数均值−1；不是12月同比；另列十二月同比 4.26%，不是全年平均"
+    - heading "机构出处与定位" [level=2]
+    - paragraph: 机构预测不是已实现数据。不同发布日期和假设下的差异不是概率区间；CPI全年平均涨幅与十二月同比不可直接混比。
+    - list:
+      - paragraph:
+        - text: 中国 GDP：
+        - link "World Economic Outlook, October 2026":
+          - /url: https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf
+        - text: ；发布 2026-10-13；附表1.1.2，中国行；印刷页40 / PDF第56页；全年实际GDP同比
+      - paragraph:
+        - text: 中国 CPI：
+        - link "World Economic Outlook, October 2026":
+          - /url: https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf
+        - text: ；发布 2026-10-13；附表1.1.2，中国行，Consumer Prices；印刷页40 / PDF第56页；年均口径见脚注1；全年平均CPI涨幅
+      - paragraph:
+        - text: 美国 GDP：
+        - link "World Economic Outlook, October 2026":
+          - /url: https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf
+        - text: ；发布 2026-10-13；附表1.1.3，美国行；印刷页41 / PDF第57页；全年实际GDP同比
+      - paragraph:
+        - text: 美国 CPI：
+        - link "World Economic Outlook, October 2026":
+          - /url: https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf
+        - text: ；发布 2026-10-13；附表1.1.3，美国行，Consumer Prices；印刷页41 / PDF第57页；年均口径见脚注1；全年平均CPI涨幅
+      - paragraph:
+        - text: 中国 GDP：
+        - link "Economic Outlook, Interim Report September 2026":
+          - /url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/f751d02b-en.pdf
+        - text: ；发布 2026-09-23；正文第15段；印刷页14 / PDF第16页；全年实际GDP同比
+      - paragraph:
+        - text: 美国 GDP：
+        - link "Economic Outlook, Interim Report September 2026":
+          - /url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/f751d02b-en.pdf
+        - text: ；发布 2026-09-23；正文第13段；印刷页14 / PDF第16页；全年实际GDP同比
+      - paragraph:
+        - text: 中国 CPI：
+        - link "Economic Outlook, Interim Report September 2026":
+          - /url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/f751d02b-en.pdf
+        - text: ；发布 2026-09-23；正文第17段；印刷页15 / PDF第17页；全年平均CPI涨幅
+      - paragraph:
+        - text: 美国 CPI：
+        - link "Economic Outlook, Interim Report September 2026":
+          - /url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/f751d02b-en.pdf
+        - text: ；发布 2026-09-23；正文第16段；印刷页15 / PDF第17页；全年平均CPI涨幅
+      - paragraph:
+        - text: 中国 GDP：
+        - link "Global Economic Prospects, June 2026":
+          - /url: https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/related/GEP-Jun-2026-gdp-growth.pdf
+        - text: ；发布 2026-06-11；表1.1，中国行，2026f/2027f/2028f；官方单页PDF第1页（完整报告印刷页4）；全年实际GDP同比；保留已核对的6月出版物，不代表截至今天的最新世行观点；机构会另行修订预测。
+      - paragraph:
+        - text: 美国 GDP：
+        - link "Global Economic Prospects, June 2026":
+          - /url: https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/related/GEP-Jun-2026-gdp-growth.pdf
+        - text: ；发布 2026-06-11；表1.1，美国行，2026f/2027f/2028f；官方单页PDF第1页（完整报告印刷页4）；全年实际GDP同比；保留已核对的6月出版物，不代表截至今天的最新世行观点；机构会另行修订预测。
+    - heading "当前观察与适用范围" [level=2]
+    - paragraph: 基于本次取得的快照，不把趋势象限等同于衰退认定或买卖建议。不同指标观察期不同；最新修订历史不等于当时可见版本。
+    - heading "中国" [level=3]
+    - list:
+      - paragraph: GDP 同比%：4.60
+      - paragraph: CPI 同比%：0.90
+      - paragraph: 制造业 PMI：49.40
+      - paragraph: LPR 1Y%：3.00
+      - paragraph: 10Y 国债%：1.63
+    - paragraph: 研究象限：增长下行／通胀下行
+    - paragraph: 判断依据：水平、动量和政策分别判断；不同通胀口径冲突时不输出统一下降结论。
+    - paragraph: 增长变化 -0.10000000000000053，通胀变化 -0.3999999999999999 个百分点。
+    - paragraph: GDP比较相邻季度，CPI比较相邻3个月均值；均展示六个月观察窗口，截止期可能不同。不是衰退认定或政策预测。
+    - heading "gdp趋势依据" [level=4]
+    - paragraph: 相邻披露季度的累计同比比较；累计窗口不同，不代表单季增速变化
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026Q2（累计同比） 4.7":
+          - cell "2026Q2（累计同比）"
+          - cell "4.7"
+        - row "2026Q3（累计同比） 4.6":
+          - cell "2026Q3（累计同比）"
+          - cell "4.6"
+    - heading "cpi趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 1.2":
+          - cell "2026-04"
+          - cell "1.2"
+        - row "2026-05 1.2":
+          - cell "2026-05"
+          - cell "1.2"
+        - row "2026-06 1.0":
+          - cell "2026-06"
+          - cell "1.0"
+        - row "2026-07 0.5":
+          - cell "2026-07"
+          - cell "0.5"
+        - row "2026-08 0.8":
+          - cell "2026-08"
+          - cell "0.8"
+        - row "2026-09 0.9":
+          - cell "2026-09"
+          - cell "0.9"
+    - heading "美国" [level=3]
+    - list:
+      - paragraph: 实际GDP 季调环比折年率%：2.20
+      - paragraph: CPI 同比%：3.74
+      - paragraph: 10Y 国债%：5.05
+    - paragraph: 研究象限：增长下行／通胀下行 · 通胀信号分化
+    - paragraph: 判断依据：水平、动量和政策分别判断；不同通胀口径冲突时不输出统一下降结论。
+    - paragraph: 增长变化 -0.2999999999999998，通胀变化 -0.36396212403072203 个百分点。
+    - paragraph: GDP比较相邻季度，CPI比较相邻3个月均值；均展示六个月观察窗口，截止期可能不同。不是衰退认定或政策预测。
+    - heading "gdp趋势依据" [level=4]
+    - paragraph: 相邻季度比较
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026Q1 2.5":
+          - cell "2026Q1"
+          - cell "2.5"
+        - row "2026Q2 2.2":
+          - cell "2026Q2"
+          - cell "2.2"
+    - heading "cpi趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 3.8108449321217597":
+          - cell "2026-04"
+          - cell "3.8108449321217597"
+        - row "2026-05 4.248674039164446":
+          - cell "2026-05"
+          - cell "4.248674039164446"
+        - row "2026-06 3.5314250637863864":
+          - cell "2026-06"
+          - cell "3.5314250637863864"
+        - row "2026-07 3.364825041479902":
+          - cell "2026-07"
+          - cell "3.364825041479902"
+        - row "2026-08 3.3965478924364856":
+          - cell "2026-08"
+          - cell "3.3965478924364856"
+        - row "2026-09 3.737684729064039":
+          - cell "2026-09"
+          - cell "3.737684729064039"
+    - heading "美国实际GDP（季调环比折年率）趋势依据" [level=4]
+    - paragraph: 相邻季度比较
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026Q1 2.5":
+          - cell "2026Q1"
+          - cell "2.5"
+        - row "2026Q2 2.2":
+          - cell "2026Q2"
+          - cell "2.2"
+    - heading "美国总体CPI（未季调同比）趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 3.8108449321217597":
+          - cell "2026-04"
+          - cell "3.8108449321217597"
+        - row "2026-05 4.248674039164446":
+          - cell "2026-05"
+          - cell "4.248674039164446"
+        - row "2026-06 3.5314250637863864":
+          - cell "2026-06"
+          - cell "3.5314250637863864"
+        - row "2026-07 3.364825041479902":
+          - cell "2026-07"
+          - cell "3.364825041479902"
+        - row "2026-08 3.3965478924364856":
+          - cell "2026-08"
+          - cell "3.3965478924364856"
+        - row "2026-09 3.737684729064039":
+          - cell "2026-09"
+          - cell "3.737684729064039"
+    - heading "美国核心CPI（未季调同比）趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 2.7501797653106452":
+          - cell "2026-04"
+          - cell "2.7501797653106452"
+        - row "2026-05 2.850914020683404":
+          - cell "2026-05"
+          - cell "2.850914020683404"
+        - row "2026-06 2.594072431813488":
+          - cell "2026-06"
+          - cell "2.594072431813488"
+        - row "2026-07 2.4782661559973107":
+          - cell "2026-07"
+          - cell "2.4782661559973107"
+        - row "2026-08 2.4459799375700753":
+          - cell "2026-08"
+          - cell "2.4459799375700753"
+        - row "2026-09 2.5643583511686607":
+          - cell "2026-09"
+          - cell "2.5643583511686607"
+    - heading "美国总体CPI（季调环比）趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 0.6400377846336402":
+          - cell "2026-04"
+          - cell "0.6400377846336402"
+        - row "2026-05 0.47291422864139676":
+          - cell "2026-05"
+          - cell "0.47291422864139676"
+        - row "2026-06 -0.42248165303806484":
+          - cell "2026-06"
+          - cell "-0.42248165303806484"
+        - row "2026-07 0.07366914435544825":
+          - cell "2026-07"
+          - cell "0.07366914435544825"
+        - row "2026-08 0.3960181843858157":
+          - cell "2026-08"
+          - cell "0.3960181843858157"
+        - row "2026-09 0.6485480245771891":
+          - cell "2026-09"
+          - cell "0.6485480245771891"
+    - heading "美国核心CPI（季调环比）趋势依据" [level=4]
+    - paragraph: 最近3个月均值减此前3个月均值
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026-04 0.376460730477457":
+          - cell "2026-04"
+          - cell "0.376460730477457"
+        - row "2026-05 0.20809544962627768":
+          - cell "2026-05"
+          - cell "0.20809544962627768"
+        - row "2026-06 -0.016660666843182348":
+          - cell "2026-06"
+          - cell "-0.016660666843182348"
+        - row "2026-07 0.2154345141564873":
+          - cell "2026-07"
+          - cell "0.2154345141564873"
+        - row "2026-08 0.2897956881014574":
+          - cell "2026-08"
+          - cell "0.2897956881014574"
+        - row "2026-09 0.3348481932704761":
+          - cell "2026-09"
+          - cell "0.3348481932704761"
+    - heading "美国实际GDP水平（季调折年）趋势依据" [level=4]
+    - paragraph: 相邻季度比较
+    - table:
+      - rowgroup:
+        - row "观察期 数值":
+          - columnheader "观察期"
+          - columnheader "数值"
+      - rowgroup:
+        - row "2026Q1 24274.383":
+          - cell "2026Q1"
+          - cell "24274.383"
+        - row "2026Q2 24408.011":
+          - cell "2026Q2"
+          - cell "24408.011"
+    - heading "汇率" [level=3]
+    - list:
+      - listitem: USDCNY：6.66
+    - heading "美国政策事实" [level=2]
+    - paragraph: 2026-10-28 · 维持
+    - paragraph: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent
+    - paragraph:
+      - link "美联储原文":
+        - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+    - paragraph: 政策事实独立于增长与通胀趋势象限，不从象限自动推导加息或降息。
+    - heading "传导路径与反对证据" [level=2]
+    - list:
+      - paragraph: 需求变化可能影响销量与产能利用率，需由公司分部和订单数据确认。
+      - paragraph: 通胀和利率可能影响成本、融资和折现率，不能直接套成公司利润或股价变化。
+      - paragraph: 汇率影响取决于收入、成本、融资币种及套期保值，不能仅按上市地点判断。
+      - paragraph: 行业β是未做历史回归的预设条件系数；不以其数值宣称未来收益。
+    - heading "季度与月份统计对照、历史能力" [level=2]
+    - paragraph: 统计快照版本：macrof-f2b3a707b6dc499267f4b39457837945e7f34ed8270be6ad32a0c0760737710a；生成时间：2026-10-22T04:59:16.336205+00:00
+    - paragraph: 沿用6小时采集缓存；加载或巡检取得新增/修订数据后保存新一轮。相同输入和模型不重复保存。仅本地服务运行时执行，电脑关闭时不会更新。
+    - paragraph: 采集、重算、验证与保存均为本地规则和数学计算，不调用AI；更换模型规则需另行验收。
+    - paragraph: 逐期、同跨度回测。年度汇总是水平路径的计算结果，其年度误差尚未独立回测，不继承季度模型的准确率。
+    - heading "中国GDP累计同比" [level=3]
+    - paragraph: 累计实际同比%；Q4累计同比即全年同比，其他季度不代表单季同比
+    - table:
+      - rowgroup:
+        - row "当年目标期间 数值% 状态":
+          - columnheader "当年目标期间"
+          - columnheader "数值%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026Q1 5.00 已取得公布值":
+          - cell "2026Q1"
+          - cell "5.00"
+          - cell "已取得公布值"
+        - row "2026Q2 4.70 已取得公布值":
+          - cell "2026Q2"
+          - cell "4.70"
+          - cell "已取得公布值"
+        - row "2026Q3 4.60 已取得公布值":
+          - cell "2026Q3"
+          - cell "4.60"
+          - cell "已取得公布值"
+        - row "2026Q4 5.35 当期估计":
+          - cell "2026Q4"
+          - cell "5.35"
+          - cell "当期估计"
+    - table:
+      - rowgroup:
+        - row "未来目标期 统计对照% 状态":
+          - columnheader "未来目标期"
+          - columnheader "统计对照%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026Q4 5.35 当期估计":
+          - cell "2026Q4"
+          - cell "5.35"
+          - cell "当期估计"
+        - row "2027Q1 5.75 预测":
+          - cell "2027Q1"
+          - cell "5.75"
+          - cell "预测"
+        - row "2027Q2 5.97 预测":
+          - cell "2027Q2"
+          - cell "5.97"
+          - cell "预测"
+        - row "2027Q3 6.09 预测":
+          - cell "2027Q3"
+          - cell "6.09"
+          - cell "预测"
+        - row "2027Q4 6.15 预测":
+          - cell "2027Q4"
+          - cell "6.15"
+          - cell "预测"
+        - row "2028Q1 6.19 预测":
+          - cell "2028Q1"
+          - cell "6.19"
+          - cell "预测"
+        - row "2028Q2 6.20 预测":
+          - cell "2028Q2"
+          - cell "6.20"
+          - cell "预测"
+        - row "2028Q3 6.21 预测":
+          - cell "2028Q3"
+          - cell "6.21"
+          - cell "预测"
+        - row "2028Q4 6.22 预测":
+          - cell "2028Q4"
+          - cell "6.22"
+          - cell "预测"
+        - row "2029Q1 6.22 预测":
+          - cell "2029Q1"
+          - cell "6.22"
+          - cell "预测"
+        - row "2029Q2 6.22 预测":
+          - cell "2029Q2"
+          - cell "6.22"
+          - cell "预测"
+        - row "2029Q3 6.22 预测":
+          - cell "2029Q3"
+          - cell "6.22"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "历史预测跨度 样本 模型RMSE 上一期不变RMSE 本样本比较":
+          - columnheader "历史预测跨度"
+          - columnheader "样本"
+          - columnheader "模型RMSE"
+          - columnheader "上一期不变RMSE"
+          - columnheader "本样本比较"
+      - rowgroup:
+        - row "1季 12 0.77 0.20 未优于基准或历史不足":
+          - cell "1季"
+          - cell "12"
+          - cell "0.77"
+          - cell "0.20"
+          - cell "未优于基准或历史不足"
+        - row "2季 12 1.25 0.34 未优于基准或历史不足":
+          - cell "2季"
+          - cell "12"
+          - cell "1.25"
+          - cell "0.34"
+          - cell "未优于基准或历史不足"
+        - row "4季 12 1.72 0.81 未优于基准或历史不足":
+          - cell "4季"
+          - cell "12"
+          - cell "1.72"
+          - cell "0.81"
+          - cell "未优于基准或历史不足"
+        - row "8季 12 2.33 1.39 未优于基准或历史不足":
+          - cell "8季"
+          - cell "12"
+          - cell "2.33"
+          - cell "1.39"
+          - cell "未优于基准或历史不足"
+        - row "12季 12 2.73 5.14 优于基准":
+          - cell "12季"
+          - cell "12"
+          - cell "2.73"
+          - cell "5.14"
+          - cell "优于基准"
+    - paragraph: 限制：单变量统计基准；不解释消费、投资或政策的因果贡献。远期主要向样本均值收敛，属于条件研究路径。；回测使用本次可取得的最新修订历史，原始历史发布版本尚未接入；不能声称没有修订前视偏差。；不将模型范围称为置信区间，不将一年期回测成绩用于证明三年期预测可靠。；中国GDP为累计同比，各季度口径不同；此基准没有单季实际GDP水平，不能拆出单季增长或需求贡献。
+    - heading "美国实际GDP" [level=3]
+    - paragraph: 季调环比折年率%；由GDPC1可比实际GDP水平重算
+    - table:
+      - rowgroup:
+        - row "当年目标期间 数值% 状态":
+          - columnheader "当年目标期间"
+          - columnheader "数值%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026Q1 2.49 已取得公布值":
+          - cell "2026Q1"
+          - cell "2.49"
+          - cell "已取得公布值"
+        - row "2026Q2 2.22 已取得公布值":
+          - cell "2026Q2"
+          - cell "2.22"
+          - cell "已取得公布值"
+        - row "2026Q3 2.61 已结束、尚未取得公布值的估计":
+          - cell "2026Q3"
+          - cell "2.61"
+          - cell "已结束、尚未取得公布值的估计"
+        - row "2026Q4 2.61 当期估计":
+          - cell "2026Q4"
+          - cell "2.61"
+          - cell "当期估计"
+    - table:
+      - rowgroup:
+        - row "未来目标期 统计对照% 状态":
+          - columnheader "未来目标期"
+          - columnheader "统计对照%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026Q3 2.61 已结束、尚未取得公布值的估计":
+          - cell "2026Q3"
+          - cell "2.61"
+          - cell "已结束、尚未取得公布值的估计"
+        - row "2026Q4 2.61 当期估计":
+          - cell "2026Q4"
+          - cell "2.61"
+          - cell "当期估计"
+        - row "2027Q1 2.61 预测":
+          - cell "2027Q1"
+          - cell "2.61"
+          - cell "预测"
+        - row "2027Q2 2.61 预测":
+          - cell "2027Q2"
+          - cell "2.61"
+          - cell "预测"
+        - row "2027Q3 2.61 预测":
+          - cell "2027Q3"
+          - cell "2.61"
+          - cell "预测"
+        - row "2027Q4 2.61 预测":
+          - cell "2027Q4"
+          - cell "2.61"
+          - cell "预测"
+        - row "2028Q1 2.61 预测":
+          - cell "2028Q1"
+          - cell "2.61"
+          - cell "预测"
+        - row "2028Q2 2.61 预测":
+          - cell "2028Q2"
+          - cell "2.61"
+          - cell "预测"
+        - row "2028Q3 2.61 预测":
+          - cell "2028Q3"
+          - cell "2.61"
+          - cell "预测"
+        - row "2028Q4 2.61 预测":
+          - cell "2028Q4"
+          - cell "2.61"
+          - cell "预测"
+        - row "2029Q1 2.61 预测":
+          - cell "2029Q1"
+          - cell "2.61"
+          - cell "预测"
+        - row "2029Q2 2.61 预测":
+          - cell "2029Q2"
+          - cell "2.61"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "历史预测跨度 样本 模型RMSE 上一期不变RMSE 本样本比较":
+          - columnheader "历史预测跨度"
+          - columnheader "样本"
+          - columnheader "模型RMSE"
+          - columnheader "上一期不变RMSE"
+          - columnheader "本样本比较"
+      - rowgroup:
+        - row "1季 12 1.47 2.15 优于基准":
+          - cell "1季"
+          - cell "12"
+          - cell "1.47"
+          - cell "2.15"
+          - cell "优于基准"
+        - row "2季 12 1.47 2.30 优于基准":
+          - cell "2季"
+          - cell "12"
+          - cell "1.47"
+          - cell "2.30"
+          - cell "优于基准"
+        - row "4季 12 1.51 1.56 优于基准":
+          - cell "4季"
+          - cell "12"
+          - cell "1.51"
+          - cell "1.56"
+          - cell "优于基准"
+        - row "8季 12 1.52 2.17 优于基准":
+          - cell "8季"
+          - cell "12"
+          - cell "1.52"
+          - cell "2.17"
+          - cell "优于基准"
+        - row "12季 12 1.54 9.12 优于基准":
+          - cell "12季"
+          - cell "12"
+          - cell "1.54"
+          - cell "9.12"
+          - cell "优于基准"
+    - paragraph: 限制：单变量统计基准；不解释消费、投资或政策的因果贡献。远期主要向样本均值收敛，属于条件研究路径。；回测使用本次可取得的最新修订历史，原始历史发布版本尚未接入；不能声称没有修订前视偏差。；不将模型范围称为置信区间，不将一年期回测成绩用于证明三年期预测可靠。
+    - heading "中国CPI同比" [level=3]
+    - paragraph: 全国CPI月度同比%；没有指数时不计算全年平均涨幅
+    - table:
+      - rowgroup:
+        - row "当年目标期间 数值% 状态":
+          - columnheader "当年目标期间"
+          - columnheader "数值%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026-01 0.20 已取得公布值":
+          - cell "2026-01"
+          - cell "0.20"
+          - cell "已取得公布值"
+        - row "2026-02 1.30 已取得公布值":
+          - cell "2026-02"
+          - cell "1.30"
+          - cell "已取得公布值"
+        - row "2026-03 1.00 已取得公布值":
+          - cell "2026-03"
+          - cell "1.00"
+          - cell "已取得公布值"
+        - row "2026-04 1.20 已取得公布值":
+          - cell "2026-04"
+          - cell "1.20"
+          - cell "已取得公布值"
+        - row "2026-05 1.20 已取得公布值":
+          - cell "2026-05"
+          - cell "1.20"
+          - cell "已取得公布值"
+        - row "2026-06 1.00 已取得公布值":
+          - cell "2026-06"
+          - cell "1.00"
+          - cell "已取得公布值"
+        - row "2026-07 0.50 已取得公布值":
+          - cell "2026-07"
+          - cell "0.50"
+          - cell "已取得公布值"
+        - row "2026-08 0.80 已取得公布值":
+          - cell "2026-08"
+          - cell "0.80"
+          - cell "已取得公布值"
+        - row "2026-09 0.90 已取得公布值":
+          - cell "2026-09"
+          - cell "0.90"
+          - cell "已取得公布值"
+        - row "2026-10 0.87 当期估计":
+          - cell "2026-10"
+          - cell "0.87"
+          - cell "当期估计"
+        - row "2026-11 0.85 预测":
+          - cell "2026-11"
+          - cell "0.85"
+          - cell "预测"
+        - row "2026-12 0.83 预测":
+          - cell "2026-12"
+          - cell "0.83"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "未来目标期 统计对照% 状态":
+          - columnheader "未来目标期"
+          - columnheader "统计对照%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026-10 0.87 当期估计":
+          - cell "2026-10"
+          - cell "0.87"
+          - cell "当期估计"
+        - row "2026-11 0.85 预测":
+          - cell "2026-11"
+          - cell "0.85"
+          - cell "预测"
+        - row "2026-12 0.83 预测":
+          - cell "2026-12"
+          - cell "0.83"
+          - cell "预测"
+        - row "2027-01 0.82 预测":
+          - cell "2027-01"
+          - cell "0.82"
+          - cell "预测"
+        - row "2027-02 0.80 预测":
+          - cell "2027-02"
+          - cell "0.80"
+          - cell "预测"
+        - row "2027-03 0.79 预测":
+          - cell "2027-03"
+          - cell "0.79"
+          - cell "预测"
+        - row "2027-04 0.78 预测":
+          - cell "2027-04"
+          - cell "0.78"
+          - cell "预测"
+        - row "2027-05 0.77 预测":
+          - cell "2027-05"
+          - cell "0.77"
+          - cell "预测"
+        - row "2027-06 0.76 预测":
+          - cell "2027-06"
+          - cell "0.76"
+          - cell "预测"
+        - row "2027-07 0.76 预测":
+          - cell "2027-07"
+          - cell "0.76"
+          - cell "预测"
+        - row "2027-08 0.75 预测":
+          - cell "2027-08"
+          - cell "0.75"
+          - cell "预测"
+        - row "2027-09 0.75 预测":
+          - cell "2027-09"
+          - cell "0.75"
+          - cell "预测"
+        - row "2027-10 0.74 预测":
+          - cell "2027-10"
+          - cell "0.74"
+          - cell "预测"
+        - row "2027-11 0.74 预测":
+          - cell "2027-11"
+          - cell "0.74"
+          - cell "预测"
+        - row "2027-12 0.74 预测":
+          - cell "2027-12"
+          - cell "0.74"
+          - cell "预测"
+        - row "2028-01 0.74 预测":
+          - cell "2028-01"
+          - cell "0.74"
+          - cell "预测"
+        - row "2028-02 0.73 预测":
+          - cell "2028-02"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-03 0.73 预测":
+          - cell "2028-03"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-04 0.73 预测":
+          - cell "2028-04"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-05 0.73 预测":
+          - cell "2028-05"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-06 0.73 预测":
+          - cell "2028-06"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-07 0.73 预测":
+          - cell "2028-07"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-08 0.73 预测":
+          - cell "2028-08"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-09 0.73 预测":
+          - cell "2028-09"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-10 0.73 预测":
+          - cell "2028-10"
+          - cell "0.73"
+          - cell "预测"
+        - row "2028-11 0.72 预测":
+          - cell "2028-11"
+          - cell "0.72"
+          - cell "预测"
+        - row "2028-12 0.72 预测":
+          - cell "2028-12"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-01 0.72 预测":
+          - cell "2029-01"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-02 0.72 预测":
+          - cell "2029-02"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-03 0.72 预测":
+          - cell "2029-03"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-04 0.72 预测":
+          - cell "2029-04"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-05 0.72 预测":
+          - cell "2029-05"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-06 0.72 预测":
+          - cell "2029-06"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-07 0.72 预测":
+          - cell "2029-07"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-08 0.72 预测":
+          - cell "2029-08"
+          - cell "0.72"
+          - cell "预测"
+        - row "2029-09 0.72 预测":
+          - cell "2029-09"
+          - cell "0.72"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "历史预测跨度 样本 模型RMSE 上一期不变RMSE 本样本比较":
+          - columnheader "历史预测跨度"
+          - columnheader "样本"
+          - columnheader "模型RMSE"
+          - columnheader "上一期不变RMSE"
+          - columnheader "本样本比较"
+      - rowgroup:
+        - row "1月 12 0.42 0.47 优于基准":
+          - cell "1月"
+          - cell "12"
+          - cell "0.42"
+          - cell "0.47"
+          - cell "优于基准"
+        - row "2月 12 0.45 0.55 优于基准":
+          - cell "2月"
+          - cell "12"
+          - cell "0.45"
+          - cell "0.55"
+          - cell "优于基准"
+        - row "4月 12 0.46 0.66 优于基准":
+          - cell "4月"
+          - cell "12"
+          - cell "0.46"
+          - cell "0.66"
+          - cell "优于基准"
+        - row "8月 12 0.48 0.95 优于基准":
+          - cell "8月"
+          - cell "12"
+          - cell "0.48"
+          - cell "0.95"
+          - cell "优于基准"
+        - row "12月 12 0.47 1.06 优于基准":
+          - cell "12月"
+          - cell "12"
+          - cell "0.47"
+          - cell "1.06"
+          - cell "优于基准"
+        - row "24月 12 0.52 0.79 优于基准":
+          - cell "24月"
+          - cell "12"
+          - cell "0.52"
+          - cell "0.79"
+          - cell "优于基准"
+        - row "36月 12 1.16 1.09 未优于基准或历史不足":
+          - cell "36月"
+          - cell "12"
+          - cell "1.16"
+          - cell "1.09"
+          - cell "未优于基准或历史不足"
+    - paragraph: 限制：单变量统计基准；不解释消费、投资或政策的因果贡献。远期主要向样本均值收敛，属于条件研究路径。；回测使用本次可取得的最新修订历史，原始历史发布版本尚未接入；不能声称没有修订前视偏差。；不将模型范围称为置信区间，不将一年期回测成绩用于证明三年期预测可靠。
+    - heading "美国总体CPI同比" [level=3]
+    - paragraph: CPIAUCNS未季调指数的月度同比%；全年用全年平均指数比较
+    - table:
+      - rowgroup:
+        - row "当年目标期间 数值% 状态":
+          - columnheader "当年目标期间"
+          - columnheader "数值%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026-01 2.39 已取得公布值":
+          - cell "2026-01"
+          - cell "2.39"
+          - cell "已取得公布值"
+        - row "2026-02 2.41 已取得公布值":
+          - cell "2026-02"
+          - cell "2.41"
+          - cell "已取得公布值"
+        - row "2026-03 3.26 已取得公布值":
+          - cell "2026-03"
+          - cell "3.26"
+          - cell "已取得公布值"
+        - row "2026-04 3.81 已取得公布值":
+          - cell "2026-04"
+          - cell "3.81"
+          - cell "已取得公布值"
+        - row "2026-05 4.25 已取得公布值":
+          - cell "2026-05"
+          - cell "4.25"
+          - cell "已取得公布值"
+        - row "2026-06 3.53 已取得公布值":
+          - cell "2026-06"
+          - cell "3.53"
+          - cell "已取得公布值"
+        - row "2026-07 3.36 已取得公布值":
+          - cell "2026-07"
+          - cell "3.36"
+          - cell "已取得公布值"
+        - row "2026-08 3.40 已取得公布值":
+          - cell "2026-08"
+          - cell "3.40"
+          - cell "已取得公布值"
+        - row "2026-09 3.74 已取得公布值":
+          - cell "2026-09"
+          - cell "3.74"
+          - cell "已取得公布值"
+        - row "2026-10 3.77 当期估计":
+          - cell "2026-10"
+          - cell "3.77"
+          - cell "当期估计"
+        - row "2026-11 3.81 预测":
+          - cell "2026-11"
+          - cell "3.81"
+          - cell "预测"
+        - row "2026-12 3.84 预测":
+          - cell "2026-12"
+          - cell "3.84"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "未来目标期 统计对照% 状态":
+          - columnheader "未来目标期"
+          - columnheader "统计对照%"
+          - columnheader "状态"
+      - rowgroup:
+        - row "2026-10 3.77 当期估计":
+          - cell "2026-10"
+          - cell "3.77"
+          - cell "当期估计"
+        - row "2026-11 3.81 预测":
+          - cell "2026-11"
+          - cell "3.81"
+          - cell "预测"
+        - row "2026-12 3.84 预测":
+          - cell "2026-12"
+          - cell "3.84"
+          - cell "预测"
+        - row "2027-01 3.87 预测":
+          - cell "2027-01"
+          - cell "3.87"
+          - cell "预测"
+        - row "2027-02 3.90 预测":
+          - cell "2027-02"
+          - cell "3.90"
+          - cell "预测"
+        - row "2027-03 3.92 预测":
+          - cell "2027-03"
+          - cell "3.92"
+          - cell "预测"
+        - row "2027-04 3.95 预测":
+          - cell "2027-04"
+          - cell "3.95"
+          - cell "预测"
+        - row "2027-05 3.97 预测":
+          - cell "2027-05"
+          - cell "3.97"
+          - cell "预测"
+        - row "2027-06 4.00 预测":
+          - cell "2027-06"
+          - cell "4.00"
+          - cell "预测"
+        - row "2027-07 4.02 预测":
+          - cell "2027-07"
+          - cell "4.02"
+          - cell "预测"
+        - row "2027-08 4.04 预测":
+          - cell "2027-08"
+          - cell "4.04"
+          - cell "预测"
+        - row "2027-09 4.06 预测":
+          - cell "2027-09"
+          - cell "4.06"
+          - cell "预测"
+        - row "2027-10 4.08 预测":
+          - cell "2027-10"
+          - cell "4.08"
+          - cell "预测"
+        - row "2027-11 4.10 预测":
+          - cell "2027-11"
+          - cell "4.10"
+          - cell "预测"
+        - row "2027-12 4.11 预测":
+          - cell "2027-12"
+          - cell "4.11"
+          - cell "预测"
+        - row "2028-01 4.13 预测":
+          - cell "2028-01"
+          - cell "4.13"
+          - cell "预测"
+        - row "2028-02 4.15 预测":
+          - cell "2028-02"
+          - cell "4.15"
+          - cell "预测"
+        - row "2028-03 4.16 预测":
+          - cell "2028-03"
+          - cell "4.16"
+          - cell "预测"
+        - row "2028-04 4.17 预测":
+          - cell "2028-04"
+          - cell "4.17"
+          - cell "预测"
+        - row "2028-05 4.19 预测":
+          - cell "2028-05"
+          - cell "4.19"
+          - cell "预测"
+        - row "2028-06 4.20 预测":
+          - cell "2028-06"
+          - cell "4.20"
+          - cell "预测"
+        - row "2028-07 4.21 预测":
+          - cell "2028-07"
+          - cell "4.21"
+          - cell "预测"
+        - row "2028-08 4.22 预测":
+          - cell "2028-08"
+          - cell "4.22"
+          - cell "预测"
+        - row "2028-09 4.23 预测":
+          - cell "2028-09"
+          - cell "4.23"
+          - cell "预测"
+        - row "2028-10 4.24 预测":
+          - cell "2028-10"
+          - cell "4.24"
+          - cell "预测"
+        - row "2028-11 4.25 预测":
+          - cell "2028-11"
+          - cell "4.25"
+          - cell "预测"
+        - row "2028-12 4.26 预测":
+          - cell "2028-12"
+          - cell "4.26"
+          - cell "预测"
+        - row "2029-01 4.27 预测":
+          - cell "2029-01"
+          - cell "4.27"
+          - cell "预测"
+        - row "2029-02 4.28 预测":
+          - cell "2029-02"
+          - cell "4.28"
+          - cell "预测"
+        - row "2029-03 4.29 预测":
+          - cell "2029-03"
+          - cell "4.29"
+          - cell "预测"
+        - row "2029-04 4.30 预测":
+          - cell "2029-04"
+          - cell "4.30"
+          - cell "预测"
+        - row "2029-05 4.30 预测":
+          - cell "2029-05"
+          - cell "4.30"
+          - cell "预测"
+        - row "2029-06 4.31 预测":
+          - cell "2029-06"
+          - cell "4.31"
+          - cell "预测"
+        - row "2029-07 4.32 预测":
+          - cell "2029-07"
+          - cell "4.32"
+          - cell "预测"
+        - row "2029-08 4.32 预测":
+          - cell "2029-08"
+          - cell "4.32"
+          - cell "预测"
+        - row "2029-09 4.33 预测":
+          - cell "2029-09"
+          - cell "4.33"
+          - cell "预测"
+    - table:
+      - rowgroup:
+        - row "历史预测跨度 样本 模型RMSE 上一期不变RMSE 本样本比较":
+          - columnheader "历史预测跨度"
+          - columnheader "样本"
+          - columnheader "模型RMSE"
+          - columnheader "上一期不变RMSE"
+          - columnheader "本样本比较"
+      - rowgroup:
+        - row "1月 12 0.39 0.41 优于基准":
+          - cell "1月"
+          - cell "12"
+          - cell "0.39"
+          - cell "0.41"
+          - cell "优于基准"
+        - row "2月 12 0.60 0.65 优于基准":
+          - cell "2月"
+          - cell "12"
+          - cell "0.60"
+          - cell "0.65"
+          - cell "优于基准"
+        - row "4月 12 0.66 0.81 优于基准":
+          - cell "4月"
+          - cell "12"
+          - cell "0.66"
+          - cell "0.81"
+          - cell "优于基准"
+        - row "8月 12 0.48 0.69 优于基准":
+          - cell "8月"
+          - cell "12"
+          - cell "0.48"
+          - cell "0.69"
+          - cell "优于基准"
+        - row "12月 12 0.65 0.89 优于基准":
+          - cell "12月"
+          - cell "12"
+          - cell "0.65"
+          - cell "0.89"
+          - cell "优于基准"
+        - row "24月 12 0.79 0.73 未优于基准或历史不足":
+          - cell "24月"
+          - cell "12"
+          - cell "0.79"
+          - cell "0.73"
+          - cell "未优于基准或历史不足"
+        - row "36月 12 1.02 2.80 优于基准":
+          - cell "36月"
+          - cell "12"
+          - cell "1.02"
+          - cell "2.80"
+          - cell "优于基准"
+    - paragraph: 限制：上年同月指数缺失：继续同比路径，但该月指数和依赖它的年度平均不可计算；单变量统计基准；不解释消费、投资或政策的因果贡献。远期主要向样本均值收敛，属于条件研究路径。；回测使用本次可取得的最新修订历史，原始历史发布版本尚未接入；不能声称没有修订前视偏差。；不将模型范围称为置信区间，不将一年期回测成绩用于证明三年期预测可靠。
+    - heading "观察数据来源与时点" [level=2]
+    - table:
+      - rowgroup:
+        - row "字段 来源 观察期 发布时间 获取时间 状态":
+          - columnheader "字段"
+          - columnheader "来源"
+          - columnheader "观察期"
+          - columnheader "发布时间"
+          - columnheader "获取时间"
+          - columnheader "状态"
+      - rowgroup:
+        - row "china.gdp_yoy 国家统计局，经 AKShare macro_china_gdp 聚合 2026Q3（累计同比） 未提供 2026-10-29T01:54:21.293676+00:00 retrieved_unverified":
+          - cell "china.gdp_yoy"
+          - cell "国家统计局，经 AKShare macro_china_gdp 聚合"
+          - cell "2026Q3（累计同比）"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:21.293676+00:00"
+          - cell "retrieved_unverified"
+        - row "china.cpi_yoy 国家统计局，经 AKShare macro_china_cpi 聚合 2026-09 未提供 2026-10-29T01:54:21.717893+00:00 retrieved_unverified":
+          - cell "china.cpi_yoy"
+          - cell "国家统计局，经 AKShare macro_china_cpi 聚合"
+          - cell "2026-09"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:21.717893+00:00"
+          - cell "retrieved_unverified"
+        - row "china.pmi AKShare macro_china_pmi_yearly 2025-08-31 未提供 2026-10-29T01:54:23.927897+00:00 retrieved_unverified":
+          - cell "china.pmi"
+          - cell "AKShare macro_china_pmi_yearly"
+          - cell "2025-08-31"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:23.927897+00:00"
+          - cell "retrieved_unverified"
+        - row "china.lpr AKShare macro_china_lpr 2026-10-20 未提供 2026-10-29T01:54:24.972308+00:00 retrieved_unverified":
+          - cell "china.lpr"
+          - cell "AKShare macro_china_lpr"
+          - cell "2026-10-20"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:24.972308+00:00"
+          - cell "retrieved_unverified"
+        - row "china.bond10y AKShare bond_zh_us_rate 2026-10-28 未提供 2026-10-29T01:54:43.000490+00:00 retrieved_unverified":
+          - cell "china.bond10y"
+          - cell "AKShare bond_zh_us_rate"
+          - cell "2026-10-28"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:43.000490+00:00"
+          - cell "retrieved_unverified"
+        - row "usa.gdp https://fred.stlouisfed.org/graph/?id=A191RL1Q225SBEA 2026Q2 未提供 2026-10-29T01:54:45.235484+00:00 live":
+          - cell "usa.gdp"
+          - cell "https://fred.stlouisfed.org/graph/?id=A191RL1Q225SBEA":
+            - link "https://fred.stlouisfed.org/graph/?id=A191RL1Q225SBEA":
+              - /url: https://fred.stlouisfed.org/graph/?id=A191RL1Q225SBEA
+          - cell "2026Q2"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:45.235484+00:00"
+          - cell "live"
+        - row "usa.cpi_yoy https://fred.stlouisfed.org/graph/?id=CPIAUCNS 2026-09 未提供 2026-10-29T01:54:45.475768+00:00 live":
+          - cell "usa.cpi_yoy"
+          - cell "https://fred.stlouisfed.org/graph/?id=CPIAUCNS":
+            - link "https://fred.stlouisfed.org/graph/?id=CPIAUCNS":
+              - /url: https://fred.stlouisfed.org/graph/?id=CPIAUCNS
+          - cell "2026-09"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:45.475768+00:00"
+          - cell "live"
+        - row "usa.bond10y AKShare bond_zh_us_rate 2026-10-28 未提供 2026-10-29T01:54:43.006186+00:00 retrieved_unverified":
+          - cell "usa.bond10y"
+          - cell "AKShare bond_zh_us_rate"
+          - cell "2026-10-28"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:43.006186+00:00"
+          - cell "retrieved_unverified"
+        - row "fx.usdcny 腾讯汇率；报价时间未保留 未提供 未提供 2026-10-29T01:54:43.535158+00:00 retrieved_unverified":
+          - cell "fx.usdcny"
+          - cell "腾讯汇率；报价时间未保留"
+          - cell "未提供"
+          - cell "未提供"
+          - cell "2026-10-29T01:54:43.535158+00:00"
+          - cell "retrieved_unverified"

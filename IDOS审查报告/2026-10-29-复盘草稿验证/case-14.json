@@ -1,0 +1,18 @@
+{
+  "name": "手动重试成功冻结且不标为已核验",
+  "fields": {
+    "fDue": "2099-12-01",
+    "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+    "fMetric": "QA计数（非财务数据）",
+    "fPeriod": "QA-2099",
+    "fPrediction": "0",
+    "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+    "fSource": "QA隔离测试夹具，不是真实资料",
+    "fThesis": "QA隔离复盘流程：不是投资预测",
+    "fTolerance": "0",
+    "fVersion": "QA-review-draft-45"
+  },
+  "notice": "已完成，本次操作仅在本机保存。",
+  "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+  "status": "本次输入已手动冻结为独立记录，不代表数据已核验；修改后会另存为未冻结草稿。"
+}

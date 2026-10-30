@@ -1,0 +1,19 @@
+{
+  "freeze_audits": 1,
+  "records": [
+    {
+      "thesis": "QA隔离复盘流程：不是投资预测",
+      "metric": "QA计数（非财务数据）",
+      "target_period": "QA-2099",
+      "due_at": "2099-12-01T23:59:59+08:00",
+      "prediction": 0,
+      "error_tolerance": 0,
+      "source": "QA隔离测试夹具，不是真实资料",
+      "model_version": "QA-review-draft-45",
+      "evaluation": "只验证输入与冻结流程，不核验金融结论",
+      "data_snapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "frozen_at": "2026-10-29T07:37:45.914014+00:00",
+      "snapshot_hash": "885a1872c3539840cad2d82c7222be2fa1e33490c129f1ac8c1a728d5cd30f7b"
+    }
+  ]
+}

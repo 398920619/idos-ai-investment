@@ -1,0 +1,113 @@
+仅为所选可比样本统计，不是全行业平均，也不自动等于合理倍数。至少3个同标签、同期年末、正分母样本才可带入；仍需核实全年/TTM、会计和业务可比性。未剔除高倍数异常值，中位数与均值并列。原接口数据；逐样本的行情时间与财报日期见明细PE：有效 2 家；均值 20.123；中位数 20.123PE 样本明细[
+  {
+    "value": 30.747659975354896,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "归母净利润 / 当前快照股数；普通股利润归属、库存股和潜在稀释仍需核验",
+    "numerator": 275322455794.65,
+    "denominator": 8954257202.51,
+    "denominator_key": "ordinary_income",
+    "code": "000858",
+    "name": "五 粮 液",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114333",
+    "source": "live"
+  },
+  {
+    "value": 9.498099003963969,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "归母净利润 / 当前快照股数；普通股利润归属、库存股和潜在稀释仍需核验",
+    "numerator": 102871193249.07,
+    "denominator": 10830713936.14,
+    "denominator_key": "ordinary_income",
+    "code": "000568",
+    "name": "泸州老窖",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114321",
+    "source": "live"
+  }
+]PS：有效 2 家；均值 5.396；中位数 5.396PS 样本明细[
+  {
+    "value": 6.793303216810766,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "当前报价与同快照财务输入；非自动保证TTM，来源及会计范围仍须核验",
+    "numerator": 275322455794.65,
+    "denominator": 40528509770.23,
+    "denominator_key": "revenue",
+    "code": "000858",
+    "name": "五 粮 液",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114333",
+    "source": "live"
+  },
+  {
+    "value": 3.9979460837767173,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "当前报价与同快照财务输入；非自动保证TTM，来源及会计范围仍须核验",
+    "numerator": 102871193249.07,
+    "denominator": 25731010647.32,
+    "denominator_key": "revenue",
+    "code": "000568",
+    "name": "泸州老窖",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114321",
+    "source": "live"
+  }
+]PB：有效 2 家；均值 2.181；中位数 2.181PB 样本明细[
+  {
+    "value": 2.2956494774888014,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "归母净资产 / 总股数；其他权益工具是否存在尚待核验",
+    "numerator": 275322455794.65,
+    "denominator": 119932271234.99,
+    "denominator_key": "ordinary_equity",
+    "code": "000858",
+    "name": "五 粮 液",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114333",
+    "source": "live"
+  },
+  {
+    "value": 2.0665043481224696,
+    "currency": "CNY",
+    "fx_conversion": null,
+    "basis": "归母净资产 / 总股数；其他权益工具是否存在尚待核验",
+    "numerator": 102871193249.07,
+    "denominator": 49780293635.74,
+    "denominator_key": "ordinary_equity",
+    "code": "000568",
+    "name": "泸州老窖",
+    "report_date": "2025-12-31",
+    "quote_time": "20261029114321",
+    "source": "live"
+  }
+]EV/EBITDA：有效 0 家；均值 无；中位数 无EV/EBITDA 样本明细[]EV/Sales：有效 0 家；均值 无；中位数 无EV/Sales 样本明细[]排除记录[
+  {
+    "code": "000858",
+    "metric": "peer_ev_ebitda",
+    "reason": "缺少有效金额：net_debt"
+  },
+  {
+    "code": "000858",
+    "metric": "peer_ev_sales",
+    "reason": "缺少有效金额：net_debt"
+  },
+  {
+    "code": "000568",
+    "metric": "peer_ev_ebitda",
+    "reason": "缺少有效金额：net_debt"
+  },
+  {
+    "code": "000568",
+    "metric": "peer_ev_sales",
+    "reason": "缺少有效金额：net_debt"
+  },
+  {
+    "code": "600809",
+    "reason": "行业标签不一致；不能仅凭代码认定可比"
+  }
+]

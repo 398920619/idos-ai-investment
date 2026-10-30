@@ -1,0 +1,16 @@
+{
+  "fixed_issues": 5,
+  "P1": 2,
+  "P2": 3,
+  "automated_tests": 1183,
+  "frontend": 355,
+  "backend": 800,
+  "upgrade": 28,
+  "new_regression_tests": 29,
+  "browser_checks_passed": 19,
+  "browser_observations": 20,
+  "comparison_not_applicable": 1,
+  "failed": 0,
+  "blocked": 0,
+  "financial_calculation_modules_unchanged": true
+}

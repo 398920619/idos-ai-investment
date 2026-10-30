@@ -1,0 +1,14 @@
+{
+  "fixture_only": true,
+  "pdf_pages": 13,
+  "pdf_chars": 17580,
+  "word_paragraphs": 383,
+  "word_tables": 1,
+  "pdf_qa_marker": true,
+  "word_qa_marker": true,
+  "pdf_contains_2000": true,
+  "pdf_contains_800000": true,
+  "word_contains_800000": true,
+  "base_report_version": true,
+  "pypdfium2_available": false
+}

@@ -1,0 +1,7 @@
+{
+  "html_parsed": true,
+  "evidence_links_checked": 155,
+  "missing_evidence_links": [],
+  "browser_report_preview": "file protocol rejected by browser URL policy; no workaround attempted; delivered as local artifact",
+  "test_page_screenshots": "actual application screenshots inspected"
+}

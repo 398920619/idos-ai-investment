@@ -1,0 +1,1 @@
+{"open":true,"text":"暂不可计算 / 不适用（2 项）\n模型\t原因\nDCF\t金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型\nEV/EBITDA\t金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型"}

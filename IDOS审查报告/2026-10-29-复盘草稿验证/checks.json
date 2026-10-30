@@ -1,0 +1,116 @@
+[
+  {
+    "id": "RV-02",
+    "title": "刷新恢复部分草稿、负值、零及换行",
+    "status": "通过",
+    "evidence": "case-02.json"
+  },
+  {
+    "id": "RV-04",
+    "title": "跨页后退恢复十字段且没有冻结记录",
+    "status": "通过",
+    "evidence": "case-04.json"
+  },
+  {
+    "id": "RV-05",
+    "title": "前进后退再刷新完整草稿恢复",
+    "status": "通过",
+    "evidence": "case-05.json"
+  },
+  {
+    "id": "RV-06",
+    "title": "新标签不加载其他标签复盘草稿",
+    "status": "通过",
+    "evidence": "case-06.json"
+  },
+  {
+    "id": "RV-07",
+    "title": "两标签复盘草稿独立",
+    "status": "通过",
+    "evidence": "case-07.json"
+  },
+  {
+    "id": "RV-08",
+    "title": "原预测必填检查不变",
+    "status": "通过",
+    "evidence": "case-08.json"
+  },
+  {
+    "id": "RV-09",
+    "title": "后端拒绝缺来源输入且草稿仍保留",
+    "status": "通过",
+    "evidence": "case-09.json"
+  },
+  {
+    "id": "RV-10",
+    "title": "后端拒绝后刷新仍保留缺项及其他字段",
+    "status": "通过",
+    "evidence": "case-10.json"
+  },
+  {
+    "id": "RV-11",
+    "title": "原过去日期限制不变",
+    "status": "通过",
+    "evidence": "case-11.json"
+  },
+  {
+    "id": "RV-12",
+    "title": "隔离服务断连失败后保留全部输入",
+    "status": "通过",
+    "evidence": "case-12.json"
+  },
+  {
+    "id": "RV-13",
+    "title": "断连失败后刷新完整恢复、没有冻结记录",
+    "status": "通过",
+    "evidence": "case-13.json"
+  },
+  {
+    "id": "RV-14",
+    "title": "手动重试成功冻结且不标为已核验",
+    "status": "通过",
+    "evidence": "case-14.json"
+  },
+  {
+    "id": "RV-15",
+    "title": "冻结后刷新不复活为待提交草稿",
+    "status": "通过",
+    "evidence": "case-15.json"
+  },
+  {
+    "id": "RV-16",
+    "title": "新草稿刷新恢复、原冻结记录保持",
+    "status": "通过",
+    "evidence": "case-16.json"
+  },
+  {
+    "id": "RV-17",
+    "title": "清空全部字段后刷新不复活草稿",
+    "status": "通过",
+    "evidence": "case-17.json"
+  },
+  {
+    "id": "RV-18",
+    "title": "提交期间编辑保持独立新草稿",
+    "status": "通过",
+    "evidence": "case-18.json"
+  },
+  {
+    "id": "RV-19",
+    "title": "提交期间新草稿刷新恢复、冻结仍是旧版本",
+    "status": "通过",
+    "evidence": "case-19.json"
+  },
+  {
+    "id": "RV-20",
+    "title": "提交成功但列表失败不误报为冻结失败",
+    "status": "通过",
+    "evidence": "case-20.json"
+  },
+  {
+    "id": "RV-21",
+    "title": "列表恢复后只显示已冻结记录、不复活草稿",
+    "status": "通过",
+    "evidence": "case-21.json"
+  }
+]

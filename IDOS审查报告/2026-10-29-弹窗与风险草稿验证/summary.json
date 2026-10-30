@@ -1,0 +1,14 @@
+{
+  "automated_tests": 1134,
+  "frontend_tests": 320,
+  "backend_tests": 786,
+  "upgrade_tests": 28,
+  "new_regression_tests": 14,
+  "browser_observations": 42,
+  "browser_checks_passed": 40,
+  "not_tested_final_actions": 4,
+  "excluded_observations": {
+    "19": "输入基线，不计独立通过",
+    "35": "浏览器全局尺寸设置未生效，仅桌面观察；以38的页面级390px核验为准"
+  }
+}

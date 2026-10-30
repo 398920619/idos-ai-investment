@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="idos-build" content="20261028-compat-review-36">
+<head><meta name="idos-build" content="20261029-draft-flow-40">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>IDOS 投资决策助手 · 防御型基本面分析</title>
-<link rel="stylesheet" href="/static/styles.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/business.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/report-workspace.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/report-charts.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/macro-charts.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/fresh.css?v=20261028-compat-review-36"/>
-<link rel="stylesheet" href="/static/analysis-experience.css?v=20261028-compat-review-36"><link rel="stylesheet" href="/static/valuation-editor.css?v=20261028-compat-review-36"><script src="/static/display-format.js?v=20261028-compat-review-36"></script>
-<link rel="stylesheet" href="/static/research.css?v=20261028-compat-review-36"><script src="/static/research.js?v=20261028-compat-review-36"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20261028-compat-review-36"></script><script src="/static/chat-context.js?v=20261028-compat-review-36"></script><script src="/static/chat.js?v=20261028-compat-review-36"></script><link rel="stylesheet" href="/static/valuation-progress.css?v=20261028-compat-review-36"><link rel="stylesheet" href="/static/research-review.css?v=20261028-compat-review-36"><script src="/static/research-review.js?v=20261028-compat-review-36"></script></head>
+<link rel="stylesheet" href="/static/styles.css?v=20261029-p2-42"/>
+<link rel="stylesheet" href="/static/business.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/report-workspace.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/report-charts.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/macro-charts.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/fresh.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/analysis-experience.css?v=20261029-draft-flow-40"><link rel="stylesheet" href="/static/valuation-editor.css?v=20261029-draft-flow-40"><script src="/static/display-format.js?v=20261029-draft-flow-40"></script>
+<link rel="stylesheet" href="/static/research.css?v=20261029-draft-flow-40"><script src="/static/research.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20261029-draft-flow-40"></script><script src="/static/chat-context.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/input-dialog.css?v=20261029-dialog-risk-44"><script src="/static/input-dialog.js?v=20261029-dialog-risk-44"></script><script src="/static/chat.js?v=20261029-dialog-risk-44"></script><link rel="stylesheet" href="/static/valuation-progress.css?v=20261029-draft-flow-40"><link rel="stylesheet" href="/static/research-review.css?v=20261029-draft-flow-40"><script src="/static/research-review.js?v=20261029-draft-flow-40"></script></head>
 <body>
 <header class="topbar">
   <div class="inner">
@@ -316,17 +316,17 @@
               <div class="card">
                 <h3>📚 证据库 <span class="tag" id="dhCount"></span></h3>
                 <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">
-                  <select id="dhKind" onchange="loadDataHub()">
+                  <label for="dhKind" class="data-hub-field">记录类型<select id="dhKind" onchange="loadDataHub()">
                     <option value="">全部类型</option>
                     <option value="news">新闻</option>
                     <option value="report">券商研报</option>
                     <option value="manual">一手观察</option>
-                  </select>
-                  <select id="dhDays" onchange="loadDataHub()">
+                  </select></label>
+                  <label for="dhDays" class="data-hub-field">时间范围<select id="dhDays" onchange="loadDataHub()">
                     <option value="90">近 90 天</option>
                     <option value="180" selected>近 180 天</option>
                     <option value="365">近 1 年</option>
-                  </select>
+                  </select></label>
                 </div>
                 <div id="dhList"></div>
               </div>
@@ -334,25 +334,27 @@
             <div class="val-right">
               <div class="card">
                 <h3>✍️ 录入一手观察</h3>
+                <p id="dhDraftStatus" class="msg" role="status">请先分析公司，再填写和保存观察或指标。未保存的草稿不入库。</p>
                 <label>标题<input type="text" id="dhTitle" placeholder="例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研"/></label>
                 <label>内容<textarea id="dhContent" rows="3" placeholder="例：核心产品缺货，店员称补货周期2周；竞品专区人流相对较弱。请替换为你在跟踪的具体行业/公司现象。"></textarea></label>
                 <div class="row" style="gap:6px;flex-wrap:wrap">
-                  <input type="date" id="dhDate"/>
-                  <input type="text" id="dhSource" placeholder="来源（本人到店/朋友转述…）" style="flex:1;min-width:140px"/>
+                  <label for="dhDate" class="data-hub-field">观察日期<input type="date" id="dhDate"/></label>
+                  <label for="dhSource" class="data-hub-field" style="flex:1;min-width:140px">观察来源<input type="text" id="dhSource" placeholder="来源（本人到店/朋友转述…）"/></label>
                 </div>
                 <label>原文链接（可选）<input type="text" id="dhUrl" placeholder="https://..."/></label>
                 <button class="btn primary" style="margin-top:8px" onclick="addDataNote()">＋ 存入证据库</button>
-                <p class="msg">系统会自动标注情绪与可信度；<b>用户录入</b>的证据权重低于财报与研报，用于提示而非定论。</p>
+                <p class="msg">系统会自动标注情绪与来源类型；来源类型不代表内容已核验。<b>用户录入</b>的证据权重低于财报与研报，用于提示而非定论。</p>
               </div>
               <div class="card">
                 <h3>📈 录入结构化指标</h3>
+                <p id="dhMetricDraftStatus" class="msg" role="status">请先分析公司，再填写和保存观察或指标。未保存的草稿不入库。</p>
                 <div class="row" style="gap:6px;flex-wrap:wrap">
-                  <input type="text" id="dhMetric" placeholder="指标名，例：产品二手溢价率 / 渠道库存天数 / 客户集中度" style="flex:2;min-width:150px"/>
-                  <input type="number" step="0.01" id="dhValue" placeholder="数值" style="flex:1;min-width:80px"/>
-                  <input type="text" id="dhUnit" placeholder="单位 %/家/万件" style="flex:1;min-width:80px"/>
+                  <label for="dhMetric" class="data-hub-field" style="flex:2;min-width:150px">指标名称<input type="text" id="dhMetric" placeholder="例：产品二手溢价率 / 渠道库存天数 / 客户集中度"/></label>
+                  <label for="dhValue" class="data-hub-field" style="flex:1;min-width:80px">指标数值<input type="number" step="0.01" id="dhValue" placeholder="数值"/></label>
+                  <label for="dhUnit" class="data-hub-field" style="flex:1;min-width:80px">指标单位<input type="text" id="dhUnit" placeholder="单位 %/家/万件"/></label>
                 </div>
                 <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
-                  <input type="date" id="dhMDate"/>
+                  <label for="dhMDate" class="data-hub-field">指标日期<input type="date" id="dhMDate"/></label>
                   <button class="btn" onclick="addDataMetric()">＋ 记录</button>
                 </div>
                 <div id="dhMetrics" style="margin-top:10px"></div>
@@ -378,16 +380,16 @@
 
 <!-- 认证弹窗 -->
 <div class="modal-bg" id="authModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <h2 id="authTitle">登录</h2>
     <input type="hidden" id="authTab" value="login"/>
-    <label>用户名</label><input type="text" id="authUser" placeholder="设置或输入用户名"/>
-    <label>密码（≥6位）</label><input type="password" id="authPwd" placeholder="密码"/>
+    <label for="authUser">用户名</label><input type="text" id="authUser" placeholder="设置或输入用户名"/>
+    <label for="authPwd">密码（≥6位）</label><input type="password" id="authPwd" placeholder="密码"/>
     <div class="row">
       <button class="btn primary" style="flex:1" onclick="submitAuth()">提交</button>
       <button class="btn" style="flex:1" onclick="closeAuth()">取消</button>
     </div>
-    <div class="msg" id="authMsg"></div>
+    <div class="msg" id="authMsg" role="alert"></div>
   </div>
 </div>
 
@@ -409,16 +411,16 @@
 <div class="toast" id="toast"></div>
 
 <script src="/static/echarts.min.js"></script>
-<script src="/static/historical-view.js?v=20261028-compat-review-36"></script>
-<script src="/static/report-controls.js?v=20261028-compat-review-36"></script>
-<script src="/static/business-view.js?v=20261028-compat-review-36"></script>
-<script src="/static/report-charts.js?v=20261028-compat-review-36"></script>
-<script src="/static/valuation-progress.js?v=20261028-compat-review-36"></script><script src="/static/report-workspace.js?v=20261028-compat-review-36"></script>
-<script src="/static/report-route.js?v=20261028-compat-review-36"></script>
-<script src="/static/macro-dashboard.js?v=20261028-compat-review-36"></script><script src="/static/company-macro.js?v=20261028-compat-review-36"></script><script src="/static/expert-view.js?v=20261028-compat-review-36"></script><script src="/static/app.js?v=20261028-compat-review-36"></script>
-<script src="/static/valuation-editor.js?v=20261028-compat-review-36"></script>
-<script src="/static/integration.js?v=20261028-compat-review-36"></script>
-<script src="/static/position.js?v=20261028-compat-review-36"></script>
+<script src="/static/historical-view.js?v=20261029-draft-flow-40"></script>
+<script src="/static/report-controls.js?v=20261029-draft-flow-40"></script>
+<script src="/static/business-view.js?v=20261029-draft-flow-40"></script>
+<script src="/static/report-charts.js?v=20261029-draft-flow-40"></script>
+<script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/report-workspace.js?v=20261029-draft-flow-40"></script>
+<script src="/static/report-route.js?v=20261029-draft-flow-40"></script>
+<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261029-draft-flow-40"></script><script src="/static/app.js?v=20261030-p1-data-lock-50"></script>
+<script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261030-p1-data-lock-50"></script>
+<script src="/static/integration.js?v=20261029-draft-flow-40"></script>
+<script src="/static/position.js?v=20261029-draft-flow-40"></script>
 <a class="studio-link" href="/studio">研究与升级中心 ↗</a>
-<script src="/static/site-shell.js?v=20261028-compat-review-36"></script></body>
+<script src="/static/site-shell.js?v=20261029-draft-flow-40"></script></body>
 </html>

@@ -1,0 +1,245 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 09:56:58
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 09:10:42 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 384 HKD/股
+  - text: 以报价时点为准
+  - text: DCF · 确定性基准
+  - strong: 350.62 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 346.71 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究":
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ⑧ 独立专家研究与投资方法
+- generic: 共享证据 · 反对论点 · 待核验结论
+- button "🧠 运行专家研究（AI）"
+- text: 按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。
+- status: 当前公司尚未运行专家研究。
+- button "补充公开原文资料（不调用 AI）"
+- generic "👥 投资方法参考 投资方法 9 位 · 知识条目 45 条"
+- heading "💭 单大师独立咨询" [level=3]
+- status: 选择一位投资方法研究者即可独立咨询；执行时会尝试调用 AI。
+- button "🧓 沃伦·巴菲特"
+- button "🧠 查理·芒格"
+- button "📚 本杰明·格雷厄姆"
+- button "🏃 彼得·林奇"
+- button "📈 霍华德·马克斯"
+- button "📊 阿斯沃斯·达莫达兰"
+- button "🌊 瑞·达利欧"
+- button "🏰 史蒂芬·苏世民"
+- button "🌀 乔治·索罗斯"
+- heading "查理·芒格 缓存中的原文支持研究" [level=4]
+- paragraph: 此处使用公开投资方法作分析框架，不代表该人物本人意见。
+- paragraph: 研究状态：待核验；已定位论证 5 条。
+- paragraph: 2025年报将“组织与人才管理风险”新增为重大风险，并称该风险在2025年“有一定程度上升”，说明公司自认AI时代的人才与组织能力是当前边际恶化的约束。
+- paragraph: 机制：AI竞赛使算法、算力、应用创新与人才获取投入同步上升；若组织与激励体系跟不上，单位研发投入的产出效率下降，进而侵蚀利润率与产品迭代速度。适用条件：AI投入确为竞争必需且人才供给紧张。不能由摘录证明：该风险的实际财务影响规模、是否已导致核心人才流失。
+- paragraph: 替代解释：新增风险披露可能只是治理合规动作（风险清单例行更新），并不代表实际恶化；公司同时称已建立有竞争力的激励机制，风险或被高估。
+- paragraph: 验证：后续报告显示该风险等级回落，或研发费用率与人均收入同步改善且无核心团队流失披露。
+- paragraph: 公司自述广告加载量显著低于同业，同时营销服务收入增速高于行业，意味着当前增长来自算法与转化效率而非提高广告库存。
+- paragraph: 机制：推荐算法升级提升单位曝光变现效率（eCPM/转化率），在不增加打扰的前提下增长；若效率提升见顶，则要么提高加载率（损害体验）要么增速回落。适用条件：广告主预算稳定、算法红利仍存。不能由摘录证明：加载率的具体数值、eCPM变化、同业对比口径。
+- paragraph: 替代解释：“低于同业”是自我陈述且无量化口径，可能掩盖加载率已接近自身体验上限；增速也可能来自视频号流量自然增长而非效率。
+- paragraph: 验证：后续季度营销服务增速降至行业水平以下，或管理层披露提高广告加载率以维持增长。
+- paragraph: 视频号总用户时长同比增长超过20%，公司归因于推荐算法升级与内容生态丰富，说明内容侧投入仍在产生用户时长增量。
+- paragraph: 机制：算法+内容供给提升留存与使用时长，进而扩大可变现库存与商家经营场景；但时长增长与商业化收入之间存在时滞，且高基数下增速会自然衰减。适用条件：内容供给成本可控、用户注意力竞争不恶化。不能由摘录证明：时长增长的绝对基数、变现率、内容成本。
+- paragraph: 替代解释：时长增长可能来自低价值内容或补贴驱动，单位时长变现效率未必提升；且竞品短视频平台同样在增长，份额未必改善。
+- paragraph: 验证：后续披露视频号时长增速转负，或时长增长而营销服务与直播收入增速同步放缓。
+- paragraph: 腾讯云因AI工作负载需求上升、PaaS/SaaS贡献提高与供应链优化而实现“规模化盈利”，表明云业务已从亏损扩张转向盈利贡献。
+- paragraph: 机制：AI推理/训练需求提升算力利用率，叠加高毛利PaaS/SaaS占比上升与采购成本优化，推动云分部经营杠杆释放；但算力资本开支前置，自由现金流可能滞后于会计利润。适用条件：AI需求持续、价格竞争不加剧。不能由摘录证明：云分部具体利润率、资本开支金额、折旧年限影响。
+- paragraph: 替代解释：“规模化盈利”可能依赖会计口径（如折旧年限、政府补助或内部业务结算），且AI算力价格战可能迅速压缩毛利；利润改善或不可持续。
+- paragraph: 验证：后续报告显示云分部利润率回落，或资本开支大幅上升而经营利润停滞。
+- paragraph: 年报将宏观环境与地缘政治列为重大风险，指出出口管制、投资限制与本地经营限制可能削弱公司竞争优势与增长潜力。
+- paragraph: 机制：全球化扩张依赖跨境算力、数据与投资流动；管制收紧会抬高海外业务成本、限制并购与芯片获取，进而影响AI能力与海外收入。适用条件：地缘紧张持续、公司海外收入占比提升。不能由摘录证明：具体受影响业务与收入敞口规模。
+- paragraph: 替代解释：该表述属标准风险披露模板，实际敞口可能有限；公司国内业务为主，海外限制对整体收入影响或可忽略。
+- paragraph: 验证：后续披露显示海外业务收入占比显著上升且受管制直接冲击，或相反，管制放松且无实质影响。
+- generic "展开论证与原文（5 条）"
+- article:
+  - heading "2025年报将“组织与人才管理风险”新增为重大风险，并称该风险在2025年“有一定程度上升”，说明公司自认AI时代的人才与组织能力是当前边际恶化的约束。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：AI竞赛使算法、算力、应用创新与人才获取投入同步上升；若组织与激励体系跟不上，单位研发投入的产出效率下降，进而侵蚀利润率与产品迭代速度。适用条件：AI投入确为竞争必需且人才供给紧张。不能由摘录证明：该风险的实际财务影响规模、是否已导致核心人才流失。
+  - paragraph: 影响变量：研发费用率、人均产出、核心AI人才留存率
+  - paragraph: 反对解释：新增风险披露可能只是治理合规动作（风险清单例行更新），并不代表实际恶化；公司同时称已建立有竞争力的激励机制，风险或被高估。
+  - paragraph: 观察指标：2026年报风险清单中该风险等级表述，以及研发开支占收入比与雇员人数变化
+  - paragraph: 推翻条件：后续报告显示该风险等级回落，或研发费用率与人均收入同步改善且无核心团队流失披露。
+  - generic "论证定位与质询对应关系"
+  - blockquote: one additional significant risk “Organisation and talent management risk” has been added in 2025, and such risk has increased to a certain extent.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 106
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "公司自述广告加载量显著低于同业，同时营销服务收入增速高于行业，意味着当前增长来自算法与转化效率而非提高广告库存。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：推荐算法升级提升单位曝光变现效率（eCPM/转化率），在不增加打扰的前提下增长；若效率提升见顶，则要么提高加载率（损害体验）要么增速回落。适用条件：广告主预算稳定、算法红利仍存。不能由摘录证明：加载率的具体数值、eCPM变化、同业对比口径。
+  - paragraph: 影响变量：营销服务收入增速、广告加载率、单用户广告收入
+  - paragraph: 反对解释：“低于同业”是自我陈述且无量化口径，可能掩盖加载率已接近自身体验上限；增速也可能来自视频号流量自然增长而非效率。
+  - paragraph: 观察指标：下一期财报营销服务分部收入同比增速与视频号总用户时长增速的差值
+  - paragraph: 推翻条件：后续季度营销服务增速降至行业水平以下，或管理层披露提高广告加载率以维持增长。
+  - generic "论证定位与质询对应关系"
+  - blockquote: delivering above-industry revenue growth in Marketing Services, while our ad load remained at a much lower level than peers’.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "视频号总用户时长同比增长超过20%，公司归因于推荐算法升级与内容生态丰富，说明内容侧投入仍在产生用户时长增量。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：算法+内容供给提升留存与使用时长，进而扩大可变现库存与商家经营场景；但时长增长与商业化收入之间存在时滞，且高基数下增速会自然衰减。适用条件：内容供给成本可控、用户注意力竞争不恶化。不能由摘录证明：时长增长的绝对基数、变现率、内容成本。
+  - paragraph: 影响变量：视频号用户时长、内容成本、直播/广告变现率
+  - paragraph: 反对解释：时长增长可能来自低价值内容或补贴驱动，单位时长变现效率未必提升；且竞品短视频平台同样在增长，份额未必改善。
+  - paragraph: 观察指标：2026年报/季报中视频号总用户时长同比增速及营销服务收入增速
+  - paragraph: 推翻条件：后续披露视频号时长增速转负，或时长增长而营销服务与直播收入增速同步放缓。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Video Accounts ’ total user time spent increased over 20% year-on-year, benefitting from upgraded content recommendation algorithms and enriched content ecosystem.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "腾讯云因AI工作负载需求上升、PaaS/SaaS贡献提高与供应链优化而实现“规模化盈利”，表明云业务已从亏损扩张转向盈利贡献。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：AI推理/训练需求提升算力利用率，叠加高毛利PaaS/SaaS占比上升与采购成本优化，推动云分部经营杠杆释放；但算力资本开支前置，自由现金流可能滞后于会计利润。适用条件：AI需求持续、价格竞争不加剧。不能由摘录证明：云分部具体利润率、资本开支金额、折旧年限影响。
+  - paragraph: 影响变量：云分部经营利润、资本开支、自由现金流
+  - paragraph: 反对解释：“规模化盈利”可能依赖会计口径（如折旧年限、政府补助或内部业务结算），且AI算力价格战可能迅速压缩毛利；利润改善或不可持续。
+  - paragraph: 观察指标：下一期财报金融科技及企业服务分部毛利率与资本开支同比变化
+  - paragraph: 推翻条件：后续报告显示云分部利润率回落，或资本开支大幅上升而经营利润停滞。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Cloud achieved profit at scale due to increased enterprise demand for AI workloads, higher contributions from market-leading PaaS and SaaS products, and optimised supply chain.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "年报将宏观环境与地缘政治列为重大风险，指出出口管制、投资限制与本地经营限制可能削弱公司竞争优势与增长潜力。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：全球化扩张依赖跨境算力、数据与投资流动；管制收紧会抬高海外业务成本、限制并购与芯片获取，进而影响AI能力与海外收入。适用条件：地缘紧张持续、公司海外收入占比提升。不能由摘录证明：具体受影响业务与收入敞口规模。
+  - paragraph: 影响变量：海外收入占比、先进算力获取成本、跨境投资
+  - paragraph: 反对解释：该表述属标准风险披露模板，实际敞口可能有限；公司国内业务为主，海外限制对整体收入影响或可忽略。
+  - paragraph: 观察指标：年报分部资料中海外（非中国内地）收入占比及资本开支中算力采购的地区结构
+  - paragraph: 推翻条件：后续披露显示海外业务收入占比显著上升且受管制直接冲击，或相反，管制放松且无实质影响。
+  - generic "论证定位与质询对应关系"
+  - blockquote: uncertainties in the international situation and increasingly complex geopolitical tensions may result in sector-specific export controls, investment restrictions and local business operating restrictions, which could negatively impact the Company’s operations and collaborations with its business partners.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 108
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- paragraph: 资料缺口：缺少分部级经营数据（营销服务、金融科技及企业服务、云的具体收入与利润率），需从年报分部资料页核验，以检验云“规模化盈利”与广告效率判断。；缺少广告加载率、eCPM、视频号时长绝对基数等量化口径，需查管理层讨论或投资者演示材料。；缺少算力预付款余额与资本开支明细，需核对2026中期报告现金流量表与附注，以评估自由现金流质量。；缺少研发开支、雇员人数与股权激励费用数据，无法检验“组织与人才管理风险”的财务影响。；缺少海外收入地区结构与受管制业务敞口，需查分部资料与风险因素章节。；缺少同业广告加载率与增速的可比数据，公司“低于同业”的自述无法独立验证。
+- paragraph: 2025年报将“组织与人才管理风险”新增为重大风险，并称该风险在2025年“有一定程度上升”，说明公司自认AI时代的人才与组织能力是当前边际恶化的约束。
+- button "上一步"
+- generic: 共享证据的多维研究，流派观点不代表真人评价
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

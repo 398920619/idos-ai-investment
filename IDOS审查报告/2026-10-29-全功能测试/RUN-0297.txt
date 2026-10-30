@@ -1,0 +1,251 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: qa-upload-note.txt
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 10:30:18
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 09:10:42 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 384 HKD/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 582 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 582.73 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究":
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ④ 行业认知体系 + 认知护照
+- generic: 能力圈映射
+- heading "行业锚：互联网 / 平台 互联网/平台" [level=3]:
+  - text: 行业锚：互联网 / 平台
+  - generic: 互联网/平台
+- generic: PE 框架假设带（非行业统计）
+- generic: 15 ~ 35
+- generic: 当前 PE —
+- generic: PB 框架假设带（非行业统计）
+- generic: 2 ~ 8
+- generic: PS 2 ~ 10
+- generic: 估值带定位
+- generic: 估值为 CNY、报价为 HKD；未经核验换汇，不计算相对现价指标。
+- generic: 关键驱动
+- generic: 用户时长/MAU广告与电商变现云与 AI 资本开支监管
+- generic: 周期先行指标
+- generic: 宏观消费监管态度资本开支强度海外扩张
+- generic: 🚩 红旗扫描
+- list:
+  - listitem: 用户见顶
+  - listitem: 变现不及预期
+  - listitem: 监管重锤
+  - listitem: 烧钱无尽头
+- paragraph: ⚠️ 分类修正：接口分类为'软件服务'；研究框架按主要业务采用'互联网/平台'，不代表全部业务同质。（原 GICS 分类：软件服务）
+- paragraph:
+  - text: 代表标的：腾讯控股、阿里巴巴、美团
+  - button "📝 行业认知护照测试"
+- heading "行业认知护照 · 分层拷问 互联网 / 平台" [level=3]:
+  - text: 行业认知护照 · 分层拷问
+  - generic: 互联网 / 平台
+- button "✕ 关闭"
+- paragraph: 10 题入门级测试仅帮助发现知识缺口，分数不能换算成投资胜率或仓位。
+- generic: 1. 平台公司核心指标？ 商业模式
+- radio "员工数"
+- text: 员工数
+- radio "MAU/时长与变现效率"
+- text: MAU/时长与变现效率
+- radio "办公楼"
+- text: 办公楼
+- radio "注册资本"
+- text: 注册资本
+- generic: 2. 监管对平台影响？ 风险
+- radio "无"
+- text: 无
+- radio "可显著改变估值与边界"
+- text: 可显著改变估值与边界
+- radio "必涨"
+- text: 必涨
+- radio "恒定"
+- text: 恒定
+- generic: 3. 云与 AI 资本开支影响？ 资本配置
+- radio "无关"
+- text: 无关
+- radio "短期压利润但构筑长期壁垒"
+- text: 短期压利润但构筑长期壁垒
+- radio "必涨"
+- text: 必涨
+- radio "纯利好"
+- text: 纯利好
+- generic: 4. 广告与电商变现依赖？ 周期
+- radio "随机"
+- text: 随机
+- radio "宏观消费与商家预算"
+- text: 宏观消费与商家预算
+- radio "员工情绪"
+- text: 员工情绪
+- radio "天气"
+- text: 天气
+- generic: 5. 用户见顶后的增长来自？ 增长
+- radio "停滞"
+- text: 停滞
+- radio "ARPU/出海/新业务"
+- text: ARPU/出海/新业务
+- radio "改名"
+- text: 改名
+- radio "裁员"
+- text: 裁员
+- generic: 6. 护城河主要来自？ 竞争
+- radio "低价"
+- text: 低价
+- radio "网络效应+数据+生态"
+- text: 网络效应+数据+生态
+- radio "广告"
+- text: 广告
+- radio "装修"
+- text: 装修
+- generic: 7. 烧钱无尽头的风险？ 风险
+- radio "无"
+- text: 无
+- radio "自由现金流长期为负威胁生存"
+- text: 自由现金流长期为负威胁生存
+- radio "利好"
+- text: 利好
+- radio "必然成功"
+- text: 必然成功
+- generic: 8. 海外扩张难点？ 风险
+- radio "无"
+- text: 无
+- radio "地缘/本地化/合规"
+- text: 地缘/本地化/合规
+- radio "容易"
+- text: 容易
+- radio "免费"
+- text: 免费
+- generic: 9. 估值常用指标？ 估值
+- radio "仅 PE"
+- text: 仅 PE
+- radio "PE/PS 结合成长性"
+- text: PE/PS 结合成长性
+- radio "仅 PB"
+- text: 仅 PB
+- radio "无"
+- text: 无
+- generic: 10. 最该警惕？ 风险意识
+- radio "改名"
+- text: 改名
+- radio "用户流失+变现不及预期"
+- text: 用户流失+变现不及预期
+- radio "员工离职"
+- text: 员工离职
+- radio "装修"
+- text: 装修
+- button "提交并评分" [active]
+- button "关闭"
+- generic: 准确度 0% 能力圈评分 0/10
+- paragraph: 弱项维度：商业模式、风险、资本配置、周期、增长、竞争、估值、风险意识 测验分数不能直接推导仓位
+- paragraph: 维度雷达：商业模式 0%风险 0%资本配置 0%周期 0%增长 0%竞争 0%估值 0%风险意识 0%
+- paragraph: 低于 60%：先补充薄弱知识；测验不能推导胜率与仓位。
+- paragraph: ⛔ 能力圈拦截：分数低于 60，建议先补课再深入该行业。
+- button "上一步"
+- generic: 能力圈映射与认知护照
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- generic: 请填写指标名与数值
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

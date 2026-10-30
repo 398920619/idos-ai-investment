@@ -1,0 +1,129 @@
+[
+  {
+    "title": "登录空凭据显示明确反馈",
+    "status": "通过",
+    "evidence": [
+      "case-01.json"
+    ]
+  },
+  {
+    "title": "登录弹窗反向Tab留在取消按钮",
+    "status": "通过",
+    "evidence": [
+      "case-02.json"
+    ]
+  },
+  {
+    "title": "登录弹窗正向Tab回到用户名",
+    "status": "通过",
+    "evidence": [
+      "case-03.json"
+    ]
+  },
+  {
+    "title": "Escape关闭并恢复登录入口焦点",
+    "status": "通过",
+    "evidence": [
+      "case-04.json"
+    ]
+  },
+  {
+    "title": "注册模式仍可打开",
+    "status": "通过",
+    "evidence": [
+      "case-05.json"
+    ]
+  },
+  {
+    "title": "腾讯行业与摘要的币种、汇率来源日期一致",
+    "status": "通过",
+    "evidence": [
+      "case-06.json"
+    ]
+  },
+  {
+    "title": "历史新闻以媒体来源显示，保留真实来源和原文",
+    "status": "通过",
+    "evidence": [
+      "case-07.json"
+    ]
+  },
+  {
+    "title": "空查询保留原模型结果与快照",
+    "status": "通过",
+    "evidence": [
+      "case-08.json"
+    ]
+  },
+  {
+    "title": "回车空查询同样拦截且仍可计算",
+    "status": "通过",
+    "evidence": [
+      "case-09.json"
+    ]
+  },
+  {
+    "title": "损坏Word明确报错且显示上次结果",
+    "status": "通过",
+    "evidence": [
+      "case-10.json"
+    ]
+  },
+  {
+    "title": "空白Word明确提示无正文",
+    "status": "通过",
+    "evidence": [
+      "case-11.json"
+    ]
+  },
+  {
+    "title": "纯表格Word重试成功",
+    "status": "通过",
+    "evidence": [
+      "case-12.json"
+    ]
+  },
+  {
+    "title": "普通Word仍可分析，旧错误不残留",
+    "status": "通过",
+    "evidence": [
+      "case-13.json"
+    ]
+  },
+  {
+    "title": "空查询之后原公司可继续重算",
+    "status": "通过",
+    "evidence": [
+      "case-14.json"
+    ]
+  },
+  {
+    "title": "港股银行专用模型保持可用",
+    "status": "通过",
+    "evidence": [
+      "case-16.json"
+    ]
+  },
+  {
+    "title": "上一批重命名弹窗取消及焦点未回退",
+    "status": "通过",
+    "evidence": [
+      "case-17.json"
+    ]
+  },
+  {
+    "title": "A股实时数据和模型可用",
+    "status": "通过",
+    "evidence": [
+      "case-18.json"
+    ]
+  },
+  {
+    "title": "最终768px表单标签对齐且无横向溢出",
+    "status": "通过",
+    "evidence": [
+      "case-07.json",
+      "case-19.json"
+    ]
+  }
+]

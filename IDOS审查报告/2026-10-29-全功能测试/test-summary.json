@@ -1,0 +1,28 @@
+{
+  "logical_controls": 1697,
+  "actual_browser_tested_controls": 1125,
+  "control_status_counts": {
+    "未测试": 463,
+    "通过": 1103,
+    "失败": 22,
+    "阻塞": 25,
+    "不适用": 84
+  },
+  "scenario_cases": 43,
+  "scenario_status_counts": {
+    "通过": 21,
+    "阻塞": 10,
+    "失败": 8,
+    "未测试": 4
+  },
+  "browser_observation_records": 1040,
+  "automated_tests": {
+    "frontend": 288,
+    "backend": 775,
+    "upgrade": 28,
+    "total": 1091
+  },
+  "confirmed_issue_groups": 8,
+  "business_files_compared": 266,
+  "business_files_changed": 0
+}

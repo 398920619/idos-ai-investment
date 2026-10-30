@@ -1,0 +1,210 @@
+[
+  {
+    "name": "登录空凭据反馈",
+    "evidence": "case-01.json",
+    "alert": "请输入用户名与密码"
+  },
+  {
+    "name": "登录弹窗反向Tab",
+    "evidence": "case-02.json",
+    "focused": "取消",
+    "inside": true
+  },
+  {
+    "name": "登录弹窗正向Tab",
+    "evidence": "case-03.json",
+    "id": "authUser",
+    "inside": true
+  },
+  {
+    "name": "登录Escape关闭并恢复入口焦点",
+    "evidence": "case-04.json",
+    "focus": "登录",
+    "open": false
+  },
+  {
+    "name": "注册模式仍可打开",
+    "evidence": "case-05.json",
+    "dialog": "\n    注册账户\n    \n    用户名\n    密码（≥6位）\n    \n      提交\n      取消\n    \n    \n  "
+  },
+  {
+    "name": "腾讯行业币种与换汇提示",
+    "evidence": "case-06.json",
+    "industry": "\n    \n      行业锚：互联网 / 平台 互联网/平台\n      \n        PE 框架假设带（非行业统计）15 ~ 35当前 PE 13.1\n        PB 框架假设带（非行业统计）2 ~ 8PS 2 ~ 10\n        估值带定位当前 PE≈13.1 低于预设框架带 [15, 35]；该带不是行业统计，不能据此判断低估。 财报保留 CNY 原币，估值展示 HKD；EPS按同一快照参考汇率换算后比较：1 CNY = 1.176806 HKD，欧洲央行 ECB，日期 2026-10-28。参考汇率非可成交汇率。\n      \n      PE口径：报价 / 已取得EPS（EPS期间与盈利口径仍须核对）\n      \n        关键驱动用户时长/MAU广告与电商变现云与 AI 资本开支监管\n        周期先行指标宏观消费监管态度资本开支强度海外扩张\n        🚩 红旗扫描用户见顶变现不及预期监管重锤烧钱无尽头\n      \n      ⚠️ 分类修正：接口分类为'软件服务'；研究框架按主要业务采用'互联网/平台'，不代表全部业务同质。（原 GICS 分类：软件服务）\n      \n      代表标的：腾讯控股、阿里巴巴、美团　📝 行业认知护照测试\n    ",
+    "summary": "本次分析 · 2026/10/29 14:04:50腾讯控股 00700估值已完成\n    财务期间 2025-12-31 · 行情时点 2026/10/29 13:49:41 · 接口数据，来源仍需核验\n    当前报价380.6 HKD/股以报价时点为准\n    PE · 确定性基准582 HKD/股当前假设下的模型结果\n    模拟中位数 P50582.73 HKD/股参数模拟，未经收益概率校准\n    可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA\n    \n    财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n    DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。\n    调整估值假设核对数据与来源阅读公司报告"
+  },
+  {
+    "name": "旧新闻来源类型和表单标签",
+    "evidence": "case-07.json",
+    "labels": {
+      "dhDate": [
+        "观察日期"
+      ],
+      "dhDays": [
+        "时间范围"
+      ],
+      "dhKind": [
+        "记录类型"
+      ],
+      "dhMDate": [
+        "指标日期"
+      ],
+      "dhMetric": [
+        "指标名称"
+      ],
+      "dhSource": [
+        "观察来源"
+      ],
+      "dhUnit": [
+        "指标单位"
+      ],
+      "dhValue": [
+        "指标数值"
+      ]
+    },
+    "news": "📰 腾讯控股00700.HK)10月15日回购24.00万股，耗资1.00亿港元 其他2026-10-15　来源：证券时报网　来源类型：权威媒体　情绪：偏负面 原文 ↗证券时报·数据宝统计，腾讯控股在港交所公告显示，10月15日以每股414.200港元至422.400港元的价格回购24.00万股，回购金额达1.00亿港元。该股当日收盘价417.800港元，下跌1.32%，全天成交额86.52亿港元。 自8月17日以来公司已连续43日进行回购，"
+  },
+  {
+    "name": "首页空查询保留结果和快照",
+    "evidence": "case-08.json",
+    "calculateDisabled": false,
+    "message": "请输入公司名称或股票代码。",
+    "samePack": true,
+    "sameResult": true
+  },
+  {
+    "name": "首页空查询回车同样拦截",
+    "evidence": "case-09.json",
+    "calculateDisabled": false,
+    "message": "请输入公司名称或股票代码。"
+  },
+  {
+    "name": "损坏Word明确报错且保留上次腾讯结果",
+    "evidence": "case-10.json",
+    "snapshot": "- banner:\n  - link \"ID IDOS 研究工作台\":\n    - /url: /\n    - generic: ID\n    - text: IDOS\n    - generic: 研究工作台\n  - navigation \"研究任务与工具\":\n    - group \"主要研究任务\":\n      - link \"发现与估值\":\n        - /url: /\n      - link \"公司研究\":\n        - /url: /analysis\n      - link \"组合风险\":\n        - /url: /studio#risk\n      - link \"研究复盘\":\n        - /url: /studio#review\n      - link \"问题反馈\":\n        - /url: /studio#feedback\n    - group \"报告、资料与本页工具\":\n      - link \"已保存报告\":\n        - /url: /analysis?tab=report\n      - link \"经济预测\":\n        - /url: /economy\n      - link \"全球政策\":\n        - /url: /policy\n      - link \"问题诊断\":\n        - /url: /studio#upgrades\n      - link \"深度分析\":\n        - /url: \"#analyze\"\n      - link \"升级 / 支付\":\n        - /url: javascript:showPayment()\n  - button \"登录\"\n  - button \"注册\"\n- heading \"看清价值，也看清风险。\" [level=1]\n- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。\n- textbox \"输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）\": \"00700\"\n- button \"完整（估值+报告+辩论）\"\n- button \"快速（仅估值）\"\n- text: 📎\n- generic: QA-corrupt.docx\n- generic \"补充研报出处（可选）\"\n- button \"开始分析\"\n- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。\n- generic: 贵州茅台 600519\n- generic: 五粮液 000858\n- generic: 宁德时代 300750\n- generic: 招商银行 600036\n- generic: 中国平安 601318\n- generic: 腾讯控股 00700\n- generic: 美团-W 03690\n- generic: 建设银行 00939\n- generic: 大秦铁路 601006\n- generic: 苹果公司 Apple AAPL\n- generic: 微软 Microsoft MSFT\n- generic: 特斯拉 Tesla TSLA\n- paragraph:\n  - link \"查看已保存的 IDOS 报告（不调用 AI） →\":\n    - /url: /analysis?tab=report\n- status:\n  - paragraph: 未能完成 00700 的分析：Word附件正文读取失败，请检查文件是否损坏，或改用可提取文字的Word/PDF后重试。当前仍显示 腾讯控股（00700）的上次结果，完成于 2026/10/29 14:04:50。可重试或修改代码后重新分析。\n  - button \"重试当前输入\"\n  - button \"查看上次结果\"\n- region \"当前分析结果摘要\":\n  - paragraph: 本次分析 · 2026/10/29 14:04:50\n  - heading \"腾讯控股 00700\" [level=2]:\n    - text: 腾讯控股\n    - generic: \"00700\"\n  - generic: 估值已完成\n  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 13:49:41 · 接口数据，来源仍需核验\n  - text: 当前报价\n  - strong: 380.6 HKD/股\n  - text: 以报价时点为准\n  - text: PE · 确定性基准\n  - strong: 582 HKD/股\n  - text: 当前假设下的模型结果\n  - text: 模拟中位数 P50\n  - strong: 582.73 HKD/股\n  - text: 参数模拟，未经收益概率校准\n  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA\n  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。\n  - button \"调整估值假设\"\n  - button \"核对数据与来源\"\n  - button \"阅读公司报告\"\n- button \"⬇ 下载 PDF 分析报告\"\n- button \"📈 历史回测\"\n- button \"全部展开\"\n- generic: 先看结果，按需调整假设、核对证据或阅读报告。\n- button \"1 ① 概览审计\":\n  - generic: \"1\"\n  - text: ① 概览审计\n- button \"2 ② 估值分布\":\n  - generic: \"2\"\n  - text: ② 估值分布\n- button \"3 ③ 压力生存\":\n  - generic: \"3\"\n  - text: ③ 压力生存\n- button \"4 ④ 行业认知\":\n  - generic: \"4\"\n  - text: ④ 行业认知\n- button \"5 ⑤ 专家辩论\":\n  - generic: \"5\"\n  - text: ⑤ 专家辩论\n- button \"6 ⑥ 研究复盘\":\n  - generic: \"6\"\n  - text: ⑥ 研究复盘\n- button \"7 ⑦ IDOS 报告\":\n  - generic: \"7\"\n  - text: ⑦ IDOS 报告\n- button \"8 ⑧ 独立专家研究\":\n  - generic: \"8\"\n  - text: ⑧ 独立专家研究\n- button \"9 ⑨ 宏观关联\":\n  - generic: \"9\"\n  - text: ⑨ 宏观关联\n- button \"10 ⑩ 数据记录\":\n  - generic: \"10\"\n  - text: ⑩ 数据记录\n- text: ⑩ 数据记录中心\n- generic: 采集 → 归档 → 佐证 → 闭环\n- button \"📥 采集新闻/研报\"\n- text: 自动抓取东方财富个股新闻（A股/港股/美股）与券商研报（A股），按标题+日期去重入库\n- paragraph: 为什么需要它：财报只告诉你上个季度发生了什么；新闻、门店动销、价格与库存告诉你现在正在发生什么。 判断「核心产品 / 竞品还卖不卖得动」，靠的正是这些财报之外的证据。每条记录都保留原文链接，可自行点开核对。 不同行业关注指标不同：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。\n- heading \"📚 证据库 1 条\" [level=3]:\n  - text: 📚 证据库\n  - generic: 1 条\n- text: 记录类型\n- combobox \"记录类型\":\n  - option \"全部类型\" [selected]\n  - option \"新闻\"\n  - option \"券商研报\"\n  - option \"一手观察\"\n- text: 时间范围\n- combobox \"时间范围\":\n  - option \"近 90 天\"\n  - option \"近 180 天\" [selected]\n  - option \"近 1 年\"\n- generic: 📰 腾讯控股00700.HK)10月15日回购24.00万股，耗资1.00亿港元 其他\n- text: 2026-10-15 来源：证券时报网 来源类型：权威媒体 情绪：偏负面\n- link \"原文 ↗\":\n  - /url: http://finance.eastmoney.com/a/202610153897222895.html\n- generic: 证券时报·数据宝统计，腾讯控股在港交所公告显示，10月15日以每股414.200港元至422.400港元的价格回购24.00万股，回购金额达1.00亿港元。该股当日收盘价417.800港元，下跌1.32%，全天成交额86.52亿港元。 自8月17日以来公司已连续43日进行回购，\n- heading \"✍️ 录入一手观察\" [level=3]\n- text: 标题\n- textbox \"标题\":\n  - /placeholder: 例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研\n- text: 内容\n- textbox \"内容\":\n  - /placeholder: 例：核心产品缺货，店员称补货周期2周；竞品专区人流相对较弱。请替换为你观察到的具体行业/公司现象。\n- text: 观察日期\n- textbox \"观察日期\"\n- text: 观察来源\n- textbox \"观察来源\":\n  - /placeholder: 来源（本人到店/朋友转述…）\n- text: 原文链接（可选）\n- textbox \"原文链接（可选）\":\n  - /placeholder: https://...\n- button \"＋ 存入证据库\"\n- paragraph: 系统会自动标注情绪与可信度；用户录入的证据权重低于财报与研报，用于提示而非定论。\n- heading \"📈 录入结构化指标\""
+  },
+  {
+    "name": "空白Word明确提示无正文",
+    "evidence": "case-11.json",
+    "snapshot": "- banner:\n  - link \"ID IDOS 研究工作台\":\n    - /url: /\n    - generic: ID\n    - text: IDOS\n    - generic: 研究工作台\n  - navigation \"研究任务与工具\":\n    - group \"主要研究任务\":\n      - link \"发现与估值\":\n        - /url: /\n      - link \"公司研究\":\n        - /url: /analysis\n      - link \"组合风险\":\n        - /url: /studio#risk\n      - link \"研究复盘\":\n        - /url: /studio#review\n      - link \"问题反馈\":\n        - /url: /studio#feedback\n    - group \"报告、资料与本页工具\":\n      - link \"已保存报告\":\n        - /url: /analysis?tab=report\n      - link \"经济预测\":\n        - /url: /economy\n      - link \"全球政策\":\n        - /url: /policy\n      - link \"问题诊断\":\n        - /url: /studio#upgrades\n      - link \"深度分析\":\n        - /url: \"#analyze\"\n      - link \"升级 / 支付\":\n        - /url: javascript:showPayment()\n  - button \"登录\"\n  - button \"注册\"\n- heading \"看清价值，也看清风险。\" [level=1]\n- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。\n- textbox \"输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）\": \"00700\"\n- button \"完整（估值+报告+辩论）\"\n- button \"快速（仅估值）\"\n- text: 📎\n- generic: QA-empty.docx\n- generic \"补充研报出处（可选）\"\n- button \"开始分析\"\n- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。\n- generic: 贵州茅台 600519\n- generic: 五粮液 000858\n- generic: 宁德时代 300750\n- generic: 招商银行 600036\n- generic: 中国平安 601318\n- generic: 腾讯控股 00700\n- generic: 美团-W 03690\n- generic: 建设银行 00939\n- generic: 大秦铁路 601006\n- generic: 苹果公司 Apple AAPL\n- generic: 微软 Microsoft MSFT\n- generic: 特斯拉 Tesla TSLA\n- paragraph:\n  - link \"查看已保存的 IDOS 报告（不调用 AI） →\":\n    - /url: /analysis?tab=report\n- status:\n  - paragraph: 未能完成 00700 的分析：Word附件没有可提取正文，可能为空白或只有图片；请补充文字或OCR后重试。当前仍显示 腾讯控股（00700）的上次结果，完成于 2026/10/29 14:04:50。可重试或修改代码后重新分析。\n  - button \"重试当前输入\"\n  - button \"查看上次结果\"\n- region \"当前分析结果摘要\":\n  - paragraph: 本次分析 · 2026/10/29 14:04:50\n  - heading \"腾讯控股 00700\" [level=2]:\n    - text: 腾讯控股\n    - generic: \"00700\"\n  - generic: 估值已完成\n  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 13:49:41 · 接口数据，来源仍需核验\n  - text: 当前报价\n  - strong: 380.6 HKD/股\n  - text: 以报价时点为准\n  - text: PE · 确定性基准\n  - strong: 582 HKD/股\n  - text: 当前假设下的模型结果\n  - text: 模拟中位数 P50\n  - strong: 582.73 HKD/股\n  - text: 参数模拟，未经收益概率校准\n  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA\n  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。\n  - button \"调整估值假设\"\n  - button \"核对数据与来源\"\n  - button \"阅读公司报告\"\n- button \"⬇ 下载 PDF 分析报告\"\n- button \"📈 历史回测\"\n- button \"全部展开\"\n- generic: 先看结果，按需调整假设、核对证据或阅读报告。\n- button \"1 ① 概览审计\":\n  - generic: \"1\"\n  - text: ① 概览审计\n- button \"2 ② 估值分布\":\n  - generic: \"2\"\n  - text: ② 估值分布\n- button \"3 ③ 压力生存\":\n  - generic: \"3\"\n  - text: ③ 压力生存\n- button \"4 ④ 行业认知\":\n  - generic: \"4\"\n  - text: ④ 行业认知\n- button \"5 ⑤ 专家辩论\":\n  - generic: \"5\"\n  - text: ⑤ 专家辩论\n- button \"6 ⑥ 研究复盘\":\n  - generic: \"6\"\n  - text: ⑥ 研究复盘\n- button \"7 ⑦ IDOS 报告\":\n  - generic: \"7\"\n  - text: ⑦ IDOS 报告\n- button \"8 ⑧ 独立专家研究\":\n  - generic: \"8\"\n  - text: ⑧ 独立专家研究\n- button \"9 ⑨ 宏观关联\":\n  - generic: \"9\"\n  - text: ⑨ 宏观关联\n- button \"10 ⑩ 数据记录\":\n  - generic: \"10\"\n  - text: ⑩ 数据记录\n- text: ⑩ 数据记录中心\n- generic: 采集 → 归档 → 佐证 → 闭环\n- button \"📥 采集新闻/研报\"\n- text: 自动抓取东方财富个股新闻（A股/港股/美股）与券商研报（A股），按标题+日期去重入库\n- paragraph: 为什么需要它：财报只告诉你上个季度发生了什么；新闻、门店动销、价格与库存告诉你现在正在发生什么。 判断「核心产品 / 竞品还卖不卖得动」，靠的正是这些财报之外的证据。每条记录都保留原文链接，可自行点开核对。 不同行业关注指标不同：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。\n- heading \"📚 证据库 1 条\" [level=3]:\n  - text: 📚 证据库\n  - generic: 1 条\n- text: 记录类型\n- combobox \"记录类型\":\n  - option \"全部类型\" [selected]\n  - option \"新闻\"\n  - option \"券商研报\"\n  - option \"一手观察\"\n- text: 时间范围\n- combobox \"时间范围\":\n  - option \"近 90 天\"\n  - option \"近 180 天\" [selected]\n  - option \"近 1 年\"\n- generic: 📰 腾讯控股00700.HK)10月15日回购24.00万股，耗资1.00亿港元 其他\n- text: 2026-10-15 来源：证券时报网 来源类型：权威媒体 情绪：偏负面\n- link \"原文 ↗\":\n  - /url: http://finance.eastmoney.com/a/202610153897222895.html\n- generic: 证券时报·数据宝统计，腾讯控股在港交所公告显示，10月15日以每股414.200港元至422.400港元的价格回购24.00万股，回购金额达1.00亿港元。该股当日收盘价417.800港元，下跌1.32%，全天成交额86.52亿港元。 自8月17日以来公司已连续43日进行回购，\n- heading \"✍️ 录入一手观察\" [level=3]\n- text: 标题\n- textbox \"标题\":\n  - /placeholder: 例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研\n- text: 内容\n- textbox \"内容\":\n  - /placeholder: 例：核心产品缺货，店员称补货周期"
+  },
+  {
+    "name": "纯表格Word重试完成",
+    "evidence": "case-12.json",
+    "snapshot": "- banner:\n  - link \"ID IDOS 研究工作台\":\n    - /url: /\n    - generic: ID\n    - text: IDOS\n    - generic: 研究工作台\n  - navigation \"研究任务与工具\":\n    - group \"主要研究任务\":\n      - link \"发现与估值\":\n        - /url: /\n      - link \"公司研究\":\n        - /url: /analysis\n      - link \"组合风险\":\n        - /url: /studio#risk\n      - link \"研究复盘\":\n        - /url: /studio#review\n      - link \"问题反馈\":\n        - /url: /studio#feedback\n    - group \"报告、资料与本页工具\":\n      - link \"已保存报告\":\n        - /url: /analysis?tab=report\n      - link \"经济预测\":\n        - /url: /economy\n      - link \"全球政策\":\n        - /url: /policy\n      - link \"问题诊断\":\n        - /url: /studio#upgrades\n      - link \"深度分析\":\n        - /url: \"#analyze\"\n      - link \"升级 / 支付\":\n        - /url: javascript:showPayment()\n  - button \"登录\"\n  - button \"注册\"\n- heading \"看清价值，也看清风险。\" [level=1]\n- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。\n- textbox \"输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）\": \"00700\"\n- button \"完整（估值+报告+辩论）\"\n- button \"快速（仅估值）\"\n- text: 📎\n- generic: QA-table-only.docx\n- generic \"补充研报出处（可选）\"\n- button \"开始分析\"\n- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。\n- generic: 贵州茅台 600519\n- generic: 五粮液 000858\n- generic: 宁德时代 300750\n- generic: 招商银行 600036\n- generic: 中国平安 601318\n- generic: 腾讯控股 00700\n- generic: 美团-W 03690\n- generic: 建设银行 00939\n- generic: 大秦铁路 601006\n- generic: 苹果公司 Apple AAPL\n- generic: 微软 Microsoft MSFT\n- generic: 特斯拉 Tesla TSLA\n- paragraph:\n  - link \"查看已保存的 IDOS 报告（不调用 AI） →\":\n    - /url: /analysis?tab=report\n- region \"当前分析结果摘要\":\n  - paragraph: 本次分析 · 2026/10/29 14:08:05\n  - heading \"腾讯控股 00700\" [level=2]:\n    - text: 腾讯控股\n    - generic: \"00700\"\n  - generic: 估值已完成\n  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 13:52:59 · 接口数据，来源仍需核验\n  - text: 当前报价\n  - strong: 380.8 HKD/股\n  - text: 以报价时点为准\n  - text: PE · 确定性基准\n  - strong: 582 HKD/股\n  - text: 当前假设下的模型结果\n  - text: 模拟中位数 P50\n  - strong: 582.73 HKD/股\n  - text: 参数模拟，未经收益概率校准\n  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA\n  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。\n  - button \"调整估值假设\"\n  - button \"核对数据与来源\"\n  - button \"阅读公司报告\"\n- button \"⬇ 下载 PDF 分析报告\"\n- button \"📈 历史回测\"\n- button \"全部展开\"\n- generic: 先看结果，按需调整假设、核对证据或阅读报告。\n- button \"1 ① 概览审计\":\n  - generic: \"1\"\n  - text: ① 概览审计\n- button \"2 ② 估值分布\":\n  - generic: \"2\"\n  - text: ② 估值分布\n- button \"3 ③ 压力生存\":\n  - generic: \"3\"\n  - text: ③ 压力生存\n- button \"4 ④ 行业认知\":\n  - generic: \"4\"\n  - text: ④ 行业认知\n- button \"5 ⑤ 专家辩论\":\n  - generic: \"5\"\n  - text: ⑤ 专家辩论\n- button \"6 ⑥ 研究复盘\":\n  - generic: \"6\"\n  - text: ⑥ 研究复盘\n- button \"7 ⑦ IDOS 报告\":\n  - generic: \"7\"\n  - text: ⑦ IDOS 报告\n- button \"8 ⑧ 独立专家研究\":\n  - generic: \"8\"\n  - text: ⑧ 独立专家研究\n- button \"9 ⑨ 宏观关联\":\n  - generic: \"9\"\n  - text: ⑨ 宏观关联\n- button \"10 ⑩ 数据记录\":\n  - generic: \"10\"\n  - text: ⑩ 数据记录\n- text: ① 股票概览 & 数据审计\n- generic: 当前快照 · 来源可追溯\n- heading \"腾讯控股 港股 00700\" [level=3]:\n  - text: 腾讯控股\n  - generic: 港股\n  - generic: \"00700\"\n- generic: 现价\n- generic: 380.8 HKD\n- generic: 总市值\n- generic: 3.46万亿 HKD\n- generic: ROE · 期间待核验\n- generic: 10%\n- generic: 参考分红率 · 期间待核验\n- generic: 18.07%\n- generic: 参考股息率\n- generic: 1.4%\n- generic: 每股FCF · CNY\n- generic: \"20.92\"\n- generic: 营收 · CNY\n- generic: 7,517.66亿 CNY\n- generic: 净利 · CNY\n- generic: 2,248.42亿 CNY\n- generic \"数据来源、股息与财务口径\"\n- heading \"模型适用性与数据缺口 · 科技\" [level=3]\n- paragraph: 7 / 7 项模型可计算。展开某一项查看理由；不同模型不作简单平均。\n- heading \"财报更新状态 · 待完整核验\" [level=4]\n- paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29\n- paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。\n- text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。\n- generic \"盈利质量 · 报表利润不等于可持续利润\"\n- heading \"模型分层 · 条件估值\" [level=3]\n- paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。\n- heading \"主要方法候选\" [level=4]\n- generic: PE\n- strong: \"582\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- generic: PS\n- strong: \"291.89\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- generic: DCF\n- strong: \"350.62\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- heading \"条件性参考\" [level=4]\n- generic: DDM"
+  },
+  {
+    "name": "普通Word继续完成且旧错误清除",
+    "evidence": "case-13.json",
+    "snapshot": "- banner:\n  - link \"ID IDOS 研究工作台\":\n    - /url: /\n    - generic: ID\n    - text: IDOS\n    - generic: 研究工作台\n  - navigation \"研究任务与工具\":\n    - group \"主要研究任务\":\n      - link \"发现与估值\":\n        - /url: /\n      - link \"公司研究\":\n        - /url: /analysis\n      - link \"组合风险\":\n        - /url: /studio#risk\n      - link \"研究复盘\":\n        - /url: /studio#review\n      - link \"问题反馈\":\n        - /url: /studio#feedback\n    - group \"报告、资料与本页工具\":\n      - link \"已保存报告\":\n        - /url: /analysis?tab=report\n      - link \"经济预测\":\n        - /url: /economy\n      - link \"全球政策\":\n        - /url: /policy\n      - link \"问题诊断\":\n        - /url: /studio#upgrades\n      - link \"深度分析\":\n        - /url: \"#analyze\"\n      - link \"升级 / 支付\":\n        - /url: javascript:showPayment()\n  - button \"登录\"\n  - button \"注册\"\n- heading \"看清价值，也看清风险。\" [level=1]\n- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。\n- textbox \"输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）\": \"00700\"\n- button \"完整（估值+报告+辩论）\"\n- button \"快速（仅估值）\"\n- text: 📎\n- generic: QA-valid.docx\n- generic \"补充研报出处（可选）\"\n- button \"开始分析\"\n- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。\n- generic: 贵州茅台 600519\n- generic: 五粮液 000858\n- generic: 宁德时代 300750\n- generic: 招商银行 600036\n- generic: 中国平安 601318\n- generic: 腾讯控股 00700\n- generic: 美团-W 03690\n- generic: 建设银行 00939\n- generic: 大秦铁路 601006\n- generic: 苹果公司 Apple AAPL\n- generic: 微软 Microsoft MSFT\n- generic: 特斯拉 Tesla TSLA\n- paragraph:\n  - link \"查看已保存的 IDOS 报告（不调用 AI） →\":\n    - /url: /analysis?tab=report\n- region \"当前分析结果摘要\":\n  - paragraph: 本次分析 · 2026/10/29 14:09:15\n  - heading \"腾讯控股 00700\" [level=2]:\n    - text: 腾讯控股\n    - generic: \"00700\"\n  - generic: 估值已完成\n  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 13:54:04 · 接口数据，来源仍需核验\n  - text: 当前报价\n  - strong: 380.8 HKD/股\n  - text: 以报价时点为准\n  - text: PE · 确定性基准\n  - strong: 582 HKD/股\n  - text: 当前假设下的模型结果\n  - text: 模拟中位数 P50\n  - strong: 582.73 HKD/股\n  - text: 参数模拟，未经收益概率校准\n  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA\n  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。\n  - button \"调整估值假设\"\n  - button \"核对数据与来源\"\n  - button \"阅读公司报告\"\n- button \"⬇ 下载 PDF 分析报告\"\n- button \"📈 历史回测\"\n- button \"全部展开\"\n- generic: 先看结果，按需调整假设、核对证据或阅读报告。\n- button \"1 ① 概览审计\":\n  - generic: \"1\"\n  - text: ① 概览审计\n- button \"2 ② 估值分布\":\n  - generic: \"2\"\n  - text: ② 估值分布\n- button \"3 ③ 压力生存\":\n  - generic: \"3\"\n  - text: ③ 压力生存\n- button \"4 ④ 行业认知\":\n  - generic: \"4\"\n  - text: ④ 行业认知\n- button \"5 ⑤ 专家辩论\":\n  - generic: \"5\"\n  - text: ⑤ 专家辩论\n- button \"6 ⑥ 研究复盘\":\n  - generic: \"6\"\n  - text: ⑥ 研究复盘\n- button \"7 ⑦ IDOS 报告\":\n  - generic: \"7\"\n  - text: ⑦ IDOS 报告\n- button \"8 ⑧ 独立专家研究\":\n  - generic: \"8\"\n  - text: ⑧ 独立专家研究\n- button \"9 ⑨ 宏观关联\":\n  - generic: \"9\"\n  - text: ⑨ 宏观关联\n- button \"10 ⑩ 数据记录\":\n  - generic: \"10\"\n  - text: ⑩ 数据记录\n- text: ① 股票概览 & 数据审计\n- generic: 当前快照 · 来源可追溯\n- heading \"腾讯控股 港股 00700\" [level=3]:\n  - text: 腾讯控股\n  - generic: 港股\n  - generic: \"00700\"\n- generic: 现价\n- generic: 380.8 HKD\n- generic: 总市值\n- generic: 3.46万亿 HKD\n- generic: ROE · 期间待核验\n- generic: 10%\n- generic: 参考分红率 · 期间待核验\n- generic: 18.07%\n- generic: 参考股息率\n- generic: 1.4%\n- generic: 每股FCF · CNY\n- generic: \"20.92\"\n- generic: 营收 · CNY\n- generic: 7,517.66亿 CNY\n- generic: 净利 · CNY\n- generic: 2,248.42亿 CNY\n- generic \"数据来源、股息与财务口径\"\n- heading \"模型适用性与数据缺口 · 科技\" [level=3]\n- paragraph: 7 / 7 项模型可计算。展开某一项查看理由；不同模型不作简单平均。\n- heading \"财报更新状态 · 待完整核验\" [level=4]\n- paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29\n- paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。\n- text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。\n- generic \"盈利质量 · 报表利润不等于可持续利润\"\n- heading \"模型分层 · 条件估值\" [level=3]\n- paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。\n- heading \"主要方法候选\" [level=4]\n- generic: PE\n- strong: \"582\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- generic: PS\n- strong: \"291.89\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- generic: DCF\n- strong: \"350.62\"\n- generic: HKD / 股\n- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查\n- heading \"条件性参考\" [level=4]\n- generic: DDM\n- st"
+  },
+  {
+    "name": "空查询修复后仍可重算",
+    "evidence": "case-14.json",
+    "status": "贵州茅台：3 项模型可计算；其余模型的适用性和所缺条件见下方。",
+    "result": "贵州茅台 · 白酒每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。财报更新状态 · 待完整核验模型财报期末 待核验 · 本次目录比对 2026-10-29尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。盈利质量 · 报表利润不等于可持续利润可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。指标（原币总额）金额财务期末来源营业利润缺少数据待核验sample归母净利润750 亿 币种待核验待核验sample经营活动现金流净额缺少数据待核验sample资本开支现金支出缺少数据待核验sample经营现金流 − 资本开支：缺少数据现金流受营运资本与投资周期影响；单期现金差额不能证明盈利好坏，也不是 FCFF。 金融机构不按此差额判断；其他公司需先补齐一致的期间、币种、单位与报表范围。模型分层 · 条件估值PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。主要方法候选PE1,194.27CNY / 股根据业务类型初选；数据是否充分及参数依据仍需逐项检查条件性参考DDM490.98CNY / 股需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力辅助比较PEG895.7CNY / 股目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长暂不可计算 / 不适用（3 项）",
+    "calculateDisabled": false
+  },
+  {
+    "name": "768宽度表单可用",
+    "evidence": "case-15.json",
+    "controls": {
+      "dhMDate": {
+        "label": [
+          "指标日期"
+        ],
+        "left": 126,
+        "right": 256.5,
+        "width": 130.5
+      },
+      "dhMetric": {
+        "label": [
+          "指标名称"
+        ],
+        "left": 126,
+        "right": 279.5,
+        "width": 153.5
+      },
+      "dhUnit": {
+        "label": [
+          "指标单位"
+        ],
+        "left": 62,
+        "right": 215.5,
+        "width": 153.5
+      },
+      "dhValue": {
+        "label": [
+          "指标数值"
+        ],
+        "left": 348.828125,
+        "right": 502.328125,
+        "width": 153.5
+      }
+    },
+    "overflow": false,
+    "width": 768
+  },
+  {
+    "name": "港股金融机构模型与币种回归",
+    "evidence": "case-16.json",
+    "summary": "本次分析 · 2026/10/29 14:10:36建设银行 00939估值已完成\n    财务期间 2025-12-31 · 行情时点 2026/10/29 13:55:26 · 接口数据，来源仍需核验\n    当前报价10.15 HKD/股以报价时点为准\n    PB-ROE · 确定性基准15.66 HKD/股当前假设下的模型结果\n    模拟中位数 P5015.79 HKD/股参数模拟，未经收益概率校准\n    可计算模型：PB-ROE、RIM、DDM、PE、PEG、PB\n    \n    财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。\n    \n    调整估值假设核对数据与来源阅读公司报告",
+    "industry": "\n    \n      行业锚：银行 银行\n      \n        PE 框架假设带（非行业统计）4 ~ 9当前 PE 6.7\n        PB 框架假设带（非行业统计）0.4 ~ 1.2PS 1 ~ 4\n        估值带定位当前 PE≈6.7 位于预设框架带 [4, 9]；仅供研究提问，不是已核验的合理价格区间。 财报保留 CNY 原币，估值展示 HKD；EPS按同一快照参考汇率换算后比较：1 CNY = 1.176806 HKD，欧洲央行 ECB，日期 2026-10-28。参考汇率非可成交汇率。\n      \n      PE口径：报价 / 已取得EPS（EPS期间与盈利口径仍须核对）\n      \n        关键驱动净息差(NIM)不良率/拨备资产质量信贷增速\n        周期先行指标LPR/利率地产风险社融经济复苏\n        🚩 红旗扫描不良双升息差持续收窄地产敞口再融资压力\n      \n      \n      \n      代表标的：招商银行、建设银行、宁波银行　📝 行业认知护照测试\n    "
+  },
+  {
+    "name": "上一批重命名兼容性回归",
+    "evidence": "case-17.json",
+    "authOpen": false,
+    "dialogClosed": true,
+    "focused": "重命名"
+  },
+  {
+    "name": "A股实时模式回归",
+    "evidence": "case-18.json",
+    "calculateDisabled": false,
+    "data": "贵州茅台 · 600519 · 原接口实时数据行情：1351.5 CNY ｜ 行情时间：2026-10-29 14:14:15 ｜ 财报期末：2025-12-31财报及金额输入：CNY 原币；股价：CNY；每股股息：CNY。估值展示币种见下方模型。预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。财报发现与更新确认当前模型财报期末：2025-12-31。发现新披露后仍需单独核对完整年度数据；不会把季度或半年报直接换入全年模型。重新检查披露核对年度数据更新发现 2 条较新披露线索 · 尚未纳入模型检查时间：2026/10/29 14:14:28 · 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 A 股：最近 540 天、最新 100 条公司公告，包含年报、半年报、一季报和三季报。三季报按年初至今累计期间识别，不视作单季。披露文件报告期末 / 类型披露日期来源贵州茅台:贵州茅台2026年半年度报告2026-06-30 / 半年度2026-08-15公司公告 / 东方财富公开镜像 · 查看原文贵州茅台:贵州茅台2026年第一季度报告2026-03-31 / 第一季度2026-04-25公司公告 / 东方财富公开镜像 · 查看原文其他已发现披露（3 条）披露文件报告期末 / 类型披露日期来源贵州茅台:贵州茅台2025年年度报告2025-12-31 / 年度2026-04-17公司公告 / 东方财富公开镜像 · 查看原文贵州茅台:贵州茅台2025年第三季度报告2025-09-30 / 第三季度2025-10-30公司公告 / 东方财富公开镜像 · 查看原文贵州茅台:贵州茅台2025年半年度报告2025-06-30 / 半年度2025-08-13公司公告 / 东方财富公开镜像 · 查看原文",
+    "mode": "live",
+    "result": "贵州茅台 · 白酒每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。发现更新财报 · 当前模型尚未纳入模型财报期末 2025-12-31 · 本次目录比对 2026-10-29T06:14:28.076188+00:00发现较新披露，尚未纳入当前年度模型；需继续核对完整期间与财务口径。半年度期末 2026-06-30 · 公布 2026-08-15 · 来源核验 目录观察，金额未独立核验 贵州茅台:贵州茅台2026年半年度报告第一季度期末 2026-03-31 · 公布 2026-04-25 · 来源核验 目录观察，金额未独立核验 贵州茅台:贵州茅台2026年第一季度报告公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 A 股：最近 540 天、最新 100 条公司公告，包含年报、半年报、一季报和三季报。三季报按年初至今累计期间识别，不视作单季。盈利质量 · 报表利润不等于可持续利润可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。指标（原币总额）金额财务期末来源营业利润缺少数据2025-12-31接口数据（待原文核验）归母净利润823.2 亿 CNY2025-12-31接口数据（待原文核验）经营活动现金流净额615.22 亿 CNY2025-12-31接口数据（待原文核验）资本开支现金支出31.28 亿 CNY2025-12-31接口数据（待原文核验）经营现金流 − 资本开支：缺少数据现金流受营运资本与投资周期影响；单期现金差额不能证明盈利好坏，也不是 FCFF。 金融机构不按此差额判断；其他公司需先补齐一致的期间、币种、单位与报表范围。模型分层 · 条件估值PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。主要方法候选DCF921.82CNY / 股根据业务类型初选；数据是否充分及参数依据仍需逐项检查PE1,317.04CNY / 股根据业务类型初选；数据是否充分及参数依据仍需逐项检查条件性参考DDM850.73CNY / 股需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力辅助比较PEG987.78CNY / 股目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长PB195.7CNY / 股账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量EV/",
+    "status": "贵州茅台：6 项模型可计算；其余模型的适用性和所缺条件见下方。"
+  },
+  {
+    "name": "最终窄屏标签对齐",
+    "evidence": "case-19.json",
+    "fields": {
+      "dhMDate": {
+        "direction": "column",
+        "label": [
+          "指标日期"
+        ],
+        "left": 62,
+        "right": 706
+      },
+      "dhMetric": {
+        "direction": "column",
+        "label": [
+          "指标名称"
+        ],
+        "left": 62,
+        "right": 706
+      },
+      "dhUnit": {
+        "direction": "column",
+        "label": [
+          "指标单位"
+        ],
+        "left": 62,
+        "right": 706
+      },
+      "dhValue": {
+        "direction": "column",
+        "label": [
+          "指标数值"
+        ],
+        "left": 62,
+        "right": 706
+      }
+    },
+    "overflow": false,
+    "width": 768
+  }
+]

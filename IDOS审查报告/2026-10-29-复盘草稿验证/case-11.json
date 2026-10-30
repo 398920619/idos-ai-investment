@@ -1,0 +1,18 @@
+{
+  "name": "原过去日期限制不变",
+  "fields": {
+    "fDue": "2000-01-01",
+    "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+    "fMetric": "QA计数（非财务数据）",
+    "fPeriod": "QA-2099",
+    "fPrediction": "0",
+    "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+    "fSource": "QA隔离测试夹具，不是真实资料",
+    "fThesis": "QA隔离复盘流程：不是投资预测",
+    "fTolerance": "0",
+    "fVersion": "QA-review-draft-45"
+  },
+  "notice": "复核日期必须在未来，不能事后登记预测",
+  "records": "",
+  "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+}

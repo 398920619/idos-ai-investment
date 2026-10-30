@@ -1,0 +1,7 @@
+{
+  "qa_8033_stopped": true,
+  "production_8012_health": "ok",
+  "browser_test_tab_closed": true,
+  "production_restarted": false,
+  "temporary_hold_flags_remaining": []
+}

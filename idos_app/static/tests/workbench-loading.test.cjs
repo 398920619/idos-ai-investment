@@ -5,7 +5,7 @@ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve
 function harness(handler){
  const elements={},renders=[],loads=[];
  const element=()=>({textContent:'',value:'live',disabled:false,children:[],append(...items){this.children.push(...items);},after(){},replaceChildren(...items){this.textContent='';this.children=items;}});
- const c={currentStock:{code:'00700',research_pack_id:'old'},revision:1,stocks:[],scan:null,
+ const c={currentStock:{code:'00700',research_pack_id:'old'},revision:1,reportRevision:0,radarRevision:0,stocks:[],scan:null,
   $:id=>elements[id]||(elements[id]=element()),node:(tag,text,cls)=>Object.assign(element(),{textContent:text||'',className:cls}),
   jsonRequest:handler,renderCards(){},renderCompanyReader:(out,r)=>{out.textContent=r.text;renders.push(r);},
   restoreHandoff:async()=>false,load:async code=>loads.push(code),URLSearchParams,location:{search:'?code=600519'}};
@@ -87,4 +87,58 @@ test('non-JSON gateway errors remain readable and successful JSON is unchanged',
  await assert.rejects(c.jsonRequest('/api/stock'),/502/);
  c.fetch=async()=>({ok:true,status:200,json:async()=>({models:[{model:'DCF',value:123}]})});
  assert.deepEqual(await c.jsonRequest('/api/valuation'),{models:[{model:'DCF',value:123}]});
+});
+for(const fail of [false,true])test(`latest report selection wins over an earlier ${fail?'failed':'successful'} request for the same company`,async()=>{
+ const old=deferred(),e=harness(url=>url.includes('latest_attempt')?old.promise:Promise.resolve({text:'最近可复核报告'}));
+ e.run('const savedReportButton=', '\n\nconst marketScanButton=');
+ const pending=vm.runInContext('savedReportButton.onclick()',e.c);
+ await vm.runInContext('reviewableReportButton.onclick()',e.c);
+ if(fail)old.reject(Error('较早请求失败'));else old.resolve({text:'最新研究尝试'});await pending;
+ assert.equal(e.c.$('companyReport').textContent,'最近可复核报告');
+});
+for(const fail of [false,true])test(`latest radar scan wins over an earlier ${fail?'failed':'successful'} scan`,async()=>{
+ const old=deferred(),e=harness(url=>url.endsWith('market-scan')?Promise.resolve({scope:'市场最新结果'}):old.promise);
+ e.c.$('scanCodes').value='00700';e.run('async function refresh(', '\nasync function searchCompany(');
+ e.run('const marketScanButton=', "\n$('refresh').textContent=");
+ const pending=e.c.refresh();await vm.runInContext('marketScanButton.onclick()',e.c);
+ if(fail)old.reject(Error('自选扫描失败'));else old.resolve({scope:'旧自选结果'});await pending;
+ assert.equal(e.c.scan.scope,'市场最新结果');assert.doesNotMatch(e.c.$('radarMeta').textContent,/失败/);
+});
+test('a failed valuation cannot be relabelled as zero calculable models by load',async()=>{
+ const stock={code:'00700',name:'腾讯'},e=harness(async()=>stock);e.c.lastResult=null;
+ e.c.populate=s=>e.c.currentStock=s;e.c.calculate=async()=>{e.c.$('loadStatus').textContent='估值请求失败';};
+ e.run('async function load(', '\nfunction renderResult(');await e.c.load('00700');
+ assert.equal(e.c.$('loadStatus').textContent,'估值请求失败');
+});
+for(const fail of [false,true])test(`startup radar ${fail?'error':'response'} cannot overwrite a manual scan`,async()=>{
+ const pending=deferred(),e=harness(url=>url==='/api/stocks'?Promise.resolve([]):pending.promise);
+ const init=e.run('(async()=>{try{stocks=', '\n\n$("companyType")');await new Promise(r=>setImmediate(r));
+ e.c.radarRevision++;e.c.scan={scope:'主动扫描'};e.c.$('radarMeta').textContent='当前扫描结果';
+ if(fail)pending.reject(Error('启动缓存失败'));else pending.resolve({scope:'启动缓存'});await init;
+ assert.equal(e.c.scan.scope,'主动扫描');assert.equal(e.c.$('radarMeta').textContent,'当前扫描结果');
+});
+for(const fail of [false,true])test(`report generation ${fail?'failure':'completion'} preserves a subsequently selected saved report`,async()=>{
+ const old=deferred(),e=harness(()=>old.promise);Object.assign(e.c,{reportBusy:false,lastResult:{research_pack_id:'old',input:{assumptions:{peer_pe:20},channel:{}}},reportAvailability(){}});
+ e.run("$('buildReport').onclick=", "\n$('sector').parentElement.hidden=");
+ e.run('const savedReportButton=', '\n\nconst marketScanButton=');
+ const building=e.c.$('buildReport').onclick();e.c.jsonRequest=async()=>({text:'用户后选的报告'});
+ await vm.runInContext('reviewableReportButton.onclick()',e.c);
+ if(fail)old.reject(Error('生成失败'));else old.resolve({text:'刚生成的报告'});await building;
+ assert.equal(e.c.$('companyReport').textContent,'用户后选的报告');assert.equal(e.c.reportBusy,false);
+});
+test('valuation retry replaces the old error status only after a successful response',async()=>{
+ let fail=true;const e=harness(async()=>{if(fail)throw Error('估值请求失败');return{models:[{model:'DCF',status:'ok'}]};});
+ Object.assign(e.c,{lastResult:null,financial:{},assumptions:{},channel:{},window:{},readFields:()=>({}),editor:{annotateFinancialChanges:s=>s},reportAvailability(){},renderResult(){}});
+ e.c.currentStock.name='腾讯';e.c.$('advancedParams').value='';e.run('async function calculate(', '\nfunction renderCards(');
+ await e.c.calculate(false);assert.equal(e.c.$('loadStatus').textContent,'估值请求失败');assert.equal(e.c.lastResult,null);assert.equal(e.c.$('export').disabled,true);
+ fail=false;await e.c.calculate(false);assert.match(e.c.$('loadStatus').textContent,/1 项模型可计算/);assert.equal(e.c.$('export').disabled,false);
+});
+test('malformed advanced JSON shows an actionable message without sending a valuation',async()=>{
+ const e=harness(async()=>{throw Error('must not send');});Object.assign(e.c,{lastResult:null,reportAvailability(){}});
+ e.c.$('advancedParams').value='[';e.run('async function calculate(', '\nfunction renderCards(');await e.c.calculate(false);
+ assert.match(e.c.$('loadStatus').textContent,/高级参数不是有效的 JSON/);assert.equal(e.c.lastResult,null);assert.equal(e.c.$('export').disabled,true);assert.equal(e.c.$('calculate').disabled,false);
+});
+test('failed company fetch replaces its source loading state and leaves retry available',async()=>{
+ const e=harness(async()=>{throw Error('接口暂时不可用');});e.c.lastResult=null;e.run('async function load(', '\nfunction renderResult(');await e.c.load('00700');
+ assert.match(e.c.$('dataStatus').children[0].textContent,/公司数据未取得/);assert.match(e.c.$('loadStatus').textContent,/接口暂时不可用/);assert.equal(e.c.currentStock,null);assert.equal(e.c.$('calculate').disabled,true);
 });

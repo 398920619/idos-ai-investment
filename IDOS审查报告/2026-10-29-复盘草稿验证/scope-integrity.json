@@ -1,0 +1,13 @@
+{
+  "changed_existing_files": [
+    "idos_app/static/studio.js",
+    "idos_app/static/studio.html"
+  ],
+  "new_files": [
+    "idos_app/static/review-draft.js",
+    "idos_app/static/tests/review-draft.test.cjs"
+  ],
+  "backend_and_upgrade_models_unchanged": true,
+  "existing_risk_editor_unchanged": true,
+  "compared_files": 291
+}

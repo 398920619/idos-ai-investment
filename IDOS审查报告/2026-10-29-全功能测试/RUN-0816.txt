@@ -1,0 +1,492 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "09988"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · e376c4ed34
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本" [selected]
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "宁德时代 · 300750 · 2 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+    - option "麦格米特 · 002851 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-28 19:46:11（北京时间） · 仍有缺口 · 948a595acc"
+    - option "2026-10-28 19:13:57（北京时间） · 仍有缺口 · 4a214ca6e8"
+    - option "2026-10-28 18:11:01（北京时间） · 达到审阅条件 · e376c4ed34" [selected]
+    - option "2026-10-28 18:01:27（北京时间） · 仍有缺口 · 95b42b9d20 · 可继续"
+    - option "2026-10-28 17:40:05（北京时间） · 仍有缺口 · bb0de4c8e1 · 可继续"
+    - option "2026-10-28 17:39:16（北京时间） · 仍有缺口 · cd4dd5a5db · 可继续"
+    - option "2026-10-28 17:27:40（北京时间） · 达到审阅条件 · dc59a99d96"
+    - option "2026-10-28 17:22:17（北京时间） · 仍有缺口 · a6508b0043 · 可继续"
+    - option "2026-10-28 16:58:16（北京时间） · 仍有缺口 · 1313ee57ad · 可继续"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-28 19:46:11（北京时间） · 948a595acc
+- button "最近可复核版本"
+- generic: 2026-10-28 18:11:01（北京时间） · e376c4ed34
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。 当前为较早快照，最新尝试可用上方按钮查看。
+- heading "阿里巴巴-W（09988）" [level=2]
+- paragraph: 财务期间 2026-03-31 · 生成 2026-10-28 18:11:01（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 基于原报告已保存材料的SWOT/TOWS新候选；其他内容与时点沿用原快照。结构可审阅，仍需独立核验观点。
+- paragraph: 已有正文，待审阅 · 策略 8/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: 需要原文、政策状态与生效日期，以及公司实际业务暴露；政策目录不构成公司影响证据。
+  - listitem: 比较同一预测年度的收入、利润、估值假设和报告日期，禁止把评级平均当共识。
+- generic "完整日期、币种依据与版本标识"
+- generic "下载与分享这份保存报告"
+- text: 导出范围
+- combobox "导出范围":
+  - option "主报告 · 八个关键问题"
+  - option "完整报告 · 含核验附录" [selected]
+- button "下载 HTML"
+- button "下载 PDF"
+- button "下载 Word"
+- paragraph: Word 可以编辑；正式分享前请检查表格与分页。
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- button "补充公开研究资料（不调用 AI）"
+- paragraph: 按需收集当前公司的公开材料并保存。不会修改当前历史报告；随后补全 SWOT / TOWS 时，可使用本公司新增的可提取正文。仅目录或读取失败的材料不能当作已读证据。
+- generic "当前保存版本的资料覆盖"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 公司自述其市场、云及其他业务高度协同，形成连接消费者、商家、品牌、企业及第三方服务商的生态，并依靠消费者洞察与数据技术向商家收取客户管理收入；这描述的是收入来源结构，而非已证实的竞争壁垒。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 年报披露市场监管总局发布互联网平台反垄断合规指引，列举不合理高低价、低于成本销售、拒绝交易与排他性合作等情形，并称相关措施可能要求公司调整部分业务做法；这是监管状态与潜在传导的描述，不是已实现的盈利影响。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 需要检验：项目回报低于资本成本→现金缺口持续→债务或稀释增加。当前是待验证风险路径，不是已发生事实。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- status: 正在读取所选报告可用的经营线索…
+- text: 经营研究版本
+- combobox "经营研究版本":
+  - option "新建经营研究（未保存）" [selected]
+- heading "经营模型待计算" [level=3]
+- paragraph: 正在读取本公司、本报告版本的经营线索…
+- generic "修改研究假设 · 商业画布、三个 UE 与市场规模"
+- paragraph: 主报告导出经营摘要；完整报告包含画布、输入、公式与来源。
+- button "导出含经营模型 HTML" [disabled]
+- button "导出含经营模型 PDF" [disabled]
+- button "导出含经营模型 Word" [disabled]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年报把云智能集团收入增长主要归因于公有云收入增长及AI相关产品采用增加，并称分部经调整EBITA增长主要来自收入增长与经营效率改善，部分被客户增长和技术创新投入抵消；这支持云业务增长与利润同向改善的观察，但未拆分AI产品与公有云的各自贡献。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 公有云与AI产品采用提升收入，经营效率改善放大利润。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 增长可能来自低基数或一次性合同，而非持续需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续分部收入增速与经调整EBITA增速是否同向
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 期间：2026-06-18
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "公司自述其市场、云及其他业务高度协同，形成连接消费者、商家、品牌、企业及第三方服务商的生态，并依靠消费者洞察与数据技术向商家收取客户管理收入；这描述的是收入来源结构，而非已证实的竞争壁垒。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 多业务互联降低获客成本并创造交叉销售。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 协同可能只是叙述，实际收入依赖补贴与促销。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 客户管理收入增速与商家留存
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 期间：2026-06-18
+  - generic "原文摘录与定位"
+  - generic "其余 3 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年报披露市场监管总局发布互联网平台反垄断合规指引，列举不合理高低价、低于成本销售、拒绝交易与排他性合作等情形，并称相关措施可能要求公司调整部分业务做法；这是监管状态与潜在传导的描述，不是已实现的盈利影响。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 限制补贴与排他合作可能改变商家议价与收费。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 指引可能仅要求合规管理，不直接改变收费。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司披露的合规调整与相关费用
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 期间：2026-06-18
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年报仅披露道德准则适用于董事、高管与员工并公开于网站，以及董事会通过涵盖多项事项的公司治理指引；材料未提供关键人物任期、具体资本配置决策及其结果，因此无法据此评价管理层创造持续回报的能力。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需以具体决策事件与结果检验。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 利润增长可能来自行业景气而非管理能力。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 具体决策的背景、投入与结果披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 期间：2026-06-18
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 计算
+  - heading "经营现金流减资本支出为 -50,724,000,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 期间：2026-03-31
+  - generic "其余 3 条研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2026-03-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "3.4e+10"
+    - generic: "6.9e+10"
+    - generic: "1.0e+11"
+    - generic: "1.4e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 102,127,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 76,213,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 126,937,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - paragraph: 其余 1 条材料见原始核验附录。
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要原文、政策状态与生效日期，以及公司实际业务暴露；政策目录不构成公司影响证据。
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 尚未形成有来源的判断
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "71"
+    - generic: "141"
+    - generic: "212"
+    - generic: "282"
+    - generic: PE
+    - generic "PE · 悲观 80.57 HKD/股"
+    - generic "PE · 基准 125.21 HKD/股"
+    - generic "PE · 乐观 179.65 HKD/股"
+    - generic "PE · 极端压力 20.69 HKD/股"
+    - generic: PS
+    - generic "PS · 悲观 116.19 HKD/股"
+    - generic "PS · 基准 181.55 HKD/股"
+    - generic "PS · 乐观 261.43 HKD/股"
+    - generic "PS · 极端压力 29.05 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 10.59 HKD/股"
+    - generic "DDM · 基准 16.22 HKD/股"
+    - generic "DDM · 乐观 24.25 HKD/股"
+    - generic "DDM · 极端压力 3.68 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 60.43 HKD/股"
+    - generic "PEG · 基准 93.91 HKD/股"
+    - generic "PEG · 乐观 134.74 HKD/股"
+    - generic "PEG · 极端压力 15.52 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 50.17 HKD/股"
+    - generic "PB · 基准 62.72 HKD/股"
+    - generic "PB · 乐观 75.26 HKD/股"
+    - generic "PB · 极端压力 25.09 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PE
+      - generic: 基准 125.21 HKD/股
+    - paragraph:
+      - strong: PS
+      - generic: 基准 181.55 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 16.22 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 93.91 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 62.72 HKD/股
+  - paragraph: 虚线为同币种现价 98.9 HKD/股。
+  - generic "查看逐情景数值"
+  - paragraph: 未绘制：DCF（阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。）；SOTP（已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减）；EV/EBITDA（经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。）
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PE · HKD" [selected]
+    - option "PS · HKD"
+    - option "DDM · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+  - heading "PE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "0"
+    - generic: "0.34"
+    - generic: "0.68"
+    - generic: "1"
+    - generic: "1"
+    - generic: 参考 PE
+    - generic: +1%（相对变化）
+    - generic "参考 PE +1%（相对变化）：每股差额 1.25 HKD"
+    - generic: "+1.25"
+  - generic "查看参数与重算数值"
+  - paragraph: 此保存版本未记录财报更新核对与盈利质量分析；请在当前工作台重新核验，历史结果保持原样。
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: 多个模型可能共用财务输入，不能视为独立验证。
+  - heading "主要方法候选" [level=4]
+  - generic: PE
+  - strong: "125.21"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PS
+  - strong: "181.55"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "16.22"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "93.91"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "62.72"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（3 项）"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - paragraph: 比较同一预测年度的收入、利润、估值假设和报告日期，禁止把评级平均当共识。
+  - paragraph: 区分论证质量与事后收益；用已到期预测检验误差，不使用未来信息。
+  - paragraph: 需要可核对的参数、财务期间、币种与适用性；不同方法不能简单平均为目标价。
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 计算
+  - heading "需要检验：项目回报低于资本成本→现金缺口持续→债务或稀释增加。当前是待验证风险路径，不是已发生事实。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 投资回报与融资压力传导
+  - paragraph:
+    - strong: 下一观察：
+    - text: 项目投产进度、利用率、利息负担
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 期间：2026-03-31
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 4条": W · 4条
+- button "O 已有可审阅观点 3条": O · 3条
+- button "T 已有可审阅观点 3条": T · 3条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 已有可审阅观点 1条": WO · 1条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 已有可审阅观点 1条": WT · 1条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 阿里云以IaaS、PaaS、MaaS三层架构提供全栈云服务，构成其对外披露的服务能力组合。
+  - strong: S2
+  - text: 公司自研Apsara分布式计算操作系统及神龙、盘古、洛神等组件，形成底层技术自主能力。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 4 条
+- list:
+  - strong: W1
+  - text: 公司营运资金变动中预付款、应收款及其他资产与长期版权出现较大净增加，部分被应付款项增加抵消。
+  - strong: W2
+  - text: W：本期经营现金流不足以覆盖资本支出；不能仅凭这一期断言企业长期经营失败。
+- generic "查看 4 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: O1
+  - text: 公司披露消费者对高品质商品与优质购物体验存在需求。
+  - strong: O2
+  - text: 公司披露，受AI需求推动，阿里云智能集团外部收入在2026财年最后一季度加速增长，其中AI相关产品占该收入约三成。
+- generic "查看 3 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: T1
+  - text: 公司披露中国政府政策可能快速演变，并通过制定和执行规则干预或影响其运营。
+  - strong: T2
+  - text: 公司披露在数据安全与隐私保护、反垄断与反不正当竞争、内容监管及互联网平台监管等方面面临复杂法律法规风险。
+- generic "查看 3 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若以现有IaaS、PaaS、MaaS三层云服务能力，面向对高品质与优质体验有需求的品牌商家，提供可试用的云与模型服务包，可考虑在云业务内开展小规模商家试点，检验全栈服务能否承接品质消费场景。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若在阿里云智能集团现有客户增长与技术创新投入框架内，针对AI相关产品的外部客户开展小规模可计量的投入产出试点，可考虑将部分客户增长投入优先配置到AI产品渗透率较高的客户群，以测试能否在投入仍增加的情况下维持经调整EBITA的改善趋势。"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若以自研Apsara及神龙、盘古、洛神等底层组件为基础，在数据安全与隐私保护、内容监管等合规要求下开展合规适配试点，可考虑将合规配置能力嵌入自研云平台，检验技术自主能否降低多领域合规约束带来的运营摩擦。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若在竞争者对流量、品牌与技术资源占优的压力下，针对预付款与长期版权占用现金的现状，开展营运资金收紧试点，可考虑对部分预付款与版权采购设置更严格的审批与回收节点，检验资金占用能否在竞争投入不显著下降的情况下收窄。"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 74934339c509dc64c971cb7137647f2556b66003ce92a7c4c8bcc0870c0bf833；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

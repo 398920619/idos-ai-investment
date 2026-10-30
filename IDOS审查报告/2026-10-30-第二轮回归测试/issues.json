@@ -1,0 +1,198 @@
+[
+  {
+    "id": "I01",
+    "priority": "P1",
+    "title": "观察和指标草稿跨公司串用并错误入库",
+    "cases": [
+      "N01",
+      "N02"
+    ],
+    "scope": "深度分析→数据记录→证据库和指标库",
+    "reproduce": "在600519填写未保存的观察和指标；同页快速分析00700；进入数据记录并保存残留输入。",
+    "expected": "A公司草稿按公司隔离，提交归属与草稿归属一致。",
+    "actual": "腾讯页面保留了明确标为仅属于600519的QA输入；两条内容实际存入00700。",
+    "impact": "错误公司证据可能进入后续研究与专家读取。",
+    "fix": "按公司保存和恢复草稿；提交时核对输入所属公司；切换完成后明确提示。",
+    "source": "idos_app/static/app.js:57,1050,1070",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N01-dom.txt",
+      "N01.png",
+      "N02-dom.txt",
+      "N02.png",
+      "N01-N02-crossfilled.png",
+      "N01-N02-crossfilled-dom.txt",
+      "data-entry-ownership-audit.json"
+    ]
+  },
+  {
+    "id": "I02",
+    "priority": "P1",
+    "title": "模型卡片绕过重算期间编辑锁，旧响应清除新假设",
+    "cases": [
+      "N03"
+    ],
+    "scope": "深度分析→估值假设→模型卡片",
+    "reproduce": "提交重算后保持请求等待；展开PE卡片点击调整本次假设；把PE20改为30；释放旧响应。",
+    "expected": "编辑锁不可绕过；旧输入响应不得重置新草稿。",
+    "actual": "重算按钮仍禁用，新建参数框却可编辑；旧响应把30恢复20，状态变为已应用。",
+    "impact": "用户刚修改的估值假设丢失，容易误以为已经生效。",
+    "fix": "focus入口遵守busy状态；重建控件继承禁用状态；对本地输入版本校验。",
+    "source": "idos_app/static/valuation-editor.js:108,120,213,227",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N03-dom.txt",
+      "N03.png",
+      "N03-before.png",
+      "N03-before-dom.txt"
+    ]
+  },
+  {
+    "id": "I03",
+    "priority": "P2",
+    "title": "保存回调误清空等待期间的新输入",
+    "cases": [
+      "N04",
+      "N05",
+      "N06",
+      "N07"
+    ],
+    "scope": "一手观察、结构化指标、反馈、长期记忆",
+    "reproduce": "提交第一条后，在请求完成前填写第二条；释放第一条成功响应。",
+    "expected": "只清除仍与提交时相同的字段，新输入保留为未提交内容。",
+    "actual": "第二条文本或指标值被清空；长期记忆的确认勾选也被取消。",
+    "impact": "连续录入时丢失草稿。",
+    "fix": "比较提交快照与当前表单；按字段清理，保留修改版本。",
+    "source": "idos_app/static/app.js:1065,1085; idos_app/static/studio.js:129,130",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N04-dom.txt",
+      "N04.png",
+      "N05-dom.txt",
+      "N05.png",
+      "N06-dom.txt",
+      "N06.png",
+      "N07-dom.txt",
+      "N07.png",
+      "N04-before-dom.txt",
+      "N05-before-dom.txt",
+      "N06-before-dom.txt",
+      "N07-before-dom.txt"
+    ]
+  },
+  {
+    "id": "I04",
+    "priority": "P2",
+    "title": "较旧复盘列表响应覆盖新列表",
+    "cases": [
+      "N08"
+    ],
+    "scope": "研究复盘列表初始化、冻结后刷新、结算后刷新",
+    "reproduce": "隔离保留页面初始化时的旧列表响应；冻结新判断并看到新列表；最后释放旧响应。",
+    "expected": "列表版本不能倒退。",
+    "actual": "新判断先出现，随后被旧列表移除；数据库仍保留新记录。",
+    "impact": "页面表现为保存丢失，也可能显示旧结算状态。",
+    "fix": "列表请求增加序号或版本检查；保留最新已确认的状态。",
+    "source": "idos_app/static/studio.js:102,103",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N08-dom.txt",
+      "N08.png",
+      "N08-newer-dom.txt",
+      "isolated-write-audit.json"
+    ]
+  },
+  {
+    "id": "I05",
+    "priority": "P2",
+    "title": "存储读取异常导致分析页初始化中断",
+    "cases": [
+      "N09"
+    ],
+    "scope": "浏览器禁用存储、隔离来源限制等条件下的分析页",
+    "reproduce": "仅在隔离页模拟读取idos_token时抛SecurityError；输入600519并点击开始分析。",
+    "expected": "存储不可用只影响登录标记或草稿持久化，页面仍可分析。",
+    "actual": "app.js启动中断，按钮未绑定；点击后无分析请求和反馈；控制台记录SecurityError。",
+    "impact": "受限环境下核心分析不可用。",
+    "fix": "启动存储读取增加异常保护并安全降级；提供明确提示。",
+    "source": "idos_app/static/app.js:4",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N09-dom.txt",
+      "N09.png",
+      "N09-console.json"
+    ]
+  },
+  {
+    "id": "I06",
+    "priority": "P2",
+    "title": "压力参数已修改，旧结果仍显示且未标为过期",
+    "cases": [
+      "N10"
+    ],
+    "scope": "深度分析→压力生存→压力重算",
+    "reproduce": "参考倍数0.8提交请求；等待时拖至0.6；释放旧响应。",
+    "expected": "旧结果失效或明确提示基于已过期参数。",
+    "actual": "滑块0.6，结果仍为参考倍数×0.8，无过期提示。",
+    "impact": "参数与结果对应关系不清，可能误读压力损失。",
+    "fix": "参数编辑推进版本并清除/标记旧结果；响应核对输入版本。",
+    "source": "idos_app/static/app.js:641,654,657",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N10-dom.txt",
+      "N10.png"
+    ]
+  },
+  {
+    "id": "I07",
+    "priority": "P2",
+    "title": "反馈和长期记忆丢失成功响应后重试会重复入库",
+    "cases": [
+      "N11",
+      "N12"
+    ],
+    "scope": "研究工作台→反馈和长期记忆保存",
+    "reproduce": "服务端完成写入后隔离返回502；用户保持原输入重试。",
+    "expected": "同一次提交重试复用已保存记录。",
+    "actual": "相同QA反馈两条、相同QA记忆两条，记录ID不同；记忆列表可见重复。",
+    "impact": "重复反馈进入巡检、重复记忆可能进入后续聊天上下文。",
+    "fix": "为一次提交分配稳定标识，后端原子去重；区分新提交与失败重试。",
+    "source": "idos_app/backend/studio_api.py:50,57; idos_app/backend/local_store.py:80",
+    "status": "失败",
+    "reproducibility": "本轮页面复现一次；此前隔离脚本也复现相同根因，未统计跨浏览器复现率。",
+    "evidence": [
+      "N11-dom.txt",
+      "N11.png",
+      "N12-dom.txt",
+      "N12.png",
+      "isolated-write-audit.json"
+    ]
+  },
+  {
+    "id": "I08",
+    "priority": "P3",
+    "title": "查看历史报告后生成新报告，来源状态提示仍是历史版",
+    "cases": [
+      "N13"
+    ],
+    "scope": "证据报告→历史版本→重新生成",
+    "reproduce": "载入600519当前输入；查看任一保存版本；重新生成当前报告。",
+    "expected": "来源状态切回新生成报告。",
+    "actual": "正文已是新生成报告，提示仍为正在查看历史报告。",
+    "impact": "容易误判正在阅读的报告状态；未见本例导出主体串值。",
+    "fix": "生成成功时同步刷新来源和版本状态提示。",
+    "source": "idos_app/static/studio.js:81,87",
+    "status": "失败",
+    "reproducibility": "本轮在C10与N13两次操作中观察到。",
+    "evidence": [
+      "N13-dom.txt",
+      "N13.png"
+    ]
+  }
+]

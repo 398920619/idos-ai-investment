@@ -1,0 +1,275 @@
+- banner:
+  - link "IDOS":
+    - /url: /analysis
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 政策 → 业务条件 → 市场预期 → 验证
+  - heading "全球政策研究" [level=1]
+  - paragraph: 把政策原文变成可核对的研究问题。先确认决定与生效时间，再追踪需求、成本、融资和公司实际暴露。
+  - button "更新官方资料"
+  - status: 研究结果已保存。引文定位通过，传导与观点仍需核验。
+  - generic: 研究国家
+  - combobox "研究国家":
+    - option "全部国家" [selected]
+    - option "美国"
+    - option "中国"
+    - option "德国"
+    - option "日本"
+    - option "英国"
+    - option "印度"
+    - option "法国"
+    - option "俄罗斯"
+    - option "意大利"
+    - option "加拿大"
+    - option "巴西"
+    - option "西班牙"
+  - generic: 本次研究问题
+  - textbox "本次研究问题":
+    - /placeholder: 例如：融资成本变化会影响哪些企业？需要核对哪些条件？
+    - text: 功能测试：核对声明决定、生效日期和来源；不提出交易建议。
+  - paragraph: 更新目录和打开已保存研究不调用 AI；阅读新文件并研究会调用网站已配置的 AI 服务。
+  - tablist "政策类型":
+    - tab "货币政策" [active] [selected]
+    - tab "产业政策"
+    - tab "其他待分类"
+  - paragraph: 已保存研究
+  - heading "直接打开，不重复调用 AI" [level=2]
+  - generic: 2 次已保存研究
+  - button "美国 · 已保存案例"
+  - list:
+    - strong: FOMC 政策声明（原文标题待核验）
+    - paragraph: 美国 · 货币 · 3 条研究主张 · 引用定位通过，研究判断待核验
+    - paragraph: 2026/10/29 10:36:49 · policy/4 · 含前后对照 · 功能测试：核对声明决定、生效日期和来源；不提出交易建议。
+    - button "打开已保存研究"
+    - strong: FOMC 政策声明（原文标题待核验）
+    - paragraph: 美国 · 货币 · 3 条研究主张 · 引用定位通过，研究判断待核验
+    - paragraph: 2026/10/29 10:22:31 · policy/4 · 功能测试：核对声明决定、生效日期和来源；不提出交易建议。
+    - button "打开已保存研究"
+  - paragraph: 美国 · 货币
+  - heading "FOMC 政策声明（原文标题待核验）" [level=2]
+  - paragraph: 研究保存时间：2026/10/29 10:36:49 · policy/4
+  - link "核对官方原文 ↗":
+    - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+  - paragraph: 引用定位通过，研究判断待核验
+  - generic: 政策状态（引文支持，须人工确认）
+  - strong: 决定
+  - generic: 发布时间
+  - strong: 2026-09-16
+  - generic: 生效时间
+  - strong: 未取得明确日期
+  - generic "查看状态与日期依据"
+  - paragraph: 已取得前后原文；逐条对照仍需核验指标与适用范围
+  - paragraph: 2304 字符已取得，2304 字符提供给模型。
+  - article:
+    - paragraph: 研究主张 1
+    - heading "FOMC以12比0通过声明，决定将联邦基金利率目标区间上调25个基点至3.75%-4%，属政策决定而非已生效的日期性安排。" [level=3]
+    - blockquote: "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+    - heading "政策条件与传导链" [level=4]
+    - paragraph: 政策利率目标区间上调→美元短端融资成本与浮动利率负债成本上行压力（正向：银行净息差与货币基金收益；反向：高杠杆、长久期与浮动利率借款主体的利息覆盖下降）；实际传导取决于存款定价、贷款重定价期限与信用利差是否同步变化，原文未提供这些数据。
+    - heading "条件性行业研究方向" [level=4]
+    - paragraph: 仅在取得上述敞口与融资结构证据后，才值得研究利率敏感行业的条件性影响；反例：净现金充裕、固定利率长久期负债或利率下行受益主体，不能直接推为股票买入。
+    - heading "需要核对的公司实际暴露" [level=4]
+    - paragraph: 需核对：公司浮动利率债务占比与重定价期限、现金及短期资产规模、行业对利率敏感度、外币收入与成本币种结构及对冲比例。
+    - heading "财务变量与量化缺口" [level=4]
+    - paragraph: 受影响变量：短端利率、浮动利率利息支出、净息差、贴现率假设；缺失输入：存款beta、债务重定价结构、信用利差、市场对路径的定价。
+    - heading "市场隐含预期与证据缺口" [level=4]
+    - paragraph: 待核验：无市场价格与反向估值资料，无法判断该25个基点是否已被定价；需对照联邦基金期货隐含路径、短端收益率曲线与声明前市场预期。
+    - heading "反证与失效条件" [level=4]
+    - paragraph: 若后续声明或实施说明显示目标区间未变、或投票结果与原文不符，则推翻本次决定描述。
+    - heading "跟踪指标、来源与触发条件" [level=4]
+    - paragraph: 指标：目标区间、投票分布、Implementation Note、短端收益率与期货隐含路径；优先来源：federalreserve.gov 声明与实施说明原文；当前读数缺失，下次核验触发条件为下一份FOMC声明或实施说明发布。
+    - heading "状态与时间的分析说明" [level=4]
+    - paragraph: 决定（发布日2026-09-16；原文未给出生效日期）
+    - paragraph: 原文连续引文定位通过；传导与判断仍需核验
+  - article:
+    - paragraph: 研究主张 2
+    - heading "声明称经济稳健扩张、生产率与资本投资强劲、就业与劳动力同步、通胀仍高，并称本次行动支持更及时回归2%目标。" [level=3]
+    - blockquote: Economic activity is expanding at a solid pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated. Today's policy action will support a timelier return to the Committee's 2 percent goal.
+    - heading "政策条件与传导链" [level=4]
+    - paragraph: 通胀仍高叠加需求韧性→维持限制性利率的条件成立（正向：抑制通胀预期；反向：抬高资本成本、压制久期敏感估值与利率敏感需求）；适用条件为通胀与需求数据不反转，原文未给出量化门槛。
+    - heading "条件性行业研究方向" [level=4]
+    - paragraph: 条件性研究方向为利率敏感的可选消费、地产链与高杠杆资本密集型行业；反例：定价权强、现金流稳定或受益于实际利率下行的主体，不构成买入建议。
+    - heading "需要核对的公司实际暴露" [level=4]
+    - paragraph: 需核对：公司需求端对利率的敏感度、资本开支融资方式、库存与订单数据，以及通胀向成本端的传导证据。
+    - heading "财务变量与量化缺口" [level=4]
+    - paragraph: 受影响变量：通胀预期、资本成本、投资与消费需求；缺失输入：CPI/PCE读数、失业率数值、产能利用率与信贷条件数据。
+    - heading "市场隐含预期与证据缺口" [level=4]
+    - paragraph: 待核验：无估值与价格资料，无法评估市场对“通胀仍高”的隐含定价；需对照盈亏平衡通胀率与期限溢价。
+    - heading "反证与失效条件" [level=4]
+    - paragraph: 若后续官方数据显示通胀显著回落或需求明显走弱，则本次“通胀仍高、需求韧性”的判断条件被削弱。
+    - heading "跟踪指标、来源与触发条件" [level=4]
+    - paragraph: 指标：PCE/CPI、失业率、GDP与投资数据；优先来源：BEA、BLS与美联储声明原文；当前读数缺失。
+    - heading "状态与时间的分析说明" [level=4]
+    - paragraph: 决定（声明中的经济判断，非独立政策生效）
+    - paragraph: 原文连续引文定位通过；传导与判断仍需核验
+  - article:
+    - paragraph: 研究主张 3
+    - heading "委员会表示继续维持银行体系充足准备金的政策，并称将实现价格稳定。" [level=3]
+    - blockquote: The Committee is continuing its policy of maintaining ample reserves in the banking system.
+    - heading "政策条件与传导链" [level=4]
+    - paragraph: 维持充足准备金→货币市场利率与准备金供给条件相对稳定（正向：降低资金面摩擦；反向：若准备金需求上升而供给不变，短端波动仍可能抬升）；适用条件取决于准备金余额与ON RRP等工具使用情况，原文未提供数据。
+    - heading "条件性行业研究方向" [level=4]
+    - paragraph: 条件性研究方向为流动性敏感金融机构的资金成本；反例：流动性充裕且负债稳定主体，不能据此推为买入。
+    - heading "需要核对的公司实际暴露" [level=4]
+    - paragraph: 需核对：银行与非银机构的流动性覆盖、短端融资依赖度、货币基金与回购市场敞口。
+    - heading "财务变量与量化缺口" [level=4]
+    - paragraph: 受影响变量：准备金余额、货币市场利率波动、银行流动性成本；缺失输入：准备金规模、ON RRP余额、资产负债表数据。
+    - heading "市场隐含预期与证据缺口" [level=4]
+    - paragraph: 待核验：无回购利率与利差数据，无法判断充足准备金政策是否已被定价。
+    - heading "反证与失效条件" [level=4]
+    - paragraph: 若实施说明或资产负债表数据显示准备金框架改变，则推翻“继续维持充足准备金”的延续判断。
+    - heading "跟踪指标、来源与触发条件" [level=4]
+    - paragraph: 指标：准备金余额、ON RRP、SOFR与回购利差；优先来源：纽约联储与美联储H.4.1；当前读数缺失。
+    - heading "状态与时间的分析说明" [level=4]
+    - paragraph: 决定（延续性表述，未给出量化规模或生效日期）
+    - paragraph: 原文连续引文定位通过；传导与判断仍需核验
+  - heading "前后同口径原文对照" [level=3]
+  - link "核对前次官方原文":
+    - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm
+  - strong: 目标区间由3.50%-3.75%上调25个基点至3.75%-4.00%，投票由9比3变为12比0，且本次无反对票表述。
+  - paragraph: 可比口径：同一机构、同一文件类型（FOMC声明）、同一指标（联邦基金利率目标区间）与投票口径，前后两份原文可比。
+  - paragraph: 条件性影响：条件性影响：短端利率上行25个基点，对浮动利率负债与短久期资产的条件性影响方向相反；实际财务影响取决于重定价结构与对冲，原文未提供量化数据，不构成交易建议。
+  - paragraph: 本次原文
+  - blockquote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.
+  - paragraph: 前次原文
+  - blockquote: The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate.
+  - generic: 补充前次原文对照
+  - combobox "补充前次原文对照":
+    - option "请选择前次同口径文件（需要核对适用范围）" [selected]
+    - option "2026-10-28 · FOMC 政策声明（原文标题待核验）"
+    - option "2026-07-29 · FOMC 政策声明（原文标题待核验）"
+    - option "2026-06-17 · FOMC 政策声明（原文标题待核验）"
+    - option "2026-04-29 · FOMC 政策声明（原文标题待核验）"
+    - option "2026-03-18 · FOMC 政策声明（原文标题待核验）"
+    - option "2026-01-28 · FOMC 政策声明（原文标题待核验）"
+    - option "2025-12-10 · FOMC 政策声明（原文标题待核验）"
+  - button "读取两份原文并对照（AI）"
+  - paragraph: 同国家与分类仅是初筛。指标、政策工具、主体、时期和适用范围仍须逐项核对；原文不可比时不能宣称政策转向。
+  - paragraph: 公司实际暴露未取得，须结合公司年报和业务证据；不自动生成个股建议或风险权重
+  - paragraph: 官方文件
+  - heading "货币原文与采集状态" [level=2]
+  - paragraph: 文件目录只是线索。具体研究会读取正文、定位引文；没有前次同口径原文时，不宣称政策转向。
+  - heading "美国 · 美联储" [level=3]
+  - paragraph: 目录已取得；逐份正文尚待核验
+  - link "打开官方来源":
+    - /url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-10-28
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-09-16
+    - button "打开已有研究"
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-07-29
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-06-17
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-04-29
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-03-18
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-01-28
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "FOMC 政策声明（原文标题待核验）":
+      - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2025-12-10
+    - button "阅读正文并研究（AI）"
+  - heading "日本 · 日本银行" [level=3]
+  - paragraph: 目录已取得；逐份正文尚待核验
+  - link "打开官方来源":
+    - /url: https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/index.htm
+  - article:
+    - link "(Reference) Change in the Guideline for Money Market Operations (September 2026 MPM) [PDF 197KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918b.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-09-18
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "Change in the Guideline for Money Market Operations [PDF 204KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-09-18
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "Statement on Monetary Policy [PDF 160KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260731a.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-07-31
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "(Reference) Plan for the Outright Purchases of JGBs (June 2026 MPM) [PDF 130KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616d.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-06-16
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "(Reference) Change in the Guideline for Money Market Operations (June 2026 MPM) [PDF 110KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616c.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-06-16
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "Plan for the Outright Purchases of Japanese Government Bonds [PDF 109KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616b.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-06-16
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "Change in the Guideline for Money Market Operations [PDF 187KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-06-16
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "Statement on Monetary Policy [PDF 92KB]":
+      - /url: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-04-28
+    - button "阅读正文并研究（AI）"
+  - heading "中国 · 中国人民银行" [level=3]
+  - paragraph: 目录已取得；逐份正文尚待核验
+  - link "打开官方来源":
+    - /url: https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html
+  - article:
+    - link "2026年三季度金融机构贷款投向统计报告":
+      - /url: https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026102815121914211/index.html
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-10-28
+    - button "阅读正文并研究（AI）"
+  - article:
+    - link "中国人民银行等多部门印发《关于金融支持建设北京（京津冀）、上海（长三角...":
+      - /url: https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026101916082228353/index.html
+    - paragraph: 货币 · 待原文核验 · 链接日期线索：2026-10-19
+    - button "阅读正文并研究（AI）"
+  - generic "国家研究优先级与 GDP 依据"

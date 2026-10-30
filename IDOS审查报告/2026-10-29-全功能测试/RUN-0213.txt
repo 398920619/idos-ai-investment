@@ -1,0 +1,1 @@
+[{"id":"fThesis","value":"DEMO-A"},{"id":"fMetric","value":"消费"},{"id":"fPeriod","value":"中国"},{"id":"fDue","value":""},{"id":"fPrediction","value":"40"},{"id":"fTolerance","value":"40"},{"id":"fSource","value":"消费共同下行（虚构）"},{"id":"fVersion","value":"人为演示假设，未校准"},{"id":"fEvaluation","value":""}]

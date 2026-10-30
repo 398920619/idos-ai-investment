@@ -1,0 +1,16 @@
+{
+  "health": {
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "ai_ready": true,
+      "data_mode": "auto"
+    }
+  },
+  "original_forecast_report_memory_feedback_records_unchanged": true,
+  "idempotency_table_present": true,
+  "served_frontend_matches_disk": true,
+  "asset_version": "20261030-five-fixes-48",
+  "database_backup": "local temporary backup outside repository; contents not included",
+  "new_test_forecasts_in_normal_store": 0
+}

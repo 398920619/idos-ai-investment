@@ -1,0 +1,574 @@
+[
+  {
+    "id": "SC-001",
+    "title": "核心流程：腾讯完整真实研究→保存报告→导出→旧版本恢复",
+    "status": "通过",
+    "evidence": [
+      "RUN-0418.txt",
+      "RUN-0421.txt",
+      "RUN-0422.txt",
+      "RUN-0424.txt",
+      "RUN-0425.txt"
+    ],
+    "result": "新报告30512288…与旧1e2…分开；真实财务未填合成值。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-002",
+    "title": "补充字段→保存新快照（零值）→来源追溯→其他草稿保留",
+    "status": "通过",
+    "evidence": [
+      "RUN-0338.txt",
+      "RUN-0339.txt",
+      "RUN-0340.txt",
+      "RUN-0341.txt"
+    ],
+    "result": "故障后重试，A提交后B保留；仅隔离非真实财务字段。",
+    "scope": "8027 隔离合成提交"
+  },
+  {
+    "id": "SC-003",
+    "title": "草稿跨字段、公司切换和刷新恢复",
+    "status": "通过",
+    "evidence": [
+      "RUN-0207.txt",
+      "RUN-0208.txt",
+      "RUN-0209.txt",
+      "RUN-0317.txt",
+      "RUN-0322.txt",
+      "RUN-0604.txt"
+    ],
+    "result": "真实页面未经提交草稿不参与估值，其他字段不被删除。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-004",
+    "title": "草稿跨期间、财报币种、报价币种及来源类型隔离",
+    "status": "通过",
+    "evidence": [
+      "RUN-0817.txt",
+      "RUN-0818.txt",
+      "RUN-0819.txt",
+      "RUN-0820.txt",
+      "RUN-0821.txt",
+      "RUN-0822.txt",
+      "RUN-0823.txt"
+    ],
+    "result": "明确的A25/A24/B25/CNY/HKD/source范围相互隔离。",
+    "scope": "8033 未修改组件独立浏览器夹具"
+  },
+  {
+    "id": "SC-005",
+    "title": "草稿本地保存、读取、删除失败及重试",
+    "status": "通过",
+    "evidence": [
+      "RUN-0824.txt",
+      "RUN-0825.txt",
+      "RUN-0826.txt",
+      "RUN-0827.txt",
+      "RUN-0828.txt",
+      "RUN-0829.txt",
+      "RUN-0830.txt",
+      "RUN-0831.txt",
+      "RUN-0832.txt",
+      "RUN-0833.txt",
+      "RUN-0834.txt"
+    ],
+    "result": "写失败保留内存、重试持久化；清A保留B；已有值7不被草稿99覆盖。",
+    "scope": "8033 未修改组件独立浏览器夹具"
+  },
+  {
+    "id": "SC-006",
+    "title": "直接禁用生产浏览器存储权限",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0324.txt"
+    ],
+    "result": "用户禁止权限变更；CDP前置脚本接口不支持，改用独立组件夹具；不冒充生产整页实测。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-007",
+    "title": "补充负值、跨期、未来期及币种不一致",
+    "status": "通过",
+    "evidence": [
+      "RUN-0395.txt",
+      "RUN-0396.txt",
+      "RUN-0397.txt",
+      "RUN-0398.txt"
+    ],
+    "result": "均明确拒绝，不将输入混入计算。",
+    "scope": "8027 隔离"
+  },
+  {
+    "id": "SC-008",
+    "title": "真实财务已有字段不被补充覆盖",
+    "status": "通过",
+    "evidence": [
+      "RUN-0832.txt"
+    ],
+    "result": "后来的快照已有FCFF7，草稿99未应用。",
+    "scope": "8033 合成夹具"
+  },
+  {
+    "id": "SC-009",
+    "title": "加载中切换公司及错误请求后恢复",
+    "status": "通过",
+    "evidence": [
+      "RUN-0430.txt",
+      "RUN-0445.txt",
+      "RUN-0446.txt",
+      "RUN-0311.txt",
+      "RUN-0312.txt"
+    ],
+    "result": "最后页面显示最后输入的腾讯，阻断请求后可继续；不是穷举全部竞态。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-010",
+    "title": "浏览器后退保持模块表单隔离",
+    "status": "失败",
+    "evidence": [
+      "RUN-0215.txt",
+      "RUN-0279.txt",
+      "RUN-0280.txt"
+    ],
+    "result": "新载入不串值；风险演示→首页→后退，复盘表单串值。BUG-01",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-011",
+    "title": "登录弹窗Tab与Escape",
+    "status": "失败",
+    "evidence": [
+      "RUN-0426.txt",
+      "RUN-0427.txt"
+    ],
+    "result": "Tab逃到背景链接；Escape不关闭。BUG-07",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-012",
+    "title": "证据库表单标签可辨识性",
+    "status": "失败",
+    "evidence": [
+      "RUN-0428.txt"
+    ],
+    "result": "日期/筛选/指标等缺可关联label。BUG-08",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-013",
+    "title": "损坏DOCX解析反馈",
+    "status": "失败",
+    "evidence": [
+      "RUN-0617.txt",
+      "RUN-0618.txt"
+    ],
+    "result": "静默忽略，仍显示估值完成；未说明附件正文未解析。BUG-03",
+    "scope": "8027 隔离损坏文件"
+  },
+  {
+    "id": "SC-014",
+    "title": "损坏PDF失败后有效TXT重试",
+    "status": "通过",
+    "evidence": [
+      "RUN-0619.txt",
+      "RUN-0620.txt",
+      "RUN-0623.txt"
+    ],
+    "result": "明确保留上次结果及失败提示，换有效TXT后完成。",
+    "scope": "8027 隔离附件"
+  },
+  {
+    "id": "SC-015",
+    "title": "空公司输入不破坏当前研究",
+    "status": "失败",
+    "evidence": [
+      "RUN-0444.txt",
+      "RUN-0433.txt"
+    ],
+    "result": "未即时校验，清空结果进入网络请求；此前“默认建行”假说已撤回。BUG-06",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-016",
+    "title": "腾讯行业认知币种提示一致",
+    "status": "失败",
+    "evidence": [
+      "RUN-0002.txt"
+    ],
+    "result": "已有ECB换汇与HKD模型，行业卡仍称CNY估值/未经核验换汇。BUG-04",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-017",
+    "title": "证券时报来源类型",
+    "status": "失败",
+    "evidence": [
+      "RUN-0423.txt"
+    ],
+    "result": "新闻来源证券时报网被标为券商。BUG-05",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-018",
+    "title": "聊天重命名、到期复盘登记",
+    "status": "失败",
+    "evidence": [
+      "RUN-0226.txt",
+      "RUN-0563.txt",
+      "RUN-0564.txt"
+    ],
+    "result": "两入口均调用不受支持prompt；到期记录已在隔离环境构造。BUG-02",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-019",
+    "title": "未来复盘双击防重复、过去日期拒绝",
+    "status": "通过",
+    "evidence": [
+      "RUN-0343.txt",
+      "RUN-0344.txt"
+    ],
+    "result": "明确合成判断；双击只新增一条，未来实际结果按钮禁用。",
+    "scope": "8027 隔离"
+  },
+  {
+    "id": "SC-020",
+    "title": "组合风险约束独立算例",
+    "status": "通过",
+    "evidence": [
+      "RUN-0015.txt",
+      "RUN-0219.txt",
+      "RUN-0220.txt",
+      "RUN-0221.txt"
+    ],
+    "result": "预算2%/损失40%=5%仓位上限；非法JSON和101%现金拒绝。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-021",
+    "title": "经营三状态独立算例与保存恢复",
+    "status": "通过",
+    "evidence": [
+      "RUN-0528.txt",
+      "RUN-0549.txt",
+      "RUN-0551.txt",
+      "RUN-0555.txt",
+      "RUN-0856.txt"
+    ],
+    "result": "利润2000/0/5000，贡献40，现金近似1700/-300/4700；市场SOM80万。",
+    "scope": "8027 明示合成数据"
+  },
+  {
+    "id": "SC-022",
+    "title": "跨年度市场规模不硬连",
+    "status": "通过",
+    "evidence": [
+      "RUN-0527.txt",
+      "RUN-0528.txt"
+    ],
+    "result": "2026市场与2028目标不直接拼；明确同年度2026才生成受供给约束SOM。",
+    "scope": "8027 明示合成数据"
+  },
+  {
+    "id": "SC-023",
+    "title": "银行模型适用性及报告阅读",
+    "status": "通过",
+    "evidence": [
+      "RUN-0179.txt",
+      "RUN-0399.txt",
+      "RUN-0409.txt",
+      "RUN-0621.txt",
+      "RUN-0622.txt"
+    ],
+    "result": "普通FCFF/EV不适用，PB-ROE/RIM/PB可用；通用经营UE不适用。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-024",
+    "title": "阿里模型有缺口时其他功能可用",
+    "status": "通过",
+    "evidence": [
+      "RUN-0314.txt",
+      "RUN-0815.txt",
+      "RUN-0816.txt",
+      "RUN-0850.txt",
+      "RUN-0854.txt"
+    ],
+    "result": "5模型及报告/敏感性/导出可用，DCF/EVEBITDA/SOTP缺口明确。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-025",
+    "title": "腾讯历史DDM研究",
+    "status": "通过",
+    "evidence": [
+      "RUN-0211.txt",
+      "RUN-0232.txt"
+    ],
+    "result": "按期展示历史研究，不冒称策略收益率或投资胜率。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-026",
+    "title": "腾讯历史普通股每股DCF",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0232.txt"
+    ],
+    "result": "权益桥接、税基/归属/少数权益与稀释口径仍不完整；未硬算，不用最新数回填。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-027",
+    "title": "阿里DCF、EV/EBITDA、SOTP可靠口径",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0815.txt",
+      "RUN-0816.txt"
+    ],
+    "result": "营运资本/租赁/少数权益等桥接未完整；能显示缺口不等于模型可计算。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-028",
+    "title": "达利欧、达莫达兰独立研究新判断",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0293.txt",
+      "RUN-0354.txt"
+    ],
+    "result": "实际请求终态专项证据不足；没有把本地规则当模型成功。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-029",
+    "title": "真实A股市场池扫描成功路径",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0278.txt"
+    ],
+    "result": "上游SSL错误；自选扫描另外通过。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-030",
+    "title": "至少3有效同行的均值/中位数带入",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0847.txt",
+      "RUN-0848.txt"
+    ],
+    "result": "3个白酒代码实际仅2个合格；带入按钮没有出现，未造第3个样本。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-031",
+    "title": "六页面1440及768实际窗口布局",
+    "status": "通过",
+    "evidence": [
+      "RUN-0357.txt",
+      "RUN-0358.txt",
+      "RUN-0359.txt",
+      "RUN-0360.txt",
+      "RUN-0361.txt",
+      "RUN-0362.txt",
+      "RUN-0363.txt",
+      "RUN-0364.txt",
+      "RUN-0365.txt",
+      "RUN-0366.txt",
+      "RUN-0367.txt",
+      "RUN-0368.txt"
+    ],
+    "result": "12截图使用实际内宽确认，无全页横向溢出；不包含全部弹窗的窄屏穷举。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-032",
+    "title": "HTML/PDF/Word主/完整范围实际下载",
+    "status": "通过",
+    "evidence": [
+      "RUN-0169.txt",
+      "RUN-0174.txt",
+      "RUN-0224.txt",
+      "RUN-0835.txt",
+      "RUN-0836.txt",
+      "RUN-0837.txt",
+      "RUN-0838.txt",
+      "RUN-0839.txt"
+    ],
+    "result": "文件可解析，公司/版本对应；PDF54页与32页各抽首/中/末目视。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-033",
+    "title": "PDF每页排版及Word办公软件渲染",
+    "status": "未测试",
+    "evidence": [],
+    "result": "PDF只抽页；Word仅结构与文字/表格解析，未在Microsoft Word逐页打开。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-034",
+    "title": "原生打印→PDF最终落盘",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0429.txt"
+    ],
+    "result": "已唤起原生预览，当前自动化无法操作最终保存。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-035",
+    "title": "登录成功及登录后账户专属操作",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0229.txt"
+    ],
+    "result": "无专用测试账号；未读取个人资料或修改账号权限。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-036",
+    "title": "真实支付、不可恢复删除、外发和权限变更",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0231.txt"
+    ],
+    "result": "按用户要求只检查入口和提示，不执行最终动作。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-037",
+    "title": "诊断候选准备/激活/回滚和问题决策写入",
+    "status": "阻塞",
+    "evidence": [
+      "RUN-0162.txt",
+      "RUN-0412.txt",
+      "RUN-0414.txt"
+    ],
+    "result": "会改已有功能或现有决策，本轮不执行；任务导出已实测。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-038",
+    "title": "中美宏观16组合与5情景",
+    "status": "通过",
+    "evidence": [
+      "RUN-0016.txt",
+      "RUN-0017.txt",
+      "RUN-0018.txt",
+      "RUN-0019.txt",
+      "RUN-0020.txt",
+      "RUN-0185.txt",
+      "RUN-0186.txt",
+      "RUN-0187.txt",
+      "RUN-0188.txt",
+      "RUN-0189.txt",
+      "RUN-0190.txt",
+      "RUN-0191.txt",
+      "RUN-0192.txt",
+      "RUN-0193.txt",
+      "RUN-0194.txt",
+      "RUN-0195.txt",
+      "RUN-0196.txt",
+      "RUN-0197.txt",
+      "RUN-0198.txt",
+      "RUN-0199.txt",
+      "RUN-0200.txt",
+      "RUN-0201.txt",
+      "RUN-0206.txt",
+      "RUN-0325.txt"
+    ],
+    "result": "切换与计算完整；报告实际生成、读取、导出，来源时点可见。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-039",
+    "title": "政策39过滤与美联储原文/对照研究",
+    "status": "通过",
+    "evidence": [
+      "RUN-0251.txt",
+      "RUN-0252.txt",
+      "RUN-0326.txt",
+      "RUN-0565.txt",
+      "RUN-0566.txt",
+      "RUN-0567.txt",
+      "RUN-0568.txt",
+      "RUN-0569.txt",
+      "RUN-0570.txt",
+      "RUN-0571.txt",
+      "RUN-0572.txt",
+      "RUN-0573.txt",
+      "RUN-0574.txt",
+      "RUN-0575.txt",
+      "RUN-0576.txt",
+      "RUN-0577.txt",
+      "RUN-0578.txt",
+      "RUN-0579.txt",
+      "RUN-0580.txt",
+      "RUN-0581.txt",
+      "RUN-0582.txt",
+      "RUN-0583.txt",
+      "RUN-0584.txt",
+      "RUN-0585.txt",
+      "RUN-0586.txt",
+      "RUN-0587.txt",
+      "RUN-0588.txt",
+      "RUN-0589.txt",
+      "RUN-0590.txt",
+      "RUN-0591.txt",
+      "RUN-0592.txt",
+      "RUN-0593.txt",
+      "RUN-0594.txt",
+      "RUN-0595.txt",
+      "RUN-0596.txt",
+      "RUN-0597.txt",
+      "RUN-0598.txt",
+      "RUN-0599.txt",
+      "RUN-0600.txt",
+      "RUN-0601.txt",
+      "RUN-0602.txt",
+      "RUN-0603.txt"
+    ],
+    "result": "国家/类型过滤全部执行；AI原文研究仅实测美国，不把其他国家空目录算数据已覆盖。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-040",
+    "title": "策略补全AI按钮的全部勾选分支",
+    "status": "未测试",
+    "evidence": [],
+    "result": "未逐项执行S/W/O/T勾选和所有重新生成分支；已保存策略阅读与交叉引用单独验证。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-041",
+    "title": "全部外部来源、页码与财务数值独立审计",
+    "status": "未测试",
+    "evidence": [
+      "RUN-0374.txt",
+      "RUN-0413.txt"
+    ],
+    "result": "只核对部分原始接口记录和来源展示；完整独立审计、估值真值、全部页码定位无法据此确认。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-042",
+    "title": "其他桌面浏览器、手机真机与屏幕阅读器",
+    "status": "未测试",
+    "evidence": [],
+    "result": "当前内置浏览器和两种窗口宽度；没有独立Chrome/Safari、真手机与读屏实测。",
+    "scope": "8012 真实页面"
+  },
+  {
+    "id": "SC-043",
+    "title": "源码完整性与补充回归",
+    "status": "通过",
+    "evidence": [],
+    "result": "266业务文件测试前后哈希不变；288前端+775后端+28升级=1091测试通过；不替代浏览器覆盖。",
+    "scope": "代码哈希与自动化补充"
+  }
+]

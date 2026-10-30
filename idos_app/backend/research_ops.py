@@ -242,7 +242,20 @@ def suggestion_decision(rid,p):
         store.update_record(rid,row['payload']);store.audit('user_decision',rid,p)
         return row['payload']
 
+def _freeze_request(p):
+    # Idempotency is input identity, not a change to the financial snapshot.
+    clean={k:v for k,v in p.items() if k not in ('submission_id','outcome','frozen_at','snapshot_hash')}
+    digest=hashlib.sha256(json.dumps(clean,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+    submission=p.get('submission_id')
+    if submission is not None:
+        import re
+        if not isinstance(submission,str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}',submission):raise ValueError('提交标识格式无效')
+    return ('client:'+submission if submission is not None else 'legacy:'+digest),digest,clean
+
 def freeze(p):
+    request_key,request_hash,p=_freeze_request(p)
+    existing=store.forecast_request(request_key,request_hash)
+    if existing:return existing
     for k in ('thesis','target_period','due_at','metric','source','model_version','evaluation','data_snapshot'):
         if not p.get(k):raise ValueError('缺少冻结字段：'+k)
     due=datetime.fromisoformat(p['due_at'])
@@ -252,7 +265,7 @@ def freeze(p):
         v=p.get(key)
         if isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) or (key=='error_tolerance' and v<0):raise ValueError('预测值及非负容忍误差必须为有限数值')
     p=dict(p);p.pop('outcome',None);p['frozen_at']=store.now();p['snapshot_hash']=hashlib.sha256(json.dumps(p,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-    rid=store.add_record('forecast',p);store.audit('freeze',rid,{'snapshot_hash':p['snapshot_hash']});return rid
+    return store.add_forecast_once(p,request_key,request_hash)
 
 
 REPORT_FORECAST_LOCK=threading.Lock()
@@ -266,7 +279,11 @@ def freeze_report(p):
     forecast={k:p.get(k) for k in ('thesis','target_period','due_at','metric','source','evaluation','prediction','error_tolerance','falsifier','unit')}
     forecast.update(model_version=report['version'],report_code=report['company']['code'],
                     data_snapshot=report.get('snapshot') or {'company':report['company'],'report_version':report['version']})
+    if 'submission_id' in p:forecast['submission_id']=p['submission_id']
     with REPORT_FORECAST_LOCK:
+        request_key,request_hash,_=_freeze_request(forecast)
+        existing_id=store.forecast_request(request_key,request_hash)
+        if existing_id:return existing_id
         existing=[r for r in store.records('forecast') if r['payload'].get('report_code')==forecast['report_code'] and r['payload'].get('model_version')==report['version']]
         if len(existing)>=3:raise ValueError('每个报告版本最多冻结三个关键判断，请先跟踪现有判断')
         return freeze(forecast)

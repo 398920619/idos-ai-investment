@@ -1,0 +1,11 @@
+{
+  "name": "768宽度弹窗布局",
+  "dialog": {
+    "height": 274.59375,
+    "right": 644,
+    "width": 520,
+    "x": 124
+  },
+  "overflow": false,
+  "width": 768
+}

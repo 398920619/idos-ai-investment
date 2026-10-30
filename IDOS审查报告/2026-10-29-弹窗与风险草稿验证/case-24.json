@@ -1,0 +1,101 @@
+{
+  "name": "删除行刷新后不复活",
+  "fields": [
+    {
+      "field": "capital",
+      "value": "1000000"
+    },
+    {
+      "field": "currency",
+      "value": "CNY"
+    },
+    {
+      "field": "horizon",
+      "value": "12个月"
+    },
+    {
+      "field": "funding_code",
+      "value": ""
+    },
+    {
+      "field": "basis",
+      "value": "虚构演示：不是用户组合或真实预测"
+    },
+    {
+      "field": "cash_weight",
+      "value": "60"
+    },
+    {
+      "field": "cash_reserve",
+      "value": "20"
+    },
+    {
+      "field": "loss_budget",
+      "value": "10"
+    },
+    {
+      "field": "company_cap",
+      "value": "15"
+    },
+    {
+      "field": "sector_cap",
+      "value": "50"
+    },
+    {
+      "field": "country_cap",
+      "value": "100"
+    },
+    {
+      "field": "liquidity_cap",
+      "value": "10"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-B"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-A"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "weight",
+      "value": "40"
+    },
+    {
+      "field": "name",
+      "value": "消费共同下行（虚构）"
+    },
+    {
+      "field": "source",
+      "value": "人为演示假设，未校准"
+    },
+    {
+      "field": "target_loss",
+      "value": "40"
+    },
+    {
+      "field": "loss",
+      "value": "20"
+    }
+  ],
+  "output": "草稿已恢复，请核对输入后重新计算。",
+  "raw": "{\n  \"capital\": 1000000,\n  \"funding_code\": null,\n  \"currency\": \"CNY\",\n  \"horizon\": \"12个月\",\n  \"basis\": \"虚构演示：不是用户组合或真实预测\",\n  \"target\": {\n    \"code\": \"DEMO-B\",\n    \"sector\": \"消费\",\n    \"country\": \"中国\"\n  },\n  \"cash_weight\": 0.6,\n  \"cash_reserve\": 0.2,\n  \"loss_budget\": 0.1,\n  \"company_cap\": 0.15,\n  \"sector_cap\": 0.5,\n  \"country_cap\": 1,\n  \"liquidity_cap\": 0.1,\n  \"holdings\": [\n    {\n      \"code\": \"DEMO-A\",\n      \"sector\": \"消费\",\n      \"country\": \"中国\",\n      \"weight\": 0.4\n    }\n  ],\n  \"scenarios\": [\n    {\n      \"name\": \"消费共同下行（虚构）\",\n      \"source\": \"人为演示假设，未校准\",\n      \"target_loss\": 0.4,\n      \"losses\": {\n        \"DEMO-A\": 0.2\n      }\n    }\n  ]\n}",
+  "review": "",
+  "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。"
+}

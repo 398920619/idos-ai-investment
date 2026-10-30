@@ -1,0 +1,14 @@
+{
+  "compared_sources": 264,
+  "changed_existing_sources": [
+    "idos_app/static/index.html",
+    "idos_app/static/input-dialog.css",
+    "idos_app/static/input-dialog.js",
+    "idos_app/static/risk-form.js",
+    "idos_app/static/studio.js",
+    "idos_app/static/studio.html",
+    "idos_app/static/chat.js"
+  ],
+  "all_backend_and_upgrade_sources_unchanged": true,
+  "test_file": "idos_app/static/tests/p1-input-state.test.cjs"
+}

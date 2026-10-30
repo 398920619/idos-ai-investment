@@ -1,0 +1,142 @@
+[
+  {
+    "id": "FIVE-01",
+    "title": "正常风险计算基线",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-01.json"
+  },
+  {
+    "id": "FIVE-02",
+    "title": "P1风险旧结果被忽略",
+    "status": "通过",
+    "scope": "隔离服务响应延迟模拟 + 真实输入修改",
+    "evidence": "case-02.json"
+  },
+  {
+    "id": "FIVE-03",
+    "title": "新压力假设重算结果",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-03.json"
+  },
+  {
+    "id": "FIVE-04",
+    "title": "P1报告旧参数结果不覆盖输入",
+    "status": "通过",
+    "scope": "隔离服务响应延迟模拟 + 真实假设编辑",
+    "evidence": "case-04.json"
+  },
+  {
+    "id": "FIVE-05",
+    "title": "旧报告仍可在历史列表访问",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-05.json"
+  },
+  {
+    "id": "FIVE-06",
+    "title": "P1切换公司后旧报告不能导出",
+    "status": "通过",
+    "scope": "隔离服务响应延迟模拟 + 真实切换公司",
+    "evidence": "case-06.json"
+  },
+  {
+    "id": "FIVE-07",
+    "title": "P2存储失败仍保留新风险输入",
+    "status": "通过",
+    "scope": "隔离HTML的显式Storage写入失败模拟",
+    "evidence": "case-07.json"
+  },
+  {
+    "id": "FIVE-08",
+    "title": "P2模拟返回事件不再覆盖新草稿",
+    "status": "通过",
+    "scope": "隔离页面按钮模拟pageshow返回事件；非实际返回缓存故障",
+    "evidence": "case-08.json"
+  },
+  {
+    "id": "FIVE-09",
+    "title": "正常跨页后退恢复新的风险草稿",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-09.json"
+  },
+  {
+    "id": "FIVE-10",
+    "title": "P2结算成功列表失败仍关闭弹窗",
+    "status": "通过",
+    "scope": "真实结算请求 + 隔离GET列表503模拟",
+    "evidence": "case-10.json"
+  },
+  {
+    "id": "FIVE-11",
+    "title": "刷新后显示唯一结算及误差",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-11.json"
+  },
+  {
+    "id": "FIVE-12",
+    "title": "成功响应丢失模拟后草稿保留",
+    "status": "通过",
+    "scope": "服务已写入后返回502，模拟未收到成功确认",
+    "evidence": "case-12.json"
+  },
+  {
+    "id": "FIVE-13",
+    "title": "刷新后相同草稿及已有冻结记录可见",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-13.json"
+  },
+  {
+    "id": "FIVE-14",
+    "title": "P2相同冻结重试成功且不标核验",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-14.json"
+  },
+  {
+    "id": "FIVE-15",
+    "title": "第二次重复冻结仍只有一条新记录",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-15.json"
+  },
+  {
+    "id": "FIVE-16",
+    "title": "冻结重试后刷新不再恢复未提交草稿",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-16.json"
+  },
+  {
+    "id": "FIVE-17",
+    "title": "未变更输入的报告仍可正常生成",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-17.json"
+  },
+  {
+    "id": "FIVE-19",
+    "title": "报告导出参数逐字段一致（忽略JSON键序）",
+    "status": "通过",
+    "scope": "真实下载JSON后逐字段核对；补充case-18的键序比较",
+    "evidence": "case-19.json"
+  },
+  {
+    "id": "FIVE-20",
+    "title": "修改后的新判断仍可独立冻结",
+    "status": "通过",
+    "scope": "正常浏览器操作",
+    "evidence": "case-20.json"
+  },
+  {
+    "id": "FIVE-18",
+    "title": "初次导出参数字符串比较",
+    "status": "不适用",
+    "scope": "初次JSON字符串比较受键顺序影响，不代表参数不同；case-19逐字段核对通过，文件真实下载且可解析。",
+    "evidence": "case-18.json"
+  }
+]

@@ -5,7 +5,7 @@ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve
 function setup(handler=async()=>({})){
  const controls={},calls=[],rendered=[];
  const c={currentStock:{code:'TEST',research_pack_id:'original',default_assumptions:{growth:.08}},
-  revision:0,reportBusy:false,lastResult:{research_pack_id:'recomputed',input:{assumptions:{growth:.2},channel:{source:'test'}}},
+  revision:0,reportRevision:0,radarRevision:0,reportBusy:false,lastResult:{research_pack_id:'recomputed',input:{assumptions:{growth:.2},channel:{source:'test'}}},
   $:key=>controls[key]||(controls[key]={disabled:false,value:'00700',checked:false,textContent:'',replaceChildren(){}}),
   node:()=>({}),renderCards(){},renderCompanyReader:(out,r)=>rendered.push(r),
   jsonRequest:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return handler(url);}};

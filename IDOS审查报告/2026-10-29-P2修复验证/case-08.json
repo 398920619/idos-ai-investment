@@ -1,0 +1,7 @@
+{
+  "name": "首页空查询保留结果和快照",
+  "calculateDisabled": false,
+  "message": "请输入公司名称或股票代码。",
+  "samePack": true,
+  "sameResult": true
+}

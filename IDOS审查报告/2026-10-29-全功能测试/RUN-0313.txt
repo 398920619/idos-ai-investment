@@ -1,0 +1,209 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: qa-upload-note.txt
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 10:30:18
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 09:10:42 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 384 HKD/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 582 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 582.73 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究" [active]:
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ⑧ 独立专家研究与投资方法
+- generic: 共享证据 · 反对论点 · 待核验结论
+- button "🧠 运行专家研究（AI）"
+- text: 按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。
+- status: 当前公司尚未运行专家研究。
+- button "补充公开原文资料（不调用 AI）"
+- generic "👥 投资方法参考 投资方法 9 位 · 知识条目 45 条"
+- heading "💭 单大师独立咨询" [level=3]
+- status: 选择一位投资方法研究者即可独立咨询；执行时会尝试调用 AI。
+- button "🧓 沃伦·巴菲特"
+- button "🧠 查理·芒格"
+- button "📚 本杰明·格雷厄姆"
+- button "🏃 彼得·林奇"
+- button "📈 霍华德·马克斯"
+- button "📊 阿斯沃斯·达莫达兰"
+- button "🌊 瑞·达利欧"
+- button "🏰 史蒂芬·苏世民"
+- button "🌀 乔治·索罗斯"
+- heading "乔治·索罗斯 deepseek · 原文支持研究" [level=4]
+- paragraph: 此处使用公开投资方法作分析框架，不代表该人物本人意见。
+- paragraph: 研究状态：待核验；已定位论证 3 条。
+- paragraph: 腾讯2025年末应收账款总额为人民币49,930百万元，其中金融科技与云客户18,940百万元、营销服务客户及代理商16,148百万元。
+- paragraph: 机制：应收账款结构反映收入构成与结算节奏；金融科技与云、营销服务两类合计约70%，说明这两块业务的信用敞口是应收质量的主要变量。但摘录只给出余额，不能证明收入增速、回款天数或坏账率的变化方向。
+- paragraph: 替代解释：应收余额上升可能只是业务规模扩张的自然结果，而非回款恶化；单看余额无法区分两者。
+- paragraph: 验证：若后续披露显示收入增速低于应收增速，或账龄结构中90天以上占比明显上升，则余额增长更可能反映回款放缓。
+- paragraph: 公司自述2025年新增“组织与人才管理风险”为重大风险，且该风险“有一定程度上升”，同时2024年披露的十项重大风险仍存在且保持稳定。
+- paragraph: 机制：公司将技术变化与市场竞争对组织能力的挑战列为新增重大风险，说明管理层认为竞争压力正通过人才与组织效率传导，而非仅体现在产品端。这是管理层判断而非可量化事实，不能直接映射为财务结果。
+- paragraph: 替代解释：风险清单扩容可能只是治理流程完善的结果，未必对应实际经营恶化。
+- paragraph: 验证：若后续年报中该风险被移除或降级，或员工成本增速持续低于收入增速，则组织压力判断被削弱。
+- paragraph: 公司自述部分业务与宏观消费环境紧密相关，宏观不确定性可能影响用户购买力与企业客户预算，进而不利影响部分收入流。
+- paragraph: 机制：广告与支付类收入对消费和企业预算敏感，宏观走弱会先体现在营销服务与金融科技的交易量上，再传导至应收账款回款。这是公司自述的风险路径，摘录未提供任何量化敏感度。
+- paragraph: 替代解释：公司收入结构中游戏与增值服务占比可能提供缓冲，宏观敏感度或被高估。
+- paragraph: 验证：若宏观走弱期间营销服务与金融科技收入增速仍高于整体，则该传导路径的实际影响有限。
+- generic "展开论证与原文（3 条）"
+- article:
+  - heading "腾讯2025年末应收账款总额为人民币49,930百万元，其中金融科技与云客户18,940百万元、营销服务客户及代理商16,148百万元。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：应收账款结构反映收入构成与结算节奏；金融科技与云、营销服务两类合计约70%，说明这两块业务的信用敞口是应收质量的主要变量。但摘录只给出余额，不能证明收入增速、回款天数或坏账率的变化方向。
+  - paragraph: 影响变量：应收账款余额及结构占比
+  - paragraph: 反对解释：应收余额上升可能只是业务规模扩张的自然结果，而非回款恶化；单看余额无法区分两者。
+  - paragraph: 观察指标：2026年中期报告账龄分布中90天以上占比，以及2026年报应收与收入增速对比
+  - paragraph: 推翻条件：若后续披露显示收入增速低于应收增速，或账龄结构中90天以上占比明显上升，则余额增长更可能反映回款放缓。
+  - generic "论证定位与质询对应关系"
+  - blockquote: FinTech and cloud customers 18,940 16,766 Marketing services customers and agents 16,148 14,485 Third party platform providers 6,010 8,415 Content production related customers 2,428 2,561 Others 6,404 5,976 49,930 48,203
+  - paragraph: 财报期间与单位的同表依据：
+  - blockquote: As at 31 December 2025 2024 RMB’Million RMB’Million
+  - paragraph: 期间表头 PDF 页：242
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 242
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "公司自述2025年新增“组织与人才管理风险”为重大风险，且该风险“有一定程度上升”，同时2024年披露的十项重大风险仍存在且保持稳定。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：公司将技术变化与市场竞争对组织能力的挑战列为新增重大风险，说明管理层认为竞争压力正通过人才与组织效率传导，而非仅体现在产品端。这是管理层判断而非可量化事实，不能直接映射为财务结果。
+  - paragraph: 影响变量：组织效率与人力成本
+  - paragraph: 反对解释：风险清单扩容可能只是治理流程完善的结果，未必对应实际经营恶化。
+  - paragraph: 观察指标：2026年报风险章节是否保留该风险及员工成本与收入增速对比
+  - paragraph: 推翻条件：若后续年报中该风险被移除或降级，或员工成本增速持续低于收入增速，则组织压力判断被削弱。
+  - generic "论证定位与质询对应关系"
+  - blockquote: management considers that the ten significant risks disclosed in the financial year 2024 still exist and remain stable. Meanwhile, considering the ongoing challenges brought by technological changes and market competition to organisational capabilities and the talent system, one additional significant risk “Organisation and talent management risk” has been added in 2025, and such risk has increased to a certain extent.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 106
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "公司自述部分业务与宏观消费环境紧密相关，宏观不确定性可能影响用户购买力与企业客户预算，进而不利影响部分收入流。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：广告与支付类收入对消费和企业预算敏感，宏观走弱会先体现在营销服务与金融科技的交易量上，再传导至应收账款回款。这是公司自述的风险路径，摘录未提供任何量化敏感度。
+  - paragraph: 影响变量：营销服务与金融科技收入增速
+  - paragraph: 反对解释：公司收入结构中游戏与增值服务占比可能提供缓冲，宏观敏感度或被高估。
+  - paragraph: 观察指标：下一期分部收入增速与同期社会消费品零售增速对比
+  - paragraph: 推翻条件：若宏观走弱期间营销服务与金融科技收入增速仍高于整体，则该传导路径的实际影响有限。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Factors such as the ever-changing international situation, the varying pace of economic development across regions, and the uncertainty of economic environment may impact individual users ’ purchasing power and willingness to consume, and the operational budgets and investment intentions of our corporate clients, and thereby adversely affect certain revenue streams of the Company.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 108
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- paragraph: 资料缺口：缺少分部收入与增速数据：两份摘录仅含会计政策、应收与风险章节，无法验证收入结构变化，需调取年报“管理层讨论与分析”分部表。；缺少应收账款周转天数与账期政策变化的连续序列：需取得2024至2026年各期末账龄与收入对照，才能区分季节性还是趋势。；缺少减值模型假设与计提比例：需年报附注中预期信用损失的关键假设披露。；缺少股价、估值倍数与融资行为数据：反身性框架中的价格叙事与融资反馈无法用现有材料检验，需补充市场数据与回购/发债记录。；缺少员工成本与组织效率的量化数据：新增风险仅为定性表述，需员工成本、人数与人均产出序列。
+- paragraph: 腾讯2025年末应收账款总额为人民币49,930百万元，其中金融科技与云客户18,940百万元、营销服务客户及代理商16,148百万元。
+- button "上一步"
+- generic: 共享证据的多维研究，流派观点不代表真人评价
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- generic: 请填写指标名与数值
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

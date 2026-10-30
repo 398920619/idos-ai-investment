@@ -1,0 +1,56 @@
+{
+  "notes": [
+    {
+      "code": "00700",
+      "title": "QA-P1腾讯独立观察",
+      "source": "QA隔离来源B"
+    },
+    {
+      "code": "600519",
+      "title": "QA-P1仅属于茅台600519的观察",
+      "source": "QA隔离来源A"
+    },
+    {
+      "code": "00700",
+      "title": "QA-P1腾讯提交中的第一条",
+      "source": "QA隔离来源B"
+    },
+    {
+      "code": "00700",
+      "title": "QA-P1腾讯修改后的第二条",
+      "source": "QA隔离来源B"
+    }
+  ],
+  "metrics": [
+    {
+      "code": "00700",
+      "metric": "QA-P1腾讯独立零计数",
+      "value": 0.0,
+      "unit": "QA-count",
+      "source": "用户录入"
+    },
+    {
+      "code": "600519",
+      "metric": "QA-P1仅属于茅台的计数",
+      "value": 7.0,
+      "unit": "QA-count",
+      "source": "用户录入"
+    },
+    {
+      "code": "00700",
+      "metric": "QA-P1腾讯下一条计数未提交",
+      "value": 2.0,
+      "unit": "QA-count",
+      "source": "用户录入"
+    },
+    {
+      "code": "00700",
+      "metric": "QA-P1腾讯指标第二条草稿",
+      "value": -2.0,
+      "unit": "QA-count",
+      "source": "用户录入"
+    }
+  ],
+  "all_assertions_passed": true,
+  "note": "QA-P1 records in disposable databases only; none are verified company facts."
+}

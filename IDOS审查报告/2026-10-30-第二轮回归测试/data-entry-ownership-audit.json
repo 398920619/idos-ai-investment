@@ -1,0 +1,28 @@
+{
+  "notes": [
+    {
+      "code": "600519",
+      "title": "QA观察第一条-R2",
+      "content": "QA隔离测试，不是茅台经营事实"
+    },
+    {
+      "code": "00700",
+      "title": "QA仅属于A公司600519的观察草稿",
+      "content": "QA归属测试，不是公司事实，不能归入00700"
+    }
+  ],
+  "metrics": [
+    {
+      "code": "600519",
+      "metric": "QA计数第一条-R2",
+      "value": 1.0,
+      "unit": "QA-count"
+    },
+    {
+      "code": "00700",
+      "metric": "QA仅属于A公司600519的计数",
+      "value": 7.0,
+      "unit": "QA-count"
+    }
+  ]
+}

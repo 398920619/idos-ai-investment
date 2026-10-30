@@ -1,0 +1,382 @@
+[
+  {
+    "name": "未填完的复盘输入基线",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "-0.25",
+      "fSnapshot": "QA多行待核验\n第二行保持换行",
+      "fSource": "",
+      "fThesis": "QA未完成复盘：不是公司事实",
+      "fTolerance": "0",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+  },
+  {
+    "name": "刷新恢复部分草稿、负值、零及换行",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "-0.25",
+      "fSnapshot": "QA多行待核验\n第二行保持换行",
+      "fSource": "",
+      "fThesis": "QA未完成复盘：不是公司事实",
+      "fTolerance": "0",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+    "sameFields": true
+  },
+  {
+    "name": "十字段完整输入与风险草稿共存",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "已完成，本次操作仅在本机保存。",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+  },
+  {
+    "name": "跨页后退恢复十字段且没有冻结记录",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "",
+    "records": "",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+    "sameFields": true
+  },
+  {
+    "name": "前进后退再刷新完整草稿恢复",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "",
+    "records": "",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+    "sameFields": true,
+    "risk": [
+      "DEMO-B",
+      "DEMO-A",
+      "QA-RISK-ISOLATED"
+    ]
+  },
+  {
+    "name": "新标签不加载其他标签复盘草稿",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "",
+      "fSnapshot": "",
+      "fSource": "",
+      "fThesis": "",
+      "fTolerance": "",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "",
+    "status": "未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。"
+  },
+  {
+    "name": "两标签复盘草稿独立",
+    "a": "QA隔离复盘流程：不是投资预测",
+    "b": "QA独立标签B：不覆盖A"
+  },
+  {
+    "name": "原预测必填检查不变",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "预测值与容忍误差必填",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+  },
+  {
+    "name": "后端拒绝缺来源输入且草稿仍保留",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "缺少冻结字段：source",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+  },
+  {
+    "name": "后端拒绝后刷新仍保留缺项及其他字段",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "",
+    "records": "",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。"
+  },
+  {
+    "name": "原过去日期限制不变",
+    "fields": {
+      "fDue": "2000-01-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "复核日期必须在未来，不能事后登记预测",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+  },
+  {
+    "name": "隔离服务断连失败后保留全部输入",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "Failed to fetch",
+    "records": "",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。",
+    "buttonEnabled": true
+  },
+  {
+    "name": "断连失败后刷新完整恢复、没有冻结记录",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "",
+    "records": "",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+    "sameFields": true
+  },
+  {
+    "name": "手动重试成功冻结且不标为已核验",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "0",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA隔离复盘流程：不是投资预测",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "已完成，本次操作仅在本机保存。",
+    "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "本次输入已手动冻结为独立记录，不代表数据已核验；修改后会另存为未冻结草稿。"
+  },
+  {
+    "name": "冻结后刷新不复活为待提交草稿",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "",
+      "fSnapshot": "",
+      "fSource": "",
+      "fThesis": "",
+      "fTolerance": "",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "上次输入已手动冻结，请在下方已冻结记录中查看；未恢复为未冻结草稿。"
+  },
+  {
+    "name": "新草稿刷新恢复、原冻结记录保持",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "-2",
+      "fSnapshot": "",
+      "fSource": "",
+      "fThesis": "QA冻结之后的新草稿，不能覆盖原记录",
+      "fTolerance": "",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。"
+  },
+  {
+    "name": "清空全部字段后刷新不复活草稿",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "",
+      "fSnapshot": "",
+      "fSource": "",
+      "fThesis": "",
+      "fTolerance": "",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。",
+    "risk": [
+      "DEMO-B",
+      "DEMO-A",
+      "QA-RISK-ISOLATED"
+    ]
+  },
+  {
+    "name": "提交期间编辑保持独立新草稿",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "-3",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA请求中修改的新草稿：不能被清除",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "已完成，本次操作仅在本机保存。",
+    "records": "QA-2099 · QA请求中旧版本：仅用于隔离测试\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果\nQA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。 上一次提交已冻结；提交期间修改的当前输入仍是未冻结草稿。"
+  },
+  {
+    "name": "提交期间新草稿刷新恢复、冻结仍是旧版本",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "-3",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA请求中修改的新草稿：不能被清除",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "",
+    "records": "QA-2099 · QA请求中旧版本：仅用于隔离测试\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果\nQA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。"
+  },
+  {
+    "name": "提交成功但列表失败不误报为冻结失败",
+    "fields": {
+      "fDue": "2099-12-01",
+      "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+      "fMetric": "QA计数（非财务数据）",
+      "fPeriod": "QA-2099",
+      "fPrediction": "-3",
+      "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+      "fSource": "QA隔离测试夹具，不是真实资料",
+      "fThesis": "QA成功提交但列表失败：独立测试",
+      "fTolerance": "0",
+      "fVersion": "QA-review-draft-45"
+    },
+    "notice": "研究判断已冻结，但列表刷新失败：QA隔离列表刷新失败。请刷新查看已保存记录，勿重复冻结。",
+    "records": "",
+    "status": "本次输入已手动冻结为独立记录，不代表数据已核验；修改后会另存为未冻结草稿。"
+  },
+  {
+    "name": "列表恢复后只显示已冻结记录、不复活草稿",
+    "fields": {
+      "fDue": "",
+      "fEvaluation": "",
+      "fMetric": "",
+      "fPeriod": "",
+      "fPrediction": "",
+      "fSnapshot": "",
+      "fSource": "",
+      "fThesis": "",
+      "fTolerance": "",
+      "fVersion": ""
+    },
+    "notice": "",
+    "records": "QA-2099 · QA成功提交但列表失败：独立测试\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果\nQA-2099 · QA请求中旧版本：仅用于隔离测试\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果\nQA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+    "status": "上次输入已手动冻结，请在下方已冻结记录中查看；未恢复为未冻结草稿。"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "normal_health": "ok",
+  "served_frontend_matches_disk": {
+    "app.js": true,
+    "valuation-editor.js": true
+  },
+  "cache_version_in_html": true,
+  "prior_phase_original_record_fingerprints_preserved": {
+    "forecast": true,
+    "report": true,
+    "memory": true,
+    "feedback": true
+  },
+  "qa_p1_markers_in_normal_notes_database": 0,
+  "normal_service_restarted": false,
+  "comparison_reference": "Prior phase completion fingerprint for original research records; normal notes checked only for QA markers."
+}

@@ -1,0 +1,190 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: qa-upload-note.txt
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- status:
+  - paragraph: 请输入有效的股票代码，如 600519、00700 或 AAPL。当前仍显示 腾讯控股（00700）的上次结果，完成于 2026/10/29 10:19:54。
+  - button "重试当前输入"
+  - button "查看上次结果"
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 10:19:54
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 09:10:42 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 384 HKD/股
+  - text: 以报价时点为准
+  - text: DCF · 确定性基准
+  - strong: 350.62 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 346.71 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究" [active]:
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ⑧ 独立专家研究与投资方法
+- generic: 共享证据 · 反对论点 · 待核验结论
+- button "🧠 运行专家研究（AI）"
+- text: 按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。
+- status: 当前公司尚未运行专家研究。
+- button "补充公开原文资料（不调用 AI）"
+- generic "👥 投资方法参考 投资方法 9 位 · 知识条目 45 条"
+- heading "💭 单大师独立咨询" [level=3]
+- status: 选择一位投资方法研究者即可独立咨询；执行时会尝试调用 AI。
+- button "🧓 沃伦·巴菲特"
+- button "🧠 查理·芒格"
+- button "📚 本杰明·格雷厄姆"
+- button "🏃 彼得·林奇"
+- button "📈 霍华德·马克斯"
+- button "📊 阿斯沃斯·达莫达兰"
+- button "🌊 瑞·达利欧"
+- button "🏰 史蒂芬·苏世民"
+- button "🌀 乔治·索罗斯"
+- heading "彼得·林奇 deepseek · 原文支持研究" [level=4]
+- paragraph: 此处使用公开投资方法作分析框架，不代表该人物本人意见。
+- paragraph: 研究状态：待核验；已定位论证 2 条。
+- paragraph: 年报披露视频号总用户使用时长同比增长超过20%，且广告加载率仍显著低于同行，营销服务收入实现高于行业的增长。
+- paragraph: 机制：若用户时长增长与低广告加载率并存，则广告收入增长存在“加载率提升”这一尚未释放的定价/库存空间，构成可持续增长来源之一；但加载率提升会损害用户体验，存在自我限制，且该段未给出加载率具体数值与提升计划。
+- paragraph: 替代解释：时长增长可能主要来自低价值内容消费，广告加载率提升空间受用户体验与监管约束，未必能兑现为收入。
+- paragraph: 验证：若视频号时长增速放缓且广告加载率未提升、营销服务增速回落至行业水平以下，则“未释放库存”假设被推翻。
+- paragraph: 年报披露腾讯云因AI工作负载需求增加、PaaS/SaaS贡献提升及供应链优化而实现规模化盈利。
+- paragraph: 机制：云业务盈利改善若来自高毛利PaaS/SaaS占比提升与供应链优化，则属于结构性改善；但“profit at scale”未给出具体利润率与金额，无法判断其可持续性，也无法排除一次性成本优化或会计口径变化的贡献。
+- paragraph: 替代解释：云业务盈利可能依赖短期算力供给紧张带来的定价改善，一旦供给缓解或竞争加剧，利润率可能回落。
+- paragraph: 验证：若后续披露显示金融科技及企业服务分部毛利率回落，则结构性改善判断被推翻。
+- generic "展开论证与原文（2 条）"
+- article:
+  - heading "年报披露视频号总用户使用时长同比增长超过20%，且广告加载率仍显著低于同行，营销服务收入实现高于行业的增长。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：若用户时长增长与低广告加载率并存，则广告收入增长存在“加载率提升”这一尚未释放的定价/库存空间，构成可持续增长来源之一；但加载率提升会损害用户体验，存在自我限制，且该段未给出加载率具体数值与提升计划。
+  - paragraph: 影响变量：视频号使用时长、广告加载率、广告单价
+  - paragraph: 反对解释：时长增长可能主要来自低价值内容消费，广告加载率提升空间受用户体验与监管约束，未必能兑现为收入。
+  - paragraph: 观察指标：后续报告期视频号时长增速与营销服务收入增速
+  - paragraph: 推翻条件：若视频号时长增速放缓且广告加载率未提升、营销服务增速回落至行业水平以下，则“未释放库存”假设被推翻。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Video Accounts ’ total user time spent increased over 20% year-on-year, benefitting from upgraded content recommendation algorithms and enriched content ecosystem.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- article:
+  - heading "年报披露腾讯云因AI工作负载需求增加、PaaS/SaaS贡献提升及供应链优化而实现规模化盈利。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：云业务盈利改善若来自高毛利PaaS/SaaS占比提升与供应链优化，则属于结构性改善；但“profit at scale”未给出具体利润率与金额，无法判断其可持续性，也无法排除一次性成本优化或会计口径变化的贡献。
+  - paragraph: 影响变量：云业务毛利率、收入结构、AI工作负载需求
+  - paragraph: 反对解释：云业务盈利可能依赖短期算力供给紧张带来的定价改善，一旦供给缓解或竞争加剧，利润率可能回落。
+  - paragraph: 观察指标：下一期金融科技及企业服务分部毛利率与云业务收入结构披露
+  - paragraph: 推翻条件：若后续披露显示金融科技及企业服务分部毛利率回落，则结构性改善判断被推翻。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Cloud achieved profit at scale due to increased enterprise demand for AI workloads, higher contributions from market-leading PaaS and SaaS products, and optimised supply chain.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- paragraph: 资料缺口：缺少分部收入增长的量价拆分（广告曝光量、eCPM、加载率；游戏流水与ARPU；金融科技交易笔数与费率），无法判断增长来自销量、定价还是渠道扩张，也无法评估可持续增速。；缺少并购对收入与利润的贡献披露，无法区分内生增长与并表增长。；缺少完整的现金流量表与折旧摊销明细，无法核验AI资本开支的回报周期与自由现金流的正常化水平。；缺少净利润、每股收益与当前股价/市值数据，无法计算PEG，也无法判断PEG方法在此是否适用（需先确认增长是否可持续且盈利口径稳定）。；缺少应收账款周转天数与信用损失准备计提政策的历史序列，无法判断账龄后移是扩张还是信用放松。；缺少2026年全年指引或管理层对资本开支强度的前瞻表述，无法验证单季现金流出是否为阶段性。；下一步核验：调取2026年三季报/年报分部量价数据、资本开支与AI收入披露、以及同期股价与每股收益以检验估值方法适用性。
+- paragraph: 年报披露视频号总用户使用时长同比增长超过20%，且广告加载率仍显著低于同行，营销服务收入实现高于行业的增长。
+- button "上一步"
+- generic: 共享证据的多维研究，流派观点不代表真人评价
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- generic: 请填写指标名与数值
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

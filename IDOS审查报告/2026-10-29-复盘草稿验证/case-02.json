@@ -1,0 +1,19 @@
+{
+  "name": "刷新恢复部分草稿、负值、零及换行",
+  "fields": {
+    "fDue": "",
+    "fEvaluation": "",
+    "fMetric": "",
+    "fPeriod": "",
+    "fPrediction": "-0.25",
+    "fSnapshot": "QA多行待核验\n第二行保持换行",
+    "fSource": "",
+    "fThesis": "QA未完成复盘：不是公司事实",
+    "fTolerance": "0",
+    "fVersion": ""
+  },
+  "notice": "",
+  "records": "",
+  "status": "已恢复未冻结草稿（含未填完的字段）；草稿未核验，不会自动冻结，请核对后手动提交。",
+  "sameFields": true
+}

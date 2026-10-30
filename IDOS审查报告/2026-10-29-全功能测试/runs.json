@@ -1,0 +1,8322 @@
+[
+  {
+    "id": "RUN-0001",
+    "page": "analysis",
+    "action": "打开压力生存",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0001.txt"
+  },
+  {
+    "id": "RUN-0002",
+    "page": "analysis",
+    "action": "打开行业认知",
+    "expected": "对应模块显示并可继续操作",
+    "status": "失败",
+    "evidence": "RUN-0002.txt"
+  },
+  {
+    "id": "RUN-0003",
+    "page": "analysis",
+    "action": "打开专家辩论",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0003.txt"
+  },
+  {
+    "id": "RUN-0004",
+    "page": "analysis",
+    "action": "打开研究复盘",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0004.txt"
+  },
+  {
+    "id": "RUN-0005",
+    "page": "analysis",
+    "action": "打开IDOS 报告",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0005.txt"
+  },
+  {
+    "id": "RUN-0006",
+    "page": "analysis",
+    "action": "打开独立专家研究",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0006.txt"
+  },
+  {
+    "id": "RUN-0007",
+    "page": "analysis",
+    "action": "打开宏观关联",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0007.txt"
+  },
+  {
+    "id": "RUN-0008",
+    "page": "analysis",
+    "action": "打开数据记录",
+    "expected": "对应模块显示并可继续操作",
+    "status": "通过",
+    "evidence": "RUN-0008.txt"
+  },
+  {
+    "id": "RUN-0009",
+    "page": "studio",
+    "action": "立即诊断",
+    "expected": "显示诊断结果与问题证据，不调用AI",
+    "status": "通过",
+    "evidence": "RUN-0009.txt"
+  },
+  {
+    "id": "RUN-0010",
+    "page": "studio",
+    "action": "空表单点击 addEvidence",
+    "expected": "应阻止缺失必填输入并说明原因",
+    "status": "未测试",
+    "evidence": "RUN-0010.txt"
+  },
+  {
+    "id": "RUN-0011",
+    "page": "studio",
+    "action": "空表单点击 freeze",
+    "expected": "应阻止缺失必填输入并说明原因",
+    "status": "通过",
+    "evidence": "RUN-0011.txt"
+  },
+  {
+    "id": "RUN-0012",
+    "page": "studio",
+    "action": "空表单点击 saveFeedback",
+    "expected": "应阻止缺失必填输入并说明原因",
+    "status": "通过",
+    "evidence": "RUN-0012.txt"
+  },
+  {
+    "id": "RUN-0013",
+    "page": "studio",
+    "action": "空表单点击 saveMemory",
+    "expected": "应阻止缺失必填输入并说明原因",
+    "status": "通过",
+    "evidence": "RUN-0013.txt"
+  },
+  {
+    "id": "RUN-0014",
+    "page": "studio",
+    "action": "空表单点击 calculateRisk",
+    "expected": "应阻止缺失必填输入并说明原因",
+    "status": "通过",
+    "evidence": "RUN-0014.txt"
+  },
+  {
+    "id": "RUN-0015",
+    "page": "studio",
+    "action": "载入虚构组合演示并计算",
+    "expected": "标明演示，给出可复算仓位约束",
+    "status": "通过",
+    "evidence": "RUN-0015.txt"
+  },
+  {
+    "id": "RUN-0016",
+    "page": "economy",
+    "action": "乐观复苏→计算条件映射",
+    "expected": "显示条件性结果并保留假设说明",
+    "status": "未测试",
+    "evidence": "RUN-0016.txt"
+  },
+  {
+    "id": "RUN-0017",
+    "page": "economy",
+    "action": "温和衰退→计算条件映射",
+    "expected": "显示条件性结果并保留假设说明",
+    "status": "未测试",
+    "evidence": "RUN-0017.txt"
+  },
+  {
+    "id": "RUN-0018",
+    "page": "economy",
+    "action": "滞胀→计算条件映射",
+    "expected": "显示条件性结果并保留假设说明",
+    "status": "未测试",
+    "evidence": "RUN-0018.txt"
+  },
+  {
+    "id": "RUN-0019",
+    "page": "economy",
+    "action": "加息紧缩→计算条件映射",
+    "expected": "显示条件性结果并保留假设说明",
+    "status": "未测试",
+    "evidence": "RUN-0019.txt"
+  },
+  {
+    "id": "RUN-0020",
+    "page": "economy",
+    "action": "宽松刺激→计算条件映射",
+    "expected": "显示条件性结果并保留假设说明",
+    "status": "未测试",
+    "evidence": "RUN-0020.txt"
+  },
+  {
+    "id": "RUN-0021",
+    "page": "home",
+    "action": "导航→发现与估值",
+    "expected": "到达 /",
+    "status": "通过",
+    "evidence": "RUN-0021.txt"
+  },
+  {
+    "id": "RUN-0022",
+    "page": "home",
+    "action": "导航→公司研究",
+    "expected": "到达 /analysis",
+    "status": "通过",
+    "evidence": "RUN-0022.txt"
+  },
+  {
+    "id": "RUN-0023",
+    "page": "home",
+    "action": "导航→组合风险",
+    "expected": "到达 /studio#risk",
+    "status": "通过",
+    "evidence": "RUN-0023.txt"
+  },
+  {
+    "id": "RUN-0024",
+    "page": "home",
+    "action": "导航→研究复盘",
+    "expected": "到达 /studio#review",
+    "status": "通过",
+    "evidence": "RUN-0024.txt"
+  },
+  {
+    "id": "RUN-0025",
+    "page": "home",
+    "action": "导航→问题反馈",
+    "expected": "到达 /studio#feedback",
+    "status": "通过",
+    "evidence": "RUN-0025.txt"
+  },
+  {
+    "id": "RUN-0026",
+    "page": "home",
+    "action": "导航→已保存报告",
+    "expected": "到达 /analysis?tab=report",
+    "status": "通过",
+    "evidence": "RUN-0026.txt"
+  },
+  {
+    "id": "RUN-0027",
+    "page": "home",
+    "action": "导航→经济预测",
+    "expected": "到达 /economy",
+    "status": "通过",
+    "evidence": "RUN-0027.txt"
+  },
+  {
+    "id": "RUN-0028",
+    "page": "home",
+    "action": "导航→全球政策",
+    "expected": "到达 /policy",
+    "status": "通过",
+    "evidence": "RUN-0028.txt"
+  },
+  {
+    "id": "RUN-0029",
+    "page": "home",
+    "action": "导航→问题诊断",
+    "expected": "到达 /studio#upgrades",
+    "status": "通过",
+    "evidence": "RUN-0029.txt"
+  },
+  {
+    "id": "RUN-0030",
+    "page": "home",
+    "action": "导航→机会雷达",
+    "expected": "到达 #radar",
+    "status": "通过",
+    "evidence": "RUN-0030.txt"
+  },
+  {
+    "id": "RUN-0031",
+    "page": "home",
+    "action": "导航→智能估值",
+    "expected": "到达 #valuation",
+    "status": "通过",
+    "evidence": "RUN-0031.txt"
+  },
+  {
+    "id": "RUN-0032",
+    "page": "studio",
+    "action": "导航→发现与估值",
+    "expected": "到达 /",
+    "status": "通过",
+    "evidence": "RUN-0032.txt"
+  },
+  {
+    "id": "RUN-0033",
+    "page": "studio",
+    "action": "导航→公司研究",
+    "expected": "到达 /analysis",
+    "status": "通过",
+    "evidence": "RUN-0033.txt"
+  },
+  {
+    "id": "RUN-0034",
+    "page": "studio",
+    "action": "导航→组合风险",
+    "expected": "到达 /studio#risk",
+    "status": "通过",
+    "evidence": "RUN-0034.txt"
+  },
+  {
+    "id": "RUN-0035",
+    "page": "studio",
+    "action": "导航→研究复盘",
+    "expected": "到达 /studio#review",
+    "status": "通过",
+    "evidence": "RUN-0035.txt"
+  },
+  {
+    "id": "RUN-0036",
+    "page": "studio",
+    "action": "导航→问题反馈",
+    "expected": "到达 /studio#feedback",
+    "status": "通过",
+    "evidence": "RUN-0036.txt"
+  },
+  {
+    "id": "RUN-0037",
+    "page": "studio",
+    "action": "导航→已保存报告",
+    "expected": "到达 /analysis?tab=report",
+    "status": "通过",
+    "evidence": "RUN-0037.txt"
+  },
+  {
+    "id": "RUN-0038",
+    "page": "studio",
+    "action": "导航→经济预测",
+    "expected": "到达 /economy",
+    "status": "通过",
+    "evidence": "RUN-0038.txt"
+  },
+  {
+    "id": "RUN-0039",
+    "page": "studio",
+    "action": "导航→全球政策",
+    "expected": "到达 /policy",
+    "status": "通过",
+    "evidence": "RUN-0039.txt"
+  },
+  {
+    "id": "RUN-0040",
+    "page": "studio",
+    "action": "导航→问题诊断",
+    "expected": "到达 /studio#upgrades",
+    "status": "通过",
+    "evidence": "RUN-0040.txt"
+  },
+  {
+    "id": "RUN-0041",
+    "page": "economy",
+    "action": "导航→发现与估值",
+    "expected": "到达 /",
+    "status": "通过",
+    "evidence": "RUN-0041.txt"
+  },
+  {
+    "id": "RUN-0042",
+    "page": "economy",
+    "action": "导航→公司研究",
+    "expected": "到达 /analysis",
+    "status": "通过",
+    "evidence": "RUN-0042.txt"
+  },
+  {
+    "id": "RUN-0043",
+    "page": "economy",
+    "action": "导航→组合风险",
+    "expected": "到达 /studio#risk",
+    "status": "通过",
+    "evidence": "RUN-0043.txt"
+  },
+  {
+    "id": "RUN-0044",
+    "page": "economy",
+    "action": "导航→研究复盘",
+    "expected": "到达 /studio#review",
+    "status": "通过",
+    "evidence": "RUN-0044.txt"
+  },
+  {
+    "id": "RUN-0045",
+    "page": "economy",
+    "action": "导航→问题反馈",
+    "expected": "到达 /studio#feedback",
+    "status": "通过",
+    "evidence": "RUN-0045.txt"
+  },
+  {
+    "id": "RUN-0046",
+    "page": "economy",
+    "action": "导航→已保存报告",
+    "expected": "到达 /analysis?tab=report",
+    "status": "通过",
+    "evidence": "RUN-0046.txt"
+  },
+  {
+    "id": "RUN-0047",
+    "page": "economy",
+    "action": "导航→经济预测",
+    "expected": "到达 /economy",
+    "status": "通过",
+    "evidence": "RUN-0047.txt"
+  },
+  {
+    "id": "RUN-0048",
+    "page": "economy",
+    "action": "导航→全球政策",
+    "expected": "到达 /policy",
+    "status": "失败",
+    "evidence": "RUN-0048.txt"
+  },
+  {
+    "id": "RUN-0049",
+    "page": "economy",
+    "action": "导航→问题诊断",
+    "expected": "到达 /studio#upgrades",
+    "status": "通过",
+    "evidence": "RUN-0049.txt"
+  },
+  {
+    "id": "RUN-0050",
+    "page": "policy",
+    "action": "导航→发现与估值",
+    "expected": "到达 /",
+    "status": "通过",
+    "evidence": "RUN-0050.txt"
+  },
+  {
+    "id": "RUN-0051",
+    "page": "policy",
+    "action": "导航→公司研究",
+    "expected": "到达 /analysis",
+    "status": "通过",
+    "evidence": "RUN-0051.txt"
+  },
+  {
+    "id": "RUN-0052",
+    "page": "policy",
+    "action": "导航→组合风险",
+    "expected": "到达 /studio#risk",
+    "status": "通过",
+    "evidence": "RUN-0052.txt"
+  },
+  {
+    "id": "RUN-0053",
+    "page": "policy",
+    "action": "导航→研究复盘",
+    "expected": "到达 /studio#review",
+    "status": "通过",
+    "evidence": "RUN-0053.txt"
+  },
+  {
+    "id": "RUN-0054",
+    "page": "policy",
+    "action": "导航→问题反馈",
+    "expected": "到达 /studio#feedback",
+    "status": "通过",
+    "evidence": "RUN-0054.txt"
+  },
+  {
+    "id": "RUN-0055",
+    "page": "policy",
+    "action": "导航→已保存报告",
+    "expected": "到达 /analysis?tab=report",
+    "status": "通过",
+    "evidence": "RUN-0055.txt"
+  },
+  {
+    "id": "RUN-0056",
+    "page": "policy",
+    "action": "导航→经济预测",
+    "expected": "到达 /economy",
+    "status": "通过",
+    "evidence": "RUN-0056.txt"
+  },
+  {
+    "id": "RUN-0057",
+    "page": "policy",
+    "action": "导航→全球政策",
+    "expected": "到达 /policy",
+    "status": "通过",
+    "evidence": "RUN-0057.txt"
+  },
+  {
+    "id": "RUN-0058",
+    "page": "policy",
+    "action": "导航→问题诊断",
+    "expected": "到达 /studio#upgrades",
+    "status": "通过",
+    "evidence": "RUN-0058.txt"
+  },
+  {
+    "id": "RUN-0059",
+    "page": "home",
+    "action": "展开：核对字段与原始财报",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0059.txt"
+  },
+  {
+    "id": "RUN-0060",
+    "page": "home",
+    "action": "展开：其他已发现披露（3 条）",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0060.txt"
+  },
+  {
+    "id": "RUN-0061",
+    "page": "home",
+    "action": "展开：检查 / 修改财务数据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0061.txt"
+  },
+  {
+    "id": "RUN-0062",
+    "page": "home",
+    "action": "展开：取值依据：核验可比公司倍数",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0062.txt"
+  },
+  {
+    "id": "RUN-0063",
+    "page": "home",
+    "action": "展开：亏损 / 转型模型与情景设置",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0063.txt"
+  },
+  {
+    "id": "RUN-0064",
+    "page": "home",
+    "action": "展开：盈利质量 · 报表利润不等于可持续利润",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0064.txt"
+  },
+  {
+    "id": "RUN-0065",
+    "page": "home",
+    "action": "展开：暂不可计算 / 不适用（2 项）",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0065.txt"
+  },
+  {
+    "id": "RUN-0066",
+    "page": "home",
+    "action": "展开：查看 RIM 逐年计算",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0066.txt"
+  },
+  {
+    "id": "RUN-0067",
+    "page": "home",
+    "action": "展开：PB-ROE · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0067.txt"
+  },
+  {
+    "id": "RUN-0068",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0068.txt"
+  },
+  {
+    "id": "RUN-0069",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0069.txt"
+  },
+  {
+    "id": "RUN-0070",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0070.txt"
+  },
+  {
+    "id": "RUN-0071",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0071.txt"
+  },
+  {
+    "id": "RUN-0072",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0072.txt"
+  },
+  {
+    "id": "RUN-0073",
+    "page": "home",
+    "action": "展开：RIM · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0073.txt"
+  },
+  {
+    "id": "RUN-0074",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0074.txt"
+  },
+  {
+    "id": "RUN-0075",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0075.txt"
+  },
+  {
+    "id": "RUN-0076",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0076.txt"
+  },
+  {
+    "id": "RUN-0077",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0077.txt"
+  },
+  {
+    "id": "RUN-0078",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0078.txt"
+  },
+  {
+    "id": "RUN-0079",
+    "page": "home",
+    "action": "展开：DCF · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0079.txt"
+  },
+  {
+    "id": "RUN-0080",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0080.txt"
+  },
+  {
+    "id": "RUN-0081",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0081.txt"
+  },
+  {
+    "id": "RUN-0082",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0082.txt"
+  },
+  {
+    "id": "RUN-0083",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0083.txt"
+  },
+  {
+    "id": "RUN-0084",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0084.txt"
+  },
+  {
+    "id": "RUN-0085",
+    "page": "home",
+    "action": "展开：DDM · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0085.txt"
+  },
+  {
+    "id": "RUN-0086",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0086.txt"
+  },
+  {
+    "id": "RUN-0087",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0087.txt"
+  },
+  {
+    "id": "RUN-0088",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0088.txt"
+  },
+  {
+    "id": "RUN-0089",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0089.txt"
+  },
+  {
+    "id": "RUN-0090",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0090.txt"
+  },
+  {
+    "id": "RUN-0091",
+    "page": "home",
+    "action": "展开：PE · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0091.txt"
+  },
+  {
+    "id": "RUN-0092",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0092.txt"
+  },
+  {
+    "id": "RUN-0093",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0093.txt"
+  },
+  {
+    "id": "RUN-0094",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0094.txt"
+  },
+  {
+    "id": "RUN-0095",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0095.txt"
+  },
+  {
+    "id": "RUN-0096",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0096.txt"
+  },
+  {
+    "id": "RUN-0097",
+    "page": "home",
+    "action": "展开：PEG · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0097.txt"
+  },
+  {
+    "id": "RUN-0098",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0098.txt"
+  },
+  {
+    "id": "RUN-0099",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0099.txt"
+  },
+  {
+    "id": "RUN-0100",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0100.txt"
+  },
+  {
+    "id": "RUN-0101",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0101.txt"
+  },
+  {
+    "id": "RUN-0102",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0102.txt"
+  },
+  {
+    "id": "RUN-0103",
+    "page": "home",
+    "action": "展开：PB · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0103.txt"
+  },
+  {
+    "id": "RUN-0104",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0104.txt"
+  },
+  {
+    "id": "RUN-0105",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0105.txt"
+  },
+  {
+    "id": "RUN-0106",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0106.txt"
+  },
+  {
+    "id": "RUN-0107",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0107.txt"
+  },
+  {
+    "id": "RUN-0108",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0108.txt"
+  },
+  {
+    "id": "RUN-0109",
+    "page": "home",
+    "action": "展开：EV/EBITDA · 情景 / 参数依据",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0109.txt"
+  },
+  {
+    "id": "RUN-0110",
+    "page": "home",
+    "action": "展开：本次固定假设与口径",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0110.txt"
+  },
+  {
+    "id": "RUN-0111",
+    "page": "home",
+    "action": "展开：悲观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0111.txt"
+  },
+  {
+    "id": "RUN-0112",
+    "page": "home",
+    "action": "展开：基准 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0112.txt"
+  },
+  {
+    "id": "RUN-0113",
+    "page": "home",
+    "action": "展开：乐观 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0113.txt"
+  },
+  {
+    "id": "RUN-0114",
+    "page": "home",
+    "action": "展开：极端压力 · 实际输入",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0114.txt"
+  },
+  {
+    "id": "RUN-0115",
+    "page": "home",
+    "action": "展开：扫描范围与规则",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0115.txt"
+  },
+  {
+    "id": "RUN-0116",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0116.txt"
+  },
+  {
+    "id": "RUN-0117",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0117.txt"
+  },
+  {
+    "id": "RUN-0118",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0118.txt"
+  },
+  {
+    "id": "RUN-0119",
+    "page": "studio",
+    "action": "展开：其他建议、已决定事项与历史问题",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0119.txt"
+  },
+  {
+    "id": "RUN-0120",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0120.txt"
+  },
+  {
+    "id": "RUN-0121",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0121.txt"
+  },
+  {
+    "id": "RUN-0122",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0122.txt"
+  },
+  {
+    "id": "RUN-0123",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0123.txt"
+  },
+  {
+    "id": "RUN-0124",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0124.txt"
+  },
+  {
+    "id": "RUN-0125",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0125.txt"
+  },
+  {
+    "id": "RUN-0126",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0126.txt"
+  },
+  {
+    "id": "RUN-0127",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0127.txt"
+  },
+  {
+    "id": "RUN-0128",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0128.txt"
+  },
+  {
+    "id": "RUN-0129",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0129.txt"
+  },
+  {
+    "id": "RUN-0130",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0130.txt"
+  },
+  {
+    "id": "RUN-0131",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0131.txt"
+  },
+  {
+    "id": "RUN-0132",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0132.txt"
+  },
+  {
+    "id": "RUN-0133",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0133.txt"
+  },
+  {
+    "id": "RUN-0134",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0134.txt"
+  },
+  {
+    "id": "RUN-0135",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0135.txt"
+  },
+  {
+    "id": "RUN-0136",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0136.txt"
+  },
+  {
+    "id": "RUN-0137",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0137.txt"
+  },
+  {
+    "id": "RUN-0138",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0138.txt"
+  },
+  {
+    "id": "RUN-0139",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0139.txt"
+  },
+  {
+    "id": "RUN-0140",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0140.txt"
+  },
+  {
+    "id": "RUN-0141",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0141.txt"
+  },
+  {
+    "id": "RUN-0142",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0142.txt"
+  },
+  {
+    "id": "RUN-0143",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0143.txt"
+  },
+  {
+    "id": "RUN-0144",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0144.txt"
+  },
+  {
+    "id": "RUN-0145",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0145.txt"
+  },
+  {
+    "id": "RUN-0146",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0146.txt"
+  },
+  {
+    "id": "RUN-0147",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0147.txt"
+  },
+  {
+    "id": "RUN-0148",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0148.txt"
+  },
+  {
+    "id": "RUN-0149",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0149.txt"
+  },
+  {
+    "id": "RUN-0150",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0150.txt"
+  },
+  {
+    "id": "RUN-0151",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0151.txt"
+  },
+  {
+    "id": "RUN-0152",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0152.txt"
+  },
+  {
+    "id": "RUN-0153",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0153.txt"
+  },
+  {
+    "id": "RUN-0154",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0154.txt"
+  },
+  {
+    "id": "RUN-0155",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0155.txt"
+  },
+  {
+    "id": "RUN-0156",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0156.txt"
+  },
+  {
+    "id": "RUN-0157",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0157.txt"
+  },
+  {
+    "id": "RUN-0158",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0158.txt"
+  },
+  {
+    "id": "RUN-0159",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0159.txt"
+  },
+  {
+    "id": "RUN-0160",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0160.txt"
+  },
+  {
+    "id": "RUN-0161",
+    "page": "studio",
+    "action": "展开：查看案例证据、原因、完整方案和不做的代价",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0161.txt"
+  },
+  {
+    "id": "RUN-0162",
+    "page": "studio",
+    "action": "展开：工程工具 · 文字修补候选、验收与回滚",
+    "expected": "折叠区可展开并显示内容",
+    "status": "通过",
+    "evidence": "RUN-0162.txt"
+  },
+  {
+    "id": "RUN-0163",
+    "page": "home",
+    "action": "空公司输入并获取数据",
+    "expected": "明确提示且保留现有结果",
+    "status": "未测试",
+    "evidence": "RUN-0163.txt"
+  },
+  {
+    "id": "RUN-0164",
+    "page": "home",
+    "action": "非法公司代码",
+    "expected": "明确拒绝或无匹配，不冒用上一公司",
+    "status": "未测试",
+    "evidence": "RUN-0164.txt"
+  },
+  {
+    "id": "RUN-0165",
+    "page": "reports",
+    "action": "刷新目录",
+    "expected": "所选公司和版本对应，读取状态明确",
+    "status": "未测试",
+    "evidence": "RUN-0165.txt"
+  },
+  {
+    "id": "RUN-0166",
+    "page": "reports",
+    "action": "最新尝试",
+    "expected": "所选公司和版本对应，读取状态明确",
+    "status": "未测试",
+    "evidence": "RUN-0166.txt"
+  },
+  {
+    "id": "RUN-0167",
+    "page": "reports",
+    "action": "最近可复核版本",
+    "expected": "所选公司和版本对应，读取状态明确",
+    "status": "未测试",
+    "evidence": "RUN-0167.txt"
+  },
+  {
+    "id": "RUN-0168",
+    "page": "reports",
+    "action": "选择较早版本",
+    "expected": "日期版本切换，历史值不实时刷新",
+    "status": "未测试",
+    "evidence": "RUN-0168.txt"
+  },
+  {
+    "id": "RUN-0169",
+    "page": "reports",
+    "action": "下载旧版 HTML 并打开核对",
+    "expected": "包含00700、所选版本和历史日期，内容非空",
+    "status": "未测试",
+    "evidence": "RUN-0169.txt"
+  },
+  {
+    "id": "RUN-0170",
+    "page": "home",
+    "action": "贵州茅台实时数据获取完成",
+    "expected": "公司代码600519，数据及可用模型明确",
+    "status": "通过",
+    "evidence": "RUN-0170.txt"
+  },
+  {
+    "id": "RUN-0171",
+    "page": "home",
+    "action": "非法高级JSON重算",
+    "expected": "拒绝无效JSON且可继续操作",
+    "status": "未测试",
+    "evidence": "RUN-0171.txt"
+  },
+  {
+    "id": "RUN-0172",
+    "page": "home",
+    "action": "预测年数0",
+    "expected": "拒绝小于1的年数",
+    "status": "未测试",
+    "evidence": "RUN-0172.txt"
+  },
+  {
+    "id": "RUN-0173",
+    "page": "home",
+    "action": "修改参考PE为18并重算",
+    "expected": "模型及实际生效输入采用18，财务来源不变",
+    "status": "未测试",
+    "evidence": "RUN-0173.txt"
+  },
+  {
+    "id": "RUN-0174",
+    "page": "reports",
+    "action": "下载PDF和Word实际文件",
+    "expected": "文件有效且版本1e2e01b293、腾讯、期间一致",
+    "status": "未测试",
+    "evidence": "RUN-0174.txt"
+  },
+  {
+    "id": "RUN-0175",
+    "page": "home",
+    "action": "恢复本次接口数据",
+    "expected": "假设与本次接口来源恢复",
+    "status": "未测试",
+    "evidence": "RUN-0175.txt"
+  },
+  {
+    "id": "RUN-0176",
+    "page": "home",
+    "action": "空可比公司输入",
+    "expected": "提示候选代码必填",
+    "status": "未测试",
+    "evidence": "RUN-0176.txt"
+  },
+  {
+    "id": "RUN-0177",
+    "page": "home",
+    "action": "单家跨行业可比样本",
+    "expected": "不允许不足3家样本带入倍数",
+    "status": "未测试",
+    "evidence": "RUN-0177.txt"
+  },
+  {
+    "id": "RUN-0178",
+    "page": "economy",
+    "action": "复核全球政策导航",
+    "expected": "进入policy页面",
+    "status": "通过",
+    "evidence": "RUN-0178.txt"
+  },
+  {
+    "id": "RUN-0179",
+    "page": "home",
+    "action": "建设银行H股实时获取",
+    "expected": "00939，财报CNY，估值HKD；金融模型明确适用性",
+    "status": "通过",
+    "evidence": "RUN-0179.txt"
+  },
+  {
+    "id": "RUN-0180",
+    "page": "analysis",
+    "action": "凯利空输入计算",
+    "expected": "不输出仓位，提示必填",
+    "status": "未测试",
+    "evidence": "RUN-0180.txt"
+  },
+  {
+    "id": "RUN-0181",
+    "page": "analysis",
+    "action": "凯利明确教学示例计算",
+    "expected": "假设明示且仓位满足上限与损失预算",
+    "status": "未测试",
+    "evidence": "RUN-0181.txt"
+  },
+  {
+    "id": "RUN-0182",
+    "page": "analysis",
+    "action": "未覆盖参数运行压力测试",
+    "expected": "沿用基准输入，输出当前公司",
+    "status": "未测试",
+    "evidence": "RUN-0182.txt"
+  },
+  {
+    "id": "RUN-0183",
+    "page": "analysis",
+    "action": "零外部冲击推演",
+    "expected": "教学权重及零冲击明确",
+    "status": "未测试",
+    "evidence": "RUN-0183.txt"
+  },
+  {
+    "id": "RUN-0184",
+    "page": "analysis",
+    "action": "芒格独立咨询启动",
+    "expected": "当前腾讯、状态明确、最终结果可阅读",
+    "status": "未测试",
+    "evidence": "RUN-0184.txt"
+  },
+  {
+    "id": "RUN-0185",
+    "page": "economy",
+    "action": "中国 GDP · 全年实际增长 未来年度展望",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0185.txt"
+  },
+  {
+    "id": "RUN-0186",
+    "page": "economy",
+    "action": "中国 GDP · 全年实际增长 季度与月份",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0186.txt"
+  },
+  {
+    "id": "RUN-0187",
+    "page": "economy",
+    "action": "中国 GDP · 全年实际增长 历史能力检验",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0187.txt"
+  },
+  {
+    "id": "RUN-0188",
+    "page": "economy",
+    "action": "中国 GDP · 全年实际增长 预测修订与历史",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0188.txt"
+  },
+  {
+    "id": "RUN-0189",
+    "page": "economy",
+    "action": "中国 CPI · 全年平均涨幅 未来年度展望",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0189.txt"
+  },
+  {
+    "id": "RUN-0190",
+    "page": "economy",
+    "action": "中国 CPI · 全年平均涨幅 季度与月份",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0190.txt"
+  },
+  {
+    "id": "RUN-0191",
+    "page": "economy",
+    "action": "中国 CPI · 全年平均涨幅 历史能力检验",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0191.txt"
+  },
+  {
+    "id": "RUN-0192",
+    "page": "economy",
+    "action": "中国 CPI · 全年平均涨幅 预测修订与历史",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0192.txt"
+  },
+  {
+    "id": "RUN-0193",
+    "page": "economy",
+    "action": "美国 GDP · 全年实际增长 未来年度展望",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0193.txt"
+  },
+  {
+    "id": "RUN-0194",
+    "page": "economy",
+    "action": "美国 GDP · 全年实际增长 季度与月份",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0194.txt"
+  },
+  {
+    "id": "RUN-0195",
+    "page": "economy",
+    "action": "美国 GDP · 全年实际增长 历史能力检验",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0195.txt"
+  },
+  {
+    "id": "RUN-0196",
+    "page": "economy",
+    "action": "美国 GDP · 全年实际增长 预测修订与历史",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0196.txt"
+  },
+  {
+    "id": "RUN-0197",
+    "page": "economy",
+    "action": "美国 CPI · 全年平均涨幅 未来年度展望",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0197.txt"
+  },
+  {
+    "id": "RUN-0198",
+    "page": "economy",
+    "action": "美国 CPI · 全年平均涨幅 季度与月份",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0198.txt"
+  },
+  {
+    "id": "RUN-0199",
+    "page": "economy",
+    "action": "美国 CPI · 全年平均涨幅 历史能力检验",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0199.txt"
+  },
+  {
+    "id": "RUN-0200",
+    "page": "economy",
+    "action": "美国 CPI · 全年平均涨幅 预测修订与历史",
+    "expected": "国家指标、口径与视图对应，缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0200.txt"
+  },
+  {
+    "id": "RUN-0201",
+    "page": "economy",
+    "action": "生成保存宏观报告",
+    "expected": "当前保存观察、假设、来源分开，报告可读取",
+    "status": "未测试",
+    "evidence": "RUN-0201.txt"
+  },
+  {
+    "id": "RUN-0202",
+    "page": "policy",
+    "action": "中国 货币政策分类",
+    "expected": "资料归属当前国家类别，空态清晰",
+    "status": "未测试",
+    "evidence": "RUN-0202.txt"
+  },
+  {
+    "id": "RUN-0203",
+    "page": "policy",
+    "action": "中国 产业政策分类",
+    "expected": "资料归属当前国家类别，空态清晰",
+    "status": "未测试",
+    "evidence": "RUN-0203.txt"
+  },
+  {
+    "id": "RUN-0204",
+    "page": "policy",
+    "action": "中国 其他待分类分类",
+    "expected": "资料归属当前国家类别，空态清晰",
+    "status": "未测试",
+    "evidence": "RUN-0204.txt"
+  },
+  {
+    "id": "RUN-0205",
+    "page": "analysis",
+    "action": "芒格独立咨询最终结果",
+    "expected": "实际输出当前公司观点并区分原文与推论",
+    "status": "通过",
+    "evidence": "RUN-0205.txt"
+  },
+  {
+    "id": "RUN-0206",
+    "page": "economy",
+    "action": "宏观报告生成、读取与导出",
+    "expected": "文件存在、保留观察时点与未核验项",
+    "status": "未测试",
+    "evidence": "RUN-0206.txt"
+  },
+  {
+    "id": "RUN-0207",
+    "page": "analysis",
+    "action": "切换两项补充字段草稿",
+    "expected": "A来源仍存在，B独立保留，结果未变",
+    "status": "未测试",
+    "evidence": "RUN-0207.txt"
+  },
+  {
+    "id": "RUN-0208",
+    "page": "analysis",
+    "action": "刷新后规范FCFF草稿恢复",
+    "expected": "A来源恢复，字段值仍空、基准未变",
+    "status": "通过",
+    "evidence": "RUN-0208.txt"
+  },
+  {
+    "id": "RUN-0209",
+    "page": "analysis",
+    "action": "只清除当前字段草稿",
+    "expected": "B仍存在，A已清除",
+    "status": "通过",
+    "evidence": "RUN-0209.txt"
+  },
+  {
+    "id": "RUN-0210",
+    "page": "analysis",
+    "action": "补充字段未确认提交",
+    "expected": "提示未经核验确认，不保存",
+    "status": "未测试",
+    "evidence": "RUN-0210.txt"
+  },
+  {
+    "id": "RUN-0211",
+    "page": "analysis",
+    "action": "腾讯默认历史DDM回测启动",
+    "expected": "逐年列缺口，不用未来数据回填",
+    "status": "未测试",
+    "evidence": "RUN-0211.txt"
+  },
+  {
+    "id": "RUN-0212",
+    "page": "studio",
+    "action": "空主张和来源提交最终提示",
+    "expected": "提示主张和来源必填",
+    "status": "通过",
+    "evidence": "RUN-0212.txt"
+  },
+  {
+    "id": "RUN-0213",
+    "page": "studio",
+    "action": "风险演示载入后的表单隔离",
+    "expected": "演示只填组合风险，不写入研究复盘",
+    "status": "失败",
+    "evidence": "RUN-0213.txt"
+  },
+  {
+    "id": "RUN-0214",
+    "page": "policy",
+    "action": "阅读美联储声明并研究",
+    "expected": "原文定位及状态明确，无转向臆断",
+    "status": "未测试",
+    "evidence": "RUN-0214.txt"
+  },
+  {
+    "id": "RUN-0215",
+    "page": "studio",
+    "action": "全新加载风险演示隔离复测",
+    "expected": "风险演示不填研究复盘",
+    "status": "通过",
+    "evidence": "RUN-0215.txt"
+  },
+  {
+    "id": "RUN-0216",
+    "page": "studio",
+    "action": "增加风险持仓输入",
+    "expected": "新增空行，原行不丢",
+    "status": "未测试",
+    "evidence": "RUN-0216.txt"
+  },
+  {
+    "id": "RUN-0217",
+    "page": "studio",
+    "action": "移除未保存测试持仓行",
+    "expected": "仅移除新空行，DEMO-A不丢",
+    "status": "未测试",
+    "evidence": "RUN-0217.txt"
+  },
+  {
+    "id": "RUN-0218",
+    "page": "studio",
+    "action": "增加风险情景输入",
+    "expected": "新情景含DEMO-A损失字段",
+    "status": "未测试",
+    "evidence": "RUN-0218.txt"
+  },
+  {
+    "id": "RUN-0219",
+    "page": "studio",
+    "action": "非法组合JSON导入",
+    "expected": "明确语法错误，原表单保持",
+    "status": "未测试",
+    "evidence": "RUN-0219.txt"
+  },
+  {
+    "id": "RUN-0220",
+    "page": "studio",
+    "action": "现金比例101%",
+    "expected": "拒绝超范围",
+    "status": "未测试",
+    "evidence": "RUN-0220.txt"
+  },
+  {
+    "id": "RUN-0221",
+    "page": "studio",
+    "action": "风险演示恢复后重算",
+    "expected": "0–5%可行上限，组合8%损失",
+    "status": "未测试",
+    "evidence": "RUN-0221.txt"
+  },
+  {
+    "id": "RUN-0222",
+    "page": "home",
+    "action": "AI对话空问题发送",
+    "expected": "不提交空消息、不产生会话",
+    "status": "未测试",
+    "evidence": "RUN-0222.txt"
+  },
+  {
+    "id": "RUN-0223",
+    "page": "home",
+    "action": "AI聊天明确无财务测试问题",
+    "expected": "回复可读，当前数据不修改",
+    "status": "未测试",
+    "evidence": "RUN-0223.txt"
+  },
+  {
+    "id": "RUN-0224",
+    "page": "reports",
+    "action": "完整报告范围下载",
+    "expected": "主报告+核验附录及版本一致",
+    "status": "未测试",
+    "evidence": "RUN-0224.txt"
+  },
+  {
+    "id": "RUN-0225",
+    "page": "home",
+    "action": "AI对话最终回复",
+    "expected": "测试收到，回复完成且输入恢复",
+    "status": "通过",
+    "evidence": "RUN-0225.txt"
+  },
+  {
+    "id": "RUN-0226",
+    "page": "home",
+    "action": "已保存聊天重命名",
+    "expected": "可输入并保存名称",
+    "status": "失败",
+    "evidence": "RUN-0226.txt"
+  },
+  {
+    "id": "RUN-0227",
+    "page": "home",
+    "action": "下载聊天记录",
+    "expected": "包含本轮测试问题和测试收到",
+    "status": "未测试",
+    "evidence": "RUN-0227.txt"
+  },
+  {
+    "id": "RUN-0228",
+    "page": "home",
+    "action": "新建对话",
+    "expected": "聊天日志清空，原会话可恢复",
+    "status": "未测试",
+    "evidence": "RUN-0228.txt"
+  },
+  {
+    "id": "RUN-0229",
+    "page": "analysis",
+    "action": "登录空凭据提交",
+    "expected": "必填错误，不登录",
+    "status": "未测试",
+    "evidence": "RUN-0229.txt"
+  },
+  {
+    "id": "RUN-0230",
+    "page": "analysis",
+    "action": "注册弹窗显示",
+    "expected": "用户名密码输入和取消可用；不创建账户",
+    "status": "未测试",
+    "evidence": "RUN-0230.txt"
+  },
+  {
+    "id": "RUN-0231",
+    "page": "analysis",
+    "action": "查看支付弹窗，不付款",
+    "expected": "显示方案、金额与关闭，不执行付款",
+    "status": "未测试",
+    "evidence": "RUN-0231.txt"
+  },
+  {
+    "id": "RUN-0232",
+    "page": "analysis",
+    "action": "腾讯历史DCF结果",
+    "expected": "企业级与每股结果区分，缺口保留",
+    "status": "通过",
+    "evidence": "RUN-0232.txt"
+  },
+  {
+    "id": "RUN-0233",
+    "page": "studio",
+    "action": "按载入建设银行生成证据报告",
+    "expected": "报告保留公司期间参数、管理层缺口明确",
+    "status": "未测试",
+    "evidence": "RUN-0233.txt"
+  },
+  {
+    "id": "RUN-0234",
+    "page": "home",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0234.txt"
+  },
+  {
+    "id": "RUN-0235",
+    "page": "analysis",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0235.txt"
+  },
+  {
+    "id": "RUN-0236",
+    "page": "reports",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0236.txt"
+  },
+  {
+    "id": "RUN-0237",
+    "page": "studio",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0237.txt"
+  },
+  {
+    "id": "RUN-0238",
+    "page": "economy",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0238.txt"
+  },
+  {
+    "id": "RUN-0239",
+    "page": "policy",
+    "action": "窗口宽度1440布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0239.txt"
+  },
+  {
+    "id": "RUN-0240",
+    "page": "home",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0240.txt"
+  },
+  {
+    "id": "RUN-0241",
+    "page": "analysis",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0241.txt"
+  },
+  {
+    "id": "RUN-0242",
+    "page": "reports",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0242.txt"
+  },
+  {
+    "id": "RUN-0243",
+    "page": "studio",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0243.txt"
+  },
+  {
+    "id": "RUN-0244",
+    "page": "economy",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0244.txt"
+  },
+  {
+    "id": "RUN-0245",
+    "page": "policy",
+    "action": "窗口宽度768布局检查",
+    "expected": "主布局可阅读，表格局部滚动；截图人工核验",
+    "status": "未测试",
+    "evidence": "RUN-0245.txt"
+  },
+  {
+    "id": "RUN-0246",
+    "page": "analysis",
+    "action": "格雷厄姆咨询完成后恢复查看",
+    "expected": "输出当前公司观点，不显示LLM失败",
+    "status": "未测试",
+    "evidence": "RUN-0246.txt"
+  },
+  {
+    "id": "RUN-0247",
+    "page": "analysis",
+    "action": "格雷厄姆独立咨询最终结果",
+    "expected": "当前公司可读结果，原文和推论分离",
+    "status": "未测试",
+    "evidence": "RUN-0247.txt"
+  },
+  {
+    "id": "RUN-0248",
+    "page": "analysis",
+    "action": "🧓 沃伦·巴菲特独立咨询",
+    "expected": "当前公司研究、来源和缺口可读",
+    "status": "未测试",
+    "evidence": "RUN-0248.txt"
+  },
+  {
+    "id": "RUN-0249",
+    "page": "home",
+    "action": "扫描A股与港股自选池",
+    "expected": "分别列明成功失败、公司日期，不只看200",
+    "status": "未测试",
+    "evidence": "RUN-0249.txt"
+  },
+  {
+    "id": "RUN-0250",
+    "page": "studio",
+    "action": "保存明确标注的测试反馈",
+    "expected": "文本清空、有明确保存反馈，可供巡检读取",
+    "status": "未测试",
+    "evidence": "RUN-0250.txt"
+  },
+  {
+    "id": "RUN-0251",
+    "page": "policy",
+    "action": "美联储原文研究最终结果",
+    "expected": "来源、决定与未核验公司敞口分列",
+    "status": "通过",
+    "evidence": "RUN-0251.txt"
+  },
+  {
+    "id": "RUN-0252",
+    "page": "policy",
+    "action": "重新打开已保存政策研究",
+    "expected": "无重复AI调用标识且原版本可读",
+    "status": "未测试",
+    "evidence": "RUN-0252.txt"
+  },
+  {
+    "id": "RUN-0253",
+    "page": "analysis",
+    "action": "一手观察空输入提交",
+    "expected": "必填错误，不生成虚假证据",
+    "status": "未测试",
+    "evidence": "RUN-0253.txt"
+  },
+  {
+    "id": "RUN-0254",
+    "page": "analysis",
+    "action": "结构化观察空输入提交",
+    "expected": "必填错误，不把空值当0",
+    "status": "未测试",
+    "evidence": "RUN-0254.txt"
+  },
+  {
+    "id": "RUN-0255",
+    "page": "home",
+    "action": "按当前腾讯快照生成非AI研究报告",
+    "expected": "公司参数及来源对应，缺口不补写",
+    "status": "未测试",
+    "evidence": "RUN-0255.txt"
+  },
+  {
+    "id": "RUN-0256",
+    "page": "analysis",
+    "action": "证据库切换一手观察类型",
+    "expected": "只显示所选类型，空态明确",
+    "status": "未测试",
+    "evidence": "RUN-0256.txt"
+  },
+  {
+    "id": "RUN-0257",
+    "page": "analysis",
+    "action": "证据库切换90天",
+    "expected": "时间过滤生效，当前公司不变",
+    "status": "未测试",
+    "evidence": "RUN-0257.txt"
+  },
+  {
+    "id": "RUN-0258",
+    "page": "analysis",
+    "action": "采集当前公司新闻研报",
+    "expected": "最终反馈成功与失败、无重复",
+    "status": "未测试",
+    "evidence": "RUN-0258.txt"
+  },
+  {
+    "id": "RUN-0259",
+    "page": "policy",
+    "action": "刷新官方政策目录",
+    "expected": "可继续阅读，刷新日期或失败原因明确",
+    "status": "未测试",
+    "evidence": "RUN-0259.txt"
+  },
+  {
+    "id": "RUN-0260",
+    "page": "analysis",
+    "action": "上传明确隔离的TXT测试笔记",
+    "expected": "文件名与已选状态明确，不当财务事实",
+    "status": "未测试",
+    "evidence": "RUN-0260.txt"
+  },
+  {
+    "id": "RUN-0261",
+    "page": "analysis",
+    "action": "深度分析空公司输入",
+    "expected": "校验错误，不用旧腾讯代码代替",
+    "status": "未测试",
+    "evidence": "RUN-0261.txt"
+  },
+  {
+    "id": "RUN-0262",
+    "page": "analysis",
+    "action": "林奇咨询最终结果",
+    "expected": "deepseek原文支持研究，观点待核验",
+    "status": "通过",
+    "evidence": "RUN-0262.txt"
+  },
+  {
+    "id": "RUN-0263",
+    "page": "home",
+    "action": "雷达空自选池扫描",
+    "expected": "明确输入错误，不沿用旧结果冒充",
+    "status": "未测试",
+    "evidence": "RUN-0263.txt"
+  },
+  {
+    "id": "RUN-0264",
+    "page": "reports",
+    "action": "空经营假设检查",
+    "expected": "保留缺失且不使用集团数据冒充UE",
+    "status": "未测试",
+    "evidence": "RUN-0264.txt"
+  },
+  {
+    "id": "RUN-0265",
+    "page": "reports",
+    "action": "SWOT策略 S 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0265.txt"
+  },
+  {
+    "id": "RUN-0266",
+    "page": "reports",
+    "action": "SWOT策略 W 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0266.txt"
+  },
+  {
+    "id": "RUN-0267",
+    "page": "reports",
+    "action": "SWOT策略 O 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0267.txt"
+  },
+  {
+    "id": "RUN-0268",
+    "page": "reports",
+    "action": "SWOT策略 T 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0268.txt"
+  },
+  {
+    "id": "RUN-0269",
+    "page": "reports",
+    "action": "SWOT策略 SO 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0269.txt"
+  },
+  {
+    "id": "RUN-0270",
+    "page": "reports",
+    "action": "SWOT策略 WO 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0270.txt"
+  },
+  {
+    "id": "RUN-0271",
+    "page": "reports",
+    "action": "SWOT策略 ST 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0271.txt"
+  },
+  {
+    "id": "RUN-0272",
+    "page": "reports",
+    "action": "SWOT策略 WT 阅读",
+    "expected": "对应分类的论点、来源和反方可以查看",
+    "status": "未测试",
+    "evidence": "RUN-0272.txt"
+  },
+  {
+    "id": "RUN-0273",
+    "page": "analysis",
+    "action": "马克斯咨询最终结果",
+    "expected": "原文支持研究，缺口明确",
+    "status": "通过",
+    "evidence": "RUN-0273.txt"
+  },
+  {
+    "id": "RUN-0274",
+    "page": "home",
+    "action": "雷达仅看关注、显示5家",
+    "expected": "仅已关注且最多5家，空态可解释",
+    "status": "未测试",
+    "evidence": "RUN-0274.txt"
+  },
+  {
+    "id": "RUN-0275",
+    "page": "home",
+    "action": "加入腾讯关注",
+    "expected": "按钮变为取消关注，关注过滤可见",
+    "status": "未测试",
+    "evidence": "RUN-0275.txt"
+  },
+  {
+    "id": "RUN-0276",
+    "page": "home",
+    "action": "已关注过滤验证",
+    "expected": "仅腾讯当前关注结果",
+    "status": "未测试",
+    "evidence": "RUN-0276.txt"
+  },
+  {
+    "id": "RUN-0277",
+    "page": "home",
+    "action": "移除本轮测试关注",
+    "expected": "恢复之前未关注状态",
+    "status": "未测试",
+    "evidence": "RUN-0277.txt"
+  },
+  {
+    "id": "RUN-0278",
+    "page": "home",
+    "action": "真实A股市场候选筛选启动",
+    "expected": "扫描范围说明及加载状态明确",
+    "status": "未测试",
+    "evidence": "RUN-0278.txt"
+  },
+  {
+    "id": "RUN-0279",
+    "page": "studio",
+    "action": "风险演示后导航返回复盘表单",
+    "expected": "风险数据不串入复盘",
+    "status": "未测试",
+    "evidence": "RUN-0279.txt"
+  },
+  {
+    "id": "RUN-0280",
+    "page": "studio",
+    "action": "风险演示→首页→浏览器后退后复盘字段串值",
+    "expected": "复盘字段应保持原来空值",
+    "status": "失败",
+    "evidence": "RUN-0280.txt"
+  },
+  {
+    "id": "RUN-0281",
+    "page": "analysis",
+    "action": "选择PE并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0281.txt"
+  },
+  {
+    "id": "RUN-0282",
+    "page": "analysis",
+    "action": "选择PS并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0282.txt"
+  },
+  {
+    "id": "RUN-0283",
+    "page": "analysis",
+    "action": "选择DCF并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0283.txt"
+  },
+  {
+    "id": "RUN-0284",
+    "page": "analysis",
+    "action": "选择DDM并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0284.txt"
+  },
+  {
+    "id": "RUN-0285",
+    "page": "analysis",
+    "action": "选择PEG并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0285.txt"
+  },
+  {
+    "id": "RUN-0286",
+    "page": "analysis",
+    "action": "选择PB并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0286.txt"
+  },
+  {
+    "id": "RUN-0287",
+    "page": "analysis",
+    "action": "选择EV/EBITDA并实际重算",
+    "expected": "分布模型、确定性结果、币种与模型对应",
+    "status": "未测试",
+    "evidence": "RUN-0287.txt"
+  },
+  {
+    "id": "RUN-0288",
+    "page": "analysis",
+    "action": "恢复默认并重算",
+    "expected": "原始假设恢复，保存历史报告不变",
+    "status": "未测试",
+    "evidence": "RUN-0288.txt"
+  },
+  {
+    "id": "RUN-0289",
+    "page": "analysis",
+    "action": "达莫达兰咨询最终状态",
+    "expected": "来源与当前公司相符，未失败",
+    "status": "未测试",
+    "evidence": "RUN-0289.txt"
+  },
+  {
+    "id": "RUN-0290",
+    "page": "home",
+    "action": "检查当前腾讯数据更新",
+    "expected": "候选新数据与保留本次研究选择清晰",
+    "status": "未测试",
+    "evidence": "RUN-0290.txt"
+  },
+  {
+    "id": "RUN-0291",
+    "page": "home",
+    "action": "重新检查腾讯披露目录",
+    "expected": "最近披露期间与年度模型隔离",
+    "status": "未测试",
+    "evidence": "RUN-0291.txt"
+  },
+  {
+    "id": "RUN-0292",
+    "page": "home",
+    "action": "年度数据更新核对",
+    "expected": "无更完整年度不替换半年数据",
+    "status": "未测试",
+    "evidence": "RUN-0292.txt"
+  },
+  {
+    "id": "RUN-0293",
+    "page": "analysis",
+    "action": "达利欧独立咨询最终结果",
+    "expected": "有可靠专项证据才形成观点，材料不足明确列出",
+    "status": "未测试",
+    "evidence": "RUN-0293.txt"
+  },
+  {
+    "id": "RUN-0294",
+    "page": "reports",
+    "action": "切换阿里保存报告",
+    "expected": "名称、版本、币种及缺口随公司切换",
+    "status": "未测试",
+    "evidence": "RUN-0294.txt"
+  },
+  {
+    "id": "RUN-0295",
+    "page": "reports",
+    "action": "阿里最近可复核版本读取",
+    "expected": "仍使用所选历史版本和来源，不把新尝试当完整报告",
+    "status": "未测试",
+    "evidence": "RUN-0295.txt"
+  },
+  {
+    "id": "RUN-0296",
+    "page": "analysis",
+    "action": "打开行业认知护照",
+    "expected": "题目与当前行业对应、可作答或关闭",
+    "status": "未测试",
+    "evidence": "RUN-0296.txt"
+  },
+  {
+    "id": "RUN-0297",
+    "page": "analysis",
+    "action": "空答卷评分",
+    "expected": "清晰提示或按未答评分，不能当真实行业能力验证",
+    "status": "未测试",
+    "evidence": "RUN-0297.txt"
+  },
+  {
+    "id": "RUN-0298",
+    "page": "analysis",
+    "action": "行业测验第1题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0298.txt"
+  },
+  {
+    "id": "RUN-0299",
+    "page": "analysis",
+    "action": "行业测验第2题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0299.txt"
+  },
+  {
+    "id": "RUN-0300",
+    "page": "analysis",
+    "action": "行业测验第3题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0300.txt"
+  },
+  {
+    "id": "RUN-0301",
+    "page": "analysis",
+    "action": "行业测验第4题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0301.txt"
+  },
+  {
+    "id": "RUN-0302",
+    "page": "analysis",
+    "action": "行业测验第5题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0302.txt"
+  },
+  {
+    "id": "RUN-0303",
+    "page": "analysis",
+    "action": "行业测验第6题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0303.txt"
+  },
+  {
+    "id": "RUN-0304",
+    "page": "analysis",
+    "action": "行业测验第7题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0304.txt"
+  },
+  {
+    "id": "RUN-0305",
+    "page": "analysis",
+    "action": "行业测验第8题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0305.txt"
+  },
+  {
+    "id": "RUN-0306",
+    "page": "analysis",
+    "action": "行业测验第9题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0306.txt"
+  },
+  {
+    "id": "RUN-0307",
+    "page": "analysis",
+    "action": "行业测验第10题四个选项切换",
+    "expected": "同组单选、互斥且可切换",
+    "status": "通过",
+    "evidence": "RUN-0307.txt"
+  },
+  {
+    "id": "RUN-0308",
+    "page": "analysis",
+    "action": "完成答卷评分",
+    "expected": "10题作答结果、错题反馈明确，不生成投资胜率",
+    "status": "未测试",
+    "evidence": "RUN-0308.txt"
+  },
+  {
+    "id": "RUN-0309",
+    "page": "analysis",
+    "action": "关闭行业测验",
+    "expected": "返回原行业页面，其他功能仍可用",
+    "status": "未测试",
+    "evidence": "RUN-0309.txt"
+  },
+  {
+    "id": "RUN-0310",
+    "page": "analysis",
+    "action": "苏世民咨询最终结果",
+    "expected": "原文支持观点可读、待核验明确",
+    "status": "通过",
+    "evidence": "RUN-0310.txt"
+  },
+  {
+    "id": "RUN-0311",
+    "page": "home",
+    "action": "隔离故障模拟：阻断估值请求",
+    "expected": "失败提示且重算按钮可恢复，旧值不冒充新值",
+    "status": "未测试",
+    "evidence": "RUN-0311.txt"
+  },
+  {
+    "id": "RUN-0312",
+    "page": "home",
+    "action": "隔离故障解除后重算重试",
+    "expected": "当前阿里5个适用模型恢复，不自动补数据",
+    "status": "未测试",
+    "evidence": "RUN-0312.txt"
+  },
+  {
+    "id": "RUN-0313",
+    "page": "analysis",
+    "action": "索罗斯咨询最终结果",
+    "expected": "来源可读、原文和推论分开",
+    "status": "通过",
+    "evidence": "RUN-0313.txt"
+  },
+  {
+    "id": "RUN-0314",
+    "page": "analysis",
+    "action": "阿里快速分析",
+    "expected": "缺DCF不影响其他权益模型、来源与报告入口",
+    "status": "未测试",
+    "evidence": "RUN-0314.txt"
+  },
+  {
+    "id": "RUN-0315",
+    "page": "home",
+    "action": "离线官方样品银行估值",
+    "expected": "样品与原文参考明确，不冒充实时",
+    "status": "未测试",
+    "evidence": "RUN-0315.txt"
+  },
+  {
+    "id": "RUN-0316",
+    "page": "home",
+    "action": "载入虚构公司完整样品",
+    "expected": "明确虚构公司，和真实公司数据隔离",
+    "status": "未测试",
+    "evidence": "RUN-0316.txt"
+  },
+  {
+    "id": "RUN-0317",
+    "page": "analysis",
+    "action": "阿里字段来源草稿",
+    "expected": "只存本机，未进入计算",
+    "status": "未测试",
+    "evidence": "RUN-0317.txt"
+  },
+  {
+    "id": "RUN-0318",
+    "page": "home",
+    "action": "虚构DEMO五年负转正FCFF路径",
+    "expected": "各年金额、现值、来源、稀释股数明确",
+    "status": "未测试",
+    "evidence": "RUN-0318.txt"
+  },
+  {
+    "id": "RUN-0319",
+    "page": "home",
+    "action": "虚构DEMO路径缺少首年依据",
+    "expected": "拒绝不完整路径，不出新结果",
+    "status": "未测试",
+    "evidence": "RUN-0319.txt"
+  },
+  {
+    "id": "RUN-0320",
+    "page": "home",
+    "action": "虚构DEMO假设性尾部实验",
+    "expected": "清晰标注未校准实验，不能叫投资胜率",
+    "status": "未测试",
+    "evidence": "RUN-0320.txt"
+  },
+  {
+    "id": "RUN-0321",
+    "page": "home",
+    "action": "虚构DEMO核验JSON下载",
+    "expected": "导出明确DEMO、情景假设和当前参数",
+    "status": "未测试",
+    "evidence": "RUN-0321.txt"
+  },
+  {
+    "id": "RUN-0322",
+    "page": "analysis",
+    "action": "切换腾讯后阿里来源草稿隔离",
+    "expected": "腾讯字段无QA-ALI标记，结果未混用",
+    "status": "未测试",
+    "evidence": "RUN-0322.txt"
+  },
+  {
+    "id": "RUN-0323",
+    "page": "analysis",
+    "action": "字段编辑器查看数据来源",
+    "expected": "当前腾讯字段来源与期间可读",
+    "status": "未测试",
+    "evidence": "RUN-0323.txt"
+  },
+  {
+    "id": "RUN-0324",
+    "page": "fault",
+    "action": "草稿存储不可用浏览器故障注入",
+    "expected": "在隔离标签页模拟写入失败",
+    "status": "阻塞",
+    "evidence": "RUN-0324.txt"
+  },
+  {
+    "id": "RUN-0325",
+    "page": "economy",
+    "action": "读取最新已采集结果",
+    "expected": "来源时点与观察窗口更新或明确保留旧版本",
+    "status": "未测试",
+    "evidence": "RUN-0325.txt"
+  },
+  {
+    "id": "RUN-0326",
+    "page": "policy",
+    "action": "两份美联储原文对照",
+    "expected": "同口径引用与差异明确，不比较不兼容文件",
+    "status": "未测试",
+    "evidence": "RUN-0326.txt"
+  },
+  {
+    "id": "RUN-0327",
+    "page": "reports",
+    "action": "保存空缺经营研究版本",
+    "expected": "缺口保持缺口，保存版本与原公司报告分离",
+    "status": "未测试",
+    "evidence": "RUN-0327.txt"
+  },
+  {
+    "id": "RUN-0328",
+    "page": "reports",
+    "action": "增加经营批次输入",
+    "expected": "只增加当前状态批次，其他状态不变",
+    "status": "未测试",
+    "evidence": "RUN-0328.txt"
+  },
+  {
+    "id": "RUN-0329",
+    "page": "iso",
+    "action": "隔离环境载入虚构DEMO",
+    "expected": "本轮独立数据库，数据明确虚构",
+    "status": "未测试",
+    "evidence": "RUN-0329.txt"
+  },
+  {
+    "id": "RUN-0330",
+    "page": "iso",
+    "action": "虚构DEMO继续深度分析限制",
+    "expected": "明确虚构样品不得用于真实研究",
+    "status": "通过",
+    "evidence": "RUN-0330.txt"
+  },
+  {
+    "id": "RUN-0331",
+    "page": "analysis",
+    "action": "达莫达兰咨询复测启动",
+    "expected": "等待最终原文支持或证据缺口",
+    "status": "未测试",
+    "evidence": "RUN-0331.txt"
+  },
+  {
+    "id": "RUN-0332",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/28 21:18:40",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0332.txt"
+  },
+  {
+    "id": "RUN-0333",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/28 19:08:51",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0333.txt"
+  },
+  {
+    "id": "RUN-0334",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/28 17:12:57",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0334.txt"
+  },
+  {
+    "id": "RUN-0335",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/25 18:28:03",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0335.txt"
+  },
+  {
+    "id": "RUN-0336",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/23 23:38:31",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0336.txt"
+  },
+  {
+    "id": "RUN-0337",
+    "page": "economy",
+    "action": "读取统计历史 2026/10/22 12:59:16",
+    "expected": "所选版本日期与数据对应，不用最新值改写历史",
+    "status": "未测试",
+    "evidence": "RUN-0337.txt"
+  },
+  {
+    "id": "RUN-0338",
+    "page": "iso",
+    "action": "隔离合成补充字段保存网络失败",
+    "expected": "错误明确，A/B草稿均不丢，模型不采用草稿",
+    "status": "未测试",
+    "evidence": "RUN-0338.txt"
+  },
+  {
+    "id": "RUN-0339",
+    "page": "iso",
+    "action": "隔离合成零值字段重试保存新快照",
+    "expected": "A保存为未核验新快照，B不被删除，原快照保留",
+    "status": "未测试",
+    "evidence": "RUN-0339.txt"
+  },
+  {
+    "id": "RUN-0340",
+    "page": "iso",
+    "action": "隔离保存A后检查B草稿",
+    "expected": "B来源草稿保留且未参与计算",
+    "status": "未测试",
+    "evidence": "RUN-0340.txt"
+  },
+  {
+    "id": "RUN-0341",
+    "page": "iso",
+    "action": "隔离保存值来源核对",
+    "expected": "股权激励0保留为用户提供未经核验，不能变成官方事实",
+    "status": "未测试",
+    "evidence": "RUN-0341.txt"
+  },
+  {
+    "id": "RUN-0342",
+    "page": "iso",
+    "action": "隔离冻结非金融合成测试判断",
+    "expected": "保存原始预测和版本、可到期复核",
+    "status": "未测试",
+    "evidence": "RUN-0342.txt"
+  },
+  {
+    "id": "RUN-0343",
+    "page": "iso",
+    "action": "拒绝事后登记合成预测",
+    "expected": "过去复核日期应拒绝",
+    "status": "通过",
+    "evidence": "RUN-0343.txt"
+  },
+  {
+    "id": "RUN-0344",
+    "page": "iso",
+    "action": "隔离未来合成判断双击冻结",
+    "expected": "仅1条记录、原始预测可查、到期按钮禁用",
+    "status": "未测试",
+    "evidence": "RUN-0344.txt"
+  },
+  {
+    "id": "RUN-0345",
+    "page": "iso",
+    "action": "未勾选确认保存长期记忆",
+    "expected": "必须确认，不写入",
+    "status": "未测试",
+    "evidence": "RUN-0345.txt"
+  },
+  {
+    "id": "RUN-0346",
+    "page": "iso",
+    "action": "隔离环境确认保存测试记忆",
+    "expected": "记录可见、输入与确认复位，只存隔离DB",
+    "status": "未测试",
+    "evidence": "RUN-0346.txt"
+  },
+  {
+    "id": "RUN-0347",
+    "page": "iso",
+    "action": "巡检间隔零值",
+    "expected": "拒绝不合理间隔，设置不被保存",
+    "status": "未测试",
+    "evidence": "RUN-0347.txt"
+  },
+  {
+    "id": "RUN-0348",
+    "page": "iso",
+    "action": "隔离巡检设置保存",
+    "expected": "显示关闭，原8012设置不变",
+    "status": "未测试",
+    "evidence": "RUN-0348.txt"
+  },
+  {
+    "id": "RUN-0349",
+    "page": "iso",
+    "action": "隔离加入待核验证据",
+    "expected": "明确用户提供待核验，未变为官方事实",
+    "status": "未测试",
+    "evidence": "RUN-0349.txt"
+  },
+  {
+    "id": "RUN-0350",
+    "page": "iso",
+    "action": "移除未提交测试证据",
+    "expected": "只移除待提交项，已有报告不变",
+    "status": "未测试",
+    "evidence": "RUN-0350.txt"
+  },
+  {
+    "id": "RUN-0351",
+    "page": "iso",
+    "action": "银行样品 PB-ROE 重算",
+    "expected": "权益模型币种CNY，参数和分布对应",
+    "status": "未测试",
+    "evidence": "RUN-0351.txt"
+  },
+  {
+    "id": "RUN-0352",
+    "page": "iso",
+    "action": "银行样品 RIM 重算",
+    "expected": "权益模型币种CNY，参数和分布对应",
+    "status": "未测试",
+    "evidence": "RUN-0352.txt"
+  },
+  {
+    "id": "RUN-0353",
+    "page": "iso",
+    "action": "银行样品 PB 重算",
+    "expected": "权益模型币种CNY，参数和分布对应",
+    "status": "未测试",
+    "evidence": "RUN-0353.txt"
+  },
+  {
+    "id": "RUN-0354",
+    "page": "analysis",
+    "action": "达莫达兰专项证据最终状态",
+    "expected": "材料不足明确列出，不退为虚假本地判断",
+    "status": "未测试",
+    "evidence": "RUN-0354.txt"
+  },
+  {
+    "id": "RUN-0355",
+    "page": "analysis",
+    "action": "启动多职责专家研究",
+    "expected": "资料共享、阶段反馈、缺口不捏造",
+    "status": "未测试",
+    "evidence": "RUN-0355.txt"
+  },
+  {
+    "id": "RUN-0356",
+    "page": "home",
+    "action": "恢复真实A股银行实时模式",
+    "expected": "退出虚构样品，后续显示当前真实来源",
+    "status": "未测试",
+    "evidence": "RUN-0356.txt"
+  },
+  {
+    "id": "RUN-0357",
+    "page": "home",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0357.txt"
+  },
+  {
+    "id": "RUN-0358",
+    "page": "home",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0358.txt"
+  },
+  {
+    "id": "RUN-0359",
+    "page": "analysis",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0359.txt"
+  },
+  {
+    "id": "RUN-0360",
+    "page": "analysis",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0360.txt"
+  },
+  {
+    "id": "RUN-0361",
+    "page": "reports",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0361.txt"
+  },
+  {
+    "id": "RUN-0362",
+    "page": "reports",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0362.txt"
+  },
+  {
+    "id": "RUN-0363",
+    "page": "studio",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0363.txt"
+  },
+  {
+    "id": "RUN-0364",
+    "page": "studio",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0364.txt"
+  },
+  {
+    "id": "RUN-0365",
+    "page": "economy",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0365.txt"
+  },
+  {
+    "id": "RUN-0366",
+    "page": "economy",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0366.txt"
+  },
+  {
+    "id": "RUN-0367",
+    "page": "policy",
+    "action": "实际1440px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0367.txt"
+  },
+  {
+    "id": "RUN-0368",
+    "page": "policy",
+    "action": "实际768px布局复核",
+    "expected": "实测宽度匹配、主页面无横向溢出，截图核对",
+    "status": "未测试",
+    "evidence": "RUN-0368.txt"
+  },
+  {
+    "id": "RUN-0369",
+    "page": "iso",
+    "action": "银行PB负倍数",
+    "expected": "拒绝非法参考倍数或清楚缺少计算条件，不给负公允价",
+    "status": "未测试",
+    "evidence": "RUN-0369.txt"
+  },
+  {
+    "id": "RUN-0370",
+    "page": "iso",
+    "action": "非法假设恢复默认后",
+    "expected": "银行权益模型恢复，合成字段仍未核验",
+    "status": "未测试",
+    "evidence": "RUN-0370.txt"
+  },
+  {
+    "id": "RUN-0371",
+    "page": "analysis",
+    "action": "全部展开研究步骤",
+    "expected": "10个研究模块同时可见，不遗漏当前结果",
+    "status": "未测试",
+    "evidence": "RUN-0371.txt"
+  },
+  {
+    "id": "RUN-0372",
+    "page": "analysis",
+    "action": "多职责专家研究最终结果",
+    "expected": "各职责有结果或具体缺口，按钮恢复可用",
+    "status": "未测试",
+    "evidence": "RUN-0372.txt"
+  },
+  {
+    "id": "RUN-0373",
+    "page": "analysis",
+    "action": "结果摘要调整估值假设",
+    "expected": "定位编辑器并聚焦当前假设",
+    "status": "未测试",
+    "evidence": "RUN-0373.txt"
+  },
+  {
+    "id": "RUN-0374",
+    "page": "analysis",
+    "action": "结果摘要核对数据与来源",
+    "expected": "展开当前快照来源和缺口",
+    "status": "未测试",
+    "evidence": "RUN-0374.txt"
+  },
+  {
+    "id": "RUN-0375",
+    "page": "analysis",
+    "action": "结果摘要阅读公司报告",
+    "expected": "当前公司已保存报告或未生成提示清晰",
+    "status": "未测试",
+    "evidence": "RUN-0375.txt"
+  },
+  {
+    "id": "RUN-0376",
+    "page": "analysis",
+    "action": "旧版PDF分析报告下载入口",
+    "expected": "生成当前快照PDF或明确失败",
+    "status": "未测试",
+    "evidence": "RUN-0376.txt"
+  },
+  {
+    "id": "RUN-0377",
+    "page": "analysis",
+    "action": "1 ① 概览审计 下一步",
+    "expected": "进入pageValuation",
+    "status": "通过",
+    "evidence": "RUN-0377.txt"
+  },
+  {
+    "id": "RUN-0378",
+    "page": "analysis",
+    "action": "2 ② 估值分布 上一步",
+    "expected": "回到pageOverview",
+    "status": "通过",
+    "evidence": "RUN-0378.txt"
+  },
+  {
+    "id": "RUN-0379",
+    "page": "analysis",
+    "action": "2 ② 估值分布 下一步",
+    "expected": "进入pageStress",
+    "status": "通过",
+    "evidence": "RUN-0379.txt"
+  },
+  {
+    "id": "RUN-0380",
+    "page": "analysis",
+    "action": "3 ③ 压力生存 上一步",
+    "expected": "回到pageValuation",
+    "status": "通过",
+    "evidence": "RUN-0380.txt"
+  },
+  {
+    "id": "RUN-0381",
+    "page": "analysis",
+    "action": "3 ③ 压力生存 下一步",
+    "expected": "进入pageIndustry",
+    "status": "通过",
+    "evidence": "RUN-0381.txt"
+  },
+  {
+    "id": "RUN-0382",
+    "page": "analysis",
+    "action": "4 ④ 行业认知 上一步",
+    "expected": "回到pageStress",
+    "status": "通过",
+    "evidence": "RUN-0382.txt"
+  },
+  {
+    "id": "RUN-0383",
+    "page": "analysis",
+    "action": "4 ④ 行业认知 下一步",
+    "expected": "进入pageDebate",
+    "status": "通过",
+    "evidence": "RUN-0383.txt"
+  },
+  {
+    "id": "RUN-0384",
+    "page": "analysis",
+    "action": "5 ⑤ 专家辩论 上一步",
+    "expected": "回到pageIndustry",
+    "status": "通过",
+    "evidence": "RUN-0384.txt"
+  },
+  {
+    "id": "RUN-0385",
+    "page": "analysis",
+    "action": "5 ⑤ 专家辩论 下一步",
+    "expected": "进入pageLearning",
+    "status": "通过",
+    "evidence": "RUN-0385.txt"
+  },
+  {
+    "id": "RUN-0386",
+    "page": "analysis",
+    "action": "6 ⑥ 研究复盘 上一步",
+    "expected": "回到pageDebate",
+    "status": "通过",
+    "evidence": "RUN-0386.txt"
+  },
+  {
+    "id": "RUN-0387",
+    "page": "analysis",
+    "action": "6 ⑥ 研究复盘 下一步",
+    "expected": "进入pageReport",
+    "status": "通过",
+    "evidence": "RUN-0387.txt"
+  },
+  {
+    "id": "RUN-0388",
+    "page": "analysis",
+    "action": "7 ⑦ IDOS 报告 上一步",
+    "expected": "回到pageLearning",
+    "status": "通过",
+    "evidence": "RUN-0388.txt"
+  },
+  {
+    "id": "RUN-0389",
+    "page": "analysis",
+    "action": "7 ⑦ IDOS 报告 下一步",
+    "expected": "进入pageExperts",
+    "status": "通过",
+    "evidence": "RUN-0389.txt"
+  },
+  {
+    "id": "RUN-0390",
+    "page": "analysis",
+    "action": "8 ⑧ 独立专家研究 上一步",
+    "expected": "回到pageReport",
+    "status": "通过",
+    "evidence": "RUN-0390.txt"
+  },
+  {
+    "id": "RUN-0391",
+    "page": "analysis",
+    "action": "8 ⑧ 独立专家研究 下一步",
+    "expected": "进入pageEconomy",
+    "status": "通过",
+    "evidence": "RUN-0391.txt"
+  },
+  {
+    "id": "RUN-0392",
+    "page": "analysis",
+    "action": "9 ⑨ 宏观关联 上一步",
+    "expected": "回到pageExperts",
+    "status": "通过",
+    "evidence": "RUN-0392.txt"
+  },
+  {
+    "id": "RUN-0393",
+    "page": "analysis",
+    "action": "9 ⑨ 宏观关联 下一步",
+    "expected": "进入pageDataHub",
+    "status": "通过",
+    "evidence": "RUN-0393.txt"
+  },
+  {
+    "id": "RUN-0394",
+    "page": "analysis",
+    "action": "10 ⑩ 数据记录 上一步",
+    "expected": "回到pageEconomy",
+    "status": "通过",
+    "evidence": "RUN-0394.txt"
+  },
+  {
+    "id": "RUN-0395",
+    "page": "iso",
+    "action": "隔离补充校验：负资本支出",
+    "expected": "拒绝不合口径输入，不生成有效财务值",
+    "status": "未测试",
+    "evidence": "RUN-0395.txt"
+  },
+  {
+    "id": "RUN-0396",
+    "page": "iso",
+    "action": "隔离补充校验：跨期资本支出",
+    "expected": "拒绝不合口径输入，不生成有效财务值",
+    "status": "未测试",
+    "evidence": "RUN-0396.txt"
+  },
+  {
+    "id": "RUN-0397",
+    "page": "iso",
+    "action": "隔离补充校验：未来实际期间",
+    "expected": "拒绝不合口径输入，不生成有效财务值",
+    "status": "未测试",
+    "evidence": "RUN-0397.txt"
+  },
+  {
+    "id": "RUN-0398",
+    "page": "iso",
+    "action": "隔离补充校验：币种不匹配",
+    "expected": "拒绝不合口径输入，不生成有效财务值",
+    "status": "未测试",
+    "evidence": "RUN-0398.txt"
+  },
+  {
+    "id": "RUN-0399",
+    "page": "iso",
+    "action": "银行样品可用模型详情",
+    "expected": "PB-ROE/RIM/PB可用，企业DCF不适用",
+    "status": "未测试",
+    "evidence": "RUN-0399.txt"
+  },
+  {
+    "id": "RUN-0400",
+    "page": "home",
+    "action": "银行真实快照核验JSON下载",
+    "expected": "601939当前快照、参数与来源一致",
+    "status": "未测试",
+    "evidence": "RUN-0400.txt"
+  },
+  {
+    "id": "RUN-0401",
+    "page": "analysis",
+    "action": "下载当前分析PDF实际文件",
+    "expected": "腾讯、当前快照参数与币种一致，文件有效",
+    "status": "未测试",
+    "evidence": "RUN-0401.txt"
+  },
+  {
+    "id": "RUN-0402",
+    "page": "home",
+    "action": "银行PB假设0.9重算",
+    "expected": "基准PB采用0.9，财务来源不变",
+    "status": "未测试",
+    "evidence": "RUN-0402.txt"
+  },
+  {
+    "id": "RUN-0403",
+    "page": "home",
+    "action": "真实银行快照继续深度分析",
+    "expected": "代码及快照、参数带入，不另换财务来源",
+    "status": "未测试",
+    "evidence": "RUN-0403.txt"
+  },
+  {
+    "id": "RUN-0404",
+    "page": "analysis",
+    "action": "明确覆盖零增长压力重算",
+    "expected": "0%作为输入，不误当未填写",
+    "status": "未测试",
+    "evidence": "RUN-0404.txt"
+  },
+  {
+    "id": "RUN-0405",
+    "page": "analysis",
+    "action": "零折现率和永续增长压力边界",
+    "expected": "拒绝不满足r>g，不能悄悄替换参数",
+    "status": "未测试",
+    "evidence": "RUN-0405.txt"
+  },
+  {
+    "id": "RUN-0406",
+    "page": "analysis",
+    "action": "压力沙盘复位",
+    "expected": "覆盖项关闭、基准仍保留",
+    "status": "未测试",
+    "evidence": "RUN-0406.txt"
+  },
+  {
+    "id": "RUN-0407",
+    "page": "analysis",
+    "action": "三维教学冲击键盘调整",
+    "expected": "3类冲击采用新值，明确教学权重",
+    "status": "未测试",
+    "evidence": "RUN-0407.txt"
+  },
+  {
+    "id": "RUN-0408",
+    "page": "analysis",
+    "action": "三维教学冲击复位",
+    "expected": "3值归零且旧结果不冒充",
+    "status": "未测试",
+    "evidence": "RUN-0408.txt"
+  },
+  {
+    "id": "RUN-0409",
+    "page": "home",
+    "action": "真实银行深度分析参数带入结果",
+    "expected": "参考PB保持0.9，当前财报与来源沿用",
+    "status": "通过",
+    "evidence": "RUN-0409.txt"
+  },
+  {
+    "id": "RUN-0410",
+    "page": "home",
+    "action": "深度分析浏览器后退恢复工作台",
+    "expected": "参数与结果一致，来源无串值",
+    "status": "未测试",
+    "evidence": "RUN-0410.txt"
+  },
+  {
+    "id": "RUN-0411",
+    "page": "analysis",
+    "action": "股票输入后Tab焦点",
+    "expected": "进入下一可操作模式按钮",
+    "status": "未测试",
+    "evidence": "RUN-0411.txt"
+  },
+  {
+    "id": "RUN-0412",
+    "page": "studio",
+    "action": "导出当前诊断具体开发任务",
+    "expected": "导出文本含问题、原因与验收标准，不改变开发状态",
+    "status": "未测试",
+    "evidence": "RUN-0412.txt"
+  },
+  {
+    "id": "RUN-0413",
+    "page": "home",
+    "action": "实际打开利润表原始记录",
+    "expected": "档案内是当前601939利润表及来源期间",
+    "status": "未测试",
+    "evidence": "RUN-0413.txt"
+  },
+  {
+    "id": "RUN-0414",
+    "page": "studio",
+    "action": "实际开发任务下载文件",
+    "expected": "含问题描述、证据与验收标准，未改任务状态",
+    "status": "未测试",
+    "evidence": "RUN-0414.txt"
+  },
+  {
+    "id": "RUN-0415",
+    "page": "studio",
+    "action": "读取已保存证据报告",
+    "expected": "原版公司与创建时点保持不变",
+    "status": "未测试",
+    "evidence": "RUN-0415.txt"
+  },
+  {
+    "id": "RUN-0416",
+    "page": "studio",
+    "action": "实际下载 exportReport",
+    "expected": "对应当前保存银行报告，文件可读取",
+    "status": "未测试",
+    "evidence": "RUN-0416.txt"
+  },
+  {
+    "id": "RUN-0417",
+    "page": "studio",
+    "action": "实际下载 exportSnapshot",
+    "expected": "对应当前保存银行报告，文件可读取",
+    "status": "未测试",
+    "evidence": "RUN-0417.txt"
+  },
+  {
+    "id": "RUN-0418",
+    "page": "analysis",
+    "action": "腾讯完整分析实际提交",
+    "expected": "最终估值、报告与研究均对应当前公司，缺口明示",
+    "status": "未测试",
+    "evidence": "RUN-0418.txt"
+  },
+  {
+    "id": "RUN-0419",
+    "page": "home",
+    "action": "首页公司输入Tab焦点",
+    "expected": "下一个数据方式控件可达",
+    "status": "未测试",
+    "evidence": "RUN-0419.txt"
+  },
+  {
+    "id": "RUN-0420",
+    "page": "home",
+    "action": "预测年数零值最终业务结果复测",
+    "expected": "受影响模型拒绝0年，不静默换成默认5年",
+    "status": "未测试",
+    "evidence": "RUN-0420.txt"
+  },
+  {
+    "id": "RUN-0421",
+    "page": "analysis",
+    "action": "腾讯完整分析最终结果",
+    "expected": "完整模式结束、按钮恢复，估值报告及辩论对应当前公司",
+    "status": "未测试",
+    "evidence": "RUN-0421.txt"
+  },
+  {
+    "id": "RUN-0422",
+    "page": "analysis",
+    "action": "完整分析后的IDOS报告",
+    "expected": "保存版本可阅读，缺口明确而非空白",
+    "status": "未测试",
+    "evidence": "RUN-0422.txt"
+  },
+  {
+    "id": "RUN-0423",
+    "page": "analysis",
+    "action": "证券时报新闻来源分类核对",
+    "expected": "证券时报应识别媒体，不能自动称券商研究",
+    "status": "失败",
+    "evidence": "RUN-0423.txt"
+  },
+  {
+    "id": "RUN-0424",
+    "page": "analysis",
+    "action": "完整分析新保存报告HTML核对",
+    "expected": "版本30512288e8、腾讯、2025期间与HKD一致",
+    "status": "未测试",
+    "evidence": "RUN-0424.txt"
+  },
+  {
+    "id": "RUN-0425",
+    "page": "reports",
+    "action": "新完整分析后重读旧报告",
+    "expected": "旧版本1e2e01b293和17:32:17时点仍保持，不被305覆盖",
+    "status": "未测试",
+    "evidence": "RUN-0425.txt"
+  },
+  {
+    "id": "RUN-0426",
+    "page": "analysis",
+    "action": "登录弹窗Tab焦点边界",
+    "expected": "焦点留在弹窗可操作区域",
+    "status": "未测试",
+    "evidence": "RUN-0426.txt"
+  },
+  {
+    "id": "RUN-0427",
+    "page": "analysis",
+    "action": "登录弹窗Escape关闭",
+    "expected": "键盘可关闭弹窗",
+    "status": "未测试",
+    "evidence": "RUN-0427.txt"
+  },
+  {
+    "id": "RUN-0428",
+    "page": "analysis",
+    "action": "证据录入表单标签与键盘可辨识性",
+    "expected": "筛选器、日期和指标值都有明确标签",
+    "status": "未测试",
+    "evidence": "RUN-0428.txt"
+  },
+  {
+    "id": "RUN-0429",
+    "page": "studio",
+    "action": "打印预览自动化边界",
+    "expected": "预览可查看且可取消",
+    "status": "阻塞",
+    "evidence": "RUN-0429.txt"
+  },
+  {
+    "id": "RUN-0430",
+    "page": "home",
+    "action": "加载中由茅台切换建设银行",
+    "expected": "最终仅当前建设银行，旧请求不得覆盖",
+    "status": "未测试",
+    "evidence": "RUN-0430.txt"
+  },
+  {
+    "id": "RUN-0431",
+    "page": "iso",
+    "action": "空公司输入最终校验复测",
+    "expected": "明确提示，不静默选择其他公司",
+    "status": "未测试",
+    "evidence": "RUN-0431.txt"
+  },
+  {
+    "id": "RUN-0432",
+    "page": "iso",
+    "action": "空查询默认读取建设银行复现",
+    "expected": "空输入应提示必填，不自动改变查询公司",
+    "status": "失败",
+    "evidence": "RUN-0432.txt"
+  },
+  {
+    "id": "RUN-0433",
+    "page": "iso",
+    "action": "空查询按Enter复测",
+    "expected": "与按钮提交有一致的必填校验",
+    "status": "未测试",
+    "evidence": "RUN-0433.txt"
+  },
+  {
+    "id": "RUN-0434",
+    "page": "iso",
+    "action": "虚构样品公司类型 auto",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0434.txt"
+  },
+  {
+    "id": "RUN-0435",
+    "page": "iso",
+    "action": "虚构样品公司类型 SaaS",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0435.txt"
+  },
+  {
+    "id": "RUN-0436",
+    "page": "iso",
+    "action": "虚构样品公司类型 高折旧制造",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0436.txt"
+  },
+  {
+    "id": "RUN-0437",
+    "page": "iso",
+    "action": "虚构样品公司类型 生物科技",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0437.txt"
+  },
+  {
+    "id": "RUN-0438",
+    "page": "iso",
+    "action": "虚构样品公司类型 早期科技",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0438.txt"
+  },
+  {
+    "id": "RUN-0439",
+    "page": "iso",
+    "action": "虚构样品公司类型 转型",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0439.txt"
+  },
+  {
+    "id": "RUN-0440",
+    "page": "iso",
+    "action": "虚构样品公司类型 资产型",
+    "expected": "所选模型适用性与缺口说明，不将样品视作真实公司",
+    "status": "未测试",
+    "evidence": "RUN-0440.txt"
+  },
+  {
+    "id": "RUN-0441",
+    "page": "iso",
+    "action": "虚构样品现金流口径 财报推导 FCFF 研究起点（待规范化）",
+    "expected": "所选口径与计算链明确，缺项不补零",
+    "status": "未测试",
+    "evidence": "RUN-0441.txt"
+  },
+  {
+    "id": "RUN-0442",
+    "page": "iso",
+    "action": "虚构样品现金流口径 规范 FCFF（经营项和税率需核验）",
+    "expected": "所选口径与计算链明确，缺项不补零",
+    "status": "未测试",
+    "evidence": "RUN-0442.txt"
+  },
+  {
+    "id": "RUN-0443",
+    "page": "iso",
+    "action": "虚构样品现金流口径 旧版近似值，仅用于对照",
+    "expected": "所选口径与计算链明确，缺项不补零",
+    "status": "未测试",
+    "evidence": "RUN-0443.txt"
+  },
+  {
+    "id": "RUN-0444",
+    "page": "iso",
+    "action": "稳定页面空查询的即时业务行为",
+    "expected": "本地提示必填并保留当前样品结果",
+    "status": "失败",
+    "evidence": "RUN-0444.txt"
+  },
+  {
+    "id": "RUN-0445",
+    "page": "home",
+    "action": "常见不准确公司名称：腾讯股份",
+    "expected": "解析为正确公司或引导选择，不静默混淆",
+    "status": "未测试",
+    "evidence": "RUN-0445.txt"
+  },
+  {
+    "id": "RUN-0446",
+    "page": "home",
+    "action": "快速切换与不准确名称处理最终核对",
+    "expected": "公司解析和当前结果对应，无异步旧结果覆盖",
+    "status": "未测试",
+    "evidence": "RUN-0446.txt"
+  },
+  {
+    "id": "RUN-0447",
+    "page": "reports",
+    "action": "报告目录定位：1. 核心判断与主要矛盾",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0447.txt"
+  },
+  {
+    "id": "RUN-0448",
+    "page": "reports",
+    "action": "报告目录定位：2. 商业模式与增长来源",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0448.txt"
+  },
+  {
+    "id": "RUN-0449",
+    "page": "reports",
+    "action": "报告目录定位：3. 产品客户与同行比较",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0449.txt"
+  },
+  {
+    "id": "RUN-0450",
+    "page": "reports",
+    "action": "报告目录定位：4. 管理层决策与资本配置记录",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0450.txt"
+  },
+  {
+    "id": "RUN-0451",
+    "page": "reports",
+    "action": "报告目录定位：5. 财务质量与资本配置",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0451.txt"
+  },
+  {
+    "id": "RUN-0452",
+    "page": "reports",
+    "action": "报告目录定位：6. 市场政策与实际业务暴露",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0452.txt"
+  },
+  {
+    "id": "RUN-0453",
+    "page": "reports",
+    "action": "报告目录定位：7. 估值与股价隐含预期",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0453.txt"
+  },
+  {
+    "id": "RUN-0454",
+    "page": "reports",
+    "action": "报告目录定位：8. 反对证据失效条件与跟踪",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0454.txt"
+  },
+  {
+    "id": "RUN-0455",
+    "page": "reports",
+    "action": "报告目录定位：经营模型",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0455.txt"
+  },
+  {
+    "id": "RUN-0456",
+    "page": "reports",
+    "action": "报告目录定位：SWOT / TOWS",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0456.txt"
+  },
+  {
+    "id": "RUN-0457",
+    "page": "reports",
+    "action": "报告目录定位：补充公开资料",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0457.txt"
+  },
+  {
+    "id": "RUN-0458",
+    "page": "reports",
+    "action": "报告目录定位：来源与核验",
+    "expected": "对应章节可见，无顶部遮挡",
+    "status": "通过",
+    "evidence": "RUN-0458.txt"
+  },
+  {
+    "id": "RUN-0459",
+    "page": "reports",
+    "action": "决定性问题1查看依据和反方",
+    "expected": "定位对应论证章节，来源与反方可读",
+    "status": "未测试",
+    "evidence": "RUN-0459.txt"
+  },
+  {
+    "id": "RUN-0460",
+    "page": "reports",
+    "action": "决定性问题2查看依据和反方",
+    "expected": "定位对应论证章节，来源与反方可读",
+    "status": "未测试",
+    "evidence": "RUN-0460.txt"
+  },
+  {
+    "id": "RUN-0461",
+    "page": "reports",
+    "action": "决定性问题3查看依据和反方",
+    "expected": "定位对应论证章节，来源与反方可读",
+    "status": "未测试",
+    "evidence": "RUN-0461.txt"
+  },
+  {
+    "id": "RUN-0462",
+    "page": "reports",
+    "action": "策略前提交叉引用 1 S3",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0462.txt"
+  },
+  {
+    "id": "RUN-0463",
+    "page": "reports",
+    "action": "策略前提交叉引用 2 O1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0463.txt"
+  },
+  {
+    "id": "RUN-0464",
+    "page": "reports",
+    "action": "策略前提交叉引用 3 W1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0464.txt"
+  },
+  {
+    "id": "RUN-0465",
+    "page": "reports",
+    "action": "策略前提交叉引用 4 O1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0465.txt"
+  },
+  {
+    "id": "RUN-0466",
+    "page": "reports",
+    "action": "策略前提交叉引用 5 S1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0466.txt"
+  },
+  {
+    "id": "RUN-0467",
+    "page": "reports",
+    "action": "策略前提交叉引用 6 T1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0467.txt"
+  },
+  {
+    "id": "RUN-0468",
+    "page": "reports",
+    "action": "策略前提交叉引用 7 W1",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0468.txt"
+  },
+  {
+    "id": "RUN-0469",
+    "page": "reports",
+    "action": "策略前提交叉引用 8 T2",
+    "expected": "打开对应SWOT原始论证，不跳错前提",
+    "status": "通过",
+    "evidence": "RUN-0469.txt"
+  },
+  {
+    "id": "RUN-0470",
+    "page": "iso",
+    "action": "合成UE当前状态13个数值和4个口径字段输入",
+    "expected": "可编辑且变更使旧结果失效，字段单位和期间明确",
+    "status": "未测试",
+    "evidence": "RUN-0470.txt"
+  },
+  {
+    "id": "RUN-0471",
+    "page": "iso",
+    "action": "当前状态第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0471.txt"
+  },
+  {
+    "id": "RUN-0472",
+    "page": "iso",
+    "action": "当前状态第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0472.txt"
+  },
+  {
+    "id": "RUN-0473",
+    "page": "iso",
+    "action": "当前状态第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0473.txt"
+  },
+  {
+    "id": "RUN-0474",
+    "page": "iso",
+    "action": "当前状态第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0474.txt"
+  },
+  {
+    "id": "RUN-0475",
+    "page": "iso",
+    "action": "当前状态第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0475.txt"
+  },
+  {
+    "id": "RUN-0476",
+    "page": "iso",
+    "action": "当前状态第6项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0476.txt"
+  },
+  {
+    "id": "RUN-0477",
+    "page": "iso",
+    "action": "当前状态第7项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0477.txt"
+  },
+  {
+    "id": "RUN-0478",
+    "page": "iso",
+    "action": "当前状态第8项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0478.txt"
+  },
+  {
+    "id": "RUN-0479",
+    "page": "iso",
+    "action": "当前状态第9项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0479.txt"
+  },
+  {
+    "id": "RUN-0480",
+    "page": "iso",
+    "action": "当前状态第10项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0480.txt"
+  },
+  {
+    "id": "RUN-0481",
+    "page": "iso",
+    "action": "当前状态第11项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0481.txt"
+  },
+  {
+    "id": "RUN-0482",
+    "page": "iso",
+    "action": "当前状态第12项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0482.txt"
+  },
+  {
+    "id": "RUN-0483",
+    "page": "iso",
+    "action": "当前状态第13项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0483.txt"
+  },
+  {
+    "id": "RUN-0484",
+    "page": "iso",
+    "action": "盈亏平衡条件第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0484.txt"
+  },
+  {
+    "id": "RUN-0485",
+    "page": "iso",
+    "action": "盈亏平衡条件第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0485.txt"
+  },
+  {
+    "id": "RUN-0486",
+    "page": "iso",
+    "action": "盈亏平衡条件第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0486.txt"
+  },
+  {
+    "id": "RUN-0487",
+    "page": "iso",
+    "action": "盈亏平衡条件第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0487.txt"
+  },
+  {
+    "id": "RUN-0488",
+    "page": "iso",
+    "action": "盈亏平衡条件第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0488.txt"
+  },
+  {
+    "id": "RUN-0489",
+    "page": "iso",
+    "action": "盈亏平衡条件第6项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0489.txt"
+  },
+  {
+    "id": "RUN-0490",
+    "page": "iso",
+    "action": "盈亏平衡条件第7项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0490.txt"
+  },
+  {
+    "id": "RUN-0491",
+    "page": "iso",
+    "action": "盈亏平衡条件第8项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0491.txt"
+  },
+  {
+    "id": "RUN-0492",
+    "page": "iso",
+    "action": "盈亏平衡条件第9项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0492.txt"
+  },
+  {
+    "id": "RUN-0493",
+    "page": "iso",
+    "action": "盈亏平衡条件第10项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0493.txt"
+  },
+  {
+    "id": "RUN-0494",
+    "page": "iso",
+    "action": "盈亏平衡条件第11项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0494.txt"
+  },
+  {
+    "id": "RUN-0495",
+    "page": "iso",
+    "action": "盈亏平衡条件第12项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0495.txt"
+  },
+  {
+    "id": "RUN-0496",
+    "page": "iso",
+    "action": "盈亏平衡条件第13项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0496.txt"
+  },
+  {
+    "id": "RUN-0497",
+    "page": "iso",
+    "action": "合成UE盈亏平衡条件输入",
+    "expected": "13项金额和数量、期间币种与来源明示研究假设",
+    "status": "未测试",
+    "evidence": "RUN-0497.txt"
+  },
+  {
+    "id": "RUN-0498",
+    "page": "iso",
+    "action": "成熟状态第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0498.txt"
+  },
+  {
+    "id": "RUN-0499",
+    "page": "iso",
+    "action": "成熟状态第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0499.txt"
+  },
+  {
+    "id": "RUN-0500",
+    "page": "iso",
+    "action": "成熟状态第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0500.txt"
+  },
+  {
+    "id": "RUN-0501",
+    "page": "iso",
+    "action": "成熟状态第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0501.txt"
+  },
+  {
+    "id": "RUN-0502",
+    "page": "iso",
+    "action": "成熟状态第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0502.txt"
+  },
+  {
+    "id": "RUN-0503",
+    "page": "iso",
+    "action": "成熟状态第6项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0503.txt"
+  },
+  {
+    "id": "RUN-0504",
+    "page": "iso",
+    "action": "成熟状态第7项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0504.txt"
+  },
+  {
+    "id": "RUN-0505",
+    "page": "iso",
+    "action": "成熟状态第8项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0505.txt"
+  },
+  {
+    "id": "RUN-0506",
+    "page": "iso",
+    "action": "成熟状态第9项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0506.txt"
+  },
+  {
+    "id": "RUN-0507",
+    "page": "iso",
+    "action": "成熟状态第10项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0507.txt"
+  },
+  {
+    "id": "RUN-0508",
+    "page": "iso",
+    "action": "成熟状态第11项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0508.txt"
+  },
+  {
+    "id": "RUN-0509",
+    "page": "iso",
+    "action": "成熟状态第12项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0509.txt"
+  },
+  {
+    "id": "RUN-0510",
+    "page": "iso",
+    "action": "成熟状态第13项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0510.txt"
+  },
+  {
+    "id": "RUN-0511",
+    "page": "iso",
+    "action": "合成UE成熟状态输入",
+    "expected": "13项金额和数量、期间币种与来源明示研究假设",
+    "status": "未测试",
+    "evidence": "RUN-0511.txt"
+  },
+  {
+    "id": "RUN-0512",
+    "page": "iso",
+    "action": "九项画布：客户细分",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0512.txt"
+  },
+  {
+    "id": "RUN-0513",
+    "page": "iso",
+    "action": "九项画布：价值主张",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0513.txt"
+  },
+  {
+    "id": "RUN-0514",
+    "page": "iso",
+    "action": "九项画布：渠道",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0514.txt"
+  },
+  {
+    "id": "RUN-0515",
+    "page": "iso",
+    "action": "九项画布：客户关系",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0515.txt"
+  },
+  {
+    "id": "RUN-0516",
+    "page": "iso",
+    "action": "九项画布：收入来源",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0516.txt"
+  },
+  {
+    "id": "RUN-0517",
+    "page": "iso",
+    "action": "九项画布：关键资源",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0517.txt"
+  },
+  {
+    "id": "RUN-0518",
+    "page": "iso",
+    "action": "九项画布：关键活动",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0518.txt"
+  },
+  {
+    "id": "RUN-0519",
+    "page": "iso",
+    "action": "九项画布：关键合作伙伴",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0519.txt"
+  },
+  {
+    "id": "RUN-0520",
+    "page": "iso",
+    "action": "九项画布：成本结构",
+    "expected": "文字与来源可编辑，保持用户补充待核验",
+    "status": "未测试",
+    "evidence": "RUN-0520.txt"
+  },
+  {
+    "id": "RUN-0521",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0521.txt"
+  },
+  {
+    "id": "RUN-0522",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0522.txt"
+  },
+  {
+    "id": "RUN-0523",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0523.txt"
+  },
+  {
+    "id": "RUN-0524",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0524.txt"
+  },
+  {
+    "id": "RUN-0525",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0525.txt"
+  },
+  {
+    "id": "RUN-0526",
+    "page": "iso",
+    "action": "TAM-SAM-SOM第6项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0526.txt"
+  },
+  {
+    "id": "RUN-0527",
+    "page": "iso",
+    "action": "合成经营模型完整计算",
+    "expected": "经营利润2000/0/5000；TAM2000万、SAM1000万、需求SOM100万、受限SOM80万",
+    "status": "未测试",
+    "evidence": "RUN-0527.txt"
+  },
+  {
+    "id": "RUN-0528",
+    "page": "iso",
+    "action": "修正同年度后合成市场规模计算",
+    "expected": "TAM20000000、SAM10000000、需求SOM1000000、产能约束后800000",
+    "status": "未测试",
+    "evidence": "RUN-0528.txt"
+  },
+  {
+    "id": "RUN-0529",
+    "page": "iso",
+    "action": "增加当前经营批次后旧结果失效",
+    "expected": "旧结果清除、导出禁用，原有输入保留",
+    "status": "未测试",
+    "evidence": "RUN-0529.txt"
+  },
+  {
+    "id": "RUN-0530",
+    "page": "iso",
+    "action": "当前状态批次第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0530.txt"
+  },
+  {
+    "id": "RUN-0531",
+    "page": "iso",
+    "action": "当前状态批次第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0531.txt"
+  },
+  {
+    "id": "RUN-0532",
+    "page": "iso",
+    "action": "当前状态批次第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0532.txt"
+  },
+  {
+    "id": "RUN-0533",
+    "page": "iso",
+    "action": "当前状态批次第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0533.txt"
+  },
+  {
+    "id": "RUN-0534",
+    "page": "iso",
+    "action": "当前状态批次第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0534.txt"
+  },
+  {
+    "id": "RUN-0535",
+    "page": "iso",
+    "action": "当前状态批次完整输入",
+    "expected": "批次单独保留来源，不当集团经营值",
+    "status": "未测试",
+    "evidence": "RUN-0535.txt"
+  },
+  {
+    "id": "RUN-0536",
+    "page": "iso",
+    "action": "盈亏平衡条件批次第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0536.txt"
+  },
+  {
+    "id": "RUN-0537",
+    "page": "iso",
+    "action": "盈亏平衡条件批次第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0537.txt"
+  },
+  {
+    "id": "RUN-0538",
+    "page": "iso",
+    "action": "盈亏平衡条件批次第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0538.txt"
+  },
+  {
+    "id": "RUN-0539",
+    "page": "iso",
+    "action": "盈亏平衡条件批次第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0539.txt"
+  },
+  {
+    "id": "RUN-0540",
+    "page": "iso",
+    "action": "盈亏平衡条件批次第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0540.txt"
+  },
+  {
+    "id": "RUN-0541",
+    "page": "iso",
+    "action": "盈亏平衡条件批次完整输入",
+    "expected": "批次单独保留来源，不当集团经营值",
+    "status": "未测试",
+    "evidence": "RUN-0541.txt"
+  },
+  {
+    "id": "RUN-0542",
+    "page": "iso",
+    "action": "成熟状态批次第1项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0542.txt"
+  },
+  {
+    "id": "RUN-0543",
+    "page": "iso",
+    "action": "成熟状态批次第2项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0543.txt"
+  },
+  {
+    "id": "RUN-0544",
+    "page": "iso",
+    "action": "成熟状态批次第3项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0544.txt"
+  },
+  {
+    "id": "RUN-0545",
+    "page": "iso",
+    "action": "成熟状态批次第4项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0545.txt"
+  },
+  {
+    "id": "RUN-0546",
+    "page": "iso",
+    "action": "成熟状态批次第5项数值来源编辑",
+    "expected": "性质可切换，最终保留研究假设且来源元信息不丢",
+    "status": "未测试",
+    "evidence": "RUN-0546.txt"
+  },
+  {
+    "id": "RUN-0547",
+    "page": "iso",
+    "action": "成熟状态批次完整输入",
+    "expected": "批次单独保留来源，不当集团经营值",
+    "status": "未测试",
+    "evidence": "RUN-0547.txt"
+  },
+  {
+    "id": "RUN-0548",
+    "page": "iso",
+    "action": "移除第二个成熟批次",
+    "expected": "首个批次和对应来源不丢，其他状态批次不受影响",
+    "status": "未测试",
+    "evidence": "RUN-0548.txt"
+  },
+  {
+    "id": "RUN-0549",
+    "page": "iso",
+    "action": "披露值缺少原文的校验",
+    "expected": "不允许把无原文数值标成可靠披露",
+    "status": "未测试",
+    "evidence": "RUN-0549.txt"
+  },
+  {
+    "id": "RUN-0550",
+    "page": "iso",
+    "action": "双击保存完整合成经营版本",
+    "expected": "只新增1版本，仍绑定原报告；三状态利润2000/0/5000",
+    "status": "未测试",
+    "evidence": "RUN-0550.txt"
+  },
+  {
+    "id": "RUN-0551",
+    "page": "iso",
+    "action": "经营版本防重复保存计数",
+    "expected": "版本数仅增加1",
+    "status": "通过",
+    "evidence": "RUN-0551.txt"
+  },
+  {
+    "id": "RUN-0552",
+    "page": "iso",
+    "action": "导出含合成经营模型 html",
+    "expected": "文件绑定原报告和所选经营版本，QA假设明确，未覆盖原报告",
+    "status": "未测试",
+    "evidence": "RUN-0552.txt"
+  },
+  {
+    "id": "RUN-0553",
+    "page": "iso",
+    "action": "导出含合成经营模型 pdf",
+    "expected": "文件绑定原报告和所选经营版本，QA假设明确，未覆盖原报告",
+    "status": "未测试",
+    "evidence": "RUN-0553.txt"
+  },
+  {
+    "id": "RUN-0554",
+    "page": "iso",
+    "action": "导出含合成经营模型 docx",
+    "expected": "文件绑定原报告和所选经营版本，QA假设明确，未覆盖原报告",
+    "status": "未测试",
+    "evidence": "RUN-0554.txt"
+  },
+  {
+    "id": "RUN-0555",
+    "page": "iso",
+    "action": "刷新后恢复已保存经营版本",
+    "expected": "原13项输入、来源、3批次、模型值与经营版本恢复",
+    "status": "未测试",
+    "evidence": "RUN-0555.txt"
+  },
+  {
+    "id": "RUN-0556",
+    "page": "iso",
+    "action": "合成经营边界：负交易量",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0556.txt"
+  },
+  {
+    "id": "RUN-0557",
+    "page": "iso",
+    "action": "合成经营边界：负净收入",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0557.txt"
+  },
+  {
+    "id": "RUN-0558",
+    "page": "iso",
+    "action": "合成经营边界：负固定费用",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0558.txt"
+  },
+  {
+    "id": "RUN-0559",
+    "page": "iso",
+    "action": "合成经营边界：负初始投入",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0559.txt"
+  },
+  {
+    "id": "RUN-0560",
+    "page": "iso",
+    "action": "合成经营边界：年期间数为零",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0560.txt"
+  },
+  {
+    "id": "RUN-0561",
+    "page": "iso",
+    "action": "合成经营边界：负产能",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0561.txt"
+  },
+  {
+    "id": "RUN-0562",
+    "page": "iso",
+    "action": "合成经营边界：扩容交易容量为零",
+    "expected": "拒绝不合法数值，原草稿与版本不丢",
+    "status": "未测试",
+    "evidence": "RUN-0562.txt"
+  },
+  {
+    "id": "RUN-0563",
+    "page": "iso",
+    "action": "隔离到期夹具登记实际结果",
+    "expected": "可录入实际值及来源，未提交不改变原预测",
+    "status": "未测试",
+    "evidence": "RUN-0563.txt"
+  },
+  {
+    "id": "RUN-0564",
+    "page": "iso",
+    "action": "到期复盘登记在内置浏览器失败",
+    "expected": "打开实际值与来源录入对话框",
+    "status": "失败",
+    "evidence": "RUN-0564.txt"
+  },
+  {
+    "id": "RUN-0565",
+    "page": "policy",
+    "action": "国家分类过滤 全部国家 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0565.txt"
+  },
+  {
+    "id": "RUN-0566",
+    "page": "policy",
+    "action": "国家分类过滤 全部国家 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0566.txt"
+  },
+  {
+    "id": "RUN-0567",
+    "page": "policy",
+    "action": "国家分类过滤 全部国家 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0567.txt"
+  },
+  {
+    "id": "RUN-0568",
+    "page": "policy",
+    "action": "国家分类过滤 美国 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0568.txt"
+  },
+  {
+    "id": "RUN-0569",
+    "page": "policy",
+    "action": "国家分类过滤 美国 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0569.txt"
+  },
+  {
+    "id": "RUN-0570",
+    "page": "policy",
+    "action": "国家分类过滤 美国 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0570.txt"
+  },
+  {
+    "id": "RUN-0571",
+    "page": "policy",
+    "action": "国家分类过滤 中国 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0571.txt"
+  },
+  {
+    "id": "RUN-0572",
+    "page": "policy",
+    "action": "国家分类过滤 中国 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0572.txt"
+  },
+  {
+    "id": "RUN-0573",
+    "page": "policy",
+    "action": "国家分类过滤 中国 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0573.txt"
+  },
+  {
+    "id": "RUN-0574",
+    "page": "policy",
+    "action": "国家分类过滤 德国 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0574.txt"
+  },
+  {
+    "id": "RUN-0575",
+    "page": "policy",
+    "action": "国家分类过滤 德国 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0575.txt"
+  },
+  {
+    "id": "RUN-0576",
+    "page": "policy",
+    "action": "国家分类过滤 德国 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0576.txt"
+  },
+  {
+    "id": "RUN-0577",
+    "page": "policy",
+    "action": "国家分类过滤 日本 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0577.txt"
+  },
+  {
+    "id": "RUN-0578",
+    "page": "policy",
+    "action": "国家分类过滤 日本 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0578.txt"
+  },
+  {
+    "id": "RUN-0579",
+    "page": "policy",
+    "action": "国家分类过滤 日本 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0579.txt"
+  },
+  {
+    "id": "RUN-0580",
+    "page": "policy",
+    "action": "国家分类过滤 英国 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0580.txt"
+  },
+  {
+    "id": "RUN-0581",
+    "page": "policy",
+    "action": "国家分类过滤 英国 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0581.txt"
+  },
+  {
+    "id": "RUN-0582",
+    "page": "policy",
+    "action": "国家分类过滤 英国 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0582.txt"
+  },
+  {
+    "id": "RUN-0583",
+    "page": "policy",
+    "action": "国家分类过滤 印度 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0583.txt"
+  },
+  {
+    "id": "RUN-0584",
+    "page": "policy",
+    "action": "国家分类过滤 印度 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0584.txt"
+  },
+  {
+    "id": "RUN-0585",
+    "page": "policy",
+    "action": "国家分类过滤 印度 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0585.txt"
+  },
+  {
+    "id": "RUN-0586",
+    "page": "policy",
+    "action": "国家分类过滤 法国 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0586.txt"
+  },
+  {
+    "id": "RUN-0587",
+    "page": "policy",
+    "action": "国家分类过滤 法国 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0587.txt"
+  },
+  {
+    "id": "RUN-0588",
+    "page": "policy",
+    "action": "国家分类过滤 法国 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0588.txt"
+  },
+  {
+    "id": "RUN-0589",
+    "page": "policy",
+    "action": "国家分类过滤 俄罗斯 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0589.txt"
+  },
+  {
+    "id": "RUN-0590",
+    "page": "policy",
+    "action": "国家分类过滤 俄罗斯 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0590.txt"
+  },
+  {
+    "id": "RUN-0591",
+    "page": "policy",
+    "action": "国家分类过滤 俄罗斯 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0591.txt"
+  },
+  {
+    "id": "RUN-0592",
+    "page": "policy",
+    "action": "国家分类过滤 意大利 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0592.txt"
+  },
+  {
+    "id": "RUN-0593",
+    "page": "policy",
+    "action": "国家分类过滤 意大利 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0593.txt"
+  },
+  {
+    "id": "RUN-0594",
+    "page": "policy",
+    "action": "国家分类过滤 意大利 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0594.txt"
+  },
+  {
+    "id": "RUN-0595",
+    "page": "policy",
+    "action": "国家分类过滤 加拿大 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0595.txt"
+  },
+  {
+    "id": "RUN-0596",
+    "page": "policy",
+    "action": "国家分类过滤 加拿大 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0596.txt"
+  },
+  {
+    "id": "RUN-0597",
+    "page": "policy",
+    "action": "国家分类过滤 加拿大 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0597.txt"
+  },
+  {
+    "id": "RUN-0598",
+    "page": "policy",
+    "action": "国家分类过滤 巴西 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0598.txt"
+  },
+  {
+    "id": "RUN-0599",
+    "page": "policy",
+    "action": "国家分类过滤 巴西 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0599.txt"
+  },
+  {
+    "id": "RUN-0600",
+    "page": "policy",
+    "action": "国家分类过滤 巴西 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0600.txt"
+  },
+  {
+    "id": "RUN-0601",
+    "page": "policy",
+    "action": "国家分类过滤 西班牙 / 货币政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0601.txt"
+  },
+  {
+    "id": "RUN-0602",
+    "page": "policy",
+    "action": "国家分类过滤 西班牙 / 产业政策",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0602.txt"
+  },
+  {
+    "id": "RUN-0603",
+    "page": "policy",
+    "action": "国家分类过滤 西班牙 / 其他待分类",
+    "expected": "当前国家类别对应，零条与采集缺口有明确说明，不显示其他国新结论",
+    "status": "未测试",
+    "evidence": "RUN-0603.txt"
+  },
+  {
+    "id": "RUN-0604",
+    "page": "analysis",
+    "action": "清理本轮未提交阿里测试草稿",
+    "expected": "仅清除本轮QA来源标记，保留其他内容",
+    "status": "通过",
+    "evidence": "RUN-0604.txt"
+  },
+  {
+    "id": "RUN-0605",
+    "page": "analysis",
+    "action": "快捷公司选择 贵州茅台 600519",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0605.txt"
+  },
+  {
+    "id": "RUN-0606",
+    "page": "analysis",
+    "action": "快捷公司选择 五粮液 000858",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0606.txt"
+  },
+  {
+    "id": "RUN-0607",
+    "page": "analysis",
+    "action": "快捷公司选择 宁德时代 300750",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0607.txt"
+  },
+  {
+    "id": "RUN-0608",
+    "page": "analysis",
+    "action": "快捷公司选择 招商银行 600036",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0608.txt"
+  },
+  {
+    "id": "RUN-0609",
+    "page": "analysis",
+    "action": "快捷公司选择 中国平安 601318",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0609.txt"
+  },
+  {
+    "id": "RUN-0610",
+    "page": "analysis",
+    "action": "快捷公司选择 腾讯控股 00700",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0610.txt"
+  },
+  {
+    "id": "RUN-0611",
+    "page": "analysis",
+    "action": "快捷公司选择 美团-W 03690",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0611.txt"
+  },
+  {
+    "id": "RUN-0612",
+    "page": "analysis",
+    "action": "快捷公司选择 建设银行 00939",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0612.txt"
+  },
+  {
+    "id": "RUN-0613",
+    "page": "analysis",
+    "action": "快捷公司选择 大秦铁路 601006",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0613.txt"
+  },
+  {
+    "id": "RUN-0614",
+    "page": "analysis",
+    "action": "快捷公司选择 苹果公司 Apple AAPL",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0614.txt"
+  },
+  {
+    "id": "RUN-0615",
+    "page": "analysis",
+    "action": "快捷公司选择 微软 Microsoft MSFT",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0615.txt"
+  },
+  {
+    "id": "RUN-0616",
+    "page": "analysis",
+    "action": "快捷公司选择 特斯拉 Tesla TSLA",
+    "expected": "仅填入正确代码，不自动计算",
+    "status": "通过",
+    "evidence": "RUN-0616.txt"
+  },
+  {
+    "id": "RUN-0617",
+    "page": "upload",
+    "action": "隔离上传损坏DOCX并快速分析",
+    "expected": "明确附件无法解析，不能静默当已读取",
+    "status": "未测试",
+    "evidence": "RUN-0617.txt"
+  },
+  {
+    "id": "RUN-0618",
+    "page": "upload",
+    "action": "损坏DOCX终态与响应补充核对",
+    "expected": "附件错误在页面上明确提示",
+    "status": "失败",
+    "evidence": "RUN-0618.txt"
+  },
+  {
+    "id": "RUN-0619",
+    "page": "upload",
+    "action": "损坏PDF上传分析",
+    "expected": "明确无法读取，不宣称已解析；原结果可恢复",
+    "status": "未测试",
+    "evidence": "RUN-0619.txt"
+  },
+  {
+    "id": "RUN-0620",
+    "page": "upload",
+    "action": "损坏PDF最终结果",
+    "expected": "给出附件读取失败且允许重试",
+    "status": "未测试",
+    "evidence": "RUN-0620.txt"
+  },
+  {
+    "id": "RUN-0621",
+    "page": "reports",
+    "action": "金融机构已保存报告读取",
+    "expected": "建设银行报告和模型口径对应，不套用普通企业FCFF",
+    "status": "未测试",
+    "evidence": "RUN-0621.txt"
+  },
+  {
+    "id": "RUN-0622",
+    "page": "reports",
+    "action": "金融机构经营模板适用性",
+    "expected": "说明订单式UE和普通产品市场不适用，仅画布可研究",
+    "status": "未测试",
+    "evidence": "RUN-0622.txt"
+  },
+  {
+    "id": "RUN-0623",
+    "page": "upload",
+    "action": "有效TXT修复附件失败后重试",
+    "expected": "恢复当前公司估值、按钮可用；不自动采用附件数字",
+    "status": "通过",
+    "evidence": "RUN-0623.txt"
+  },
+  {
+    "id": "RUN-0624",
+    "page": "reports",
+    "action": "展开报告折叠：补充研报出处（可选）",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0624.txt"
+  },
+  {
+    "id": "RUN-0625",
+    "page": "reports",
+    "action": "展开报告折叠：证据质量与决策限制（栏目齐全不代表已证实）",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0625.txt"
+  },
+  {
+    "id": "RUN-0626",
+    "page": "reports",
+    "action": "展开报告折叠：逐项待核验清单（22项）",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0626.txt"
+  },
+  {
+    "id": "RUN-0627",
+    "page": "reports",
+    "action": "展开报告折叠：完整日期、币种依据与版本标识",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0627.txt"
+  },
+  {
+    "id": "RUN-0628",
+    "page": "reports",
+    "action": "展开报告折叠：研究审阅条件与执行状态",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0628.txt"
+  },
+  {
+    "id": "RUN-0629",
+    "page": "reports",
+    "action": "展开报告折叠：当前保存版本的资料覆盖",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0629.txt"
+  },
+  {
+    "id": "RUN-0630",
+    "page": "reports",
+    "action": "展开报告折叠：免费研究资料：读取状态与缺口",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0630.txt"
+  },
+  {
+    "id": "RUN-0631",
+    "page": "reports",
+    "action": "展开报告折叠：修改研究假设 · 商业画布、三个 UE 与市场规模",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0631.txt"
+  },
+  {
+    "id": "RUN-0632",
+    "page": "reports",
+    "action": "展开报告折叠：所选报告的集团财务参考值（不代替单位经济输入）",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0632.txt"
+  },
+  {
+    "id": "RUN-0633",
+    "page": "reports",
+    "action": "展开报告折叠：一 · 商业模式画布：九项可核验问题",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0633.txt"
+  },
+  {
+    "id": "RUN-0634",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0634.txt"
+  },
+  {
+    "id": "RUN-0635",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0635.txt"
+  },
+  {
+    "id": "RUN-0636",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0636.txt"
+  },
+  {
+    "id": "RUN-0637",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0637.txt"
+  },
+  {
+    "id": "RUN-0638",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0638.txt"
+  },
+  {
+    "id": "RUN-0639",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0639.txt"
+  },
+  {
+    "id": "RUN-0640",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0640.txt"
+  },
+  {
+    "id": "RUN-0641",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0641.txt"
+  },
+  {
+    "id": "RUN-0642",
+    "page": "reports",
+    "action": "展开报告折叠：已有证据与可补充来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0642.txt"
+  },
+  {
+    "id": "RUN-0643",
+    "page": "reports",
+    "action": "展开报告折叠：二 · 当前、盈亏平衡、成熟：三个经营状态",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0643.txt"
+  },
+  {
+    "id": "RUN-0644",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0644.txt"
+  },
+  {
+    "id": "RUN-0645",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0645.txt"
+  },
+  {
+    "id": "RUN-0646",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0646.txt"
+  },
+  {
+    "id": "RUN-0647",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0647.txt"
+  },
+  {
+    "id": "RUN-0648",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0648.txt"
+  },
+  {
+    "id": "RUN-0649",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0649.txt"
+  },
+  {
+    "id": "RUN-0650",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0650.txt"
+  },
+  {
+    "id": "RUN-0651",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0651.txt"
+  },
+  {
+    "id": "RUN-0652",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0652.txt"
+  },
+  {
+    "id": "RUN-0653",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0653.txt"
+  },
+  {
+    "id": "RUN-0654",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0654.txt"
+  },
+  {
+    "id": "RUN-0655",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0655.txt"
+  },
+  {
+    "id": "RUN-0656",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0656.txt"
+  },
+  {
+    "id": "RUN-0657",
+    "page": "reports",
+    "action": "展开报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0657.txt"
+  },
+  {
+    "id": "RUN-0658",
+    "page": "reports",
+    "action": "展开报告折叠：盈亏平衡条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0658.txt"
+  },
+  {
+    "id": "RUN-0659",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0659.txt"
+  },
+  {
+    "id": "RUN-0660",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0660.txt"
+  },
+  {
+    "id": "RUN-0661",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0661.txt"
+  },
+  {
+    "id": "RUN-0662",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0662.txt"
+  },
+  {
+    "id": "RUN-0663",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0663.txt"
+  },
+  {
+    "id": "RUN-0664",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0664.txt"
+  },
+  {
+    "id": "RUN-0665",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0665.txt"
+  },
+  {
+    "id": "RUN-0666",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0666.txt"
+  },
+  {
+    "id": "RUN-0667",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0667.txt"
+  },
+  {
+    "id": "RUN-0668",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0668.txt"
+  },
+  {
+    "id": "RUN-0669",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0669.txt"
+  },
+  {
+    "id": "RUN-0670",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0670.txt"
+  },
+  {
+    "id": "RUN-0671",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0671.txt"
+  },
+  {
+    "id": "RUN-0672",
+    "page": "reports",
+    "action": "展开报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0672.txt"
+  },
+  {
+    "id": "RUN-0673",
+    "page": "reports",
+    "action": "展开报告折叠：成熟状态",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0673.txt"
+  },
+  {
+    "id": "RUN-0674",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0674.txt"
+  },
+  {
+    "id": "RUN-0675",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0675.txt"
+  },
+  {
+    "id": "RUN-0676",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0676.txt"
+  },
+  {
+    "id": "RUN-0677",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0677.txt"
+  },
+  {
+    "id": "RUN-0678",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0678.txt"
+  },
+  {
+    "id": "RUN-0679",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0679.txt"
+  },
+  {
+    "id": "RUN-0680",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0680.txt"
+  },
+  {
+    "id": "RUN-0681",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0681.txt"
+  },
+  {
+    "id": "RUN-0682",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0682.txt"
+  },
+  {
+    "id": "RUN-0683",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0683.txt"
+  },
+  {
+    "id": "RUN-0684",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0684.txt"
+  },
+  {
+    "id": "RUN-0685",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0685.txt"
+  },
+  {
+    "id": "RUN-0686",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0686.txt"
+  },
+  {
+    "id": "RUN-0687",
+    "page": "reports",
+    "action": "展开报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0687.txt"
+  },
+  {
+    "id": "RUN-0688",
+    "page": "reports",
+    "action": "展开报告折叠：三 · TAM / SAM / SOM：需求、服务边界与现实能力",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0688.txt"
+  },
+  {
+    "id": "RUN-0689",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0689.txt"
+  },
+  {
+    "id": "RUN-0690",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0690.txt"
+  },
+  {
+    "id": "RUN-0691",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0691.txt"
+  },
+  {
+    "id": "RUN-0692",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0692.txt"
+  },
+  {
+    "id": "RUN-0693",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0693.txt"
+  },
+  {
+    "id": "RUN-0694",
+    "page": "reports",
+    "action": "展开报告折叠：数值性质与来源",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0694.txt"
+  },
+  {
+    "id": "RUN-0695",
+    "page": "reports",
+    "action": "展开报告折叠：为什么成立／什么会推翻",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0695.txt"
+  },
+  {
+    "id": "RUN-0696",
+    "page": "reports",
+    "action": "展开报告折叠：其余 3 条研究观点与反证",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0696.txt"
+  },
+  {
+    "id": "RUN-0697",
+    "page": "reports",
+    "action": "展开报告折叠：为什么成立／什么会推翻",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0697.txt"
+  },
+  {
+    "id": "RUN-0698",
+    "page": "reports",
+    "action": "展开报告折叠：为什么成立／什么会推翻",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0698.txt"
+  },
+  {
+    "id": "RUN-0699",
+    "page": "reports",
+    "action": "展开报告折叠：为什么成立／什么会推翻",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0699.txt"
+  },
+  {
+    "id": "RUN-0700",
+    "page": "reports",
+    "action": "展开报告折叠：查看原始数值与单位",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0700.txt"
+  },
+  {
+    "id": "RUN-0701",
+    "page": "reports",
+    "action": "展开报告折叠：财务计算数值、公式与解读",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0701.txt"
+  },
+  {
+    "id": "RUN-0702",
+    "page": "reports",
+    "action": "展开报告折叠：下一步研究问题",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0702.txt"
+  },
+  {
+    "id": "RUN-0703",
+    "page": "reports",
+    "action": "展开报告折叠：查看逐情景数值",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0703.txt"
+  },
+  {
+    "id": "RUN-0704",
+    "page": "reports",
+    "action": "展开报告折叠：查看参数与重算数值",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0704.txt"
+  },
+  {
+    "id": "RUN-0705",
+    "page": "reports",
+    "action": "展开报告折叠：查看逐年现金流",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0705.txt"
+  },
+  {
+    "id": "RUN-0706",
+    "page": "reports",
+    "action": "展开报告折叠：盈利质量 · 报表利润不等于可持续利润",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0706.txt"
+  },
+  {
+    "id": "RUN-0707",
+    "page": "reports",
+    "action": "展开报告折叠：逐模型：条件估值、隐含预期与固定假设",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0707.txt"
+  },
+  {
+    "id": "RUN-0708",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0708.txt"
+  },
+  {
+    "id": "RUN-0709",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0709.txt"
+  },
+  {
+    "id": "RUN-0710",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0710.txt"
+  },
+  {
+    "id": "RUN-0711",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0711.txt"
+  },
+  {
+    "id": "RUN-0712",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0712.txt"
+  },
+  {
+    "id": "RUN-0713",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0713.txt"
+  },
+  {
+    "id": "RUN-0714",
+    "page": "reports",
+    "action": "展开报告折叠：固定假设与适用条件",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0714.txt"
+  },
+  {
+    "id": "RUN-0715",
+    "page": "reports",
+    "action": "展开报告折叠：补全未完成策略（调用 AI）",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0715.txt"
+  },
+  {
+    "id": "RUN-0716",
+    "page": "reports",
+    "action": "展开报告折叠：策略候选的审核与退回记录",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0716.txt"
+  },
+  {
+    "id": "RUN-0717",
+    "page": "reports",
+    "action": "展开报告折叠：来源目录与全文提取状态",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0717.txt"
+  },
+  {
+    "id": "RUN-0718",
+    "page": "reports",
+    "action": "展开报告折叠：原始计算与证据记录",
+    "expected": "折叠区展开且显示内容；不等于内容已独立核验",
+    "status": "通过",
+    "evidence": "RUN-0718.txt"
+  },
+  {
+    "id": "RUN-0719",
+    "page": "reports",
+    "action": "收起报告折叠：原始计算与证据记录",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0719.txt"
+  },
+  {
+    "id": "RUN-0720",
+    "page": "reports",
+    "action": "收起报告折叠：来源目录与全文提取状态",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0720.txt"
+  },
+  {
+    "id": "RUN-0721",
+    "page": "reports",
+    "action": "收起报告折叠：策略候选的审核与退回记录",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0721.txt"
+  },
+  {
+    "id": "RUN-0722",
+    "page": "reports",
+    "action": "收起报告折叠：补全未完成策略（调用 AI）",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0722.txt"
+  },
+  {
+    "id": "RUN-0723",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0723.txt"
+  },
+  {
+    "id": "RUN-0724",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0724.txt"
+  },
+  {
+    "id": "RUN-0725",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0725.txt"
+  },
+  {
+    "id": "RUN-0726",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0726.txt"
+  },
+  {
+    "id": "RUN-0727",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0727.txt"
+  },
+  {
+    "id": "RUN-0728",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0728.txt"
+  },
+  {
+    "id": "RUN-0729",
+    "page": "reports",
+    "action": "收起报告折叠：固定假设与适用条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0729.txt"
+  },
+  {
+    "id": "RUN-0730",
+    "page": "reports",
+    "action": "收起报告折叠：逐模型：条件估值、隐含预期与固定假设",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0730.txt"
+  },
+  {
+    "id": "RUN-0731",
+    "page": "reports",
+    "action": "收起报告折叠：盈利质量 · 报表利润不等于可持续利润",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0731.txt"
+  },
+  {
+    "id": "RUN-0732",
+    "page": "reports",
+    "action": "收起报告折叠：查看逐年现金流",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0732.txt"
+  },
+  {
+    "id": "RUN-0733",
+    "page": "reports",
+    "action": "收起报告折叠：查看参数与重算数值",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0733.txt"
+  },
+  {
+    "id": "RUN-0734",
+    "page": "reports",
+    "action": "收起报告折叠：查看逐情景数值",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0734.txt"
+  },
+  {
+    "id": "RUN-0735",
+    "page": "reports",
+    "action": "收起报告折叠：下一步研究问题",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0735.txt"
+  },
+  {
+    "id": "RUN-0736",
+    "page": "reports",
+    "action": "收起报告折叠：财务计算数值、公式与解读",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0736.txt"
+  },
+  {
+    "id": "RUN-0737",
+    "page": "reports",
+    "action": "收起报告折叠：查看原始数值与单位",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0737.txt"
+  },
+  {
+    "id": "RUN-0738",
+    "page": "reports",
+    "action": "收起报告折叠：为什么成立／什么会推翻",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0738.txt"
+  },
+  {
+    "id": "RUN-0739",
+    "page": "reports",
+    "action": "收起报告折叠：为什么成立／什么会推翻",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0739.txt"
+  },
+  {
+    "id": "RUN-0740",
+    "page": "reports",
+    "action": "收起报告折叠：为什么成立／什么会推翻",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0740.txt"
+  },
+  {
+    "id": "RUN-0741",
+    "page": "reports",
+    "action": "收起报告折叠：其余 3 条研究观点与反证",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0741.txt"
+  },
+  {
+    "id": "RUN-0742",
+    "page": "reports",
+    "action": "收起报告折叠：为什么成立／什么会推翻",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0742.txt"
+  },
+  {
+    "id": "RUN-0743",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0743.txt"
+  },
+  {
+    "id": "RUN-0744",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0744.txt"
+  },
+  {
+    "id": "RUN-0745",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0745.txt"
+  },
+  {
+    "id": "RUN-0746",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0746.txt"
+  },
+  {
+    "id": "RUN-0747",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0747.txt"
+  },
+  {
+    "id": "RUN-0748",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0748.txt"
+  },
+  {
+    "id": "RUN-0749",
+    "page": "reports",
+    "action": "收起报告折叠：三 · TAM / SAM / SOM：需求、服务边界与现实能力",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0749.txt"
+  },
+  {
+    "id": "RUN-0750",
+    "page": "reports",
+    "action": "收起报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0750.txt"
+  },
+  {
+    "id": "RUN-0751",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0751.txt"
+  },
+  {
+    "id": "RUN-0752",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0752.txt"
+  },
+  {
+    "id": "RUN-0753",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0753.txt"
+  },
+  {
+    "id": "RUN-0754",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0754.txt"
+  },
+  {
+    "id": "RUN-0755",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0755.txt"
+  },
+  {
+    "id": "RUN-0756",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0756.txt"
+  },
+  {
+    "id": "RUN-0757",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0757.txt"
+  },
+  {
+    "id": "RUN-0758",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0758.txt"
+  },
+  {
+    "id": "RUN-0759",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0759.txt"
+  },
+  {
+    "id": "RUN-0760",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0760.txt"
+  },
+  {
+    "id": "RUN-0761",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0761.txt"
+  },
+  {
+    "id": "RUN-0762",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0762.txt"
+  },
+  {
+    "id": "RUN-0763",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0763.txt"
+  },
+  {
+    "id": "RUN-0764",
+    "page": "reports",
+    "action": "收起报告折叠：成熟状态",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0764.txt"
+  },
+  {
+    "id": "RUN-0765",
+    "page": "reports",
+    "action": "收起报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0765.txt"
+  },
+  {
+    "id": "RUN-0766",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0766.txt"
+  },
+  {
+    "id": "RUN-0767",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0767.txt"
+  },
+  {
+    "id": "RUN-0768",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0768.txt"
+  },
+  {
+    "id": "RUN-0769",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0769.txt"
+  },
+  {
+    "id": "RUN-0770",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0770.txt"
+  },
+  {
+    "id": "RUN-0771",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0771.txt"
+  },
+  {
+    "id": "RUN-0772",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0772.txt"
+  },
+  {
+    "id": "RUN-0773",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0773.txt"
+  },
+  {
+    "id": "RUN-0774",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0774.txt"
+  },
+  {
+    "id": "RUN-0775",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0775.txt"
+  },
+  {
+    "id": "RUN-0776",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0776.txt"
+  },
+  {
+    "id": "RUN-0777",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0777.txt"
+  },
+  {
+    "id": "RUN-0778",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0778.txt"
+  },
+  {
+    "id": "RUN-0779",
+    "page": "reports",
+    "action": "收起报告折叠：盈亏平衡条件",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0779.txt"
+  },
+  {
+    "id": "RUN-0780",
+    "page": "reports",
+    "action": "收起报告折叠：分批次跟踪：成熟店、新店或不同客户群",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0780.txt"
+  },
+  {
+    "id": "RUN-0781",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0781.txt"
+  },
+  {
+    "id": "RUN-0782",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0782.txt"
+  },
+  {
+    "id": "RUN-0783",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0783.txt"
+  },
+  {
+    "id": "RUN-0784",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0784.txt"
+  },
+  {
+    "id": "RUN-0785",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0785.txt"
+  },
+  {
+    "id": "RUN-0786",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0786.txt"
+  },
+  {
+    "id": "RUN-0787",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0787.txt"
+  },
+  {
+    "id": "RUN-0788",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0788.txt"
+  },
+  {
+    "id": "RUN-0789",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0789.txt"
+  },
+  {
+    "id": "RUN-0790",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0790.txt"
+  },
+  {
+    "id": "RUN-0791",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0791.txt"
+  },
+  {
+    "id": "RUN-0792",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0792.txt"
+  },
+  {
+    "id": "RUN-0793",
+    "page": "reports",
+    "action": "收起报告折叠：数值性质与来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0793.txt"
+  },
+  {
+    "id": "RUN-0794",
+    "page": "reports",
+    "action": "收起报告折叠：二 · 当前、盈亏平衡、成熟：三个经营状态",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0794.txt"
+  },
+  {
+    "id": "RUN-0795",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0795.txt"
+  },
+  {
+    "id": "RUN-0796",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0796.txt"
+  },
+  {
+    "id": "RUN-0797",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0797.txt"
+  },
+  {
+    "id": "RUN-0798",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0798.txt"
+  },
+  {
+    "id": "RUN-0799",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0799.txt"
+  },
+  {
+    "id": "RUN-0800",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0800.txt"
+  },
+  {
+    "id": "RUN-0801",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0801.txt"
+  },
+  {
+    "id": "RUN-0802",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0802.txt"
+  },
+  {
+    "id": "RUN-0803",
+    "page": "reports",
+    "action": "收起报告折叠：已有证据与可补充来源",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0803.txt"
+  },
+  {
+    "id": "RUN-0804",
+    "page": "reports",
+    "action": "收起报告折叠：一 · 商业模式画布：九项可核验问题",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0804.txt"
+  },
+  {
+    "id": "RUN-0805",
+    "page": "reports",
+    "action": "收起报告折叠：所选报告的集团财务参考值（不代替单位经济输入）",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0805.txt"
+  },
+  {
+    "id": "RUN-0806",
+    "page": "reports",
+    "action": "收起报告折叠：修改研究假设 · 商业画布、三个 UE 与市场规模",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0806.txt"
+  },
+  {
+    "id": "RUN-0807",
+    "page": "reports",
+    "action": "收起报告折叠：免费研究资料：读取状态与缺口",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0807.txt"
+  },
+  {
+    "id": "RUN-0808",
+    "page": "reports",
+    "action": "收起报告折叠：当前保存版本的资料覆盖",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0808.txt"
+  },
+  {
+    "id": "RUN-0809",
+    "page": "reports",
+    "action": "收起报告折叠：研究审阅条件与执行状态",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0809.txt"
+  },
+  {
+    "id": "RUN-0810",
+    "page": "reports",
+    "action": "收起报告折叠：完整日期、币种依据与版本标识",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0810.txt"
+  },
+  {
+    "id": "RUN-0811",
+    "page": "reports",
+    "action": "收起报告折叠：逐项待核验清单（22项）",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0811.txt"
+  },
+  {
+    "id": "RUN-0812",
+    "page": "reports",
+    "action": "收起报告折叠：证据质量与决策限制（栏目齐全不代表已证实）",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0812.txt"
+  },
+  {
+    "id": "RUN-0813",
+    "page": "reports",
+    "action": "收起报告折叠：补充研报出处（可选）",
+    "expected": "返回关闭状态，其他内容仍可读",
+    "status": "通过",
+    "evidence": "RUN-0813.txt"
+  },
+  {
+    "id": "RUN-0814",
+    "page": "reports",
+    "action": "刷新目录终态独立复测",
+    "expected": "目录完成且当前选择有报告，不停留加载",
+    "status": "通过",
+    "evidence": "RUN-0814.txt"
+  },
+  {
+    "id": "RUN-0815",
+    "page": "reports",
+    "action": "阿里 最新尝试 终态独立复测",
+    "expected": "最新尝试948a595acc与最近可复核e376c4ed34按各自状态读取",
+    "status": "未测试",
+    "evidence": "RUN-0815.txt"
+  },
+  {
+    "id": "RUN-0816",
+    "page": "reports",
+    "action": "阿里 最近可复核版本 终态独立复测",
+    "expected": "最新尝试948a595acc与最近可复核e376c4ed34按各自状态读取",
+    "status": "未测试",
+    "evidence": "RUN-0816.txt"
+  },
+  {
+    "id": "RUN-0817",
+    "page": "fixture",
+    "action": "草稿范围隔离 a24",
+    "expected": "其他期间/公司/币种/来源范围不出现A25草稿",
+    "status": "通过",
+    "evidence": "RUN-0817.txt"
+  },
+  {
+    "id": "RUN-0818",
+    "page": "fixture",
+    "action": "草稿范围隔离 b25",
+    "expected": "其他期间/公司/币种/来源范围不出现A25草稿",
+    "status": "通过",
+    "evidence": "RUN-0818.txt"
+  },
+  {
+    "id": "RUN-0819",
+    "page": "fixture",
+    "action": "草稿范围隔离 acny",
+    "expected": "其他期间/公司/币种/来源范围不出现A25草稿",
+    "status": "通过",
+    "evidence": "RUN-0819.txt"
+  },
+  {
+    "id": "RUN-0820",
+    "page": "fixture",
+    "action": "草稿范围隔离 ahkd",
+    "expected": "其他期间/公司/币种/来源范围不出现A25草稿",
+    "status": "通过",
+    "evidence": "RUN-0820.txt"
+  },
+  {
+    "id": "RUN-0821",
+    "page": "fixture",
+    "action": "草稿范围隔离 asource",
+    "expected": "其他期间/公司/币种/来源范围不出现A25草稿",
+    "status": "通过",
+    "evidence": "RUN-0821.txt"
+  },
+  {
+    "id": "RUN-0822",
+    "page": "fixture",
+    "action": "切回原范围草稿恢复",
+    "expected": "A25原值10、来源QA-A25保持",
+    "status": "未测试",
+    "evidence": "RUN-0822.txt"
+  },
+  {
+    "id": "RUN-0823",
+    "page": "fixture",
+    "action": "独立组件浏览器刷新恢复",
+    "expected": "原范围合成草稿10和来源恢复",
+    "status": "未测试",
+    "evidence": "RUN-0823.txt"
+  },
+  {
+    "id": "RUN-0824",
+    "page": "fixture",
+    "action": "模拟本地保存失败",
+    "expected": "明确警告、重试入口可用、当前输入保留，不应用草稿",
+    "status": "未测试",
+    "evidence": "RUN-0824.txt"
+  },
+  {
+    "id": "RUN-0825",
+    "page": "fixture",
+    "action": "保存失败时切换其他公司",
+    "expected": "B范围保持40，不串A的11",
+    "status": "未测试",
+    "evidence": "RUN-0825.txt"
+  },
+  {
+    "id": "RUN-0826",
+    "page": "fixture",
+    "action": "本地保存恢复后重试",
+    "expected": "失败警告消失，仍保留A11，B40未污染",
+    "status": "未测试",
+    "evidence": "RUN-0826.txt"
+  },
+  {
+    "id": "RUN-0827",
+    "page": "fixture",
+    "action": "恢复重试后刷新验证持久化",
+    "expected": "字段值11已持久化",
+    "status": "通过",
+    "evidence": "RUN-0827.txt"
+  },
+  {
+    "id": "RUN-0828",
+    "page": "fixture",
+    "action": "本地删除草稿失败时反馈",
+    "expected": "当前字段清除，持久化失败明确警告，其他草稿仍有",
+    "status": "未测试",
+    "evidence": "RUN-0828.txt"
+  },
+  {
+    "id": "RUN-0829",
+    "page": "fixture",
+    "action": "删除重试刷新后的逐项隔离",
+    "expected": "FCFF为空且另一字段20仍在",
+    "status": "通过",
+    "evidence": "RUN-0829.txt"
+  },
+  {
+    "id": "RUN-0830",
+    "page": "fixture",
+    "action": "模拟本地读取不可用",
+    "expected": "读取失败明确提示，不能称草稿已恢复",
+    "status": "未测试",
+    "evidence": "RUN-0830.txt"
+  },
+  {
+    "id": "RUN-0831",
+    "page": "fixture",
+    "action": "读取能力恢复后",
+    "expected": "已存的20重新出现，未进入计算",
+    "status": "未测试",
+    "evidence": "RUN-0831.txt"
+  },
+  {
+    "id": "RUN-0832",
+    "page": "fixture",
+    "action": "后来快照已有数值时阻止草稿覆盖",
+    "expected": "已有FCFF7不能被草稿99覆盖，应明确提示",
+    "status": "未测试",
+    "evidence": "RUN-0832.txt"
+  },
+  {
+    "id": "RUN-0833",
+    "page": "fixture",
+    "action": "草稿来源超长",
+    "expected": "明确提示超长且不声称已保存",
+    "status": "未测试",
+    "evidence": "RUN-0833.txt"
+  },
+  {
+    "id": "RUN-0834",
+    "page": "fixture",
+    "action": "超长草稿修正后",
+    "expected": "错误消失，正常草稿与其他范围不被删除",
+    "status": "未测试",
+    "evidence": "RUN-0834.txt"
+  },
+  {
+    "id": "RUN-0835",
+    "page": "biz",
+    "action": "完整范围经营组合导出 html",
+    "expected": "完整原始报告和所选经营版本均包含，QA假设与来源保留",
+    "status": "未测试",
+    "evidence": "RUN-0835.txt"
+  },
+  {
+    "id": "RUN-0836",
+    "page": "biz",
+    "action": "完整范围经营组合导出 pdf",
+    "expected": "完整原始报告和所选经营版本均包含，QA假设与来源保留",
+    "status": "未测试",
+    "evidence": "RUN-0836.txt"
+  },
+  {
+    "id": "RUN-0837",
+    "page": "biz",
+    "action": "完整范围经营组合导出 docx",
+    "expected": "完整原始报告和所选经营版本均包含，QA假设与来源保留",
+    "status": "未测试",
+    "evidence": "RUN-0837.txt"
+  },
+  {
+    "id": "RUN-0838",
+    "page": "reports",
+    "action": "阿里完整报告实际导出 pdf",
+    "expected": "已选e376版本、2026-03-31期间、缺模型说明和核验附录保留",
+    "status": "未测试",
+    "evidence": "RUN-0838.txt"
+  },
+  {
+    "id": "RUN-0839",
+    "page": "reports",
+    "action": "阿里完整报告实际导出 docx",
+    "expected": "已选e376版本、2026-03-31期间、缺模型说明和核验附录保留",
+    "status": "未测试",
+    "evidence": "RUN-0839.txt"
+  },
+  {
+    "id": "RUN-0840",
+    "page": "home",
+    "action": "同业银行三家公司可比样本实际请求",
+    "expected": "资格、期间、剔除原因和最少3个样本限制明确",
+    "status": "未测试",
+    "evidence": "RUN-0840.txt"
+  },
+  {
+    "id": "RUN-0841",
+    "page": "iso",
+    "action": "白酒样品四项渠道假设与来源",
+    "expected": "仅作为用户研究假设，校正前后差异与来源明确",
+    "status": "未测试",
+    "evidence": "RUN-0841.txt"
+  },
+  {
+    "id": "RUN-0842",
+    "page": "iso",
+    "action": "当前日期合成白酒渠道 高端",
+    "expected": "按各层级校正并标注假设来源，不采用过期数据",
+    "status": "未测试",
+    "evidence": "RUN-0842.txt"
+  },
+  {
+    "id": "RUN-0843",
+    "page": "iso",
+    "action": "当前日期合成白酒渠道 次高端",
+    "expected": "按各层级校正并标注假设来源，不采用过期数据",
+    "status": "未测试",
+    "evidence": "RUN-0843.txt"
+  },
+  {
+    "id": "RUN-0844",
+    "page": "iso",
+    "action": "当前日期合成白酒渠道 区域",
+    "expected": "按各层级校正并标注假设来源，不采用过期数据",
+    "status": "未测试",
+    "evidence": "RUN-0844.txt"
+  },
+  {
+    "id": "RUN-0845",
+    "page": "iso",
+    "action": "白酒渠道假设恢复",
+    "expected": "清空合成渠道，恢复基础样品；未写入真实公司财务",
+    "status": "未测试",
+    "evidence": "RUN-0845.txt"
+  },
+  {
+    "id": "RUN-0846",
+    "page": "home",
+    "action": "银行可比样本终态",
+    "expected": "金融公司排除原因明确，不把0家当作均值零",
+    "status": "不适用",
+    "evidence": "RUN-0846.txt"
+  },
+  {
+    "id": "RUN-0847",
+    "page": "home",
+    "action": "普通白酒企业三家可比样本请求",
+    "expected": "至少3家同期间同标签样本才允许带入倍数",
+    "status": "未测试",
+    "evidence": "RUN-0847.txt"
+  },
+  {
+    "id": "RUN-0848",
+    "page": "home",
+    "action": "普通白酒三样本最终结果：不足三家禁止带入",
+    "expected": "样本不足时不提供可应用均值，列出排除原因",
+    "status": "通过",
+    "evidence": "RUN-0848.txt"
+  },
+  {
+    "id": "RUN-0849",
+    "page": "biz",
+    "action": "按当前成本反推盈亏平衡状态",
+    "expected": "条件与当前状态同期间同成本，50交易量时利润为0，保存版本不自动改变",
+    "status": "未测试",
+    "evidence": "RUN-0849.txt"
+  },
+  {
+    "id": "RUN-0850",
+    "page": "reports",
+    "action": "已保存阿里报告敏感性切换 PE · HKD",
+    "expected": "所选模型、HKD单位与敏感性数值对应；不能改写保存时假设",
+    "status": "未测试",
+    "evidence": "RUN-0850.txt"
+  },
+  {
+    "id": "RUN-0851",
+    "page": "reports",
+    "action": "已保存阿里报告敏感性切换 PS · HKD",
+    "expected": "所选模型、HKD单位与敏感性数值对应；不能改写保存时假设",
+    "status": "未测试",
+    "evidence": "RUN-0851.txt"
+  },
+  {
+    "id": "RUN-0852",
+    "page": "reports",
+    "action": "已保存阿里报告敏感性切换 DDM · HKD",
+    "expected": "所选模型、HKD单位与敏感性数值对应；不能改写保存时假设",
+    "status": "未测试",
+    "evidence": "RUN-0852.txt"
+  },
+  {
+    "id": "RUN-0853",
+    "page": "reports",
+    "action": "已保存阿里报告敏感性切换 PEG · HKD",
+    "expected": "所选模型、HKD单位与敏感性数值对应；不能改写保存时假设",
+    "status": "未测试",
+    "evidence": "RUN-0853.txt"
+  },
+  {
+    "id": "RUN-0854",
+    "page": "reports",
+    "action": "已保存阿里报告敏感性切换 PB · HKD",
+    "expected": "所选模型、HKD单位与敏感性数值对应；不能改写保存时假设",
+    "status": "未测试",
+    "evidence": "RUN-0854.txt"
+  },
+  {
+    "id": "RUN-0855",
+    "page": "studio",
+    "action": "组合风险表单条件入口清单复核",
+    "expected": "虚构演示可编辑，不能误认为真实持仓",
+    "status": "未测试",
+    "evidence": "RUN-0855.txt"
+  },
+  {
+    "id": "RUN-0856",
+    "page": "biz",
+    "action": "反推后明确重算盈亏平衡状态",
+    "expected": "50交易量时经营利润0；保存版本仍可恢复",
+    "status": "未测试",
+    "evidence": "RUN-0856.txt"
+  },
+  {
+    "id": "RUN-0857",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 数据来源、股息与财务口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0857.txt"
+  },
+  {
+    "id": "RUN-0858",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 盈利质量 · 报表利润不等于可持续利润",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0858.txt"
+  },
+  {
+    "id": "RUN-0859",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PE582 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0859.txt"
+  },
+  {
+    "id": "RUN-0860",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PS291.89 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0860.txt"
+  },
+  {
+    "id": "RUN-0861",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / DCF350.62 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0861.txt"
+  },
+  {
+    "id": "RUN-0862",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / DDM86.98 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0862.txt"
+  },
+  {
+    "id": "RUN-0863",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PEG436.5 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0863.txt"
+  },
+  {
+    "id": "RUN-0864",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PB149.37 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0864.txt"
+  },
+  {
+    "id": "RUN-0865",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / EV/EBITDA352.5 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0865.txt"
+  },
+  {
+    "id": "RUN-0866",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 情景、参数依据与模型推导",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0866.txt"
+  },
+  {
+    "id": "RUN-0867",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PE · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0867.txt"
+  },
+  {
+    "id": "RUN-0868",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0868.txt"
+  },
+  {
+    "id": "RUN-0869",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0869.txt"
+  },
+  {
+    "id": "RUN-0870",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0870.txt"
+  },
+  {
+    "id": "RUN-0871",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0871.txt"
+  },
+  {
+    "id": "RUN-0872",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0872.txt"
+  },
+  {
+    "id": "RUN-0873",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PS · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0873.txt"
+  },
+  {
+    "id": "RUN-0874",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0874.txt"
+  },
+  {
+    "id": "RUN-0875",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0875.txt"
+  },
+  {
+    "id": "RUN-0876",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0876.txt"
+  },
+  {
+    "id": "RUN-0877",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0877.txt"
+  },
+  {
+    "id": "RUN-0878",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0878.txt"
+  },
+  {
+    "id": "RUN-0879",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / DCF · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0879.txt"
+  },
+  {
+    "id": "RUN-0880",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 已核对年报：资本支出、股数与权益桥接参考",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0880.txt"
+  },
+  {
+    "id": "RUN-0881",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0881.txt"
+  },
+  {
+    "id": "RUN-0882",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0882.txt"
+  },
+  {
+    "id": "RUN-0883",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0883.txt"
+  },
+  {
+    "id": "RUN-0884",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0884.txt"
+  },
+  {
+    "id": "RUN-0885",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0885.txt"
+  },
+  {
+    "id": "RUN-0886",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / DDM · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0886.txt"
+  },
+  {
+    "id": "RUN-0887",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0887.txt"
+  },
+  {
+    "id": "RUN-0888",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0888.txt"
+  },
+  {
+    "id": "RUN-0889",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0889.txt"
+  },
+  {
+    "id": "RUN-0890",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0890.txt"
+  },
+  {
+    "id": "RUN-0891",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0891.txt"
+  },
+  {
+    "id": "RUN-0892",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PEG · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0892.txt"
+  },
+  {
+    "id": "RUN-0893",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0893.txt"
+  },
+  {
+    "id": "RUN-0894",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0894.txt"
+  },
+  {
+    "id": "RUN-0895",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0895.txt"
+  },
+  {
+    "id": "RUN-0896",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0896.txt"
+  },
+  {
+    "id": "RUN-0897",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0897.txt"
+  },
+  {
+    "id": "RUN-0898",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / PB · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0898.txt"
+  },
+  {
+    "id": "RUN-0899",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0899.txt"
+  },
+  {
+    "id": "RUN-0900",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0900.txt"
+  },
+  {
+    "id": "RUN-0901",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0901.txt"
+  },
+  {
+    "id": "RUN-0902",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0902.txt"
+  },
+  {
+    "id": "RUN-0903",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0903.txt"
+  },
+  {
+    "id": "RUN-0904",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / EV/EBITDA · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0904.txt"
+  },
+  {
+    "id": "RUN-0905",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 已核对年报：资本支出、股数与权益桥接参考",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0905.txt"
+  },
+  {
+    "id": "RUN-0906",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0906.txt"
+  },
+  {
+    "id": "RUN-0907",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0907.txt"
+  },
+  {
+    "id": "RUN-0908",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0908.txt"
+  },
+  {
+    "id": "RUN-0909",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0909.txt"
+  },
+  {
+    "id": "RUN-0910",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0910.txt"
+  },
+  {
+    "id": "RUN-0911",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 核对财务字段与原始来源",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0911.txt"
+  },
+  {
+    "id": "RUN-0912",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 🔍 交叉验算日志（3 项）",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0912.txt"
+  },
+  {
+    "id": "RUN-0913",
+    "page": "analysis",
+    "action": "逐项折叠 pageOverview / 财务质量、现金转化与折现率敏感性",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0913.txt"
+  },
+  {
+    "id": "RUN-0914",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 数据缺口与来源（10项可补）",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0914.txt"
+  },
+  {
+    "id": "RUN-0915",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 盈利质量 · 报表利润不等于可持续利润",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0915.txt"
+  },
+  {
+    "id": "RUN-0916",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PE582 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0916.txt"
+  },
+  {
+    "id": "RUN-0917",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PS291.89 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0917.txt"
+  },
+  {
+    "id": "RUN-0918",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / DCF350.62 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0918.txt"
+  },
+  {
+    "id": "RUN-0919",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / DDM86.98 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0919.txt"
+  },
+  {
+    "id": "RUN-0920",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PEG436.5 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0920.txt"
+  },
+  {
+    "id": "RUN-0921",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PB149.37 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0921.txt"
+  },
+  {
+    "id": "RUN-0922",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / EV/EBITDA352.5 HKD/股",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0922.txt"
+  },
+  {
+    "id": "RUN-0923",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 情景、参数依据与模型推导",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0923.txt"
+  },
+  {
+    "id": "RUN-0924",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PE · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0924.txt"
+  },
+  {
+    "id": "RUN-0925",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0925.txt"
+  },
+  {
+    "id": "RUN-0926",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0926.txt"
+  },
+  {
+    "id": "RUN-0927",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0927.txt"
+  },
+  {
+    "id": "RUN-0928",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0928.txt"
+  },
+  {
+    "id": "RUN-0929",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0929.txt"
+  },
+  {
+    "id": "RUN-0930",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PS · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0930.txt"
+  },
+  {
+    "id": "RUN-0931",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0931.txt"
+  },
+  {
+    "id": "RUN-0932",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0932.txt"
+  },
+  {
+    "id": "RUN-0933",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0933.txt"
+  },
+  {
+    "id": "RUN-0934",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0934.txt"
+  },
+  {
+    "id": "RUN-0935",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0935.txt"
+  },
+  {
+    "id": "RUN-0936",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / DCF · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0936.txt"
+  },
+  {
+    "id": "RUN-0937",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 已核对年报：资本支出、股数与权益桥接参考",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0937.txt"
+  },
+  {
+    "id": "RUN-0938",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0938.txt"
+  },
+  {
+    "id": "RUN-0939",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0939.txt"
+  },
+  {
+    "id": "RUN-0940",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0940.txt"
+  },
+  {
+    "id": "RUN-0941",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0941.txt"
+  },
+  {
+    "id": "RUN-0942",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0942.txt"
+  },
+  {
+    "id": "RUN-0943",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / DDM · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0943.txt"
+  },
+  {
+    "id": "RUN-0944",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0944.txt"
+  },
+  {
+    "id": "RUN-0945",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0945.txt"
+  },
+  {
+    "id": "RUN-0946",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0946.txt"
+  },
+  {
+    "id": "RUN-0947",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0947.txt"
+  },
+  {
+    "id": "RUN-0948",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0948.txt"
+  },
+  {
+    "id": "RUN-0949",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PEG · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0949.txt"
+  },
+  {
+    "id": "RUN-0950",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0950.txt"
+  },
+  {
+    "id": "RUN-0951",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0951.txt"
+  },
+  {
+    "id": "RUN-0952",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0952.txt"
+  },
+  {
+    "id": "RUN-0953",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0953.txt"
+  },
+  {
+    "id": "RUN-0954",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0954.txt"
+  },
+  {
+    "id": "RUN-0955",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / PB · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0955.txt"
+  },
+  {
+    "id": "RUN-0956",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0956.txt"
+  },
+  {
+    "id": "RUN-0957",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0957.txt"
+  },
+  {
+    "id": "RUN-0958",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0958.txt"
+  },
+  {
+    "id": "RUN-0959",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0959.txt"
+  },
+  {
+    "id": "RUN-0960",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0960.txt"
+  },
+  {
+    "id": "RUN-0961",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / EV/EBITDA · 情景 / 参数依据",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0961.txt"
+  },
+  {
+    "id": "RUN-0962",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 已核对年报：资本支出、股数与权益桥接参考",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0962.txt"
+  },
+  {
+    "id": "RUN-0963",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 本次固定假设与口径",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0963.txt"
+  },
+  {
+    "id": "RUN-0964",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 悲观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0964.txt"
+  },
+  {
+    "id": "RUN-0965",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 基准 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0965.txt"
+  },
+  {
+    "id": "RUN-0966",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 乐观 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0966.txt"
+  },
+  {
+    "id": "RUN-0967",
+    "page": "analysis",
+    "action": "逐项折叠 pageValuation / 极端压力 · 实际输入",
+    "expected": "展开后内容可读，随后逐项收起",
+    "status": "通过",
+    "evidence": "RUN-0967.txt"
+  },
+  {
+    "id": "RUN-0968",
+    "page": "analysis",
+    "action": "概览卡片 PE582 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "通过",
+    "evidence": "RUN-0968.txt"
+  },
+  {
+    "id": "RUN-0969",
+    "page": "analysis",
+    "action": "概览卡片 PS291.89 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "失败",
+    "evidence": "RUN-0969.txt"
+  },
+  {
+    "id": "RUN-0970",
+    "page": "analysis",
+    "action": "概览卡片 DCF350.62 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "失败",
+    "evidence": "RUN-0970.txt"
+  },
+  {
+    "id": "RUN-0971",
+    "page": "analysis",
+    "action": "概览卡片 DDM86.98 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "失败",
+    "evidence": "RUN-0971.txt"
+  },
+  {
+    "id": "RUN-0972",
+    "page": "analysis",
+    "action": "概览卡片 PEG436.5 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "通过",
+    "evidence": "RUN-0972.txt"
+  },
+  {
+    "id": "RUN-0973",
+    "page": "analysis",
+    "action": "概览卡片 PB149.37 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "失败",
+    "evidence": "RUN-0973.txt"
+  },
+  {
+    "id": "RUN-0974",
+    "page": "analysis",
+    "action": "概览卡片 EV/EBITDA352.5 HKD/股 / 调整本次假设",
+    "expected": "进入估值步骤并选中此模型",
+    "status": "失败",
+    "evidence": "RUN-0974.txt"
+  },
+  {
+    "id": "RUN-0975",
+    "page": "analysis",
+    "action": "概览卡片 PE582 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0975.txt"
+  },
+  {
+    "id": "RUN-0976",
+    "page": "analysis",
+    "action": "概览卡片 PS291.89 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0976.txt"
+  },
+  {
+    "id": "RUN-0977",
+    "page": "analysis",
+    "action": "概览卡片 DCF350.62 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0977.txt"
+  },
+  {
+    "id": "RUN-0978",
+    "page": "analysis",
+    "action": "概览卡片 DDM86.98 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0978.txt"
+  },
+  {
+    "id": "RUN-0979",
+    "page": "analysis",
+    "action": "概览卡片 PEG436.5 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0979.txt"
+  },
+  {
+    "id": "RUN-0980",
+    "page": "analysis",
+    "action": "概览卡片 PB149.37 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0980.txt"
+  },
+  {
+    "id": "RUN-0981",
+    "page": "analysis",
+    "action": "概览卡片 EV/EBITDA352.5 HKD/股 / 核对原始数据",
+    "expected": "打开本快照原始来源与审计字段",
+    "status": "通过",
+    "evidence": "RUN-0981.txt"
+  },
+  {
+    "id": "RUN-0982",
+    "page": "analysis",
+    "action": "缺口区快捷操作 查看数据来源",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "通过",
+    "evidence": "RUN-0982.txt"
+  },
+  {
+    "id": "RUN-0983",
+    "page": "analysis",
+    "action": "缺口区快捷操作 查看可用模型",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "通过",
+    "evidence": "RUN-0983.txt"
+  },
+  {
+    "id": "RUN-0984",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 PE 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "通过",
+    "evidence": "RUN-0984.txt"
+  },
+  {
+    "id": "RUN-0985",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 PS 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "失败",
+    "evidence": "RUN-0985.txt"
+  },
+  {
+    "id": "RUN-0986",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 DCF 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "失败",
+    "evidence": "RUN-0986.txt"
+  },
+  {
+    "id": "RUN-0987",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 DDM 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "失败",
+    "evidence": "RUN-0987.txt"
+  },
+  {
+    "id": "RUN-0988",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 PEG 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "通过",
+    "evidence": "RUN-0988.txt"
+  },
+  {
+    "id": "RUN-0989",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 PB 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "失败",
+    "evidence": "RUN-0989.txt"
+  },
+  {
+    "id": "RUN-0990",
+    "page": "analysis",
+    "action": "缺口区快捷操作 调整 EV/EBITDA 假设",
+    "expected": "来源跳转可见；调整快捷操作选中相应模型",
+    "status": "失败",
+    "evidence": "RUN-0990.txt"
+  },
+  {
+    "id": "RUN-0991",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 PE",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0991.txt"
+  },
+  {
+    "id": "RUN-0992",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 PS",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0992.txt"
+  },
+  {
+    "id": "RUN-0993",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 DCF",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0993.txt"
+  },
+  {
+    "id": "RUN-0994",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 DDM",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0994.txt"
+  },
+  {
+    "id": "RUN-0995",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 PEG",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0995.txt"
+  },
+  {
+    "id": "RUN-0996",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 PB",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0996.txt"
+  },
+  {
+    "id": "RUN-0997",
+    "page": "analysis",
+    "action": "概览卡片点估值复核 EV/EBITDA",
+    "expected": "点估值假设切换，分布模型可保留；提示两者区别",
+    "status": "通过",
+    "evidence": "RUN-0997.txt"
+  },
+  {
+    "id": "RUN-0998",
+    "page": "analysis",
+    "action": "缺口区点估值复核 PE",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-0998.txt"
+  },
+  {
+    "id": "RUN-0999",
+    "page": "analysis",
+    "action": "缺口区点估值复核 PS",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-0999.txt"
+  },
+  {
+    "id": "RUN-1000",
+    "page": "analysis",
+    "action": "缺口区点估值复核 DCF",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-1000.txt"
+  },
+  {
+    "id": "RUN-1001",
+    "page": "analysis",
+    "action": "缺口区点估值复核 DDM",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-1001.txt"
+  },
+  {
+    "id": "RUN-1002",
+    "page": "analysis",
+    "action": "缺口区点估值复核 PEG",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-1002.txt"
+  },
+  {
+    "id": "RUN-1003",
+    "page": "analysis",
+    "action": "缺口区点估值复核 PB",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-1003.txt"
+  },
+  {
+    "id": "RUN-1004",
+    "page": "analysis",
+    "action": "缺口区点估值复核 EV/EBITDA",
+    "expected": "编辑标题和参数对应目标模型，分布选择保持显式区别",
+    "status": "通过",
+    "evidence": "RUN-1004.txt"
+  },
+  {
+    "id": "RUN-1005",
+    "page": "economy",
+    "action": "补测折叠 观察窗口与定位依据",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1005.txt"
+  },
+  {
+    "id": "RUN-1006",
+    "page": "economy",
+    "action": "补测折叠 观察窗口与定位依据",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1006.txt"
+  },
+  {
+    "id": "RUN-1007",
+    "page": "economy",
+    "action": "补测折叠 当前数值、来源和趋势计算明细",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1007.txt"
+  },
+  {
+    "id": "RUN-1008",
+    "page": "economy",
+    "action": "补测折叠 中国 · 趋势计算明细",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1008.txt"
+  },
+  {
+    "id": "RUN-1009",
+    "page": "economy",
+    "action": "补测折叠 gdp · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1009.txt"
+  },
+  {
+    "id": "RUN-1010",
+    "page": "economy",
+    "action": "补测折叠 cpi · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1010.txt"
+  },
+  {
+    "id": "RUN-1011",
+    "page": "economy",
+    "action": "补测折叠 美国 · 趋势计算明细",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1011.txt"
+  },
+  {
+    "id": "RUN-1012",
+    "page": "economy",
+    "action": "补测折叠 gdp · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1012.txt"
+  },
+  {
+    "id": "RUN-1013",
+    "page": "economy",
+    "action": "补测折叠 cpi · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1013.txt"
+  },
+  {
+    "id": "RUN-1014",
+    "page": "economy",
+    "action": "补测折叠 美国实际GDP（季调环比折年率） · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1014.txt"
+  },
+  {
+    "id": "RUN-1015",
+    "page": "economy",
+    "action": "补测折叠 美国总体CPI（未季调同比） · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1015.txt"
+  },
+  {
+    "id": "RUN-1016",
+    "page": "economy",
+    "action": "补测折叠 美国核心CPI（未季调同比） · 下行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1016.txt"
+  },
+  {
+    "id": "RUN-1017",
+    "page": "economy",
+    "action": "补测折叠 美国总体CPI（季调环比） · 上行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1017.txt"
+  },
+  {
+    "id": "RUN-1018",
+    "page": "economy",
+    "action": "补测折叠 美国核心CPI（季调环比） · 横盘",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1018.txt"
+  },
+  {
+    "id": "RUN-1019",
+    "page": "economy",
+    "action": "补测折叠 美国实际GDP水平（季调折年） · 上行",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1019.txt"
+  },
+  {
+    "id": "RUN-1020",
+    "page": "economy",
+    "action": "补测折叠 逐年数值、来源与统计对照",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1020.txt"
+  },
+  {
+    "id": "RUN-1021",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1021.txt"
+  },
+  {
+    "id": "RUN-1022",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1022.txt"
+  },
+  {
+    "id": "RUN-1023",
+    "page": "economy",
+    "action": "补测折叠 较早出版物（1份）",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1023.txt"
+  },
+  {
+    "id": "RUN-1024",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读，未执行破坏性最终动作",
+    "status": "通过",
+    "evidence": "RUN-1024.txt"
+  },
+  {
+    "id": "RUN-1025",
+    "page": "economy",
+    "action": "补测折叠 统计假设、敏感性与缺口",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1025.txt"
+  },
+  {
+    "id": "RUN-1026",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1026.txt"
+  },
+  {
+    "id": "RUN-1027",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1027.txt"
+  },
+  {
+    "id": "RUN-1028",
+    "page": "economy",
+    "action": "补测折叠 较早出版物（1份）",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1028.txt"
+  },
+  {
+    "id": "RUN-1029",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1029.txt"
+  },
+  {
+    "id": "RUN-1030",
+    "page": "economy",
+    "action": "补测折叠 统计假设、敏感性与缺口",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1030.txt"
+  },
+  {
+    "id": "RUN-1031",
+    "page": "economy",
+    "action": "补测折叠 来源、定位与口径",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1031.txt"
+  },
+  {
+    "id": "RUN-1032",
+    "page": "economy",
+    "action": "补测折叠 统计假设、敏感性与缺口",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1032.txt"
+  },
+  {
+    "id": "RUN-1033",
+    "page": "economy",
+    "action": "补测折叠 指标口径、统计截期与回测摘要",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1033.txt"
+  },
+  {
+    "id": "RUN-1034",
+    "page": "economy",
+    "action": "补测折叠 来源版本、更新时间与运行状态",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1034.txt"
+  },
+  {
+    "id": "RUN-1035",
+    "page": "economy",
+    "action": "补测折叠 常见冲击的研究假说与传导限制",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1035.txt"
+  },
+  {
+    "id": "RUN-1036",
+    "page": "economy",
+    "action": "补测折叠 条件冲击推演 · 假设变化如何传导",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1036.txt"
+  },
+  {
+    "id": "RUN-1037",
+    "page": "economy",
+    "action": "补测折叠 宏观报告 · 保存、读取与导出",
+    "expected": "展开后说明与数据可读",
+    "status": "通过",
+    "evidence": "RUN-1037.txt"
+  },
+  {
+    "id": "RUN-1038",
+    "page": "studio",
+    "action": "补测折叠 核对财务、假设与渠道输入",
+    "expected": "展开后核对输入、版本、组合JSON入口",
+    "status": "通过",
+    "evidence": "RUN-1038.txt"
+  },
+  {
+    "id": "RUN-1039",
+    "page": "studio",
+    "action": "补测折叠 本机已保存的报告",
+    "expected": "展开后核对输入、版本、组合JSON入口",
+    "status": "通过",
+    "evidence": "RUN-1039.txt"
+  },
+  {
+    "id": "RUN-1040",
+    "page": "studio",
+    "action": "补测折叠 高级：查看或导入组合 JSON",
+    "expected": "展开后核对输入、版本、组合JSON入口",
+    "status": "通过",
+    "evidence": "RUN-1040.txt"
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "name": "多持仓多情景部分输入基线",
+  "fields": [
+    {
+      "field": "capital",
+      "value": "1000000"
+    },
+    {
+      "field": "currency",
+      "value": "CNY"
+    },
+    {
+      "field": "horizon",
+      "value": "12个月"
+    },
+    {
+      "field": "funding_code",
+      "value": ""
+    },
+    {
+      "field": "basis",
+      "value": "虚构演示：不是用户组合或真实预测"
+    },
+    {
+      "field": "cash_weight",
+      "value": "60"
+    },
+    {
+      "field": "cash_reserve",
+      "value": "20"
+    },
+    {
+      "field": "loss_budget",
+      "value": "10"
+    },
+    {
+      "field": "company_cap",
+      "value": "15"
+    },
+    {
+      "field": "sector_cap",
+      "value": "50"
+    },
+    {
+      "field": "country_cap",
+      "value": "100"
+    },
+    {
+      "field": "liquidity_cap",
+      "value": "10"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-B"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-A"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "weight",
+      "value": "40"
+    },
+    {
+      "field": "code",
+      "value": "QA-SECOND"
+    },
+    {
+      "field": "sector",
+      "value": ""
+    },
+    {
+      "field": "country",
+      "value": ""
+    },
+    {
+      "field": "weight",
+      "value": ""
+    },
+    {
+      "field": "name",
+      "value": "消费共同下行（虚构）"
+    },
+    {
+      "field": "source",
+      "value": "人为演示假设，未校准"
+    },
+    {
+      "field": "target_loss",
+      "value": "40"
+    },
+    {
+      "field": "loss",
+      "value": "20"
+    },
+    {
+      "field": "loss",
+      "value": ""
+    },
+    {
+      "field": "name",
+      "value": "QA未完成第二情景"
+    },
+    {
+      "field": "source",
+      "value": ""
+    },
+    {
+      "field": "target_loss",
+      "value": ""
+    },
+    {
+      "field": "loss",
+      "value": "0"
+    },
+    {
+      "field": "loss",
+      "value": "-12.5"
+    }
+  ],
+  "output": "输入已改变，请重新计算。",
+  "raw": "",
+  "review": "QA复盘隔离值，不能串入风险",
+  "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。"
+}

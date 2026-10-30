@@ -1,0 +1,13 @@
+{
+  "name": "后退隔离重复复测",
+  "review": {
+    "fMetric": "QA计数",
+    "fPeriod": "",
+    "fPrediction": "0",
+    "fSource": "",
+    "fThesis": "QA-P1：真实用户输入的复盘草稿，非财务数据",
+    "fTolerance": "",
+    "fVersion": ""
+  },
+  "riskForm": "FORM"
+}

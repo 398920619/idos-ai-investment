@@ -1,0 +1,39 @@
+{
+  "name": "最终窄屏标签对齐",
+  "fields": {
+    "dhMDate": {
+      "direction": "column",
+      "label": [
+        "指标日期"
+      ],
+      "left": 62,
+      "right": 706
+    },
+    "dhMetric": {
+      "direction": "column",
+      "label": [
+        "指标名称"
+      ],
+      "left": 62,
+      "right": 706
+    },
+    "dhUnit": {
+      "direction": "column",
+      "label": [
+        "指标单位"
+      ],
+      "left": 62,
+      "right": 706
+    },
+    "dhValue": {
+      "direction": "column",
+      "label": [
+        "指标数值"
+      ],
+      "left": 62,
+      "right": 706
+    }
+  },
+  "overflow": false,
+  "width": 768
+}

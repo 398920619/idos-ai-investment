@@ -1,0 +1,356 @@
+--- before/idos_app/static/app.js
++++ after/idos_app/static/app.js
+@@ -55,6 +55,7 @@
+ }
+ 
+ function clearDependentResults(){
++  syncDataEntryDrafts();
+   RESULT_REVISION++;
+   MASTER_REQUEST++; EXPERT_REQUEST++; BACKTEST_REQUEST++; DATA_HUB_REQUEST++;
+   DATA_COLLECT_REQUEST++; DATA_NOTE_REQUEST++; DATA_METRIC_REQUEST++; MATERIALS_REQUEST++;
+@@ -927,6 +928,68 @@
+ }
+ 
+ /* ---------------- ⑩ 数据记录中心 ---------------- */
++// Form ownership follows the displayed company, never the pending search query.
++const DATA_ENTRY_FIELDS={note:['dhTitle','dhContent','dhDate','dhSource','dhUrl'],metric:['dhMetric','dhValue','dhUnit','dhMDate']};
++const DATA_ENTRY_DRAFTS=new Map(),DATA_ENTRY_STORAGE_FAILED=new Set();
++let DATA_ENTRY_SCOPE=null;
++function dataEntryScope(){
++  const data=CURRENT?.data,code=String(data?.code||'').trim().toUpperCase();
++  return code?JSON.stringify([String(data.market||''),code]):null;
++}
++function dataEntryValues(kind){return Object.fromEntries((kind?DATA_ENTRY_FIELDS[kind]:Object.values(DATA_ENTRY_FIELDS).flat()).map(id=>[id,String(el(id)?.value??'')]));}
++function dataEntryStorageKey(scope){return 'idos-data-entry-draft-v1/'+encodeURIComponent(scope);}
++function persistDataEntryDraft(scope,values){
++  DATA_ENTRY_DRAFTS.set(scope,{...values});
++  try{sessionStorage.setItem(dataEntryStorageKey(scope),JSON.stringify({version:1,scope,fields:values}));DATA_ENTRY_STORAGE_FAILED.delete(scope);}
++  catch(_){DATA_ENTRY_STORAGE_FAILED.add(scope);}
++}
++function readDataEntryDraft(scope){
++  if(DATA_ENTRY_DRAFTS.has(scope))return {...DATA_ENTRY_DRAFTS.get(scope)};
++  const empty=Object.fromEntries(Object.values(DATA_ENTRY_FIELDS).flat().map(id=>[id,'']));
++  try{
++    const raw=sessionStorage.getItem(dataEntryStorageKey(scope));
++    if(raw){
++      const saved=JSON.parse(raw);
++      if(saved?.version!==1||saved.scope!==scope||!saved.fields||!Object.keys(empty).every(id=>typeof saved.fields[id]==='string'))throw Error('草稿格式不兼容');
++      for(const id of Object.keys(empty))empty[id]=saved.fields[id];
++    }
++  }catch(_){DATA_ENTRY_STORAGE_FAILED.add(scope);}
++  DATA_ENTRY_DRAFTS.set(scope,empty);return {...empty};
++}
++function dataEntryDraftStatus(){
++  const data=CURRENT?.data;
++  const text=DATA_ENTRY_SCOPE&&data?'当前录入归属：'+(data.name||data.code)+'（'+data.code+'）。观察和指标草稿按公司、市场隔离，未保存不入库，内容未核验。'+
++    (DATA_ENTRY_STORAGE_FAILED.has(DATA_ENTRY_SCOPE)?' 无法在本标签页暂存；切换公司的当前页草稿仍保留，离页或刷新前请先复制。':' 草稿已在本标签页暂存。'):'请先分析公司，再填写和保存观察或指标。';
++  for(const id of ['dhDraftStatus','dhMetricDraftStatus']){const target=el(id);if(target&&target.textContent!==text)target.textContent=text;}
++}
++function rememberDataEntryDraft(){if(DATA_ENTRY_SCOPE){persistDataEntryDraft(DATA_ENTRY_SCOPE,dataEntryValues());dataEntryDraftStatus();}}
++function applyDataEntryDraft(values){for(const [id,value]of Object.entries(values)){if(el(id))el(id).value=value;}}
++function syncDataEntryDrafts(restore=false){
++  const next=dataEntryScope();
++  if(next===DATA_ENTRY_SCOPE){if(restore&&next){applyDataEntryDraft(readDataEntryDraft(next));dataEntryDraftStatus();}return;}
++  rememberDataEntryDraft();DATA_ENTRY_SCOPE=next;
++  applyDataEntryDraft(next?readDataEntryDraft(next):Object.fromEntries(Object.keys(dataEntryValues()).map(id=>[id,''])));
++  dataEntryDraftStatus();
++}
++function ensureDataEntryScope(){
++  if(!dataEntryScope()){toast('请先分析一只股票');return false;}
++  if(DATA_ENTRY_SCOPE!==dataEntryScope()){
++    syncDataEntryDrafts();toast('公司已改变，已切换到该公司的草稿，请核对后再保存。');return false;
++  }
++  return true;
++}
++function clearSavedDataEntry(scope,kind,sent,clearIds){
++  const active=DATA_ENTRY_SCOPE===scope&&dataEntryScope()===scope;
++  if(active)rememberDataEntryDraft();
++  const values=readDataEntryDraft(scope);
++  // A completed A-company write may update A's draft, never B's visible form.
++  // Likewise, editing a new entry while saving must not erase the new input.
++  if(!DATA_ENTRY_FIELDS[kind].every(id=>values[id]===sent[id]))return;
++  for(const id of clearIds)values[id]='';
++  persistDataEntryDraft(scope,values);
++  if(active){applyDataEntryDraft(values);dataEntryDraftStatus();}
++}
++
+ const SENT_COLOR = {"正面":"#4169d8","偏正面":"#f97316","中性":"#64748b","偏负面":"#0ea5e9","负面":"#8b78b9"};
+ function setDhExamples(){
+   const sector = (CURRENT && CURRENT.data && CURRENT.data.sector) || "";
+@@ -1048,6 +1111,8 @@
+ }
+ 
+ async function addDataNote(){
++  if(!ensureDataEntryScope())return;
++  rememberDataEntryDraft();const scope=DATA_ENTRY_SCOPE,sent=dataEntryValues('note');
+   const code = curCode();
+   const title = el("dhTitle").value.trim(), content = el("dhContent").value.trim();
+   if(!code){ toast("请先分析一只股票"); return; }
+@@ -1059,15 +1124,17 @@
+       body:JSON.stringify({code:code, title:title, content:content, date:el("dhDate").value,
+                            source:el("dhSource").value.trim(), url:el("dhUrl").value.trim()})});
+     const j = await r.json();
++    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
++    clearSavedDataEntry(scope,'note',sent,['dhTitle','dhContent','dhUrl']);
+     if(!isCurrent()) return;
+-    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
+     toast("已存入证据库（情绪：" + (j.sentiment||"中性") + "）");
+-    el("dhTitle").value=""; el("dhContent").value=""; el("dhUrl").value="";
+     loadDataHub();
+   }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
+ }
+ 
+ async function addDataMetric(){
++  if(!ensureDataEntryScope())return;
++  rememberDataEntryDraft();const scope=DATA_ENTRY_SCOPE,sent=dataEntryValues('metric');
+   const code = curCode();
+   const metric = el("dhMetric").value.trim(), value = el("dhValue").value;
+   if(!code){ toast("请先分析一只股票"); return; }
+@@ -1079,10 +1146,10 @@
+       body:JSON.stringify({code:code, metric:metric, value:parseFloat(value),
+                            unit:el("dhUnit").value.trim(), date:el("dhMDate").value})});
+     const j = await r.json();
++    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
++    clearSavedDataEntry(scope,'metric',sent,['dhValue','dhMetric']);
+     if(!isCurrent()) return;
+-    if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
+     toast("已记录指标");
+-    el("dhValue").value=""; el("dhMetric").value="";
+     loadDataHub();
+   }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
+ }
+@@ -1589,6 +1656,12 @@
+ 
+ /* ---------------- 初始化 ---------------- */
+ window.addEventListener("DOMContentLoaded",()=>{
++  for(const id of Object.values(DATA_ENTRY_FIELDS).flat()){
++    el(id)?.addEventListener('input',rememberDataEntryDraft);
++    el(id)?.addEventListener('change',rememberDataEntryDraft);
++  }
++  window.addEventListener('pagehide',rememberDataEntryDraft);
++  window.addEventListener('pageshow',()=>syncDataEntryDrafts(true));
+   updateAuthUI(); loadSamples();
+   el("analyzeBtn").onclick=analyze;
+   el("modeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ el("modeSeg").dataset.mode=b.dataset.v; el("modeSeg").querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); });
+--- before/idos_app/static/valuation-editor.js
++++ after/idos_app/static/valuation-editor.js
+@@ -73,7 +73,7 @@
+       pending_field:fieldDrafts.has(selectedField)?{field:selectedField,...fieldDrafts.get(selectedField)}:null,
+       pending_fields:[...fieldDrafts].map(([field,values])=>({field,...values}))});
+     function notify(){options.onChange?.(context());}
+-    function mark(){dirty=true;error='';status.textContent='参数尚未应用，图表仍显示上一次计算。';notify();}
++    function mark(){revision++;dirty=true;error='';status.textContent='参数尚未应用，图表仍显示上一次计算。';notify();}
+     const root=element('div',undefined,'ve-root');
+     const title=element('h3','估值假设'),intro=element('p','比例按百分比填写，例如 9 表示 9%。修改仅在点击重算后生效。','ve-muted');
+     const modelLabel=element('label','分布模型'),modelSelect=element('select');modelSelect.setAttribute('aria-label','分布模型');modelSelect.dataset.ve='model';modelLabel.append(modelSelect);
+@@ -117,7 +117,8 @@
+       intro.textContent+=' 当前数值是研究假设，不能视为财报预测。新建默认增长为 8%，不从 ROE×留存率自动推导；恢复默认会改变旧假设，已有保存报告保持原版本。';
+       for(const key of names){const def=definitions[key];if(!def)continue;const wrap=element('label',def.label+(def.percent?'（%）':def.unit?'（'+def.unit+'）':''));
+         const input=element('input');input.type='number';input.step=key==='years'||key==='forward_years'?'1':'any';input.value=toInput(key,draft[key]);input.dataset.veParam=key;
+-        input.oninput=()=>{if(input.value.trim()==='')delete draft[key];else {try{draft[key]=fromInput(key,input.value);}catch(_){draft[key]=null;}}mark();};
++        input.disabled=busy;
++        input.oninput=()=>{if(busy||destroyed)return;if(input.value.trim()==='')delete draft[key];else {try{draft[key]=fromInput(key,input.value);}catch(_){draft[key]=null;}}mark();};
+         wrap.append(input);fields.append(wrap);controls[key]=input;
+       }
+       if(!names.length)fields.append(element('p','当前模型尚无可编辑假设，可先核对数据缺口。','ve-muted'));
+@@ -216,7 +217,7 @@
+         options.onResult?.(value);options.onApplied?.(value);
+       }catch(exc){if(!destroyed&&token===revision){error=String(exc.message||exc);status.textContent='未应用：'+error;busyState(false);notify();}}
+     }
+-    apply.onclick=()=>calculate();reset.onclick=()=>calculate(true);modelSelect.onchange=()=>{model=modelSelect.value;editModel=model;renderAssumptions();mark();};selection.onchange=()=>{if(busy){selection.value=selectedField;return;}selectField();fieldStatus();};
++    apply.onclick=()=>calculate();reset.onclick=()=>calculate(true);modelSelect.onchange=()=>{if(busy||destroyed){modelSelect.value=model;return;}model=modelSelect.value;editModel=model;renderAssumptions();mark();};selection.onchange=()=>{if(busy){selection.value=selectedField;return;}selectField();fieldStatus();};
+     discard.onclick=()=>{if(busy)return;fieldDrafts.delete(selectedField);draftStore?.remove(draftScope,selectedField);renderGaps();fieldStatus();persistenceStatus();};
+     save.onclick=()=>{if(busy)return;if(!missing(stock()[selectedField])){status.textContent='当前快照已有此字段，草稿未应用；可核对来源或清除当前字段草稿，不覆盖已有数值。';return;}if(!confirm.checked){status.textContent='请先确认这是用户提供、未经核验的数据。';return;}
+       const raw=fieldControls.value.value.trim();if(!raw){status.textContent='请填写补充字段值；未知不能填零。';return;}
+@@ -225,6 +226,8 @@
+         currency:fieldControls.currency.value.trim().toUpperCase(),user_supplied:true}]);};
+     sources.onclick=()=>{sourcesBox.hidden=!sourcesBox.hidden;options.onSources?.(current);};models.onclick=()=>{modelsBox.hidden=!modelsBox.hidden;options.onModels?.(current);};
+     return {update,isDirty:()=>dirty||supplementDirty,getContext:context,focus({model:requested,section}={}){
++      if(destroyed||!current)return;
++      if(busy){status.textContent='正在按提交时的假设重算，请等待完成后再调整。';fields.scrollIntoView?.({block:'nearest'});return;}
+       if(section==='fields'){gaps.open=true;modelsBox.hidden=false;supplement.scrollIntoView?.({block:'nearest'});selection.focus?.();}
+       else {if(requested&&modelRows().some(r=>r.model===requested&&r.status==='ok')&&modelInputs[requested]){editModel=requested;renderAssumptions();}fields.scrollIntoView?.({block:'nearest'});}
+     },destroy(){destroyed=true;revision++;current=null;fieldDrafts.clear();host.replaceChildren();}};
+--- before/idos_app/static/index.html
++++ after/idos_app/static/index.html
+@@ -334,6 +334,7 @@
+             <div class="val-right">
+               <div class="card">
+                 <h3>✍️ 录入一手观察</h3>
++                <p id="dhDraftStatus" class="msg" role="status">请先分析公司，再填写和保存观察或指标。未保存的草稿不入库。</p>
+                 <label>标题<input type="text" id="dhTitle" placeholder="例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研"/></label>
+                 <label>内容<textarea id="dhContent" rows="3" placeholder="例：核心产品缺货，店员称补货周期2周；竞品专区人流相对较弱。请替换为你在跟踪的具体行业/公司现象。"></textarea></label>
+                 <div class="row" style="gap:6px;flex-wrap:wrap">
+@@ -346,6 +347,7 @@
+               </div>
+               <div class="card">
+                 <h3>📈 录入结构化指标</h3>
++                <p id="dhMetricDraftStatus" class="msg" role="status">请先分析公司，再填写和保存观察或指标。未保存的草稿不入库。</p>
+                 <div class="row" style="gap:6px;flex-wrap:wrap">
+                   <label for="dhMetric" class="data-hub-field" style="flex:2;min-width:150px">指标名称<input type="text" id="dhMetric" placeholder="例：产品二手溢价率 / 渠道库存天数 / 客户集中度"/></label>
+                   <label for="dhValue" class="data-hub-field" style="flex:1;min-width:80px">指标数值<input type="number" step="0.01" id="dhValue" placeholder="数值"/></label>
+@@ -415,8 +417,8 @@
+ <script src="/static/report-charts.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/report-workspace.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/report-route.js?v=20261029-draft-flow-40"></script>
+-<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261029-draft-flow-40"></script><script src="/static/app.js?v=20261029-p2-42"></script>
+-<script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261029-draft-flow-40"></script>
++<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261029-draft-flow-40"></script><script src="/static/app.js?v=20261030-p1-data-lock-50"></script>
++<script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261030-p1-data-lock-50"></script>
+ <script src="/static/integration.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/position.js?v=20261029-draft-flow-40"></script>
+ <a class="studio-link" href="/studio">研究与升级中心 ↗</a>
+--- before/idos_app/upgrade/index.html
++++ after/idos_app/upgrade/index.html
+@@ -4,5 +4,5 @@
+ <main><section class="hero"><div class="eyebrow">DISCOVER → UNDERSTAND → VERIFY</div><h1>好决策，<br>从理解价值开始。</h1><p>从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。</p><div class="searchbar"><label>公司名称或股票代码<input id="query" placeholder="建设银行 / 601939 / 00939 / 600519" value="建设银行" list="companyNames"><datalist id="companyNames"></datalist></label><label>数据方式<select id="dataMode"><option value="live">仅实时数据</option><option value="sample">离线样品 / 官方年报参考</option></select></label><button id="search" class="primary">获取数据并估值</button></div><div class="actions"><button id="exampleBank">查看建设银行</button><button id="exampleLiquor">查看贵州茅台</button><button id="forceRefresh">检查数据更新</button></div><p id="loadStatus" class="muted" aria-live="polite">准备数据…</p><div class="notice">模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。</div></section>
+ <section id="radar"><div class="section-head"><div><div class="eyebrow">01 / OPPORTUNITY RADAR</div><h2>机会雷达</h2></div><button id="refresh">扫描真实自选池</button></div><label>自选池代码（逗号分隔，最多30只）<input id="scanCodes" value="600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA"></label><div class="filters"><label>行业 <select id="sector"><option value="">全部行业</option></select></label><label>显示 <select id="limit"><option>5</option><option selected>10</option><option>20</option></select> 家</label><label><input type="checkbox" id="onlySaved">仅看已关注</label></div><p id="radarMeta" class="muted" aria-live="polite">输入代码后扫描真实数据…</p><div id="cards" class="grid"></div><details><summary>扫描范围与规则</summary><p>自选监测扫描指定代码；市场筛选先读取腾讯A股列表，要求PE-TTM、PB、市值为正，再按市值降序深查至多30家公司。排序不是机会评分。仅展示已取得的财务条件、缺失字段及失败记录；不提供虚构评分、胜率或历史分位。</p></details></section>
+ <section id="companyResearch"><div class="eyebrow">COMPANY / EVIDENCE</div><h2>公司研究档案</h2><p>同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。</p><div id="packView"></div><div class="actions"><button id="buildReport">采集资料并生成研究报告</button><label><input type="checkbox" id="reportAI" checked>使用已配置 AI 分析资料（耗用 API tokens）</label></div><p id="reportInputStatus" class="muted" aria-live="polite"></p><div id="companyReport" aria-live="polite"></div></section><section id="valuation"><div class="eyebrow">02 / MODEL WORKBENCH</div><h2>智能估值工作台</h2><label>研究公司 <select id="stock"></select></label><div id="dataStatus" class="source-card"></div><div class="workspace"><div class="controls"><h3>关键假设</h3><p class="muted">只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。</p><div id="assumptionFields" class="fields"></div><details><summary>检查 / 修改财务数据</summary><p class="muted">财报金额保留财报原币；股价和股息分别使用各自标注币种。港股仅在汇率可靠时换算估值。银行普通股每股净资产优先于归母净资产除股数。</p><div id="financialFields" class="fields"></div><p class="muted">修改或补充财务数据必须填写出处与期间，结果保存为新快照，原始快照保留。</p><label>数据来源、文档及页码<input id="financialSource" placeholder="例如：2025 年报，第 123 页"></label><div class="fields"><label>数据期间<input id="financialPeriod" type="date"></label><label>金额币种<input id="financialCurrency" placeholder="CNY / HKD / USD"></label></div><label><input id="financialUser" type="checkbox">标记为用户提供、未经独立核验的数据</label></details><label id="tierLabel">白酒分层 <select id="liquorTier"><option>高端</option><option>次高端</option><option>区域</option></select></label><details id="channelDetails"><summary>补充白酒渠道数据，查看校正前后差异</summary><div id="channelFields" class="fields"></div><p class="muted">缺失或过期时仍显示基础估值，但不宣称经过渠道校正。</p></details><label id="basisLabel">DCF 现金流口径 <select id="cashflowBasis"><option value="derived">财报推导 FCFF 研究起点（待规范化）</option><option value="strict">规范 FCFF（经营项和税率需核验）</option><option value="legacy">旧版近似值，仅用于对照</option></select></label><details id="pathPanel"><summary>逐年现金流预测：允许先负后正</summary><p>所有金额使用财报币种。填写可追溯的预测依据，不能为了得到目标价格硬填转正。下面年份从本次财报期后开始；估值仍是模型基期情景，非自动滚动到今日。</p><label><input type="checkbox" id="enablePath">使用五年 FCFF 路径</label><div class="fields"><label><span id="pathYear0">第1年</span> FCFF<input id="pathFlow0" type="number" step="any"></label><label>预测依据<input id="pathSource0" placeholder="收入、利润率、投资及营运资本依据"></label></div><div class="fields"><label><span id="pathYear1">第2年</span> FCFF<input id="pathFlow1" type="number" step="any"></label><label>预测依据<input id="pathSource1" placeholder="收入、利润率、投资及营运资本依据"></label></div><div class="fields"><label><span id="pathYear2">第3年</span> FCFF<input id="pathFlow2" type="number" step="any"></label><label>预测依据<input id="pathSource2" placeholder="收入、利润率、投资及营运资本依据"></label></div><div class="fields"><label><span id="pathYear3">第4年</span> FCFF<input id="pathFlow3" type="number" step="any"></label><label>预测依据<input id="pathSource3" placeholder="收入、利润率、投资及营运资本依据"></label></div><div class="fields"><label><span id="pathYear4">第5年</span> FCFF<input id="pathFlow4" type="number" step="any"></label><label>预测依据<input id="pathSource4" placeholder="收入、利润率、投资及营运资本依据"></label></div><label>现金缺口、融资可得性及稀释依据<textarea id="pathFunding"></textarea></label><label>预计摊薄股数<input id="pathShares" type="number" min="1" step="any"></label><p>终期需有可持续的正 FCFF；融资假设和未来股数均待验证，不自动填入乐观路径。</p></details><label class="scenario" id="shockLabel">现金流冲击情景 <select id="shock"><option value="1">基准 100%</option><option value="0.98">现金流 / 股利下降 2%</option><option value="0.9">现金流 / 股利下降 10%</option></select></label><details><summary>取值依据：核验可比公司倍数</summary><p class="muted">输入1–5家候选代码。只统计行业标签相同、财报期末一致的年末数据；每个倍数至少3个有效样本才允许带入。选择实时模式时接口失败不会回退样例。</p><input id="peerCodes" placeholder="代码以逗号分隔，不含当前公司" aria-label="可比公司代码"><button id="fetchPeers" type="button">计算所选样本均值 / 中位数</button><div id="peerResult" aria-live="polite"></div></details><details class="research-advanced"><summary>亏损 / 转型模型与情景设置</summary><label>公司类型<select id="companyType"><option value="auto">自动识别（亏损或PE&gt;200触发）</option><option>SaaS</option><option>高折旧制造</option><option>生物科技</option><option>早期科技</option><option>转型</option><option>资产型</option></select></label><p class="muted">高级JSON可填写前瞻盈利、分部、管线、参数来源和情景概率；空白表示无额外假设；高级JSON中的同名参数优先于上方输入框。不要将文档案例数值当成已核验数据。</p><textarea id="advancedParams" aria-label="高级估值参数" placeholder='{"forward_profit":100000000,"forward_years":3,"evidence":{"peer_pe":{"source":"待填写报告及页码","as_of":"2026-09-16","reason":"待论证"}}}'></textarea><button id="advancedExample" type="button">载入虚构公司完整样品</button><label><input id="simulateTail" type="checkbox">启用假设性 Student-t 肥尾因子实验（非真实概率）</label><p class="muted">默认只给三情景和极端下行压力值。实验采用 df=4、300次抽样，无效样本不隐藏；不能用作凯利胜率。</p></details><button id="calculate" class="primary">按当前假设重新计算</button><button id="reset">恢复本次接口数据</button></div><div><div id="result" aria-live="polite" class="result-placeholder">正在准备计算…</div><button id="export" disabled>导出本次核验 JSON</button><p class="muted">带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。</p><button id="legacy">继续深度分析 →</button><p id="legacyStatus" class="muted" aria-live="polite"></p></div></div></section>
+-<section id="roadmap"><div class="eyebrow">03 / NEXT STEPS</div><h2>你的研究路径</h2><div class="grid"><article><h3>接回原数据接口</h3><p>单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。</p></article><article><h3>计算链与核验</h3><p>EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。</p></article><article><h3>边界仍然明确</h3><p>雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。</p></article></div></section><footer>IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。</footer></main><script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/filing-updates.js?v=20261029-draft-flow-40"></script><script src="/workbench/app.js?v=20261029-p2-42"></script><a class="studio-link" href="/studio">研究与升级中心 ↗</a>
++<section id="roadmap"><div class="eyebrow">03 / NEXT STEPS</div><h2>你的研究路径</h2><div class="grid"><article><h3>接回原数据接口</h3><p>单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。</p></article><article><h3>计算链与核验</h3><p>EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。</p></article><article><h3>边界仍然明确</h3><p>雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。</p></article></div></section><footer>IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。</footer></main><script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261030-p1-data-lock-50"></script><script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/filing-updates.js?v=20261029-draft-flow-40"></script><script src="/workbench/app.js?v=20261029-p2-42"></script><a class="studio-link" href="/studio">研究与升级中心 ↗</a>
+ <script src="/static/site-shell.js?v=20261029-draft-flow-40"></script></body></html>
+--- before/idos_app/static/tests/valuation-editor.test.cjs
++++ after/idos_app/static/tests/valuation-editor.test.cjs
+@@ -16,7 +16,7 @@
+ function environment(handler=()=>response(result()),draftStorage){
+  const host=new Element('div'),calls=[],applied=[];
+  const context={window:{},document:{createElement:tag=>new Element(tag)},fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return handler(url,options);}};
+- vm.createContext(context);if(draftStorage){context.window.localStorage=draftStorage;vm.runInContext(fs.readFileSync(path.join(__dirname,'../field-drafts.js'),'utf8'),context);}vm.runInContext(fs.readFileSync(path.join(__dirname,'../valuation-editor.js'),'utf8'),context);
++ vm.createContext(context);if(draftStorage){context.window.localStorage=draftStorage;vm.runInContext(fs.readFileSync(path.join(__dirname,'../field-drafts.js'),'utf8'),context);}vm.runInContext(fs.readFileSync(process.env.IDOS_REVIEW_EDITOR_SOURCE||path.join(__dirname,'../valuation-editor.js'),'utf8'),context);
+  const api=context.window.IDOSValuationEditor,controller=api.mount(host,{onResult:value=>applied.push(value)});controller.update(result());
+  return {api,controller,host,calls,applied,control:name=>find(host,'ve',name),param:name=>find(host,'veParam',name)};
+ }
+@@ -49,6 +49,34 @@
+ test('repeated clicks issue one request and reset uses the same snapshot',async()=>{
+  const pending=deferred(),env=environment(()=>pending.promise);const calculation=env.control('reset').onclick();await env.control('apply').onclick();await env.control('reset').onclick();
+  assert.equal(env.calls.length,1);assert.equal(env.calls[0].body.reset_defaults,true);assert.equal(env.calls[0].body.research_pack_id,'pack-a');pending.resolve(response(result()));await calculation;
++});
++test('model-card focus during recomputation cannot rebuild enabled controls or switch the editing model',async()=>{
++ const wait=deferred(),e=environment(()=>wait.promise),original=e.param('wacc');
++ const pending=e.control('apply').onclick();e.controller.focus({model:'PE',section:'assumptions'});
++ assert.equal(e.param('wacc'),original);assert.equal(original.disabled,true);assert.equal(e.param('peer_pe'),undefined);assert.equal(e.controller.getContext().editing_model,'DCF');
++ assert.match(e.control('status').textContent,/等待完成/);wait.resolve(response(result()));await pending;
++ e.controller.focus({model:'PE'});assert.ok(e.param('peer_pe'));assert.equal(e.param('peer_pe').disabled,false);
++});
++test('busy editor ignores late input and model-change events without mutating the sent assumptions',async()=>{
++ const wait=deferred(),e=environment(()=>wait.promise);e.param('wacc').value='9';e.param('wacc').oninput();const pending=e.control('apply').onclick();
++ e.param('wacc').value='30';e.param('wacc').oninput();e.control('model').value='PE';e.control('model').onchange();
++ assert.equal(e.controller.getContext().assumptions.wacc,.09);assert.equal(e.controller.getContext().model,'DCF');assert.equal(e.control('model').value,'DCF');assert.equal(e.param('wacc').disabled,true);
++ const returned=result();returned.valuation.assumptions.wacc=.09;wait.resolve(response(returned));await pending;
++ assert.equal(Number(e.param('wacc').value),9);assert.equal(e.calls[0].body.assumptions.wacc,.09);
++});
++test('opening missing fields while computing keeps all supplement controls locked',async()=>{
++ const wait=deferred(),e=environment(()=>wait.promise);const pending=e.control('apply').onclick();e.controller.focus({section:'fields'});
++ for(const name of ['field','field-value','field-source','field-period','field-currency','user-supplied','supplement'])assert.equal(e.control(name).disabled,true,name);
++ wait.resolve(response(result()));await pending;assert.equal(e.control('field').disabled,false);
++});
++test('busy focus does not strand error recovery or lose the original draft',async()=>{
++ const wait=deferred(),e=environment(()=>wait.promise);e.param('wacc').value='9';e.param('wacc').oninput();const pending=e.control('apply').onclick();e.controller.focus({model:'PE'});
++ wait.resolve({ok:false,json:async()=>({detail:'QA failure'})});await pending;
++ assert.equal(e.controller.getContext().assumptions.wacc,.09);assert.equal(e.control('apply').disabled,false);assert.equal(e.param('wacc').disabled,false);assert.match(e.control('status').textContent,/QA failure/);
++ e.controller.focus({model:'PE'});assert.equal(e.param('peer_pe').disabled,false);
++});
++test('a destroyed editor ignores focus requests',()=>{
++ const e=environment();e.controller.destroy();assert.doesNotThrow(()=>e.controller.focus({model:'PE',section:'fields'}));assert.equal(e.host.children.length,0);assert.equal(e.calls.length,0);
+ });
+ test('missing-field supplement requires explicit user marker and carries source period and currency',async()=>{
+  const env=environment();env.control('field').value='equity';env.control('field').onchange();env.control('field-value').value='1500';
+--- /dev/null
++++ after/idos_app/static/tests/data-entry-ownership.test.cjs
+@@ -0,0 +1,96 @@
++const {test}=require('node:test');
++const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
++const source=fs.readFileSync(process.env.IDOS_REVIEW_APP_SOURCE||path.join(__dirname,'../app.js'),'utf8');
++const ids=['dhTitle','dhContent','dhDate','dhSource','dhUrl','dhMetric','dhValue','dhUnit','dhMDate'];
++class Element{
++ constructor(){this.value='';this.textContent='';this.style={};this.disabled=false;this.dataset={};this.files=[];this.events={};this.classList={add(){},remove(){}};}
++ addEventListener(name,fn){(this.events[name]??=[]).push(fn);}
++ querySelectorAll(){return [];}
++}
++function storage(){const data=new Map();return{data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};}
++const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
++const fixture={dhTitle:'QA-A observation',dhContent:'QA-A multiline\nnot a company fact',dhDate:'2026-10-30',dhSource:'QA source',dhUrl:'https://example.invalid/QA',dhMetric:'QA-A count',dhValue:'0',dhUnit:'QA-count',dhMDate:'2026-10-29'};
++function environment(sessionStorage=storage()){
++ const nodes={},events={},calls=[],messages=[];
++ const c={sessionStorage,localStorage:{getItem:()=>''},window:{addEventListener:(name,fn)=>(events[name]??=[]).push(fn)},
++  document:{getElementById:id=>nodes[id]??=new Element(),createElement:()=>new Element()},setTimeout(){},URL,FormData,
++  fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>({ok:true,sentiment:'中性'})};}};
++ vm.createContext(c);vm.runInContext(source,c);
++ for(const name of ['updateAuthUI','loadSamples','buildWizard','resetStress','resetShock','loadDataHub'])c[name]=()=>{};
++ c.toast=text=>messages.push(text);events.DOMContentLoaded[0]();
++ const $=id=>c.document.getElementById(id);
++ const select=(code='600519',market='A股',pack='QA-pack')=>{c.__result={data:{code,market,name:'QA '+code},research_pack_id:pack};vm.runInContext('CURRENT=__result',c);c.clearDependentResults();};
++ const fill=values=>{for(const[id,value]of Object.entries(values)){$(id).value=value;for(const fn of $(id).events.input||[])fn();}};
++ return{c,$,calls,messages,events,storage:sessionStorage,select,fill,values:()=>Object.fromEntries(ids.map(id=>[id,$(id).value]))};
++}
++test('switching companies isolates all observation and metric fields and restores the original draft',()=>{
++ const e=environment();e.select();e.fill(fixture);e.select('00700','港股');assert.ok(Object.values(e.values()).every(v=>v===''));
++ assert.match(e.$('dhDraftStatus').textContent,/00700/);assert.match(e.$('dhMetricDraftStatus').textContent,/00700/);
++ e.fill({dhTitle:'QA-B',dhMetric:'QA-B count',dhValue:'7'});e.select();assert.deepEqual(e.values(),fixture);assert.equal(e.calls.length,0);
++ e.select('00700','港股');assert.equal(e.$('dhTitle').value,'QA-B');assert.equal(e.$('dhValue').value,'7');
++});
++test('a blank new-company draft cannot submit the old company observation or metric',async()=>{
++ const e=environment();e.select();e.fill(fixture);e.select('00700','港股');await e.c.addDataNote();await e.c.addDataMetric();assert.equal(e.calls.length,0);
++});
++test('independent new-company entries submit that company and retain zero as a valid metric',async()=>{
++ const e=environment();e.select();e.fill(fixture);e.select('00700','港股');e.fill({dhTitle:'QA-B',dhContent:'QA-B only',dhMetric:'QA-B count',dhValue:'0'});
++ await e.c.addDataNote();await e.c.addDataMetric();assert.deepEqual(e.calls.map(x=>x.body.code),['00700','00700']);assert.equal(e.calls[1].body.value,0);
++ e.select();assert.deepEqual(e.values(),fixture);
++});
++test('same-company recomputation preserves all unsubmitted data-entry drafts',()=>{
++ const e=environment();e.select();e.fill(fixture);e.select('600519','A股','new-pack');assert.deepEqual(e.values(),fixture);assert.equal(e.calls.length,0);
++});
++test('refresh restores exact draft strings without any automatic database submission',()=>{
++ const shared=storage(),a=environment(shared);a.select();a.fill(fixture);const b=environment(shared);b.select();assert.deepEqual(b.values(),fixture);assert.equal(b.calls.length,0);
++});
++test('the same code in another market never inherits the draft',()=>{
++ const e=environment();e.select('QA','A股');e.fill(fixture);e.select('QA','港股');assert.ok(Object.values(e.values()).every(v=>v===''));e.select('QA','A股');assert.deepEqual(e.values(),fixture);
++});
++test('pending search text cannot change the ownership of the displayed company submission',async()=>{
++ const e=environment();e.select();e.fill(fixture);e.$('codeInput').value='00700';await e.c.addDataNote();assert.equal(e.calls[0].body.code,'600519');
++});
++test('an unexpected ownership mismatch stops the save before making a request',async()=>{
++ const e=environment();e.select();e.fill(fixture);e.c.__result={data:{code:'00700',market:'港股'}};vm.runInContext('CURRENT=__result',e.c);
++ await e.c.addDataNote();assert.equal(e.calls.length,0);assert.equal(e.$('dhTitle').value,'');assert.match(e.messages.at(-1),/核对后再保存/);
++});
++test('normal observation success clears only its previous clearable fields and preserves the metric draft',async()=>{
++ const e=environment();e.select();e.fill(fixture);await e.c.addDataNote();assert.equal(e.$('dhTitle').value,'');assert.equal(e.$('dhContent').value,'');assert.equal(e.$('dhUrl').value,'');
++ for(const id of ['dhDate','dhSource','dhMetric','dhValue','dhUnit','dhMDate'])assert.equal(e.$(id).value,fixture[id]);
++});
++test('normal metric success retains unit and date without changing the observation draft',async()=>{
++ const e=environment();e.select();e.fill(fixture);await e.c.addDataMetric();assert.equal(e.$('dhMetric').value,'');assert.equal(e.$('dhValue').value,'');
++ for(const id of ids.filter(id=>!['dhMetric','dhValue'].includes(id)))assert.equal(e.$(id).value,fixture[id]);
++});
++for(const [kind,method]of [['note','addDataNote'],['metric','addDataMetric']]){
++ test(`late ${kind} success clears the saved old draft but never new-company inputs`,async()=>{
++  const e=environment(),wait=deferred();e.select();e.fill(fixture);e.c.fetch=()=>wait.promise;const pending=e.c[method]();
++  e.select('00700','港股');e.fill({dhTitle:'QA-B unsaved',dhMetric:'QA-B count',dhValue:'2'});const next=e.values();
++  wait.resolve({ok:true,json:async()=>({ok:true})});await pending;assert.deepEqual(e.values(),next);
++  e.select();if(kind==='note'){assert.equal(e.$('dhTitle').value,'');assert.equal(e.$('dhMetric').value,fixture.dhMetric);}else{assert.equal(e.$('dhMetric').value,'');assert.equal(e.$('dhTitle').value,fixture.dhTitle);}
++ });
++ test(`editing a new ${kind} during save preserves the new input and its refresh draft`,async()=>{
++  const shared=storage(),e=environment(shared),wait=deferred();e.select();e.fill(fixture);e.c.fetch=()=>wait.promise;const pending=e.c[method]();
++  const changes=kind==='note'?{dhTitle:'QA next',dhContent:'QA next text'}:{dhMetric:'QA next count',dhValue:'-2'};e.fill(changes);
++  wait.resolve({ok:true,json:async()=>({ok:true})});await pending;const b=environment(shared);b.select();for(const[id,value]of Object.entries(changes))assert.equal(b.$(id).value,value);
++ });
++ test(`a failed ${kind} save retains the draft and allows a same-company retry`,async()=>{
++  const e=environment();e.select();e.fill(fixture);const original=e.c.fetch;e.c.fetch=async()=>({ok:false,json:async()=>({detail:'QA failure'})});await e.c[method]();assert.deepEqual(e.values(),fixture);
++  e.c.fetch=original;await e.c[method]();assert.equal(e.calls[0].body.code,'600519');
++ });
++}
++test('unavailable storage still isolates companies and protects current memory drafts on pageshow',()=>{
++ const broken={getItem(){throw Error('denied');},setItem(){throw Error('quota');}},e=environment(broken);e.select();e.fill(fixture);e.select('00700','港股');e.fill({dhTitle:'QA-B'});e.select();
++ assert.deepEqual(e.values(),fixture);assert.match(e.$('dhDraftStatus').textContent,/无法.*暂存/);
++ e.fill({dhTitle:'QA newest'});e.$('dhTitle').value='browser autofill';e.events.pageshow[0]();assert.equal(e.$('dhTitle').value,'QA newest');
++});
++test('incompatible stored scope is ignored and cannot borrow other-company content',()=>{
++ const shared=storage();shared.setItem('idos-data-entry-draft-v1/'+encodeURIComponent(JSON.stringify(['港股','00700'])),JSON.stringify({version:1,scope:JSON.stringify(['A股','600519']),fields:fixture}));
++ const e=environment(shared);e.select('00700','港股');assert.ok(Object.values(e.values()).every(v=>v===''));assert.match(e.$('dhDraftStatus').textContent,/无法.*暂存/);
++});
++test('pagehide and pageshow preserve tab-local draft identity without auto-saving to evidence',()=>{
++ const shared=storage(),e=environment(shared);e.select();e.$('dhTitle').value='QA pagehide';e.events.pagehide[0]();e.$('dhTitle').value='wrong history autofill';e.events.pageshow[0]();
++ assert.equal(e.$('dhTitle').value,'QA pagehide');assert.equal(e.calls.length,0);const b=environment(shared);b.select();assert.equal(b.$('dhTitle').value,'QA pagehide');
++});
++test('no displayed company prevents unowned input from being written',async()=>{
++ const e=environment();e.fill(fixture);await e.c.addDataNote();await e.c.addDataMetric();assert.equal(e.calls.length,0);assert.deepEqual(e.values(),fixture);
++});

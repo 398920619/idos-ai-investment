@@ -1,0 +1,5503 @@
+{
+  "research_pack_id": "e97ef30b5dc85c7b44fba06765b5ef262c9dc5a1f3c1ace90c7a38bfc7d7eff6",
+  "generated_at": "2026-10-30T01:39:29.584Z",
+  "data_source": "live",
+  "input": {
+    "stock": {
+      "name": "阿里巴巴-W",
+      "prev_close": 96.1,
+      "open": 95.45,
+      "high": 95.45,
+      "low": 95.45,
+      "change": -0.65,
+      "change_pct": -0.68,
+      "as_of": "2026/10/30 09:20:12",
+      "quote_fetch_attempts": 1,
+      "currency": "HKD",
+      "raw_reports": [
+        {
+          "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+          "provider": "AKShare / 东方财富港股年度财报",
+          "table": "利润表",
+          "rows": 261,
+          "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+        },
+        {
+          "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+          "provider": "AKShare / 东方财富港股年度财报",
+          "table": "现金流量表",
+          "rows": 370,
+          "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+        },
+        {
+          "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+          "provider": "AKShare / 东方财富港股年度财报",
+          "table": "资产负债表",
+          "rows": 441,
+          "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+        },
+        {
+          "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+          "provider": "东方财富同报告期币种元数据",
+          "table": "报告列表",
+          "rows": 1,
+          "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+        }
+      ],
+      "report_year": "2026",
+      "report_date": "2026-03-31",
+      "financial_units": "元",
+      "eps": 5.2051,
+      "gross_profit": 407534000000,
+      "ocf": 76213000000,
+      "cash": 131530000000,
+      "total_assets": 1909570000000,
+      "total_liab": 783300000000,
+      "pretax_profit": 132172000000,
+      "income_tax_expense": 30045000000,
+      "net_income_consolidated": 102127000000,
+      "working_capital_before": 98760000000,
+      "cash_generated_operations": 76213000000,
+      "minority_equity": 57539000000,
+      "cashflow_derivation_method": "hk_operating",
+      "gross_margin": 39.81,
+      "net_margin": 10.12,
+      "debt_ratio": 41.02,
+      "dps_ttm": 0.99094489,
+      "dps_ttm_currency": "HKD",
+      "dps_currency": "HKD",
+      "dps_period": "TTM",
+      "dividend_basis": "接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息",
+      "field_provenance": {
+        "dps": {
+          "source": "东方财富港股指标：每股股息TTM(港元)",
+          "kind": "RETRIEVED_UNVERIFIED",
+          "observation_period": "TTM",
+          "currency": "HKD",
+          "value": 0.99094489
+        },
+        "payout_ratio": {
+          "source": "东方财富港股指标：派息比率(%)",
+          "kind": "RETRIEVED_UNVERIFIED",
+          "unit": "fraction",
+          "value": 0.234314,
+          "observation_period": "接口指标，期间未单列"
+        },
+        "roe": {
+          "source": "东方财富港股指标：股东权益回报率(%)",
+          "kind": "RETRIEVED_UNVERIFIED",
+          "unit": "percent",
+          "value": 0.998799,
+          "observation_period": "接口指标，期间未单列"
+        },
+        "capex": {
+          "kind": "OFFICIAL_REFERENCE",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "value": 126937000000,
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "consolidated",
+          "note": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元",
+          "provider_value": 130660000000
+        },
+        "depreciation_amortization": {
+          "kind": "OFFICIAL_REFERENCE",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238",
+          "value": 45014000000,
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "consolidated",
+          "note": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值",
+          "provider_value": 47118000000,
+          "sources": [
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          ]
+        },
+        "equity": {
+          "kind": "OFFICIAL_REFERENCE",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+          "value": 1060886000000,
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "consolidated",
+          "note": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元",
+          "provider_value": 1068731000000
+        },
+        "ordinary_income_adjustment": {
+          "kind": "OFFICIAL_REFERENCE",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+          "value": 2312000000,
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "consolidated",
+          "note": "夹层权益增值转回：归母利润103,592 + 2,312 = 普通股利润105,904百万元；非经常性收益，不自动外推"
+        },
+        "fcf": {
+          "kind": "DERIVED_UNVERIFIED",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "value": -50724000000,
+          "observation_period": "2026-03-31",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "currency": "CNY",
+          "unit": "元",
+          "scope": "consolidated",
+          "note": "经营现金流减现金资本支出，仅为现金差额，不是规范FCFF"
+        },
+        "ebitda": {
+          "source": "财报明细推导（见计算与核验）",
+          "observation_period": "2026-03-31",
+          "kind": "DERIVED_UNVERIFIED",
+          "formula": "经营利润 + 折旧摊销（经营口径）"
+        },
+        "price": {
+          "value": 95.45,
+          "source": "live",
+          "observation_period": "2026/10/30 09:20:12",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "retrieved_unverified"
+        },
+        "shares": {
+          "value": 19901959514,
+          "source": "live",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "retrieved_unverified"
+        },
+        "revenue": {
+          "value": 1023670000000,
+          "source": "live",
+          "observation_period": "2026-03-31",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "retrieved_unverified"
+        },
+        "net_income": {
+          "value": 103592000000,
+          "source": "live",
+          "observation_period": "2026-03-31",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "retrieved_unverified"
+        },
+        "net_debt": {
+          "value": null,
+          "source": "live",
+          "observation_period": "2026-03-31",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "missing"
+        },
+        "ordinary_bvps": {
+          "value": null,
+          "source": "live",
+          "observation_period": "2026-03-31",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "missing"
+        },
+        "bank_model_roe": {
+          "value": null,
+          "source": "live",
+          "observation_period": "2026-03-31",
+          "published_at": null,
+          "fetched_at": "2026-10-30T09:39:29+08:00",
+          "status": "missing"
+        }
+      },
+      "book_value_per_share": 55.014978234493,
+      "payout_ratio": 0.234314,
+      "payout_period": "接口指标，期间未单列",
+      "roe": 0.998799,
+      "roe_unit": "percent",
+      "roe_period": "接口指标，期间未单列",
+      "dividend_annual": {
+        "fiscal_year": "2026",
+        "status": "incomplete",
+        "amount": null,
+        "currency": null,
+        "events": [],
+        "special_events": [],
+        "issues": [
+          "未确认该财年的末期/全年分红，不能将中期股息当全年"
+        ]
+      },
+      "sector": "专业零售",
+      "financial_currency": "CNY",
+      "valuation_currency": "CNY",
+      "currency_note": "财报币种来自同报告期元数据，财报金额保留原币；估值展示另按已核验的汇率换算。",
+      "data_warnings": [],
+      "reporting_currency": "CNY",
+      "dps_note": "股息按其原币单列；与财报币种不一致时，DDM需先核验年度口径和换汇。",
+      "net_debt_note": "净债务需有息负债与现金；总负债不得替代有息负债",
+      "statement_corrections": [
+        {
+          "field": "capex",
+          "before": 130660000000,
+          "after": 126937000000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190",
+          "note": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元"
+        },
+        {
+          "field": "depreciation_amortization",
+          "before": 47118000000,
+          "after": 45014000000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238",
+          "note": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值"
+        },
+        {
+          "field": "equity",
+          "before": 1068731000000,
+          "after": 1060886000000,
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+          "note": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元"
+        }
+      ],
+      "ordinary_income_adjustment": 2312000000,
+      "accounting_basis": "US GAAP",
+      "code": "09988",
+      "ebitda_scope_verified": true,
+      "segment_disclosure_reference": {
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "metric": "ADJUSTED_EBITA",
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=254",
+        "reconciliation_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=255",
+        "published_at": "2026-06-18",
+        "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+        "rows": [
+          {
+            "id": "china_commerce",
+            "name": "中国电商集团",
+            "revenue": 554217000000,
+            "amount": 107509000000
+          },
+          {
+            "id": "international_commerce",
+            "name": "国际数字商业集团",
+            "revenue": 144170000000,
+            "amount": -2051000000
+          },
+          {
+            "id": "cloud",
+            "name": "云智能集团",
+            "revenue": 158132000000,
+            "amount": 14265000000
+          },
+          {
+            "id": "others",
+            "name": "其他业务",
+            "revenue": 254367000000,
+            "amount": -35737000000
+          }
+        ],
+        "reconciliation": [
+          {
+            "name": "分部经调整 EBITA 合计",
+            "amount": 83986000000
+          },
+          {
+            "name": "未分配项目（本期费用，不是总部成本现值）",
+            "amount": -5150000000
+          },
+          {
+            "name": "分部间抵销",
+            "amount": -2420000000
+          },
+          {
+            "name": "集团经调整 EBITA",
+            "amount": 76416000000
+          },
+          {
+            "name": "非现金股权激励费用",
+            "amount": -11180000000
+          },
+          {
+            "name": "无形资产摊销及减值",
+            "amount": -5079000000
+          },
+          {
+            "name": "商誉减值及其他",
+            "amount": -10007000000
+          },
+          {
+            "name": "集团经营利润",
+            "amount": 50150000000
+          }
+        ],
+        "notice": "原文为经调整 EBITA，不能作为 EBITDA；收入包含分部间交易。两项亏损保留负号，不得删掉或按零计值。未分配费用、抵销、股权激励及减值需在估值中明确处理，不能将本期费用直接视为现值。"
+      },
+      "debt_disclosure_reference": {
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=185",
+        "published_at": "2026-06-18",
+        "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+        "rows": [
+          {
+            "label": "流动银行借款",
+            "value": 28224000000
+          },
+          {
+            "label": "非流动银行借款",
+            "value": 47450000000
+          },
+          {
+            "label": "非流动优先票据",
+            "value": 117485000000
+          },
+          {
+            "label": "非流动可转换优先票据",
+            "value": 55861000000
+          },
+          {
+            "label": "非流动可交换债券",
+            "value": 10976000000
+          }
+        ],
+        "debt_carrying_subtotal": 259996000000,
+        "cash": 131530000000,
+        "notice": "以上为同年报账面借款及票据，不是最终估值净债务；现金可分配性、可转债处理、少数及夹层权益仍需核验。",
+        "lease_note": "年报称无重大融资租赁，未披露精确为零；不据此将融资租赁余额或新增额填零。",
+        "lease_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=203"
+      },
+      "cashflow_review_reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+      "valuation_model_blockers": {
+        "DCF": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "路径DCF": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "EV/EBITDA": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。"
+      },
+      "capital_structure_reference": {
+        "period": "2026-03-31",
+        "published_at": "2026-06-18",
+        "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+        "note": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。 以下保留原文金额，和手动研究假设分开。",
+        "rows": [
+          {
+            "label": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元",
+            "value": 126937000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          },
+          {
+            "label": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值",
+            "value": 45014000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+          },
+          {
+            "label": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元",
+            "value": 1060886000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+          },
+          {
+            "label": "夹层权益增值转回：归母利润103,592 + 2,312 = 普通股利润105,904百万元；非经常性收益，不自动外推",
+            "value": 2312000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+          },
+          {
+            "label": "股权法投资购入（不计入现金资本支出）",
+            "value": 3723000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          },
+          {
+            "label": "夹层权益（不属于普通股净资产）",
+            "value": 7845000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+          },
+          {
+            "label": "普通股股东应占利润",
+            "value": 105904000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+          },
+          {
+            "label": "折旧、设备减值与土地租赁费合计（不能视作纯折旧）",
+            "value": 37067000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          },
+          {
+            "label": "物业及设备当期折旧（附注15单独披露）",
+            "value": 34963000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+          },
+          {
+            "label": "无形资产及版权摊销",
+            "value": 10051000000,
+            "unit": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          }
+        ]
+      },
+      "historical_tax_rate": 0.22731743485760977,
+      "delta_nwc_cashflow": 22547000000,
+      "calculations": {
+        "ebitda": {
+          "formula": "经营利润 + 折旧摊销（经营口径）",
+          "inputs": {
+            "operating_ebit": 50150000000,
+            "depreciation_amortization": 45014000000
+          },
+          "input_labels": {
+            "net_income_consolidated": "合并净利润",
+            "income_tax_expense": "所得税费用",
+            "interest_expense": "费用化利息",
+            "depreciation_amortization": "当期折旧摊销",
+            "operating_ebit": "经营EBIT",
+            "normalized_tax_rate": "规范税率（假设）",
+            "capex": "资本支出",
+            "delta_operating_nwc": "经营营运资本增加额",
+            "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+            "historical_tax_rate": "历史有效税率（非未来税率）",
+            "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+            "pretax_profit": "利润总额",
+            "inventory_decrease": "存货减少",
+            "operating_receivables_decrease": "经营应收减少",
+            "operating_payables_increase": "经营应付增加",
+            "ocf": "经营现金流",
+            "stock_compensation": "股权激励",
+            "finance_lease_additions": "新增融资租赁资产",
+            "working_capital_before": "营运资金变动前经营现金流",
+            "cash_generated_operations": "营运资金变动后经营产生现金",
+            "right_of_use_additions": "新增使用权资产（租赁再投资）"
+          },
+          "missing": [],
+          "metadata_gaps": [
+            {
+              "field": "operating_ebit",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            }
+          ],
+          "alignment_issues": [],
+          "calculated_value": 95164000000,
+          "reported_value": null,
+          "difference": null,
+          "period": "2026-03-31",
+          "currency": "CNY",
+          "status": "已按接口明细推导，原文口径待核验",
+          "verification": "算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对",
+          "raw_tables": [
+            {
+              "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "利润表",
+              "rows": 261,
+              "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+            },
+            {
+              "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "现金流量表",
+              "rows": 370,
+              "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+            },
+            {
+              "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "资产负债表",
+              "rows": 441,
+              "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+            },
+            {
+              "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+              "provider": "东方财富同报告期币种元数据",
+              "table": "报告列表",
+              "rows": 1,
+              "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+            }
+          ]
+        },
+        "fcff": {
+          "formula": "暂不计算：须先统一会计口径",
+          "inputs": {
+            "operating_ebit": 50150000000,
+            "normalized_tax_rate": null,
+            "depreciation_amortization": 45014000000,
+            "capex": 126937000000,
+            "delta_operating_nwc": null,
+            "right_of_use_additions": null
+          },
+          "input_labels": {
+            "net_income_consolidated": "合并净利润",
+            "income_tax_expense": "所得税费用",
+            "interest_expense": "费用化利息",
+            "depreciation_amortization": "当期折旧摊销",
+            "operating_ebit": "经营EBIT",
+            "normalized_tax_rate": "规范税率（假设）",
+            "capex": "资本支出",
+            "delta_operating_nwc": "经营营运资本增加额",
+            "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+            "historical_tax_rate": "历史有效税率（非未来税率）",
+            "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+            "pretax_profit": "利润总额",
+            "inventory_decrease": "存货减少",
+            "operating_receivables_decrease": "经营应收减少",
+            "operating_payables_increase": "经营应付增加",
+            "ocf": "经营现金流",
+            "stock_compensation": "股权激励",
+            "finance_lease_additions": "新增融资租赁资产",
+            "working_capital_before": "营运资金变动前经营现金流",
+            "cash_generated_operations": "营运资金变动后经营产生现金",
+            "right_of_use_additions": "新增使用权资产（租赁再投资）"
+          },
+          "missing": [
+            "normalized_tax_rate",
+            "delta_operating_nwc",
+            "right_of_use_additions"
+          ],
+          "metadata_gaps": [
+            {
+              "field": "operating_ebit",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            }
+          ],
+          "alignment_issues": [],
+          "calculated_value": null,
+          "reported_value": null,
+          "difference": null,
+          "period": "2026-03-31",
+          "currency": "CNY",
+          "status": "口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+          "verification": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+          "raw_tables": [
+            {
+              "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "利润表",
+              "rows": 261,
+              "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+            },
+            {
+              "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "现金流量表",
+              "rows": 370,
+              "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+            },
+            {
+              "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "资产负债表",
+              "rows": 441,
+              "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+            },
+            {
+              "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+              "provider": "东方财富同报告期币种元数据",
+              "table": "报告列表",
+              "rows": 1,
+              "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+            }
+          ]
+        },
+        "fcff_estimate": {
+          "formula": "暂不计算：须先统一会计口径",
+          "inputs": {
+            "operating_ebit": 50150000000,
+            "historical_tax_rate": 0.22731743485760977,
+            "depreciation_amortization": 45014000000,
+            "capex": 126937000000,
+            "right_of_use_additions": null,
+            "delta_nwc_cashflow": 22547000000
+          },
+          "input_labels": {
+            "net_income_consolidated": "合并净利润",
+            "income_tax_expense": "所得税费用",
+            "interest_expense": "费用化利息",
+            "depreciation_amortization": "当期折旧摊销",
+            "operating_ebit": "经营EBIT",
+            "normalized_tax_rate": "规范税率（假设）",
+            "capex": "资本支出",
+            "delta_operating_nwc": "经营营运资本增加额",
+            "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+            "historical_tax_rate": "历史有效税率（非未来税率）",
+            "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+            "pretax_profit": "利润总额",
+            "inventory_decrease": "存货减少",
+            "operating_receivables_decrease": "经营应收减少",
+            "operating_payables_increase": "经营应付增加",
+            "ocf": "经营现金流",
+            "stock_compensation": "股权激励",
+            "finance_lease_additions": "新增融资租赁资产",
+            "working_capital_before": "营运资金变动前经营现金流",
+            "cash_generated_operations": "营运资金变动后经营产生现金",
+            "right_of_use_additions": "新增使用权资产（租赁再投资）"
+          },
+          "missing": [
+            "right_of_use_additions"
+          ],
+          "metadata_gaps": [
+            {
+              "field": "operating_ebit",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            },
+            {
+              "field": "pretax_profit",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            },
+            {
+              "field": "income_tax_expense",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            },
+            {
+              "field": "working_capital_before",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            },
+            {
+              "field": "cash_generated_operations",
+              "missing": [
+                "期间",
+                "币种",
+                "单位",
+                "报表范围"
+              ]
+            }
+          ],
+          "alignment_issues": [],
+          "calculated_value": null,
+          "reported_value": null,
+          "difference": null,
+          "period": "2026-03-31",
+          "currency": "CNY",
+          "status": "口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+          "verification": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+          "raw_tables": [
+            {
+              "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "利润表",
+              "rows": 261,
+              "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+            },
+            {
+              "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "现金流量表",
+              "rows": 370,
+              "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+            },
+            {
+              "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+              "provider": "AKShare / 东方财富港股年度财报",
+              "table": "资产负债表",
+              "rows": 441,
+              "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+            },
+            {
+              "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+              "provider": "东方财富同报告期币种元数据",
+              "table": "报告列表",
+              "rows": 1,
+              "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+            }
+          ],
+          "bridge_inputs": {
+            "pretax_profit": 132172000000,
+            "income_tax_expense": 30045000000,
+            "working_capital_before": 98760000000,
+            "cash_generated_operations": 76213000000,
+            "right_of_use_additions": null
+          },
+          "bridge_formula": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+        }
+      },
+      "data_source": "live",
+      "data_status": "available",
+      "data_availability": {
+        "usable": true,
+        "quote": true,
+        "financials": true,
+        "financial_fields": [
+          "shares",
+          "net_income",
+          "net_income_consolidated",
+          "revenue",
+          "eps",
+          "equity",
+          "book_value_per_share",
+          "total_assets",
+          "total_liab",
+          "cash",
+          "ocf",
+          "capex",
+          "fcf",
+          "ebitda",
+          "dps",
+          "roe",
+          "payout_ratio"
+        ]
+      },
+      "market": "HK",
+      "valuation_fx": {
+        "status": "available",
+        "provider": "欧洲央行 ECB",
+        "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+        "date": "2026-10-29",
+        "reference_date": "2026-10-30",
+        "base": "EUR",
+        "rates": {
+          "EUR": 1,
+          "USD": 1.113,
+          "JPY": 175.92,
+          "CZK": 24.336,
+          "DKK": 7.4736,
+          "GBP": 0.83578,
+          "HUF": 365.95,
+          "PLN": 4.3938,
+          "RON": 5.3441,
+          "SEK": 10.9995,
+          "CHF": 0.9222,
+          "ISK": 135.8,
+          "NOK": 10.3315,
+          "TRY": 55.4691,
+          "AUD": 1.5842,
+          "BRL": 5.9563,
+          "CAD": 1.5577,
+          "CNY": 7.4144,
+          "HKD": 8.733,
+          "IDR": 20193.16,
+          "ILS": 3.468,
+          "INR": 106.0345,
+          "KRW": 1488.4,
+          "MXN": 20.8661,
+          "MYR": 4.5182,
+          "NZD": 1.9817,
+          "PHP": 71.052,
+          "SGD": 1.4265,
+          "THB": 37.569,
+          "ZAR": 18.5218
+        },
+        "content_hash": "c10ec20c4122808b96c0eb3b835f489b7653dfbcc3169efba143255003dc3870",
+        "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。",
+        "fetched_at": "2026-10-30T01:39:29.458582+00:00"
+      },
+      "is_financial": false,
+      "notes": [
+        "实时价截至 2026/10/30 09:20:12",
+        "2026 年报/财报",
+        "财报币种来自同报告期元数据，财报金额保留原币；估值展示另按已核验的汇率换算。"
+      ],
+      "fetched_at": "2026-10-30T09:39:29+08:00",
+      "market_cap": 1899642035611.3,
+      "fcf_per_share": -2.5487,
+      "dividend_yield": 1.04,
+      "eps_current_shares": 5.2051,
+      "revenue_per_share": 51.4356,
+      "roe_basis": "接口 ROE 的期间及平均净资产口径需核验，不自动年化。 指标期间：接口指标，期间未单列；来源：东方财富港股指标：股东权益回报率(%) 2026归母净利润 / 期末归母净资产 = 9.76%，仅作口径对照，不能替代平均净资产 ROE。",
+      "roe_period_end": 9.764668399809215,
+      "basic": {
+        "name": "阿里巴巴-W",
+        "code": "09988",
+        "market": "HK",
+        "industry": "专业零售",
+        "price": 95.45,
+        "currency": "HKD",
+        "product": "专业零售",
+        "report_year": "2026"
+      },
+      "financials": {
+        "roe": 0.998799,
+        "pe_ttm": null,
+        "pe_basis": null,
+        "pb": null,
+        "pb_basis": null,
+        "div_yield": 1.04,
+        "gross_margin": 39.81,
+        "net_margin": 10.12,
+        "debt_ratio": 41.02,
+        "fcf": -50724000000,
+        "revenue": 1023670000000,
+        "net_income": 103592000000,
+        "equity": 1060886000000,
+        "eps": 5.2051,
+        "payout_ratio": 0.234314,
+        "customer_concentration": "?",
+        "roe_basis": "接口 ROE 的期间及平均净资产口径需核验，不自动年化。 指标期间：接口指标，期间未单列；来源：东方财富港股指标：股东权益回报率(%) 2026归母净利润 / 期末归母净资产 = 9.76%，仅作口径对照，不能替代平均净资产 ROE。",
+        "roe_period_end": 9.764668399809215,
+        "capital_allocation_score": null,
+        "financial_currency": "CNY"
+      },
+      "capital_allocation_score": null,
+      "capital_allocation_note": "需要管理层任期、承诺兑现与投资回报证据，不用财务比率拼凑管理层评分",
+      "default_assumptions": {
+        "years": 5,
+        "growth": 0.08,
+        "terminal_growth": 0.02,
+        "wacc": 0.09,
+        "cost_equity": 0.1,
+        "sustainable_roe": 0.12,
+        "terminal_roe": 0.1,
+        "peer_pe": 20,
+        "peer_ps": 3,
+        "peer_pb": 1,
+        "target_peg": 1,
+        "earnings_growth": 0.15,
+        "peer_ev_ebitda": 10,
+        "cashflow_basis": "derived"
+      },
+      "assumption_basis": {
+        "growth": {
+          "kind": "research_assumption",
+          "default": 0.08,
+          "note": "预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。"
+        },
+        "sustainable_roe": {
+          "kind": "research_assumption",
+          "note": "指定年报普通股 ROE 可作研究起点；接口未核验期间的 ROE 不自动作为可持续值。"
+        }
+      },
+      "assumption_note": "预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。",
+      "research_pack_id": "c578603ab784e9bd7ed866637570bda6e80b1b03fa65ac893a2bf9358a9e4d15",
+      "research_data_status": {
+        "available": [
+          "ordinary_income_adjustment",
+          "minority_equity",
+          "price",
+          "shares",
+          "revenue",
+          "net_income",
+          "equity",
+          "ocf",
+          "capex",
+          "fcf",
+          "roe",
+          "dps",
+          "ebitda"
+        ],
+        "missing": [
+          "other_equity_instruments",
+          "equity_bridge_adjustment",
+          "cash_for_debt_bridge",
+          "right_of_use_additions",
+          "other_equity_distributions",
+          "net_debt"
+        ]
+      },
+      "price": 95.45,
+      "shares": 19901959514,
+      "net_income": 103592000000,
+      "revenue": 1023670000000,
+      "equity": 1060886000000,
+      "ebitda": 95164000000,
+      "dps": 0.99094489,
+      "fcf": -50724000000,
+      "operating_ebit": 50150000000,
+      "depreciation_amortization": 45014000000,
+      "capex": 126937000000,
+      "disclosure_scan_id": "72c074c1d9f24d8a98074d74badbbb14"
+    },
+    "assumptions": {
+      "years": 5,
+      "growth": 0.08,
+      "terminal_growth": 0.02,
+      "wacc": 0.09,
+      "cost_equity": 0.1,
+      "sustainable_roe": 0.12,
+      "terminal_roe": 0.1,
+      "peer_pe": 20,
+      "peer_ps": 3,
+      "peer_pb": 1,
+      "target_peg": 1,
+      "earnings_growth": 0.15,
+      "peer_ev_ebitda": 10,
+      "company_type": "auto",
+      "simulate_tail": false,
+      "liquor_tier": "高端",
+      "cashflow_factor": 1,
+      "cashflow_basis": "derived"
+    },
+    "channel": {}
+  },
+  "result": {
+    "category": "平台与云业务（分部待核验）",
+    "models": [
+      {
+        "model": "PE",
+        "status": "ok",
+        "value": 125.3528,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "share_basis_note": "（归母净利润 + 有符号普通股利润归属调整）/ 当前快照股数；夹层权益增值或转回不是可持续增长依据",
+        "ordinary_income": 105904000000,
+        "effective_inputs": {
+          "每股盈利": 5.321285068714063,
+          "采用PE": 20
+        },
+        "formula": "每股盈利 × 参考 PE",
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "original_value": 106.4257,
+        "evidence": [
+          {
+            "key": "net_income",
+            "value": 103592000000,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "ordinary_income_adjustment",
+            "value": 2312000000,
+            "kind": "live",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "peer_pe",
+            "value": 20,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 68.4842,
+            "value": 80.6636,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 4.280261948079853,
+              "采用PE": 16
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 82873600000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_pe",
+                "value": 16,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 106.4257,
+            "value": 125.3528,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 5.321285068714063,
+              "采用PE": 20
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 103592000000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_pe",
+                "value": 20,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 152.6954,
+            "value": 179.8512,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 6.3623081893482745,
+              "采用PE": 24
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 124310400000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_pe",
+                "value": 24,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 17.5857,
+            "value": 20.7132,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 2.198215706811431,
+              "采用PE": 7.999999999999998
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 41436799999.99999,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_pe",
+                "value": 7.999999999999998,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": 15.22902008,
+          "basis": "（归母净利润 + 有符号普通股利润归属调整）/ 当前快照股数；夹层权益增值或转回不是可持续增长依据；按原文普通股利润归属调整，与正向及反向估值一致",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "peer_pe",
+            "change": "+1%（相对变化）",
+            "before": 20,
+            "after": 20.2,
+            "value": 126.6064,
+            "delta": 1.2536,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "fixed_pe": 20,
+          "implied_net_income": 80640707138.64893,
+          "label": "所需普通股净利润",
+          "value": 80640707138.64893,
+          "unit": "CNY（与输入财务数据同一金额单位）",
+          "target_price": 95.45,
+          "forward_price": 95.4501,
+          "relative_error": 0.00000105,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "依赖输入口径与研究假设；多模型不一定提供独立证据"
+      },
+      {
+        "model": "PS",
+        "status": "ok",
+        "value": 181.7493,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "effective_inputs": {
+          "每股收入": 51.43563875104364,
+          "采用PS": 3
+        },
+        "formula": "每股收入 × 参考 PS（市值口径）",
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "original_value": 154.3069,
+        "evidence": [
+          {
+            "key": "revenue",
+            "value": 1023670000000,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "peer_ps",
+            "value": 3,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 98.7564,
+            "value": 116.3195,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股收入": 41.14851100083491,
+              "采用PS": 2.4000000000000004
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "revenue",
+                "value": 818936000000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_ps",
+                "value": 2.4000000000000004,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 154.3069,
+            "value": 181.7493,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股收入": 51.43563875104364,
+              "采用PS": 3
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "revenue",
+                "value": 1023670000000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_ps",
+                "value": 3,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 222.202,
+            "value": 261.7191,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股收入": 61.722766501252366,
+              "采用PS": 3.5999999999999996
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "revenue",
+                "value": 1228404000000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_ps",
+                "value": 3.5999999999999996,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 24.6891,
+            "value": 29.0799,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股收入": 20.57425550041745,
+              "采用PS": 1.1999999999999997
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "revenue",
+                "value": 409467999999.99994,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_ps",
+                "value": 1.1999999999999997,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": 1.57552155,
+          "basis": "当前报价与同快照财务输入；非自动保证TTM，来源及会计范围仍须核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "peer_ps",
+            "change": "+1%（相对变化）",
+            "before": 3,
+            "after": 3.03,
+            "value": 183.5668,
+            "delta": 1.8175,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "fixed_ps": 3,
+          "implied_revenue": 537604714257.6595,
+          "label": "所需营业收入",
+          "value": 537604714257.6595,
+          "unit": "CNY（与输入财务数据同一金额单位）",
+          "target_price": 95.45,
+          "forward_price": 95.4501,
+          "relative_error": 0.00000105,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "依赖输入口径与研究假设；多模型不一定提供独立证据"
+      },
+      {
+        "model": "DCF",
+        "status": "missing",
+        "value": null,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "bridge_review": {
+          "status": "conditional",
+          "title": "企业价值到普通股价值：条件性桥接",
+          "rows": [
+            {
+              "key": "net_debt",
+              "label": "净债务",
+              "value": null,
+              "source": "live",
+              "period": "2026-03-31",
+              "basis": "净债务需有息负债与现金；总负债不得替代有息负债",
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "equity_bridge_adjustment",
+              "label": "其他权益扣减",
+              "value": null,
+              "source": "来源待核验",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "shares",
+              "label": "每股分母",
+              "value": 19901959514,
+              "source": "live",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            },
+            {
+              "key": "minority_equity",
+              "label": "少数股东权益（合并口径）",
+              "value": 57539000000,
+              "source": "同年度资产负债表已取得项目，完整性待核验",
+              "period": "2026-03-31",
+              "basis": "桥接核验参考；是否计入以上扣减须查看其计算依据，不能重复扣减",
+              "status": "原币金额；账面值不等于公允价值"
+            }
+          ],
+          "gaps": [
+            "非经营投资及多余现金的价值、相关税负与现金流是否已包含，尚未完整核验；不自动加回账面资产",
+            "少数股东权益、优先股及其他索偿权需与合并经营现金流匹配；账面值不自动等于公允价值",
+            "股数需核对库存股、期后回购和潜在稀释；当前股数不是期间加权平均股数"
+          ],
+          "reference": {
+            "period": "2026-03-31",
+            "published_at": "2026-06-18",
+            "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+            "note": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。 以下保留原文金额，和手动研究假设分开。",
+            "rows": [
+              {
+                "label": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元",
+                "value": 126937000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值",
+                "value": 45014000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元",
+                "value": 1060886000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "夹层权益增值转回：归母利润103,592 + 2,312 = 普通股利润105,904百万元；非经常性收益，不自动外推",
+                "value": 2312000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "股权法投资购入（不计入现金资本支出）",
+                "value": 3723000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "夹层权益（不属于普通股净资产）",
+                "value": 7845000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "普通股股东应占利润",
+                "value": 105904000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "折旧、设备减值与土地租赁费合计（不能视作纯折旧）",
+                "value": 37067000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业及设备当期折旧（附注15单独披露）",
+                "value": 34963000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "无形资产及版权摊销",
+                "value": 10051000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              }
+            ]
+          },
+          "note": "该结果只反映已纳入项目。缺项没有被证明为零，不能视作完整普通股公允价值；不得重复加回已含收益的投资或重复扣除租赁。"
+        },
+        "reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "missing_conditions": [
+          "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+        ],
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "evidence": [
+          {
+            "key": "fcff_estimate",
+            "value": null,
+            "kind": "live",
+            "source": "原 data_provider 接口；不等于逐字段已核验",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "net_debt",
+            "value": null,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "equity_bridge_adjustment",
+            "value": null,
+            "kind": "live",
+            "source": "原 data_provider 接口；不等于逐字段已核验",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "fcff",
+            "value": null,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "growth",
+            "value": 0.08,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+            "verification": "unverified"
+          },
+          {
+            "key": "terminal_growth",
+            "value": 0.02,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "wacc",
+            "value": 0.09,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "years",
+            "value": 5,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_factor",
+            "value": 1,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_basis",
+            "value": "derived",
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.06,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.09999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.08,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.09,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.08,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.020000000000000004,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.12,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "missing",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "explanation": "正向模型条件未满足；先补齐来源、输入或适用性条件。"
+        },
+        "limitations": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+      },
+      {
+        "model": "SOTP",
+        "status": "missing",
+        "value": null,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "bridge_review": {
+          "status": "conditional",
+          "title": "企业价值到普通股价值：条件性桥接",
+          "rows": [
+            {
+              "key": "net_debt",
+              "label": "净债务",
+              "value": null,
+              "source": "live",
+              "period": "2026-03-31",
+              "basis": "净债务需有息负债与现金；总负债不得替代有息负债",
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "equity_bridge_adjustment",
+              "label": "其他权益扣减",
+              "value": null,
+              "source": "来源待核验",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "shares",
+              "label": "每股分母",
+              "value": 19901959514,
+              "source": "live",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            },
+            {
+              "key": "minority_equity",
+              "label": "少数股东权益（合并口径）",
+              "value": 57539000000,
+              "source": "同年度资产负债表已取得项目，完整性待核验",
+              "period": "2026-03-31",
+              "basis": "桥接核验参考；是否计入以上扣减须查看其计算依据，不能重复扣减",
+              "status": "原币金额；账面值不等于公允价值"
+            }
+          ],
+          "gaps": [
+            "非经营投资及多余现金的价值、相关税负与现金流是否已包含，尚未完整核验；不自动加回账面资产",
+            "少数股东权益、优先股及其他索偿权需与合并经营现金流匹配；账面值不自动等于公允价值",
+            "股数需核对库存股、期后回购和潜在稀释；当前股数不是期间加权平均股数"
+          ],
+          "reference": {
+            "period": "2026-03-31",
+            "published_at": "2026-06-18",
+            "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+            "note": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。 以下保留原文金额，和手动研究假设分开。",
+            "rows": [
+              {
+                "label": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元",
+                "value": 126937000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值",
+                "value": 45014000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元",
+                "value": 1060886000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "夹层权益增值转回：归母利润103,592 + 2,312 = 普通股利润105,904百万元；非经常性收益，不自动外推",
+                "value": 2312000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "股权法投资购入（不计入现金资本支出）",
+                "value": 3723000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "夹层权益（不属于普通股净资产）",
+                "value": 7845000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "普通股股东应占利润",
+                "value": 105904000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "折旧、设备减值与土地租赁费合计（不能视作纯折旧）",
+                "value": 37067000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业及设备当期折旧（附注15单独披露）",
+                "value": 34963000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "无形资产及版权摊销",
+                "value": 10051000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              }
+            ]
+          },
+          "note": "该结果只反映已纳入项目。缺项没有被证明为零，不能视作完整普通股公允价值；不得重复加回已含收益的投资或重复扣除租赁。"
+        },
+        "reason": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+        "missing_conditions": [
+          "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+          "尚未提供完整分部估值假设、对应倍数、折现年数和来源；支持 EBITDA 或单独注明的经调整 EBITA，二者不能互换倍数。",
+          "同年分部经调整 EBITA 已取得；亏损分部、分部间抵销、未分配费用及股权激励需单独确定估值处理，不能省略或默认零。",
+          "缺少与分部企业价值一致口径的净债务。",
+          "总部成本现值尚未提供，不能默认零。",
+          "控股折价假设尚未提供，不能默认零。"
+        ],
+        "segment_reference": {
+          "period": "2026-03-31",
+          "currency": "CNY",
+          "metric": "ADJUSTED_EBITA",
+          "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=254",
+          "reconciliation_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=255",
+          "published_at": "2026-06-18",
+          "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+          "rows": [
+            {
+              "id": "china_commerce",
+              "name": "中国电商集团",
+              "revenue": 554217000000,
+              "amount": 107509000000
+            },
+            {
+              "id": "international_commerce",
+              "name": "国际数字商业集团",
+              "revenue": 144170000000,
+              "amount": -2051000000
+            },
+            {
+              "id": "cloud",
+              "name": "云智能集团",
+              "revenue": 158132000000,
+              "amount": 14265000000
+            },
+            {
+              "id": "others",
+              "name": "其他业务",
+              "revenue": 254367000000,
+              "amount": -35737000000
+            }
+          ],
+          "reconciliation": [
+            {
+              "name": "分部经调整 EBITA 合计",
+              "amount": 83986000000
+            },
+            {
+              "name": "未分配项目（本期费用，不是总部成本现值）",
+              "amount": -5150000000
+            },
+            {
+              "name": "分部间抵销",
+              "amount": -2420000000
+            },
+            {
+              "name": "集团经调整 EBITA",
+              "amount": 76416000000
+            },
+            {
+              "name": "非现金股权激励费用",
+              "amount": -11180000000
+            },
+            {
+              "name": "无形资产摊销及减值",
+              "amount": -5079000000
+            },
+            {
+              "name": "商誉减值及其他",
+              "amount": -10007000000
+            },
+            {
+              "name": "集团经营利润",
+              "amount": 50150000000
+            }
+          ],
+          "notice": "原文为经调整 EBITA，不能作为 EBITDA；收入包含分部间交易。两项亏损保留负号，不得删掉或按零计值。未分配费用、抵销、股权激励及减值需在估值中明确处理，不能将本期费用直接视为现值。"
+        },
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "evidence": [
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "net_debt",
+            "value": null,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "segments",
+            "value": null,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "holding_discount",
+            "value": null,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "corporate_cost_pv",
+            "value": null,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "segments",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "holding_discount",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "corporate_cost_pv",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "segments",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "holding_discount",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "corporate_cost_pv",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "segments",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "holding_discount",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "corporate_cost_pv",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "segments",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "holding_discount",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "corporate_cost_pv",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "not_supported",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "explanation": "此模型尚未实现单变量反解。"
+        },
+        "limitations": "已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减"
+      },
+      {
+        "model": "DDM",
+        "status": "ok",
+        "value": 16.2179,
+        "role": "条件性参考",
+        "suitability_reason": "需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "basis": "接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息",
+        "effective_inputs": {
+          "base_cashflow": 0.99094489,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "discount_rate": 0.1,
+          "years": 5,
+          "cashflow_factor": 1
+        },
+        "terminal_share": 0.7107559682945329,
+        "formula": "两阶段每股股利折现",
+        "calculation_currency": "HKD",
+        "evidence": [
+          {
+            "key": "dps",
+            "value": 0.99094489,
+            "kind": "live",
+            "source": "东方财富港股指标：每股股息TTM(港元)",
+            "as_of": "TTM",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "growth",
+            "value": 0.08,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+            "verification": "unverified"
+          },
+          {
+            "key": "terminal_growth",
+            "value": 0.02,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cost_equity",
+            "value": 0.1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "years",
+            "value": 5,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_factor",
+            "value": 1,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "HKD",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 10.5945,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 0.7927559120000001,
+              "growth": 0.06,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.11,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 0.7927559120000001,
+                "kind": "live",
+                "source": "东方财富港股指标：每股股息TTM(港元)",
+                "as_of": "TTM",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.06,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.11,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "HKD",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 16.2179,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 0.99094489,
+              "growth": 0.08,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.1,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 0.99094489,
+                "kind": "live",
+                "source": "东方财富港股指标：每股股息TTM(港元)",
+                "as_of": "TTM",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.08,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "HKD",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 24.2483,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 1.1891338679999999,
+              "growth": 0.1,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.09000000000000001,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 1.1891338679999999,
+                "kind": "live",
+                "source": "东方财富港股指标：每股股息TTM(港元)",
+                "as_of": "TTM",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.09000000000000001,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "HKD",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 3.6755,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 0.3963779559999999,
+              "growth": 0.020000000000000004,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.13,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 0.3963779559999999,
+                "kind": "live",
+                "source": "东方财富港股指标：每股股息TTM(港元)",
+                "as_of": "TTM",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.020000000000000004,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.13,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "growth",
+            "change": "+1个百分点",
+            "before": 0.08,
+            "after": 0.09,
+            "value": 16.8918,
+            "delta": 0.6739,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "terminal_growth",
+            "change": "+1个百分点",
+            "before": 0.02,
+            "after": 0.03,
+            "value": 17.9938,
+            "delta": 1.7759,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "cost_equity",
+            "change": "+1个百分点",
+            "before": 0.1,
+            "after": 0.11,
+            "value": 14.3601,
+            "delta": -1.8578,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "cashflow_factor",
+            "change": "+1%（相对变化）",
+            "before": 1,
+            "after": 1.01,
+            "value": null,
+            "delta": null,
+            "status": "missing",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "search_range": [
+            -0.5,
+            1
+          ],
+          "horizon_years": 5,
+          "implied_growth": 0.58533579,
+          "label": "预测期每股股利增长率",
+          "value": 0.58533579,
+          "unit": "比例",
+          "target_price": 95.45,
+          "forward_price": 95.45,
+          "relative_error": 0,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息"
+      },
+      {
+        "model": "PEG",
+        "status": "ok",
+        "value": 94.0146,
+        "role": "辅助比较",
+        "suitability_reason": "目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "share_basis_note": "（归母净利润 + 有符号普通股利润归属调整）/ 当前快照股数；夹层权益增值或转回不是可持续增长依据",
+        "ordinary_income": 105904000000,
+        "effective_inputs": {
+          "每股盈利": 5.321285068714063,
+          "采用PE": 15
+        },
+        "formula": "每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）",
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "original_value": 79.8193,
+        "evidence": [
+          {
+            "key": "net_income",
+            "value": 103592000000,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "ordinary_income_adjustment",
+            "value": 2312000000,
+            "kind": "live",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "target_peg",
+            "value": 1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "earnings_growth",
+            "value": 0.15,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 51.3631,
+            "value": 60.4977,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 4.280261948079853,
+              "采用PE": 12
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 82873600000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "target_peg",
+                "value": 0.8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 79.8193,
+            "value": 94.0146,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 5.321285068714063,
+              "采用PE": 15
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 103592000000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "target_peg",
+                "value": 1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 114.5215,
+            "value": 134.8884,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 6.3623081893482745,
+              "采用PE": 18
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 124310400000,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "target_peg",
+                "value": 1.2,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 13.1893,
+            "value": 15.5349,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 2.198215706811431,
+              "采用PE": 5.999999999999998
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 41436799999.99999,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "ordinary_income_adjustment",
+                "value": 2312000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "target_peg",
+                "value": 0.3999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "target_peg",
+            "change": "+1%（相对变化）",
+            "before": 1,
+            "after": 1.01,
+            "value": 94.9548,
+            "delta": 0.9402,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "earnings_growth",
+            "change": "+1个百分点",
+            "before": 0.15,
+            "after": 0.16,
+            "value": 100.2823,
+            "delta": 6.2677,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "implied_earnings_growth": 0.1522902,
+          "label": "目标 PEG 下所需盈利增长率",
+          "value": 0.1522902,
+          "unit": "比例",
+          "target_price": 95.45,
+          "forward_price": 95.4501,
+          "relative_error": 0.00000105,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "依赖输入口径与研究假设；多模型不一定提供独立证据"
+      },
+      {
+        "model": "PB",
+        "status": "ok",
+        "value": 62.7856,
+        "role": "辅助比较",
+        "suitability_reason": "账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "effective_inputs": {
+          "每股净资产": 53.30560537286399,
+          "采用PB": 1
+        },
+        "basis": "归母净资产 / 总股数；其他权益工具是否存在尚待核验",
+        "formula": "每股净资产 × 参考 PB",
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "original_value": 53.3056,
+        "evidence": [
+          {
+            "key": "equity",
+            "value": 1060886000000,
+            "kind": "live",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "peer_pb",
+            "value": 1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 42.6445,
+            "value": 50.2285,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股净资产": 53.30560537286399,
+              "采用PB": 0.8
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": 1060886000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 0.8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 53.3056,
+            "value": 62.7856,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股净资产": 53.30560537286399,
+              "采用PB": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": 1060886000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 63.9667,
+            "value": 75.3427,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股净资产": 53.30560537286399,
+              "采用PB": 1.2
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": 1060886000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 1.2,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": 21.3222,
+            "value": 25.1142,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股净资产": 53.30560537286399,
+              "采用PB": 0.3999999999999999
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": 1060886000000,
+                "kind": "live",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 0.3999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": 1.52025207,
+          "basis": "归母净资产 / 总股数；其他权益工具是否存在尚待核验",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "peer_pb",
+            "change": "+1%（相对变化）",
+            "before": 1,
+            "after": 1.01,
+            "value": 63.4135,
+            "delta": 0.6279,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "implied_bvps": 81.03795717,
+          "label": "所需普通股每股净资产",
+          "value": 81.03795717,
+          "unit": "CNY/股",
+          "target_price": 95.45,
+          "forward_price": 95.4501,
+          "relative_error": 0.00000105,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "归母净资产 / 总股数；其他权益工具是否存在尚待核验"
+      },
+      {
+        "model": "EV/EBITDA",
+        "status": "missing",
+        "value": null,
+        "role": "辅助比较",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "HKD",
+        "quote_currency": "HKD",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "bridge_review": {
+          "status": "conditional",
+          "title": "企业价值到普通股价值：条件性桥接",
+          "rows": [
+            {
+              "key": "net_debt",
+              "label": "净债务",
+              "value": null,
+              "source": "live",
+              "period": "2026-03-31",
+              "basis": "净债务需有息负债与现金；总负债不得替代有息负债",
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "equity_bridge_adjustment",
+              "label": "其他权益扣减",
+              "value": null,
+              "source": "来源待核验",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "shares",
+              "label": "每股分母",
+              "value": 19901959514,
+              "source": "live",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            },
+            {
+              "key": "minority_equity",
+              "label": "少数股东权益（合并口径）",
+              "value": 57539000000,
+              "source": "同年度资产负债表已取得项目，完整性待核验",
+              "period": "2026-03-31",
+              "basis": "桥接核验参考；是否计入以上扣减须查看其计算依据，不能重复扣减",
+              "status": "原币金额；账面值不等于公允价值"
+            }
+          ],
+          "gaps": [
+            "非经营投资及多余现金的价值、相关税负与现金流是否已包含，尚未完整核验；不自动加回账面资产",
+            "少数股东权益、优先股及其他索偿权需与合并经营现金流匹配；账面值不自动等于公允价值",
+            "股数需核对库存股、期后回购和潜在稀释；当前股数不是期间加权平均股数"
+          ],
+          "reference": {
+            "period": "2026-03-31",
+            "published_at": "2026-06-18",
+            "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+            "note": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。 以下保留原文金额，和手动研究假设分开。",
+            "rows": [
+              {
+                "label": "土地、物业设备126,063百万元 + 无形资产874百万元；不含股权法投资3,723百万元",
+                "value": 126937000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业设备折旧34,963百万元（PDF238页）+无形资产及版权摊销10,051百万元（PDF190页）；不加回土地经营租赁费用和设备减值",
+                "value": 45014000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "归母股东权益，不含夹层权益7,845百万元及少数权益57,539百万元",
+                "value": 1060886000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "夹层权益增值转回：归母利润103,592 + 2,312 = 普通股利润105,904百万元；非经常性收益，不自动外推",
+                "value": 2312000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "股权法投资购入（不计入现金资本支出）",
+                "value": 3723000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "夹层权益（不属于普通股净资产）",
+                "value": 7845000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=186"
+              },
+              {
+                "label": "普通股股东应占利润",
+                "value": 105904000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183"
+              },
+              {
+                "label": "折旧、设备减值与土地租赁费合计（不能视作纯折旧）",
+                "value": 37067000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              },
+              {
+                "label": "物业及设备当期折旧（附注15单独披露）",
+                "value": 34963000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=238"
+              },
+              {
+                "label": "无形资产及版权摊销",
+                "value": 10051000000,
+                "unit": "CNY",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+              }
+            ]
+          },
+          "note": "该结果只反映已纳入项目。缺项没有被证明为零，不能视作完整普通股公允价值；不得重复加回已含收益的投资或重复扣除租赁。"
+        },
+        "reason": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+        "missing_conditions": [
+          "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。"
+        ],
+        "enterprise_stage": {
+          "kind": "enterprise_value_only",
+          "value": 1120882623003.8845,
+          "original_value": 951640000000,
+          "currency": "HKD",
+          "original_currency": "CNY",
+          "unit": "总额",
+          "formula": "经营 EBITDA × 假设 EV/EBITDA 倍数",
+          "ebitda": 95164000000,
+          "multiple": 10,
+          "financial_period": "2026-03-31",
+          "fx_conversion": {
+            "status": "converted",
+            "from_currency": "CNY",
+            "to_currency": "HKD",
+            "rate": 1.1778431160984033,
+            "date": "2026-10-29",
+            "reference_date": "2026-10-30",
+            "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+            "provider": "欧洲央行 ECB",
+            "formula": "1 CNY = 8.733 / 7.4144 HKD",
+            "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+          },
+          "price_comparable": false,
+          "notice": "仅完成企业价值情景；倍数是研究假设。尚未扣减债务及其他权益，也未加回非经营资产，不是普通股价值或每股价格。",
+          "bridge_reference": {
+            "period": "2026-03-31",
+            "currency": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=185",
+            "published_at": "2026-06-18",
+            "content_hash": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+            "rows": [
+              {
+                "label": "流动银行借款",
+                "value": 28224000000
+              },
+              {
+                "label": "非流动银行借款",
+                "value": 47450000000
+              },
+              {
+                "label": "非流动优先票据",
+                "value": 117485000000
+              },
+              {
+                "label": "非流动可转换优先票据",
+                "value": 55861000000
+              },
+              {
+                "label": "非流动可交换债券",
+                "value": 10976000000
+              }
+            ],
+            "debt_carrying_subtotal": 259996000000,
+            "cash": 131530000000,
+            "notice": "以上为同年报账面借款及票据，不是最终估值净债务；现金可分配性、可转债处理、少数及夹层权益仍需核验。",
+            "lease_note": "年报称无重大融资租赁，未披露精确为零；不据此将融资租赁余额或新增额填零。",
+            "lease_source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=203"
+          }
+        },
+        "calculation_currency": "CNY",
+        "fx_conversion": {
+          "status": "converted",
+          "from_currency": "CNY",
+          "to_currency": "HKD",
+          "rate": 1.1778431160984033,
+          "date": "2026-10-29",
+          "reference_date": "2026-10-30",
+          "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "provider": "欧洲央行 ECB",
+          "formula": "1 CNY = 8.733 / 7.4144 HKD",
+          "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+        },
+        "evidence": [
+          {
+            "key": "ebitda",
+            "value": 95164000000,
+            "kind": "live",
+            "source": "财报明细推导（见计算与核验）",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "net_debt",
+            "value": null,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 19901959514,
+            "kind": "live",
+            "source": "live",
+            "as_of": "2026/10/30 09:20:12",
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "equity_bridge_adjustment",
+            "value": null,
+            "kind": "live",
+            "source": "原 data_provider 接口；不等于逐字段已核验",
+            "as_of": "2026-03-31",
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "peer_ev_ebitda",
+            "value": 10,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": 76131200000,
+                "kind": "live",
+                "source": "财报明细推导（见计算与核验）",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": 95164000000,
+                "kind": "live",
+                "source": "财报明细推导（见计算与核验）",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 10,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": 114196800000,
+                "kind": "live",
+                "source": "财报明细推导（见计算与核验）",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 12,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "HKD",
+            "calculation_currency": "CNY",
+            "fx_conversion": {
+              "status": "converted",
+              "from_currency": "CNY",
+              "to_currency": "HKD",
+              "rate": 1.1778431160984033,
+              "date": "2026-10-29",
+              "reference_date": "2026-10-30",
+              "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+              "provider": "欧洲央行 ECB",
+              "formula": "1 CNY = 8.733 / 7.4144 HKD",
+              "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+            },
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": 38065599999.99999,
+                "kind": "live",
+                "source": "财报明细推导（见计算与核验）",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": null,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 19901959514,
+                "kind": "live",
+                "source": "live",
+                "as_of": "2026/10/30 09:20:12",
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "live",
+                "source": "原 data_provider 接口；不等于逐字段已核验",
+                "as_of": "2026-03-31",
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 3.999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。",
+          "observed_at": "2026/10/30 09:20:12",
+          "financial_period": "2026-03-31"
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "missing",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": "2026-03-31",
+          "observed_at": "2026/10/30 09:20:12",
+          "explanation": "正向模型条件未满足；先补齐来源、输入或适用性条件。"
+        },
+        "limitations": "经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。"
+      }
+    ],
+    "channel": null,
+    "divergence": 0.4499021960418914,
+    "warnings": [
+      "增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。",
+      "净债务需有息负债与现金；总负债不得替代有息负债"
+    ],
+    "assumptions": {
+      "years": 5,
+      "growth": 0.08,
+      "terminal_growth": 0.02,
+      "wacc": 0.09,
+      "cost_equity": 0.1,
+      "sustainable_roe": 0.12,
+      "terminal_roe": 0.1,
+      "peer_pe": 20,
+      "peer_ps": 3,
+      "peer_pb": 1,
+      "target_peg": 1,
+      "earnings_growth": 0.15,
+      "peer_ev_ebitda": 10,
+      "company_type": "auto",
+      "simulate_tail": false,
+      "liquor_tier": "高端",
+      "cashflow_factor": 1,
+      "cashflow_basis": "derived"
+    },
+    "currency": "HKD",
+    "quote_currency": "HKD",
+    "valuation_ready": true,
+    "price_comparable": true,
+    "comparison_reason": "",
+    "calculation_currency": "CNY",
+    "fx_conversion": {
+      "status": "converted",
+      "from_currency": "CNY",
+      "to_currency": "HKD",
+      "rate": 1.1778431160984033,
+      "date": "2026-10-29",
+      "reference_date": "2026-10-30",
+      "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+      "provider": "欧洲央行 ECB",
+      "formula": "1 CNY = 8.733 / 7.4144 HKD",
+      "note": "同日欧元参考汇率交叉换算；用于估值展示，非可成交汇率。汇率超过7个日历日不采用。"
+    },
+    "note": "每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。",
+    "price": 95.45,
+    "scenario_note": "默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。",
+    "probability_basis": "未提供概率，不计算加权期望；三情景并不自动各占三分之一",
+    "method_source": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/younggrowth.pdf",
+    "schema_version": "idos-valuation/2",
+    "valuation_date": "2026/10/30 09:20:12",
+    "target_horizon_years": 5,
+    "unit": "每股",
+    "snapshot_hash": "235c27bbe90596cafd2074311d8bd7b1ab282889e0db35d2a7fc6b4a4198c656",
+    "research_review": {
+      "freshness": {
+        "status": "newer_disclosure",
+        "financial_period": "2026-03-31",
+        "compared_at": "2026-10-30T01:39:31.309448+00:00",
+        "scope": "公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 阿里：官方财报与当前季度目录；网站目录更新时间不当作公告发布日期。",
+        "note": "发现较新披露，尚未纳入当前年度模型；需继续核对完整期间与财务口径。",
+        "records": [
+          {
+            "title": "June Quarter 2026 Results",
+            "period": "2026-06-30",
+            "kind": "季度业绩演示材料",
+            "published_at": "未核验",
+            "verified_at": "目录观察，金额未独立核验",
+            "source": "https://data.alibabagroup.com/ecms-files/1567773279/a9d0a2f3-beca-402c-b3c1-526c2064d10f/June%20Quarter%202026%20Results.pdf"
+          },
+          {
+            "title": "阿里巴巴 2026 年 6 月季度业绩",
+            "period": "2026-06-30",
+            "kind": "季度业绩",
+            "published_at": "2026-08-20",
+            "verified_at": "目录观察，金额未独立核验",
+            "source": "https://data.alibabagroup.com/ecms-files/1532295521/fa5d65fc-9b3e-4e82-a8fc-4ce1c3e2c407/Alibaba%20Group%20Announces%20June%20Quarter%202026%20Results.pdf"
+          }
+        ]
+      },
+      "earnings": {
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "rows": [
+          {
+            "label": "营业利润",
+            "value": 50150000000,
+            "period": "2026-03-31",
+            "currency": "CNY",
+            "source": "live"
+          },
+          {
+            "label": "归母净利润",
+            "value": 103592000000,
+            "period": "2026-03-31",
+            "currency": "CNY",
+            "source": "live"
+          },
+          {
+            "label": "经营活动现金流净额",
+            "value": 76213000000,
+            "period": "2026-03-31",
+            "currency": "CNY",
+            "source": "live"
+          },
+          {
+            "label": "资本开支现金支出",
+            "value": 126937000000,
+            "period": "2026-03-31",
+            "currency": "CNY",
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=190"
+          }
+        ],
+        "normalized_profit": null,
+        "bridge": [
+          {
+            "label": "营业利润",
+            "value": 50150000000,
+            "kind": "start"
+          },
+          {
+            "label": "利息及投资收益净额",
+            "value": 87512000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "利息费用",
+            "value": -9793000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "其他收益净额",
+            "value": 1518000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "所得税费用",
+            "value": -30045000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "权益法投资损益",
+            "value": 2785000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "合并净利润",
+            "value": 102127000000,
+            "kind": "subtotal"
+          },
+          {
+            "label": "少数股东亏损归属调整",
+            "value": 1465000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "归母净利润",
+            "value": 103592000000,
+            "kind": "subtotal"
+          },
+          {
+            "label": "夹层权益增值转回",
+            "value": 2312000000,
+            "kind": "adjustment"
+          },
+          {
+            "label": "普通股股东净利润",
+            "value": 105904000000,
+            "kind": "total"
+          }
+        ],
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=183",
+        "note": "可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。 利息及投资收益净额较大，含不同性质的项目；缺少逐项税务及归属映射，不能直接从归母利润扣除后称为经常性利润。",
+        "cash_note": "经营现金流低于资本开支，需核验投资回报和资金来源。 此差额不是 FCFF，也未判断维持性与扩张性开支。",
+        "cash_difference": -50724000000
+      },
+      "sensitivity": [
+        {
+          "model": "PE",
+          "parameter": "peer_pe",
+          "label": "参考市盈率",
+          "unit": "倍",
+          "currency": "HKD",
+          "rows": [
+            {
+              "parameter_value": 15,
+              "value": 94.0146,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 20,
+              "value": 125.3528,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 25,
+              "value": 156.6909,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 95.45
+        },
+        {
+          "model": "PS",
+          "parameter": "peer_ps",
+          "label": "参考市销率",
+          "unit": "倍",
+          "currency": "HKD",
+          "rows": [
+            {
+              "parameter_value": 2.25,
+              "value": 136.312,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 3,
+              "value": 181.7493,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 3.75,
+              "value": 227.1866,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 95.45
+        },
+        {
+          "model": "DDM",
+          "parameter": "cost_equity",
+          "label": "股权资本成本",
+          "unit": "%",
+          "currency": "HKD",
+          "rows": [
+            {
+              "parameter_value": 0.09000000000000001,
+              "value": 18.6092,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 0.1,
+              "value": 16.2179,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 0.11,
+              "value": 14.3601,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 95.45
+        },
+        {
+          "model": "PEG",
+          "parameter": "target_peg",
+          "label": "参考 PEG",
+          "unit": "倍",
+          "currency": "HKD",
+          "rows": [
+            {
+              "parameter_value": 0.75,
+              "value": 70.511,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 1,
+              "value": 94.0146,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 1.25,
+              "value": 117.5182,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 95.45
+        },
+        {
+          "model": "PB",
+          "parameter": "peer_pb",
+          "label": "参考市净率",
+          "unit": "倍",
+          "currency": "HKD",
+          "rows": [
+            {
+              "parameter_value": 0.75,
+              "value": 47.0892,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 1,
+              "value": 62.7856,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 1.25,
+              "value": 78.482,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 95.45
+        }
+      ],
+      "sensitivity_note": "单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。",
+      "dependency_note": "PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。"
+    },
+    "calculations": {
+      "ebitda": {
+        "formula": "经营利润 + 折旧摊销（经营口径）",
+        "inputs": {
+          "operating_ebit": 50150000000,
+          "depreciation_amortization": 45014000000
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [],
+        "metadata_gaps": [
+          {
+            "field": "operating_ebit",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          }
+        ],
+        "alignment_issues": [],
+        "calculated_value": 95164000000,
+        "reported_value": null,
+        "difference": null,
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "status": "已按接口明细推导，原文口径待核验",
+        "verification": "算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对",
+        "raw_tables": [
+          {
+            "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "利润表",
+            "rows": 261,
+            "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+          },
+          {
+            "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "现金流量表",
+            "rows": 370,
+            "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+          },
+          {
+            "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "资产负债表",
+            "rows": 441,
+            "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+          },
+          {
+            "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+            "provider": "东方财富同报告期币种元数据",
+            "table": "报告列表",
+            "rows": 1,
+            "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+          }
+        ]
+      },
+      "fcff": {
+        "formula": "暂不计算：须先统一会计口径",
+        "inputs": {
+          "operating_ebit": 50150000000,
+          "normalized_tax_rate": null,
+          "depreciation_amortization": 45014000000,
+          "capex": 126937000000,
+          "delta_operating_nwc": null,
+          "right_of_use_additions": null
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [
+          "normalized_tax_rate",
+          "delta_operating_nwc",
+          "right_of_use_additions"
+        ],
+        "metadata_gaps": [
+          {
+            "field": "operating_ebit",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          }
+        ],
+        "alignment_issues": [],
+        "calculated_value": null,
+        "reported_value": null,
+        "difference": null,
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "status": "口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "verification": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "raw_tables": [
+          {
+            "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "利润表",
+            "rows": 261,
+            "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+          },
+          {
+            "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "现金流量表",
+            "rows": 370,
+            "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+          },
+          {
+            "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "资产负债表",
+            "rows": 441,
+            "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+          },
+          {
+            "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+            "provider": "东方财富同报告期币种元数据",
+            "table": "报告列表",
+            "rows": 1,
+            "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+          }
+        ]
+      },
+      "fcff_estimate": {
+        "formula": "暂不计算：须先统一会计口径",
+        "inputs": {
+          "operating_ebit": 50150000000,
+          "historical_tax_rate": 0.22731743485760977,
+          "depreciation_amortization": 45014000000,
+          "capex": 126937000000,
+          "right_of_use_additions": null,
+          "delta_nwc_cashflow": 22547000000
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [
+          "right_of_use_additions"
+        ],
+        "metadata_gaps": [
+          {
+            "field": "operating_ebit",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          },
+          {
+            "field": "pretax_profit",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          },
+          {
+            "field": "income_tax_expense",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          },
+          {
+            "field": "working_capital_before",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          },
+          {
+            "field": "cash_generated_operations",
+            "missing": [
+              "期间",
+              "币种",
+              "单位",
+              "报表范围"
+            ]
+          }
+        ],
+        "alignment_issues": [],
+        "calculated_value": null,
+        "reported_value": null,
+        "difference": null,
+        "period": "2026-03-31",
+        "currency": "CNY",
+        "status": "口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "verification": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。",
+        "raw_tables": [
+          {
+            "id": "8c424b71f61522bbfc18541bc7caf0105875588fb0603968b588ebe35e89805f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "利润表",
+            "rows": 261,
+            "retrieved_at": "2026-10-30T01:39:27.953773+00:00"
+          },
+          {
+            "id": "62ef2410e03181e943e8271052c1cbb59c3e3ef493cf45cc02517956520fa8f3",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "现金流量表",
+            "rows": 370,
+            "retrieved_at": "2026-10-30T01:39:27.962864+00:00"
+          },
+          {
+            "id": "585a9a483713ef48fff726eccef93f3506c4c31bc61820cdfb9591b3ba7e475f",
+            "provider": "AKShare / 东方财富港股年度财报",
+            "table": "资产负债表",
+            "rows": 441,
+            "retrieved_at": "2026-10-30T01:39:27.970408+00:00"
+          },
+          {
+            "id": "b89e2d78d98925ebe7786daf14bc8db9dfdde7ecaf52d3404bbc3b70f95485aa",
+            "provider": "东方财富同报告期币种元数据",
+            "table": "报告列表",
+            "rows": 1,
+            "retrieved_at": "2026-10-30T01:39:28.678784+00:00"
+          }
+        ],
+        "bridge_inputs": {
+          "pretax_profit": 132172000000,
+          "income_tax_expense": 30045000000,
+          "working_capital_before": 98760000000,
+          "cash_generated_operations": 76213000000,
+          "right_of_use_additions": null
+        },
+        "bridge_formula": "阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+      }
+    },
+    "research_pack_id": "e97ef30b5dc85c7b44fba06765b5ef262c9dc5a1f3c1ace90c7a38bfc7d7eff6"
+  }
+}

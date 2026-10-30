@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "id": "814b993f30ae40048429d3d0d2b6127d",
+      "kind": "forecast",
+      "payload": "{\"thesis\": \"QA到期结算夹具（非真实预测）\", \"target_period\": \"QA count\", \"metric\": \"QA count\", \"due_at\": \"2000-01-01T00:00:00+00:00\", \"prediction\": 5, \"source\": \"QA fixture\", \"model_version\": \"QA\", \"evaluation\": \"isolated test\", \"data_snapshot\": \"QA only\", \"outcome\": {\"actual\": 0, \"source\": \"QA隔离计数来源，不是真实财务\", \"vintage\": \"QA-v1\", \"attribution\": \"\", \"settled_at\": \"2026-10-30T00:46:12.016145+00:00\", \"abs_error\": 5}}",
+      "created_at": "2026-10-30T00:43:47.167518+00:00",
+      "updated_at": "2026-10-30T00:46:12.016359+00:00"
+    },
+    {
+      "id": "be97a73288474d73ae717298ac855a78",
+      "kind": "forecast",
+      "payload": "{\"thesis\": \"QA冻结重试：不是投资预测\", \"metric\": \"QA count\", \"target_period\": \"QA-2099\", \"due_at\": \"2099-12-01T23:59:59+08:00\", \"prediction\": 0, \"error_tolerance\": 0, \"source\": \"QA隔离测试来源\", \"model_version\": \"QA-five-fixes\", \"evaluation\": \"只核对提交次数，不核验金融结论\", \"data_snapshot\": \"QA snapshot\\nnot verified company data\", \"frozen_at\": \"2026-10-30T00:46:34.278843+00:00\", \"snapshot_hash\": \"bb6965afe6b1f90ebd2b6994f2714b49a2ff08eade375f47ea2489d8807ee07c\"}",
+      "created_at": "2026-10-30T00:46:34.279062+00:00",
+      "updated_at": "2026-10-30T00:46:34.279062+00:00"
+    },
+    {
+      "id": "9e2b70598a6148048bddd309d6125336",
+      "kind": "forecast",
+      "payload": "{\"thesis\": \"QA冻结重试：不是投资预测\", \"metric\": \"QA count\", \"target_period\": \"QA-2099\", \"due_at\": \"2099-12-01T23:59:59+08:00\", \"prediction\": 1, \"error_tolerance\": 0, \"source\": \"QA隔离测试来源\", \"model_version\": \"QA-five-fixes\", \"evaluation\": \"只核对提交次数，不核验金融结论\", \"data_snapshot\": \"QA snapshot\\nnot verified company data\", \"frozen_at\": \"2026-10-30T00:49:43.545263+00:00\", \"snapshot_hash\": \"c6ab779115d59f318393eb9924814266e63e90f1f184c7d7bb43b6c26afcc414\"}",
+      "created_at": "2026-10-30T00:49:43.545459+00:00",
+      "updated_at": "2026-10-30T00:49:43.545459+00:00"
+    }
+  ],
+  "requests": [
+    {
+      "request_key": "legacy:252d23b395b26d3548f1f84a750ea9343875355ccbff70589a631e8cc33e5c73",
+      "request_hash": "252d23b395b26d3548f1f84a750ea9343875355ccbff70589a631e8cc33e5c73",
+      "forecast_id": "be97a73288474d73ae717298ac855a78",
+      "created_at": "2026-10-30T00:46:34.279062+00:00"
+    },
+    {
+      "request_key": "legacy:c2af6d041bc80882c632e548ff5cd90ca8d403d640cbdf09c7e950d4a05c822a",
+      "request_hash": "c2af6d041bc80882c632e548ff5cd90ca8d403d640cbdf09c7e950d4a05c822a",
+      "forecast_id": "9e2b70598a6148048bddd309d6125336",
+      "created_at": "2026-10-30T00:49:43.545459+00:00"
+    }
+  ],
+  "freeze_audits": [
+    {
+      "id": 2,
+      "action": "freeze",
+      "target": "be97a73288474d73ae717298ac855a78",
+      "payload": "{\"snapshot_hash\": \"bb6965afe6b1f90ebd2b6994f2714b49a2ff08eade375f47ea2489d8807ee07c\"}",
+      "created_at": "2026-10-30T00:46:34.279062+00:00"
+    },
+    {
+      "id": 3,
+      "action": "freeze",
+      "target": "9e2b70598a6148048bddd309d6125336",
+      "payload": "{\"snapshot_hash\": \"c6ab779115d59f318393eb9924814266e63e90f1f184c7d7bb43b6c26afcc414\"}",
+      "created_at": "2026-10-30T00:49:43.545459+00:00"
+    }
+  ]
+}

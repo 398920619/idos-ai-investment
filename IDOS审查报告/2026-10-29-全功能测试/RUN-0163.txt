@@ -1,0 +1,214 @@
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值" [active]
+  - button "查看建设银行"
+  - button "查看贵州茅台"
+  - button "检查数据更新"
+  - paragraph: 正在读取原接口，最多等待 65 秒；成功数据缓存 15 分钟。
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - button "采集资料并生成研究报告" [disabled]
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph: 报告将使用本次已计算的数据与参数。
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司":
+    - option "建设银行（A股） · 601939" [selected]
+    - option "贵州茅台 · 600519"
+    - option "五粮液 · 000858"
+    - option "宁德时代 · 300750"
+    - option "招商银行 · 600036"
+    - option "中国平安 · 601318"
+    - option "腾讯控股 · 00700"
+    - option "美团-W · 03690"
+    - option "建设银行（H股） · 00939"
+    - option "大秦铁路 · 601006"
+    - option "苹果公司 Apple · AAPL"
+    - option "微软 Microsoft · MSFT"
+    - option "特斯拉 Tesla · TSLA"
+  - paragraph: 正在获取所选公司的来源信息…
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数": "5"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）": "8"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）": "2"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）": "10"
+  - text: 可持续 ROE（%）
+  - spinbutton "可持续 ROE（%）": "10.04"
+  - text: 期末 ROE（%）
+  - spinbutton "期末 ROE（%）": "10"
+  - text: 参考 PE
+  - spinbutton "参考 PE": "20"
+  - text: 参考 PB
+  - spinbutton "参考 PB": "1"
+  - text: 目标 PEG
+  - spinbutton "目标 PEG": "1"
+  - text: 盈利增长（%）
+  - spinbutton "盈利增长（%）": "15"
+  - generic "检查 / 修改财务数据"
+  - paragraph: 财报金额保留财报原币；股价和股息分别使用各自标注币种。港股仅在汇率可靠时换算估值。银行普通股每股净资产优先于归母净资产除股数。
+  - text: 股价（报价币种）
+  - spinbutton "股价（报价币种）": "11.93"
+  - text: 普通股每股净资产（财报原币）
+  - spinbutton "普通股每股净资产（财报原币）": "13.24"
+  - text: 总股数
+  - spinbutton "总股数": "261600381459"
+  - text: 归母净利润
+  - spinbutton "归母净利润": "338906000000"
+  - text: 收入
+  - spinbutton "收入": "761049000000"
+  - text: 归母净资产
+  - spinbutton "归母净资产": "3663411000000"
+  - text: EBITDA
+  - spinbutton "EBITDA"
+  - text: 净债务（净现金为负）
+  - spinbutton "净债务（净现金为负）"
+  - text: 每股股利（股息原币）
+  - spinbutton "每股股利（股息原币）": "0.3887"
+  - text: 经营现金流减资本支出（近似值）
+  - spinbutton "经营现金流减资本支出（近似值）"
+  - text: 经营 EBIT（需剔除非经营项）
+  - spinbutton "经营 EBIT（需剔除非经营项）"
+  - text: 规范税率（%）
+  - spinbutton "规范税率（%）"
+  - text: 当期折旧摊销
+  - spinbutton "当期折旧摊销"
+  - text: 资本支出
+  - spinbutton "资本支出": "23564000000"
+  - text: 经营营运资本增加额
+  - spinbutton "经营营运资本增加额"
+  - paragraph: 修改或补充财务数据必须填写出处与期间，结果保存为新快照，原始快照保留。
+  - text: 数据来源、文档及页码
+  - textbox "数据来源、文档及页码":
+    - /placeholder: 例如：2025 年报，第 123 页
+  - text: 数据期间
+  - textbox "数据期间": 2025-12-31
+  - text: 金额币种
+  - textbox "金额币种":
+    - /placeholder: CNY / HKD / USD
+    - text: CNY
+  - checkbox "标记为用户提供、未经独立核验的数据"
+  - text: 标记为用户提供、未经独立核验的数据
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - paragraph: 输入1–5家候选代码。只统计行业标签相同、财报期末一致的年末数据；每个倍数至少3个有效样本才允许带入。选择实时模式时接口失败不会回退样例。
+  - textbox "可比公司代码":
+    - /placeholder: 代码以逗号分隔，不含当前公司
+  - button "计算所选样本均值 / 中位数"
+  - generic "亏损 / 转型模型与情景设置"
+  - text: 公司类型
+  - combobox "公司类型":
+    - option "自动识别（亏损或PE>200触发）" [selected]
+    - option "SaaS"
+    - option "高折旧制造"
+    - option "生物科技"
+    - option "早期科技"
+    - option "转型"
+    - option "资产型"
+  - paragraph: 高级JSON可填写前瞻盈利、分部、管线、参数来源和情景概率；空白表示无额外假设；高级JSON中的同名参数优先于上方输入框。不要将文档案例数值当成已核验数据。
+  - textbox "高级估值参数":
+    - /placeholder: "{\"forward_profit\":100000000,\"forward_years\":3,\"evidence\":{\"peer_pe\":{\"source\":\"待填写报告及页码\",\"as_of\":\"2026-09-16\",\"reason\":\"待论证\"}}}"
+  - button "载入虚构公司完整样品"
+  - checkbox "启用假设性 Student-t 肥尾因子实验（非真实概率）"
+  - text: 启用假设性 Student-t 肥尾因子实验（非真实概率）
+  - paragraph: 默认只给三情景和极端下行压力值。实验采用 df=4、300次抽样，无效样本不隐藏；不能用作凯利胜率。
+  - button "按当前假设重新计算" [disabled]
+  - button "恢复本次接口数据"
+  - paragraph: 正在从原数据接口获取行情和财报…
+  - button "导出本次核验 JSON" [disabled]
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 用户指定的真实自选池 · 成功 1 / 1 · 2026-10-29T01:27:58.925569+00:00
+  - article:
+    - heading "腾讯控股 · 00700" [level=3]
+    - paragraph: 384 HKD · 2026/10/29 09:10:42
+    - paragraph: 财报期末：2025-12-31
+    - paragraph: 自由现金流为正（当前取得的报告期）；净利润为正（当前取得的报告期）
+    - paragraph: 缺失：普通股利润归属调整、其他权益工具合计、附注核对的抵扣现金、其他权益工具利润分配
+    - button "打开公司研究"
+    - button "加入关注"
+  - generic "扫描范围与规则"
+  - paragraph: 自选监测扫描指定代码；市场筛选先读取腾讯A股列表，要求PE-TTM、PB、市值为正，再按市值降序深查至多30家公司。排序不是机会评分。仅展示已取得的财务条件、缺失字段及失败记录；不提供虚构评分、胜率或历史分位。
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

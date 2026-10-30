@@ -1,0 +1,9 @@
+{
+  "name": "正常报告JSON实际下载且公司参数一致",
+  "downloaded": true,
+  "company": "600519",
+  "currentCompany": "600519",
+  "assumptionsMatch": false,
+  "version": "c7e51a00ad8dac9febc786b508683c80d0bf3fa37d73fed85a6f23935b1743d9",
+  "mode": "sample"
+}

@@ -1,0 +1,213 @@
+{
+  "id": "b8cd17e47ec24e74a06d7663eeaaba68",
+  "title": "新对话",
+  "created_at": "2026-10-22T05:06:10.945108+00:00",
+  "updated_at": "2026-10-29T02:23:09.508207+00:00",
+  "turns": [
+    {
+      "message": "功能测试：请只回复“测试收到”，不要查询或保存任何研究数据。",
+      "answer": "测试收到",
+      "status": "complete",
+      "tools": [],
+      "page": {
+        "surface": "workbench",
+        "stock": {
+          "code": "00700",
+          "name": "腾讯控股",
+          "sector": "互联网/平台",
+          "currency": "HKD",
+          "valuation_currency": "CNY",
+          "financial_currency": "CNY",
+          "data_source": "live",
+          "report_date": "2025-12-31",
+          "as_of": "2026/10/29 10:04:14",
+          "roe": 9.966354,
+          "payout_ratio": 0.180722,
+          "default_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "cashflow_basis": "derived"
+          },
+          "dividend_basis": "接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息",
+          "is_financial": false,
+          "field_provenance": {
+            "dps": {
+              "source": "东方财富港股指标：每股股息TTM(港元)",
+              "kind": "RETRIEVED_UNVERIFIED",
+              "observation_period": "TTM",
+              "currency": "HKD",
+              "value": 5.31477437
+            },
+            "payout_ratio": {
+              "source": "东方财富港股指标：派息比率(%)",
+              "kind": "RETRIEVED_UNVERIFIED",
+              "unit": "fraction",
+              "value": 0.180722,
+              "observation_period": "接口指标，期间未单列"
+            },
+            "roe": {
+              "source": "东方财富港股指标：股东权益回报率(%)",
+              "kind": "RETRIEVED_UNVERIFIED",
+              "unit": "percent",
+              "value": 9.966354,
+              "observation_period": "接口指标，期间未单列"
+            },
+            "right_of_use_additions": {
+              "kind": "OFFICIAL_REFERENCE",
+              "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=218",
+              "observation_period": "2025-12-31",
+              "published_at": "2026-04-09",
+              "value": 6839000000,
+              "note": "2025年报附注19(a)：新增使用权资产6,839人民币百万元，转换为元；不含土地使用权，后续年度不可沿用"
+            },
+            "equity_bridge_adjustment": {
+              "source": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=133",
+              "observation_period": "2025-12-31",
+              "currency": "CNY",
+              "kind": "BOOK_VALUE_APPROXIMATION",
+              "note": "扣除少数股东权益账面值作为研究近似；未加回长期投资和定期存款，不能视作完整分部估值"
+            },
+            "ebitda": {
+              "source": "财报明细推导（见计算与核验）",
+              "observation_period": "2025-12-31",
+              "kind": "DERIVED_UNVERIFIED",
+              "formula": "经营利润 + 折旧摊销（经营口径）"
+            },
+            "fcff_estimate": {
+              "source": "财报明细推导（见计算与核验）",
+              "observation_period": "2025-12-31",
+              "kind": "DERIVED_UNVERIFIED",
+              "formula": "经营利润 × (1−历史有效税率) + 折旧摊销 − 现金资本支出 − 新增使用权资产 − 营运资本增加额"
+            },
+            "price": {
+              "value": 381,
+              "source": "live",
+              "observation_period": "2026/10/29 10:04:14",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "shares": {
+              "value": 9092644829,
+              "source": "live",
+              "observation_period": null,
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "revenue": {
+              "value": 751766000000,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "net_income": {
+              "value": 224842000000,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "fcf": {
+              "value": 190177000000,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "net_debt": {
+              "value": 265358000000,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "equity": {
+              "value": 1154152000000,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "retrieved_unverified"
+            },
+            "ordinary_bvps": {
+              "value": null,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "missing"
+            },
+            "bank_model_roe": {
+              "value": null,
+              "source": "live",
+              "observation_period": "2025-12-31",
+              "published_at": null,
+              "fetched_at": "2026-10-29T10:19:25+08:00",
+              "status": "missing"
+            }
+          },
+          "equity_bridge_adjustment": 86913000000,
+          "minority_equity": 86913000000,
+          "price": 381,
+          "shares": 9092644829,
+          "net_income": 224842000000,
+          "revenue": 751766000000,
+          "equity": 1154152000000,
+          "ebitda": 307590000000,
+          "net_debt": 265358000000,
+          "dps": 5.31477437,
+          "fcf": 190177000000,
+          "operating_ebit": 241562000000,
+          "depreciation_amortization": 66028000000,
+          "capex": 112875000000,
+          "user_overrides": []
+        },
+        "assumptions": {
+          "years": 5,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "wacc": 0.09,
+          "cost_equity": 0.1,
+          "sustainable_roe": 0.12,
+          "terminal_roe": 0.1,
+          "peer_pe": 20,
+          "peer_ps": 3,
+          "peer_pb": 1,
+          "target_peg": 1,
+          "earnings_growth": 0.15,
+          "peer_ev_ebitda": 10,
+          "company_type": "auto",
+          "simulate_tail": false,
+          "liquor_tier": "高端",
+          "cashflow_factor": 1,
+          "cashflow_basis": "derived"
+        },
+        "channel": {},
+        "dirty": false,
+        "revision": 22,
+        "captured_at": "2026-10-29T02:23:08.136Z",
+        "error": null
+      },
+      "provider": "AI 服务：deepseek · deepseek-chat",
+      "id": "ce362e55-70e4-4fcf-a345-726a9de3cfe3",
+      "saved_at": "2026-10-29T02:23:09.506998+00:00"
+    }
+  ]
+}

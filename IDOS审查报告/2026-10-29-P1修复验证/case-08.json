@@ -1,0 +1,5 @@
+{
+  "name": "重命名弹窗焦点不逃逸",
+  "focused": "保存",
+  "inside": true
+}

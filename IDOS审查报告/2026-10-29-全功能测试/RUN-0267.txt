@@ -1,0 +1,724 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 1e2e01b293
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "腾讯控股 · 00700 · 21 个版本" [selected]
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "宁德时代 · 300750 · 2 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+    - option "麦格米特 · 002851 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-28 23:32:59（北京时间） · 达到审阅条件 · 1dbc3449cc"
+    - option "2026-10-28 17:32:17（北京时间） · 达到审阅条件 · 1e2e01b293" [selected]
+    - option "2026-10-27 13:34:34（北京时间） · 达到审阅条件 · 693947b886"
+    - option "2026-10-27 13:29:43（北京时间） · 仍有缺口 · ed53b0f214 · 可继续"
+    - option "2026-10-27 13:12:50（北京时间） · 仍有缺口 · 420eaec77f"
+    - option "2026-10-26 19:05:08（北京时间） · 仍有缺口 · 63f5dc9e1d"
+    - option "2026-10-26 13:22:29（北京时间） · 达到审阅条件 · a36257c438"
+    - option "2026-10-26 13:20:28（北京时间） · 仍有缺口 · d2fd09be17 · 可继续"
+    - option "2026-10-26 13:16:03（北京时间） · 仍有缺口 · e9d0f95447 · 可继续"
+    - option "2026-10-26 12:55:45（北京时间） · 达到审阅条件 · 44d6dbb82c"
+    - option "2026-10-26 12:53:15（北京时间） · 仍有缺口 · 3172a765ea"
+    - option "2026-10-26 12:50:05（北京时间） · 达到审阅条件 · 4d3fb83f30"
+    - option "2026-10-26 12:35:39（北京时间） · 仍有缺口 · 41eb069210"
+    - option "2026-10-26 12:31:53（北京时间） · 仍有缺口 · e5f4aa84af"
+    - option "2026-10-26 11:25:04（北京时间） · 仍有缺口 · 038aa4b384"
+    - option "2026-10-26 11:22:13（北京时间） · 仍有缺口 · fc83c3011e"
+    - option "2026-10-26 11:19:05（北京时间） · 仍有缺口 · 71b87768c9 · 可继续"
+    - option "2026-10-26 11:05:53（北京时间） · 仍有缺口 · 247aedc2f5"
+    - option "2026-10-22 14:32:17（北京时间） · 仍有缺口 · 88e6436a41"
+    - option "2026-10-22 14:29:50（北京时间） · 仍有缺口 · 283b2cc65b"
+    - option "2026-10-22 13:59:53（北京时间） · 仍有缺口 · f1307c0de3"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-28 23:32:59（北京时间） · 1dbc3449cc
+- button "最近可复核版本"
+- generic: 2026-10-28 23:32:59（北京时间） · 1dbc3449cc
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已导出当前选择的冻结报告，没有重新生成观点。
+- heading "腾讯控股（00700）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-28 17:32:17（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 保存的历史研究快照，观点仍须审阅。
+- paragraph: 已有正文，待审阅 · 策略 8/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- generic "完整日期、币种依据与版本标识"
+- generic "下载与分享这份保存报告"
+- text: 导出范围
+- combobox "导出范围":
+  - option "主报告 · 八个关键问题"
+  - option "完整报告 · 含核验附录" [selected]
+- button "下载 HTML"
+- button "下载 PDF"
+- button "下载 Word"
+- paragraph: Word 可以编辑；正式分享前请检查表格与分页。
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 年报将云与商业服务收入增长归因于国内外云服务需求（含AI相关服务）上升及电商技术服务费提高，并提及小程序商店GMV增长；这显示企业服务收入与生态交易活跃度相关，但未披露该分部的单位经济。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 公司风险披露指出AI等技术迭代加快产品生命周期、跨界竞争者涌入，现有核心业务可能面临市场份额被侵蚀，并需持续加大算法、算力与人才投入；这是公司自述的风险判断，不是已发生的份额流失。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 中期报告显示微信合并月活同比小幅上升而QQ移动端月活与付费增值订阅数同比下降，用户结构变化对变现的影响需分部观察。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- status: 本地计算完成；缺失输入和研究假设在结果中列明，未调用 AI。
+- text: 经营研究版本
+- combobox "经营研究版本":
+  - option "新建经营研究（未保存）" [selected]
+- heading "三个经营状态 · 先看结果与约束" [level=3]
+- paragraph: 三个独立的条件状态，不是已发生的时间趋势。金额随各自期间、经济单位和币种解释。
+- heading "当前状态" [level=4]
+- paragraph: 期间缺失 · CNY · 单位缺失
+- generic: 期间经营利润
+- strong: 经营利润待计算
+- term: 单位贡献利润
+- definition: 待补输入
+- term: 盈亏平衡交易量
+- definition: 待补输入
+- term: 期间现金近似
+- definition: 待补输入
+- heading "盈亏平衡条件" [level=4]
+- paragraph: 期间缺失 · CNY · 单位缺失
+- generic: 期间经营利润
+- strong: 经营利润待计算
+- term: 单位贡献利润
+- definition: 待补输入
+- term: 盈亏平衡交易量
+- definition: 待补输入
+- term: 期间现金近似
+- definition: 待补输入
+- heading "成熟状态" [level=4]
+- paragraph: 期间缺失 · CNY · 单位缺失
+- generic: 期间经营利润
+- strong: 经营利润待计算
+- term: 单位贡献利润
+- definition: 待补输入
+- term: 盈亏平衡交易量
+- definition: 待补输入
+- term: 期间现金近似
+- definition: 待补输入
+- heading "当前成本条件下：交易量变化如何影响利润" [level=4]
+- paragraph: 先补齐经营期间、币种和经济单位，再查看条件曲线。
+- generic "完整 UE 指标与条件提醒"
+- heading "市场规模：需求能否转为可获得收入" [level=3]
+- paragraph: 补齐市场边界、年度、币种和净收入口径后，才绘制同尺度市场图。
+- generic "商业模式画布 · 九项判断与缺口"
+- generic "当前最需要补齐的问题（13项）"
+- generic "完整画布、敏感性、批次、公式与证据"
+- generic "修改研究假设 · 商业画布、三个 UE 与市场规模"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- paragraph: 主报告导出经营摘要；完整报告包含画布、输入、公式与来源。
+- button "导出含经营模型 HTML" [disabled]
+- button "导出含经营模型 PDF" [disabled]
+- button "导出含经营模型 Word" [disabled]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年报将毛利增长主要归因于自研游戏、视频号与微信搜索等高毛利收入贡献提升，以及金融科技与云服务的成本效率改善；这支持收入结构向高毛利业务倾斜的判断，但未拆分各来源的独立贡献。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 高毛利自研游戏与广告收入占比提升，叠加云与金融科技降本，推高整体毛利率。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 成本削减或一次性项目也可能抬升毛利率，未必反映持续竞争优势。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分部毛利率及高毛利收入占比
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 期间：2026-04-09
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年报将云与商业服务收入增长归因于国内外云服务需求（含AI相关服务）上升及电商技术服务费提高，并提及小程序商店GMV增长；这显示企业服务收入与生态交易活跃度相关，但未披露该分部的单位经济。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 云与电商技术服务扩大收入。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 增长可能依赖价格竞争或低毛利合约。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 商业服务收入增速与分部毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 期间：2026-04-09
+  - generic "原文摘录与定位"
+  - generic "其余 3 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "公司风险披露指出AI等技术迭代加快产品生命周期、跨界竞争者涌入，现有核心业务可能面临市场份额被侵蚀，并需持续加大算法、算力与人才投入；这是公司自述的风险判断，不是已发生的份额流失。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 技术迭代与跨界进入压缩份额并抬高投入。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 披露为合规性风险提示，实际竞争影响可能有限。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 核心业务份额与研发/算力投入
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 期间：2026-04-09
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "中期报告披露公司偏离企业管治守则中董事长与行政总裁角色分离的条款，董事会表示将持续检讨现行架构；这是治理结构的事实披露，尚不能据此判断决策质量或接班安排。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 角色未分离集中决策权。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 集中决策可能提升执行效率。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 守则偏离项与董事会检讨
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 期间：日期未核验
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "年度经营现金流高于合并净利润，但差额的构成尚未逐项核对，不能据此认定盈利质量优良。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 现金与利润的差额若主要来自折旧摊销等非现金项，则属正常；若来自应付和预收的暂时扩张，则现金释放不可持续。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 差额也可能来自折旧与股权激励等结构性非现金项，属可持续的现金优势
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表调节项中折旧、股权激励、营运资金各占差额的比例
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：合并利润的现金实现率 · 期间：2025-12-31；2025-12-31
+  - generic "原文摘录与定位"
+  - generic "其余 3 条研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2025-12-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "8.2e+10"
+    - generic: "1.6e+11"
+    - generic: "2.5e+11"
+    - generic: "3.3e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 229,801,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 303,052,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 112,875,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - paragraph: 其余 6 条材料见原始核验附录。
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "公司自述部分业务与宏观消费环境紧密相关，经济不确定性可能通过用户购买力和企业客户预算影响部分收入。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 消费走弱先影响广告主预算与用户付费意愿，再传导至广告与增值服务收入；这是风险披露而非已发生结果。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 公司收入结构多元，单一宏观因素对整体收入的影响可能有限
+  - paragraph:
+    - strong: 下一观察：
+    - text: 广告与增值服务分部收入增速及付费订阅数变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 期间：2026-04-09
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "南向资金对公司的净买卖在相邻交易日方向相反，单日资金流向不足以推断市场对基本面的预期。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 资金流向受指数调整、组合再平衡与短期情绪影响，与公司内在价值之间缺少稳定传导。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 连续净买入也可能反映部分投资者对基本面的提前定价
+  - paragraph:
+    - strong: 下一观察：
+    - text: 多日累计净买入与股价表现的背离程度
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610253907143539.html
+    - text: ·
+    - link "原始来源 2":
+      - /url: http://finance.eastmoney.com/a/202610213902745117.html
+    - text: · 期间：2026-10-25 08:00:00；2026-10-21 17:47:50
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "226"
+    - generic: "452"
+    - generic: "679"
+    - generic: "905"
+    - generic: PE
+    - generic "PE · 悲观 372.39 HKD/股"
+    - generic "PE · 基准 581.86 HKD/股"
+    - generic "PE · 乐观 837.87 HKD/股"
+    - generic "PE · 极端压力 93.1 HKD/股"
+    - generic: PS
+    - generic "PS · 悲观 186.76 HKD/股"
+    - generic "PS · 基准 291.82 HKD/股"
+    - generic "PS · 乐观 420.22 HKD/股"
+    - generic "PS · 极端压力 46.69 HKD/股"
+    - generic: DCF
+    - generic "DCF · 悲观 208.8 HKD/股"
+    - generic "DCF · 基准 350.54 HKD/股"
+    - generic "DCF · 乐观 559.84 HKD/股"
+    - generic "DCF · 极端压力 40.48 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 56.82 HKD/股"
+    - generic "DDM · 基准 86.98 HKD/股"
+    - generic "DDM · 乐观 130.05 HKD/股"
+    - generic "DDM · 极端压力 19.71 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 279.29 HKD/股"
+    - generic "PEG · 基准 436.39 HKD/股"
+    - generic "PEG · 乐观 628.41 HKD/股"
+    - generic "PEG · 极端压力 69.82 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 119.47 HKD/股"
+    - generic "PB · 基准 149.34 HKD/股"
+    - generic "PB · 乐观 179.21 HKD/股"
+    - generic "PB · 极端压力 59.74 HKD/股"
+    - generic: EV/EBITDA
+    - generic "EV/EBITDA · 悲观 209.14 HKD/股"
+    - generic "EV/EBITDA · 基准 352.42 HKD/股"
+    - generic "EV/EBITDA · 乐观 527.54 HKD/股"
+    - generic "EV/EBITDA · 极端压力 18.1 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PE
+      - generic: 基准 581.86 HKD/股
+    - paragraph:
+      - strong: PS
+      - generic: 基准 291.82 HKD/股
+    - paragraph:
+      - strong: DCF
+      - generic: 基准 350.54 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 86.98 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 436.39 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 149.34 HKD/股
+    - paragraph:
+      - strong: EV/EBITDA
+      - generic: 基准 352.42 HKD/股
+  - paragraph: 虚线为同币种现价 387.6 HKD/股。
+  - generic "查看逐情景数值"
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PE · HKD" [selected]
+    - option "PS · HKD"
+    - option "DCF · HKD"
+    - option "DDM · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+    - option "EV/EBITDA · HKD"
+  - heading "PE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "0"
+    - generic: "2"
+    - generic: "3"
+    - generic: "5"
+    - generic: "6"
+    - generic: 参考 PE
+    - generic: +1%（相对变化）
+    - generic "参考 PE +1%（相对变化）：每股差额 5.82 HKD"
+    - generic: "+5.82"
+  - generic "查看参数与重算数值"
+  - heading "DCF · 现金流与折现" [level=3]
+  - paragraph: 以下为固定假设下的预测年次，并非已发生经营数据。纵轴沿用模型金额 CNY，未转换为亿元。
+  - generic: ■ 预测现金流
+  - generic: ■ 折现值
+  - img "DCF逐年现金流及其折现值，模型金额CNY":
+    - generic: "0"
+    - generic: "8.0e+10"
+    - generic: "1.6e+11"
+    - generic: "2.4e+11"
+    - generic "预测第1年 · 现金流 176,060,976,281.68 CNY（模型金额）"
+    - generic "预测第1年 · 折现值 161,523,831,451.08 CNY（模型金额）"
+    - generic: 第1年
+    - generic "预测第2年 · 现金流 190,145,854,384.22 CNY（模型金额）"
+    - generic "预测第2年 · 折现值 160,041,961,437.77 CNY（模型金额）"
+    - generic: 第2年
+    - generic "预测第3年 · 现金流 205,357,522,734.95 CNY（模型金额）"
+    - generic "预测第3年 · 折现值 158,573,686,562.2 CNY（模型金额）"
+    - generic: 第3年
+    - generic "预测第4年 · 现金流 221,786,124,553.75 CNY（模型金额）"
+    - generic "预测第4年 · 折现值 157,118,882,098.32 CNY（模型金额）"
+    - generic: 第4年
+    - generic "预测第5年 · 现金流 239,529,014,518.05 CNY（模型金额）"
+    - generic "预测第5年 · 折现值 155,677,424,464.39 CNY（模型金额）"
+    - generic: 第5年
+  - img "终值占企业价值74.1%，预测期折现值占25.9%"
+  - paragraph:
+    - text: 终值占企业价值
+    - strong: 74.1%
+    - text: ；预测期折现值占 25.9%。终值占比高意味着结果更依赖长期假设。
+  - generic "查看逐年现金流"
+  - paragraph: 此保存版本未记录财报更新核对与盈利质量分析；请在当前工作台重新核验，历史结果保持原样。
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: 多个模型可能共用财务输入，不能视为独立验证。
+  - heading "主要方法候选" [level=4]
+  - generic: PE
+  - strong: "581.86"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PS
+  - strong: "291.82"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: DCF
+  - strong: "350.54"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "86.98"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "436.39"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "149.34"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic: EV/EBITDA
+  - strong: "352.42"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "中期报告显示微信合并月活同比小幅上升而QQ移动端月活与付费增值订阅数同比下降，用户结构变化对变现的影响需分部观察。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 微信用户增长支撑广告与小程序生态，QQ与付费订阅下降可能拖累社交增值收入；两者对收入的权重不同。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 月活小幅波动属正常区间，不足以构成趋势性反证
+  - paragraph:
+    - strong: 下一观察：
+    - text: 微信月活、QQ月活与付费订阅数的后续趋势
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 期间：日期未核验
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 1条": W · 1条
+- button "O 已有可审阅观点 2条" [active]: O · 2条
+- button "T 已有可审阅观点 3条": T · 3条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 已有可审阅观点 1条": WO · 1条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 已有可审阅观点 1条": WT · 1条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 腾讯在游戏业务中部署AI，用于加速内容生产、改善用户体验并提升营销效率。
+  - strong: S2
+  - text: 腾讯已建立系统性提升基础模型智能水平的流程，并将新AI能力部署到元宝与微信等服务中。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- list:
+  - strong: W1
+  - text: 腾讯在2025年新增“组织与人才管理风险”，并称该风险因技术变革与市场竞争对组织能力和人才体系的挑战而有所上升。
+- generic "查看 1 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: O1
+  - text: 腾讯披露企业与国内外市场对云服务（含AI相关服务）的需求上升，带动其业务服务收入增长。
+  - strong: O2
+  - text: 腾讯披露其云服务收入增长受益于AI相关服务需求上升、国际扩张以及更有利的定价环境。
+- generic "查看 2 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: T1
+  - text: 腾讯披露其现有核心业务面临市场份额被侵蚀的风险，且新兴领域布局跟不上行业发展可能削弱竞争力。
+  - strong: T2
+  - text: 腾讯披露技术驱动的商业模式转型正吸引传统与跨界竞争者进入。
+- generic "查看 3 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若企业AI负载需求上升（O1）可被腾讯云以现有PaaS/SaaS产品与供应链优化能力承接（S3），可考虑在现有云客户中开展AI负载迁移与PaaS/SaaS捆绑的小规模试点，检验需求增量能否转化为云业务盈利。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若组织与人才管理风险因技术变革与市场竞争上升（W1），而云与AI相关服务需求扩张（O1），可考虑在云与AI业务线内开展小范围组织与人才配置试点，检验组织调整能否跟上需求增长节奏。"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若核心业务面临份额侵蚀与新兴领域布局压力（T1），可考虑将游戏业务中已部署的AI内容生产与营销能力（S1）优先用于现有核心游戏产品的内容更新与营销投放试点，以投入效率应对竞争，而非另建新业务线。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若组织与人才管理风险上升（W1）且技术变革吸引传统与跨界竞争者进入（T2），可考虑在受跨界竞争影响最直接的一条现有业务线内，开展关键岗位保留与技能再培训的小规模试点，检验组织能力能否支撑竞争应对。"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 3b0a4c54f9a88d92e2eb68532369a73260e98be1a247307994c9e99e5949254b；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

@@ -1,0 +1,64 @@
+- banner:
+  - link "IDOS":
+    - /url: /analysis
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 政策 → 业务条件 → 市场预期 → 验证
+  - heading "全球政策研究" [level=1]
+  - paragraph: 把政策原文变成可核对的研究问题。先确认决定与生效时间，再追踪需求、成本、融资和公司实际暴露。
+  - button "更新官方资料"
+  - status: 研究结果已保存。引文定位通过，传导与观点仍需核验。
+  - generic: 研究国家
+  - combobox "研究国家":
+    - option "全部国家"
+    - option "美国"
+    - option "中国"
+    - option "德国" [selected]
+    - option "日本"
+    - option "英国"
+    - option "印度"
+    - option "法国"
+    - option "俄罗斯"
+    - option "意大利"
+    - option "加拿大"
+    - option "巴西"
+    - option "西班牙"
+  - generic: 本次研究问题
+  - textbox "本次研究问题":
+    - /placeholder: 例如：融资成本变化会影响哪些企业？需要核对哪些条件？
+    - text: 功能测试：核对声明决定、生效日期和来源；不提出交易建议。
+  - paragraph: 更新目录和打开已保存研究不调用 AI；阅读新文件并研究会调用网站已配置的 AI 服务。
+  - tablist "政策类型":
+    - tab "货币政策"
+    - tab "产业政策"
+    - tab "其他待分类" [active] [selected]
+  - paragraph: 已保存研究
+  - heading "直接打开，不重复调用 AI" [level=2]
+  - generic: 0 次已保存研究
+  - button "美国 · 已保存案例"
+  - paragraph: 此分类尚无已保存研究。选择下方官方文件阅读正文后生成；没有研究结果时，不代替原文做判断。
+  - paragraph: 官方文件
+  - heading "其他官方文件与采集状态" [level=2]
+  - paragraph: 文件目录只是线索。具体研究会读取正文、定位引文；没有前次同口径原文时，不宣称政策转向。
+  - paragraph: 本国家与分类的政策源尚未接入。可切换分类；国家 GDP 排名不表示已有政策分析。
+  - generic "国家研究优先级与 GDP 依据"

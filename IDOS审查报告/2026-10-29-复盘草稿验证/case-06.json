@@ -1,0 +1,18 @@
+{
+  "name": "新标签不加载其他标签复盘草稿",
+  "fields": {
+    "fDue": "",
+    "fEvaluation": "",
+    "fMetric": "",
+    "fPeriod": "",
+    "fPrediction": "",
+    "fSnapshot": "",
+    "fSource": "",
+    "fThesis": "",
+    "fTolerance": "",
+    "fVersion": ""
+  },
+  "notice": "",
+  "records": "",
+  "status": "未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。"
+}

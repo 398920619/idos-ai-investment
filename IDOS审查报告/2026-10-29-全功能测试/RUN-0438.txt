@@ -1,0 +1,298 @@
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码": DEMO
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值"
+  - button "查看建设银行"
+  - button "查看贵州茅台"
+  - button "检查数据更新"
+  - paragraph: 虚构转型公司（仅演示）：3 项模型可计算；其余模型的适用性和所缺条件见下方。
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - generic: 演示输入，没有真实研究快照。
+  - button "采集资料并生成研究报告"
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph: 报告将使用本次已计算的数据与参数。
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司":
+    - option "建设银行（A股） · 601939"
+    - option "贵州茅台 · 600519"
+    - option "五粮液 · 000858"
+    - option "宁德时代 · 300750"
+    - option "招商银行 · 600036"
+    - option "中国平安 · 601318"
+    - option "腾讯控股 · 00700"
+    - option "美团-W · 03690"
+    - option "建设银行（H股） · 00939"
+    - option "大秦铁路 · 601006"
+    - option "苹果公司 Apple · AAPL"
+    - option "微软 Microsoft · MSFT"
+    - option "特斯拉 Tesla · TSLA"
+    - option "虚构转型公司（仅演示） · DEMO" [selected]
+  - strong: 虚构转型公司（仅演示） · DEMO · 离线样例
+  - paragraph: 行情：未获取 CNY ｜ 行情时间：未提供 ｜ 财报期末：未提供
+  - paragraph: 财报及金额输入：币种待核验 原币；股价：CNY；每股股息：币种待核验。估值展示币种见下方模型。
+  - paragraph: 所有公司财务数、分部和概率均为虚构，不能用于任何真实股票的估值。
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数": "5"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）": "8"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）": "2"
+  - text: WACC（%）
+  - spinbutton "WACC（%）": "10"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）": "10"
+  - text: 参考 PE
+  - spinbutton "参考 PE": "20"
+  - text: 参考 PS
+  - spinbutton "参考 PS": "3"
+  - text: 参考 PB
+  - spinbutton "参考 PB": "1"
+  - text: 参考 EV/EBITDA
+  - spinbutton "参考 EV/EBITDA": "10"
+  - text: 规范 FCFF
+  - spinbutton "规范 FCFF"
+  - text: 前瞻年数
+  - spinbutton "前瞻年数"
+  - text: 终期市场规模
+  - spinbutton "终期市场规模"
+  - text: 终期市场份额（%）
+  - spinbutton "终期市场份额（%）"
+  - text: 终期净利率（%）
+  - spinbutton "终期净利率（%）"
+  - text: 终期摊薄股数
+  - spinbutton "终期摊薄股数"
+  - generic "检查 / 修改财务数据"
+  - text: DCF 现金流口径
+  - combobox "DCF 现金流口径":
+    - option "财报推导 FCFF 研究起点（待规范化）"
+    - option "规范 FCFF（经营项和税率需核验）" [selected]
+    - option "旧版近似值，仅用于对照"
+  - generic "逐年现金流预测：允许先负后正"
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - generic "亏损 / 转型模型与情景设置"
+  - text: 公司类型
+  - combobox "公司类型":
+    - option "自动识别（亏损或PE>200触发）"
+    - option "SaaS"
+    - option "高折旧制造"
+    - option "生物科技"
+    - option "早期科技" [selected]
+    - option "转型"
+    - option "资产型"
+  - paragraph: 高级JSON可填写前瞻盈利、分部、管线、参数来源和情景概率；空白表示无额外假设；高级JSON中的同名参数优先于上方输入框。不要将文档案例数值当成已核验数据。
+  - textbox "高级估值参数":
+    - /placeholder: "{\"forward_profit\":100000000,\"forward_years\":3,\"evidence\":{\"peer_pe\":{\"source\":\"待填写报告及页码\",\"as_of\":\"2026-09-16\",\"reason\":\"待论证\"}}}"
+    - text: "{ \"forward_profit\": 100000000, \"forward_years\": 3, \"holding_discount\": 0.1, \"corporate_cost_pv\": 10000000, \"segments\": [ { \"name\": \"虚构成熟分部\", \"metric\": \"EBITDA\", \"amount\": 100000000, \"multiple\": 8, \"years\": 0, \"discount_rate\": 0.1, \"source\": \"纯演示，不是当前公司的事实\" }, { \"name\": \"虚构成长分部\", \"metric\": \"EBITDA\", \"amount\": 50000000, \"multiple\": 15, \"years\": 3, \"discount_rate\": 0.12, \"source\": \"纯演示，不是当前公司的事实\" } ], \"scenario_probabilities\": { \"bear\": 0.3, \"base\": 0.4, \"bull\": 0.3 }, \"probability_basis\": \"人为演示概率，未经历史校准\" }"
+  - button "载入虚构公司完整样品"
+  - checkbox "启用假设性 Student-t 肥尾因子实验（非真实概率）"
+  - text: 启用假设性 Student-t 肥尾因子实验（非真实概率）
+  - paragraph: 默认只给三情景和极端下行压力值。实验采用 df=4、300次抽样，无效样本不隐藏；不能用作凯利胜率。
+  - button "按当前假设重新计算"
+  - button "恢复本次接口数据"
+  - heading "虚构转型公司（仅演示） · 负利润路由 · 早期科技" [level=3]
+  - paragraph: 每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 待核验 · 本次目录比对 2026-10-29
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: PS
+  - strong: "15"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "辅助比较" [level=4]
+  - generic: PB
+  - strong: "3"
+  - generic: CNY / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic: EV/EBITDA
+  - strong: "9.5"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic "暂不可计算 / 不适用（5 项）"
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PS · 参考市销率 2.25倍 → 11.25 CNY/股 3倍 → 15 CNY/股 3.75倍 → 18.75 CNY/股 币种或报价不可比较":
+        - cell "PS · 参考市销率"
+        - cell "2.25倍 → 11.25 CNY/股"
+        - cell "3倍 → 15 CNY/股"
+        - cell "3.75倍 → 18.75 CNY/股"
+        - cell "币种或报价不可比较"
+      - row "PB · 参考市净率 0.75倍 → 2.25 CNY/股 1倍 → 3 CNY/股 1.25倍 → 3.75 CNY/股 币种或报价不可比较":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 2.25 CNY/股"
+        - cell "1倍 → 3 CNY/股"
+        - cell "1.25倍 → 3.75 CNY/股"
+        - cell "币种或报价不可比较"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 7 CNY/股 10倍 → 9.5 CNY/股 12.5倍 → 12 CNY/股 币种或报价不可比较":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 7 CNY/股"
+        - cell "10倍 → 9.5 CNY/股"
+        - cell "12.5倍 → 12 CNY/股"
+        - cell "币种或报价不可比较"
+  - paragraph: 增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。
+  - paragraph: 有效模型不足两个，尚未完成交叉验证
+  - paragraph: 亏损或 PE>200 仅触发模型复核，不证明低估；单期外推不适用时需多年现金流及融资路径。可在高级参数提供fcff_path、future_shares、funding_basis运行路径DCF，不能仅因亏损机械禁用DCF。实物期权及用户价值框架尚未接入，不以缺省参数伪造结果。
+  - paragraph: 可比较的主要模型不足两个；辅助模型另列
+  - heading "终值倒推 · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 缺少计算条件：缺少或无效参数：terminal_market
+  - heading "PS · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 每股收入 × 参考 PS（市值口径）
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股收入
+  - definition: "5"
+  - term: 采用PS
+  - definition: "3"
+  - heading "DCF · 辅助比较" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 缺少计算条件：FCFF待补：经营EBIT、规范税率（假设）、当期折旧摊销、资本支出、经营营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。
+  - heading "DDM · 条件性参考" [level=3]
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - paragraph: 缺少计算条件：参数超出范围：每股股利
+  - heading "PE · 不适用" [level=3]
+  - paragraph: 本期归母利润不为正；请使用有依据的前瞻盈利、资产或逐年现金流模型
+  - paragraph: 不适用：本期归母利润不为正；请使用有依据的前瞻盈利、资产或逐年现金流模型
+  - heading "PEG · 不适用" [level=3]
+  - paragraph: 本期归母利润不为正；请使用有依据的前瞻盈利、资产或逐年现金流模型
+  - paragraph: 不适用：本期归母利润不为正；请使用有依据的前瞻盈利、资产或逐年现金流模型
+  - heading "PB · 辅助比较" [level=3]
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 每股净资产 × 参考 PB
+  - paragraph: 归母净资产 / 总股数；其他权益工具是否存在尚待核验
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股净资产
+  - definition: "3"
+  - term: 采用PB
+  - definition: "1"
+  - heading "EV/EBITDA · 辅助比较" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: (EBITDA × 参考 EV/EBITDA − 净债务 − 已提供其他权益扣减) / 股数；未提供不代表已核实为零
+  - paragraph: 集团合并EBITDA；少数股东权益、租赁及非经营资产未完整桥接时，仅作研究情景，不是最终普通股公允价值
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: EBITDA
+  - definition: 100,000,000
+  - term: 采用EV/EBITDA
+  - definition: "10"
+  - term: 净债务
+  - definition: 50,000,000
+  - term: 股数
+  - definition: 100,000,000
+  - term: 其他权益扣减
+  - definition: "0"
+  - heading "情景与证据 · 每个数字都应可追问" [level=3]
+  - paragraph: 默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。
+  - paragraph: 人为演示概率，未经历史校准
+  - generic "终值倒推 · 情景 / 参数依据"
+  - generic "PS · 情景 / 参数依据"
+  - generic "DCF · 情景 / 参数依据"
+  - generic "DDM · 情景 / 参数依据"
+  - generic "PE · 情景 / 参数依据"
+  - generic "PEG · 情景 / 参数依据"
+  - generic "PB · 情景 / 参数依据"
+  - generic "EV/EBITDA · 情景 / 参数依据"
+  - generic "EBITDA 计算链"
+  - generic "FCFF 计算链"
+  - generic "FCFF 财报研究起点 计算链"
+  - button "导出本次核验 JSON"
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 尚未扫描真实自选池 · 成功 0 / 0 · 尚未运行
+  - paragraph: 尚无扫描结果。
+  - generic "扫描范围与规则"
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

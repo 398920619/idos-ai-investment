@@ -1,0 +1,24 @@
+{
+  "frontend_tests": 300,
+  "new_frontend_tests": 12,
+  "backend_tests": 775,
+  "upgrade_tests": 28,
+  "total_automated_tests": 1103,
+  "browser_checks": 16,
+  "browser_checks_passed": 16,
+  "business_logic_unchanged": true,
+  "fixed_report_issues": [
+    "BUG-01",
+    "BUG-02 (指定的到期登记/聊天重命名入口)"
+  ],
+  "remaining_report_issues": [
+    "BUG-03",
+    "BUG-04",
+    "BUG-05",
+    "BUG-06",
+    "BUG-07",
+    "BUG-08"
+  ],
+  "browser_pre_fix_reproduction_checks": 1,
+  "browser_post_fix_checks": 15
+}

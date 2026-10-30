@@ -1,0 +1,57 @@
+{
+  "build": "20261029-draft-flow-40",
+  "date": "2026-10-29",
+  "scope": "补充字段草稿的浏览器本地持久化；不改变现有估值、快照提交或报告规则",
+  "implementation": [
+    "按市场、规范化公司代码、财报期末、财报与报价币种隔离；离线样例与真实来源隔离",
+    "逐字段保存数值、出处、用户填写期间、币种和用户确认标记；独立键避免不同字段互相覆盖",
+    "刷新后恢复到补充表单及待提交状态，不修改data、field_provenance、快照或报告，不自动调用重算或保存接口",
+    "清除或成功提交只删除相应字段草稿，其他字段继续保留；切换回原公司期间可重新恢复",
+    "存储被禁用、配额不足、内容超长时显示失败提示，保留页内输入；支持重试，失败删除也进入待处理队列",
+    "损坏或不匹配的本地记录跳过，不成为财务输入；缺少明确财报期末时不猜测保存范围"
+  ],
+  "changed_code": [
+    "idos_app/static/field-drafts.js",
+    "idos_app/static/valuation-editor.js",
+    "idos_app/static/tests/valuation-editor.test.cjs"
+  ],
+  "tests": {
+    "backend": 775,
+    "frontend": 288,
+    "upgrade": 28,
+    "total": 1091,
+    "passed": true,
+    "new_frontend_cases": 9,
+    "syntax_and_diff_checks": "passed"
+  },
+  "compatibility": {
+    "fixed_input_cases": 8,
+    "exact_model_output_json_equal": true,
+    "existing_report_records_checked": 41,
+    "existing_report_contents_unchanged": true,
+    "formulas_defaults_model_routes_changed": false
+  },
+  "actual_browser": [
+    "腾讯：填写明确标注为未提交操作验证的出处文字及用户确认标记，刷新后数值为空、文字和标记恢复，仍显示尚未提交",
+    "恢复草稿后普通重算被拦住，未把草稿当成已应用数据",
+    "紫金矿业：同一财报年度没有读到腾讯草稿，正常模型仍可显示",
+    "腾讯：清除当前字段草稿后刷新，来源文字不再恢复，状态为没有未保存草稿",
+    "清除后正常DCF重算和分位数表可用，本轮控制台未见警告或错误"
+  ],
+  "automated_only": [
+    "金额、日期及币种草稿的持久化恢复",
+    "不同财报期间、币种和样例数据隔离",
+    "单项提交和清除不影响其他草稿，两个标签页编辑不同字段不互相清空",
+    "浏览器存储权限失败、配额失败、坏JSON及超长输入的恢复与提示"
+  ],
+  "boundaries": [
+    "仅当前浏览器及本地站点保存；清除网站数据、卸载浏览器或更换设备后不保证恢复，未实现云同步",
+    "两个标签页同时编辑同一字段时，以最后成功保存的本地版本为准，未增加合并界面",
+    "缺少可靠公司身份或财报期末时只保留页内输入并明确提示，不能跨期间猜测存储",
+    "本批仅持久化补充字段草稿，未扩展到所有尚未应用的估值参数或其他页面表单",
+    "既有财务数据口径缺口及模型适用边界保持不变"
+  ],
+  "evidence": [
+    "刷新恢复实测.png"
+  ]
+}

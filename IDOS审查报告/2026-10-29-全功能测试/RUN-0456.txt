@@ -1,0 +1,1 @@
+{"href":"#strategy","target":{"height":1437.75,"id":"","top":100,"visible":true}}

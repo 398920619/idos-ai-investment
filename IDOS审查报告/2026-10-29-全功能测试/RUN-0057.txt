@@ -1,0 +1,48 @@
+URL http://127.0.0.1:8012/policy
+- banner:
+  - link "IDOS":
+    - /url: /analysis
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 政策 → 业务条件 → 市场预期 → 验证
+  - heading "全球政策研究" [level=1]
+  - paragraph: 把政策原文变成可核对的研究问题。先确认决定与生效时间，再追踪需求、成本、融资和公司实际暴露。
+  - button "更新官方资料"
+  - status
+  - generic: 研究国家
+  - combobox "研究国家":
+    - option "全部国家" [selected]
+  - generic: 本次研究问题
+  - textbox "本次研究问题":
+    - /placeholder: 例如：融资成本变化会影响哪些企业？需要核对哪些条件？
+  - paragraph: 更新目录和打开已保存研究不调用 AI；阅读新文件并研究会调用网站已配置的 AI 服务。
+  - tablist "政策类型":
+    - tab "货币政策" [selected]
+    - tab "产业政策"
+    - tab "其他待分类"
+  - paragraph: 已保存研究
+  - heading "直接打开，不重复调用 AI" [level=2]
+  - paragraph: 官方文件
+  - heading "货币政策原文与采集状态" [level=2]
+  - paragraph: 文件目录只是线索。具体研究会读取正文、定位引文；没有前次同口径原文时，不宣称政策转向。
+  - generic "国家研究优先级与 GDP 依据"

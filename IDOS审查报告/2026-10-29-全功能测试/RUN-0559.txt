@@ -1,0 +1,1 @@
+stages.current.cash_investment 超出允许范围

@@ -1,0 +1,61 @@
+{
+  "name": "冻结零值原始记录核对",
+  "rows": [
+    {
+      "data_snapshot": "{\"qa_fixture\":true,\"unit\":\"synthetic test count\"}",
+      "due_at": "2026-10-30T23:59:59+08:00",
+      "error_tolerance": 0,
+      "evaluation": "仅验证明确冻结及零值，不评价投资收益",
+      "frozen_at": "2026-10-29T04:48:53.103995+00:00",
+      "metric": "QA计数",
+      "model_version": "QA-P1",
+      "prediction": 0,
+      "snapshot_hash": "b19f1b95d269d6c4368b90aa599e112155b0734b7c70e166ab44dde9f4fbe2ae",
+      "source": "QA独立测试夹具，无真实财务来源",
+      "target_period": "QA-2026-10",
+      "thesis": "QA-P1 未来合成计数，非真实金融预测"
+    },
+    {
+      "data_snapshot": {
+        "qa_fixture": true,
+        "unit": "test count"
+      },
+      "due_at": "2026-10-30T04:43:43.420020+00:00",
+      "error_tolerance": 1,
+      "evaluation": "仅验证交互和原始预测不可覆盖",
+      "frozen_at": "2026-10-27T04:43:43.420023+00:00",
+      "metric": "QA计数",
+      "model_version": "QA-P1",
+      "prediction": 5,
+      "qa_fixture": true,
+      "source": "独立QA夹具，无真实财务数据",
+      "target_period": "QA-2026",
+      "thesis": "QA-P1 合成计数，非真实金融预测（未到期）"
+    },
+    {
+      "data_snapshot": {
+        "qa_fixture": true,
+        "unit": "test count"
+      },
+      "due_at": "2026-10-28T04:43:43.418251+00:00",
+      "error_tolerance": 1,
+      "evaluation": "仅验证交互和原始预测不可覆盖",
+      "frozen_at": "2026-10-27T04:43:43.418350+00:00",
+      "metric": "QA计数",
+      "model_version": "QA-P1",
+      "outcome": {
+        "abs_error": 5,
+        "actual": 0,
+        "attribution": "QA仅验证交互与原预测保留",
+        "settled_at": "2026-10-29T04:46:00.276777+00:00",
+        "source": "QA独立合成夹具，不是真实财务来源",
+        "vintage": "QA-P1-2026-10-29"
+      },
+      "prediction": 5,
+      "qa_fixture": true,
+      "source": "独立QA夹具，无真实财务数据",
+      "target_period": "QA-2026",
+      "thesis": "QA-P1 合成计数，非真实金融预测（已到期）"
+    }
+  ]
+}

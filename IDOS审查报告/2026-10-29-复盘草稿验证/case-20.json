@@ -1,0 +1,18 @@
+{
+  "name": "提交成功但列表失败不误报为冻结失败",
+  "fields": {
+    "fDue": "2099-12-01",
+    "fEvaluation": "只验证输入与冻结流程，不核验金融结论",
+    "fMetric": "QA计数（非财务数据）",
+    "fPeriod": "QA-2099",
+    "fPrediction": "-3",
+    "fSnapshot": "{\n  \"QA\": \"仅用于隔离测试\",\n  \"verified\": false\n}",
+    "fSource": "QA隔离测试夹具，不是真实资料",
+    "fThesis": "QA成功提交但列表失败：独立测试",
+    "fTolerance": "0",
+    "fVersion": "QA-review-draft-45"
+  },
+  "notice": "研究判断已冻结，但列表刷新失败：QA隔离列表刷新失败。请刷新查看已保存记录，勿重复冻结。",
+  "records": "",
+  "status": "本次输入已手动冻结为独立记录，不代表数据已核验；修改后会另存为未冻结草稿。"
+}

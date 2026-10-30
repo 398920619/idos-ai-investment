@@ -1,0 +1,22 @@
+[
+  {
+    "scope": "QA公司B · 2025 · CNY",
+    "source": ""
+  },
+  {
+    "scope": "QA公司A · 2024 · CNY",
+    "source": ""
+  },
+  {
+    "scope": "QA公司A · 2025 · USD",
+    "source": ""
+  },
+  {
+    "scope": "original restored",
+    "source": "QA-A-2025-CNY未提交来源"
+  },
+  {
+    "scope": "original after refresh",
+    "source": "QA-A-2025-CNY未提交来源"
+  }
+]

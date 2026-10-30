@@ -1,0 +1,1 @@
+{"open":true,"text":"本次固定假设与口径\n假设\t值\n预测年数\t5\n预测增长率\t0.08\n永续增长率\t0.02\nWACC\t0.09\n权益成本\t0.1\n终期ROE\t0.1\n参考PE（倍）\t20\n参考PS（倍）\t3\n参考PB（倍）\t1\n目标PEG\t1\n盈利增长率\t0.15\n参考EV/EBITDA（倍）\t10\ncompany_type\tauto\nsimulate_tail\tfalse\nliquor_tier\t高端\n现金流比例\t1\ncashflow_basis\tderived\n\n财务期间：2025-12-31；观察日期：20261029100433。来源与取值理由见上方基准情景。"}

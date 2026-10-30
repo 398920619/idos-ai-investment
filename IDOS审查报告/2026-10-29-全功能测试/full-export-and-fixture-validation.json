@@ -1,0 +1,24 @@
+{
+  "QA-only-business-full": {
+    "pdf_pages": 54,
+    "pdf_chars": 90575,
+    "word_paragraphs": 1499,
+    "word_tables": 17,
+    "word_chars": 88197,
+    "contains_scope_appendix": true,
+    "contains_expected_company": true,
+    "qa_marker": true,
+    "expected_version": true
+  },
+  "alibaba-full-report": {
+    "pdf_pages": 32,
+    "pdf_chars": 51627,
+    "word_paragraphs": 879,
+    "word_tables": 19,
+    "word_chars": 50645,
+    "contains_scope_appendix": true,
+    "contains_expected_company": true,
+    "qa_marker": null,
+    "expected_version": true
+  }
+}

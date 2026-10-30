@@ -1,0 +1,22 @@
+{
+  "name": "登记重试阶段观察（非终态，最终结果见case-06与14）",
+  "evidence": "case-05.json",
+  "articles": [
+    {
+      "button": {
+        "disabled": true
+      },
+      "text": "QA-2026 · QA-P1 合成计数，非真实金融预测（未到期）已冻结，复核时间 2026-10-30T04:43:43.420020+00:00不可覆盖的原始预测及结算记录{\n  \"thesis\": \"QA-P1 合成计数，非真实金融预测（未到期）\",\n  \"metric\": \"QA计数\",\n  \"target_period\": \"QA-2026\",\n  \"due_at\": \"2026-10-30T04:43:43.420020+00:00\",\n  \"prediction\": 5,\n  \"error_tolerance\": 1,\n  \"source\": \"独立QA夹具，无真实财务数据\",\n  \"model_version\": \"QA-P1\",\n  \"evaluation\": \"仅验证交互和原始预测不可覆盖\",\n  \"data_snapshot\": {\n    \"qa_fixture\": true,\n    \"unit\": \"test count\"\n  },\n  \"frozen_at\": \"2026-10-27T04:43:43.420023+00:00\",\n  \"qa_fixture\": true\n}到期登记实际结果",
+      "title": "QA-2026 · QA-P1 合成计数，非真实金融预测（未到期）"
+    },
+    {
+      "button": {
+        "disabled": true
+      },
+      "text": "QA-2026 · QA-P1 合成计数，非真实金融预测（已到期）已冻结，复核时间 2026-10-28T04:43:43.418251+00:00不可覆盖的原始预测及结算记录{\n  \"thesis\": \"QA-P1 合成计数，非真实金融预测（已到期）\",\n  \"metric\": \"QA计数\",\n  \"target_period\": \"QA-2026\",\n  \"due_at\": \"2026-10-28T04:43:43.418251+00:00\",\n  \"prediction\": 5,\n  \"error_tolerance\": 1,\n  \"source\": \"独立QA夹具，无真实财务数据\",\n  \"model_version\": \"QA-P1\",\n  \"evaluation\": \"仅验证交互和原始预测不可覆盖\",\n  \"data_snapshot\": {\n    \"qa_fixture\": true,\n    \"unit\": \"test count\"\n  },\n  \"frozen_at\": \"2026-10-27T04:43:43.418350+00:00\",\n  \"qa_fixture\": true\n}到期登记实际结果",
+      "title": "QA-2026 · QA-P1 合成计数，非真实金融预测（已到期）"
+    }
+  ],
+  "dialogClosed": false,
+  "phase": "intermediate"
+}

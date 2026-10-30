@@ -1,0 +1,15 @@
+{
+  "normal_health": {
+    "status": "ok",
+    "ai_ready": true,
+    "data_mode": "auto"
+  },
+  "previous_phase_original_record_fingerprints_preserved": {
+    "forecast": true,
+    "report": true,
+    "memory": true,
+    "feedback": true
+  },
+  "round2_test_records_in_normal_database": 0,
+  "note": "Read-only SQLite; comparison reference is previous phase completion, not a fresh task-start DB backup."
+}

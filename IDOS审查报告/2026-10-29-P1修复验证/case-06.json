@@ -1,0 +1,17 @@
+{
+  "name": "登记最终成功，原预测和未来禁用保留",
+  "cards": [
+    {
+      "buttonDisabled": true,
+      "payload": "{\n  \"thesis\": \"QA-P1 合成计数，非真实金融预测（未到期）\",\n  \"metric\": \"QA计数\",\n  \"target_period\": \"QA-2026\",\n  \"due_at\": \"2026-10-30T04:43:43.420020+00:00\",\n  \"prediction\": 5,\n  \"error_tolerance\": 1,\n  \"source\": \"独立QA夹具，无真实财务数据\",\n  \"model_version\": \"QA-P1\",\n  \"evaluation\": \"仅验证交互和原始预测不可覆盖\",\n  \"data_snapshot\": {\n    \"qa_fixture\": true,\n    \"unit\": \"test count\"\n  },\n  \"frozen_at\": \"2026-10-27T04:43:43.420023+00:00\",\n  \"qa_fixture\": true\n}",
+      "status": "已冻结，复核时间 2026-10-30T04:43:43.420020+00:00",
+      "title": "QA-2026 · QA-P1 合成计数，非真实金融预测（未到期）"
+    },
+    {
+      "payload": "{\n  \"thesis\": \"QA-P1 合成计数，非真实金融预测（已到期）\",\n  \"metric\": \"QA计数\",\n  \"target_period\": \"QA-2026\",\n  \"due_at\": \"2026-10-28T04:43:43.418251+00:00\",\n  \"prediction\": 5,\n  \"error_tolerance\": 1,\n  \"source\": \"独立QA夹具，无真实财务数据\",\n  \"model_version\": \"QA-P1\",\n  \"evaluation\": \"仅验证交互和原始预测不可覆盖\",\n  \"data_snapshot\": {\n    \"qa_fixture\": true,\n    \"unit\": \"test count\"\n  },\n  \"frozen_at\": \"2026-10-27T04:43:43.418350+00:00\",\n  \"qa_fixture\": true,\n  \"outcome\": {\n    \"actual\": 0,\n    \"source\": \"QA独立合成夹具，不是真实财务来源\",\n    \"vintage\": \"QA-P1-2026-10-29\",\n    \"attribution\": \"QA仅验证交互与原预测保留\",\n    \"settled_at\": \"2026-10-29T04:46:00.276777+00:00\",\n    \"abs_error\": 5\n  }\n}",
+      "status": "已结算，绝对误差 5",
+      "title": "QA-2026 · QA-P1 合成计数，非真实金融预测（已到期）"
+    }
+  ],
+  "dialogClosed": true
+}

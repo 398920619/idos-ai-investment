@@ -55,6 +55,7 @@ function analysisContext(){
 }
 
 function clearDependentResults(){
+  syncDataEntryDrafts();
   RESULT_REVISION++;
   MASTER_REQUEST++; EXPERT_REQUEST++; BACKTEST_REQUEST++; DATA_HUB_REQUEST++;
   DATA_COLLECT_REQUEST++; DATA_NOTE_REQUEST++; DATA_METRIC_REQUEST++; MATERIALS_REQUEST++;
@@ -842,6 +843,11 @@ function resetShock(){
 function renderIndustry(r){
   const I = r.industry;
   if(!I){ el("indSecSection")?.classList.add("hidden"); el("industry").innerHTML=""; return; }
+  let bandNote=I.band_note||'';
+  const fx=r.valuation?.fx_conversion;
+  if(!Object.prototype.hasOwnProperty.call(I,'fx_conversion')&&r.data?.market==='HK'&&fx?.status==='converted'&&fx.from_currency===r.data.financial_currency&&r.valuation.currency==='HKD'){
+    bandNote=valuationCurrencyNote(r.valuation,r.data.financial_currency)+' 行业卡片来自旧页面结果；按当前快照重算后更新行业PE。';
+  }
   el("indSecSection")?.classList.remove("hidden");
   const drivers = (I.key_drivers||[]).map(d=>`<span class="chip">${d}</span>`).join("");
   const cycle = (I.cycle_indicators||[]).map(d=>`<span class="chip">${d}</span>`).join("");
@@ -868,8 +874,9 @@ function renderIndustry(r){
       <div class="grid cols-3">
         <div class="scenario-card neu"><div class="name">PE 框架假设带（非行业统计）</div><div class="price" style="font-size:16px">${I.pe_band?I.pe_band.join(' ~ '):'—'}</div><div class="name">当前 PE ${I.current_pe!=null?I.current_pe:'—'}</div></div>
         <div class="scenario-card neu"><div class="name">PB 框架假设带（非行业统计）</div><div class="price" style="font-size:16px">${I.pb_band?I.pb_band.join(' ~ '):'—'}</div><div class="name">PS ${I.ps_band?I.ps_band.join(' ~ '):'—'}</div></div>
-        <div class="scenario-card neu"><div class="name">估值带定位</div><div class="price" style="font-size:13px">${I.band_note||'—'}</div></div>
+        <div class="scenario-card neu"><div class="name">估值带定位</div><div class="price" style="font-size:13px">${escapeHtml(bandNote||'—')}</div></div>
       </div>
+      ${I.current_pe_basis?`<p class="msg">PE口径：${escapeHtml(I.current_pe_basis)}</p>`:''}
       <div class="grid cols-2" style="margin-top:12px">
         <div><div class="sub-h">关键驱动</div><div class="chips">${drivers}</div>
         <div class="sub-h" style="margin-top:8px">周期先行指标</div><div class="chips">${cycle}</div></div>
@@ -921,6 +928,68 @@ async function gradeQuiz(){
 }
 
 /* ---------------- ⑩ 数据记录中心 ---------------- */
+// Form ownership follows the displayed company, never the pending search query.
+const DATA_ENTRY_FIELDS={note:['dhTitle','dhContent','dhDate','dhSource','dhUrl'],metric:['dhMetric','dhValue','dhUnit','dhMDate']};
+const DATA_ENTRY_DRAFTS=new Map(),DATA_ENTRY_STORAGE_FAILED=new Set();
+let DATA_ENTRY_SCOPE=null;
+function dataEntryScope(){
+  const data=CURRENT?.data,code=String(data?.code||'').trim().toUpperCase();
+  return code?JSON.stringify([String(data.market||''),code]):null;
+}
+function dataEntryValues(kind){return Object.fromEntries((kind?DATA_ENTRY_FIELDS[kind]:Object.values(DATA_ENTRY_FIELDS).flat()).map(id=>[id,String(el(id)?.value??'')]));}
+function dataEntryStorageKey(scope){return 'idos-data-entry-draft-v1/'+encodeURIComponent(scope);}
+function persistDataEntryDraft(scope,values){
+  DATA_ENTRY_DRAFTS.set(scope,{...values});
+  try{sessionStorage.setItem(dataEntryStorageKey(scope),JSON.stringify({version:1,scope,fields:values}));DATA_ENTRY_STORAGE_FAILED.delete(scope);}
+  catch(_){DATA_ENTRY_STORAGE_FAILED.add(scope);}
+}
+function readDataEntryDraft(scope){
+  if(DATA_ENTRY_DRAFTS.has(scope))return {...DATA_ENTRY_DRAFTS.get(scope)};
+  const empty=Object.fromEntries(Object.values(DATA_ENTRY_FIELDS).flat().map(id=>[id,'']));
+  try{
+    const raw=sessionStorage.getItem(dataEntryStorageKey(scope));
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(saved?.version!==1||saved.scope!==scope||!saved.fields||!Object.keys(empty).every(id=>typeof saved.fields[id]==='string'))throw Error('草稿格式不兼容');
+      for(const id of Object.keys(empty))empty[id]=saved.fields[id];
+    }
+  }catch(_){DATA_ENTRY_STORAGE_FAILED.add(scope);}
+  DATA_ENTRY_DRAFTS.set(scope,empty);return {...empty};
+}
+function dataEntryDraftStatus(){
+  const data=CURRENT?.data;
+  const text=DATA_ENTRY_SCOPE&&data?'当前录入归属：'+(data.name||data.code)+'（'+data.code+'）。观察和指标草稿按公司、市场隔离，未保存不入库，内容未核验。'+
+    (DATA_ENTRY_STORAGE_FAILED.has(DATA_ENTRY_SCOPE)?' 无法在本标签页暂存；切换公司的当前页草稿仍保留，离页或刷新前请先复制。':' 草稿已在本标签页暂存。'):'请先分析公司，再填写和保存观察或指标。';
+  for(const id of ['dhDraftStatus','dhMetricDraftStatus']){const target=el(id);if(target&&target.textContent!==text)target.textContent=text;}
+}
+function rememberDataEntryDraft(){if(DATA_ENTRY_SCOPE){persistDataEntryDraft(DATA_ENTRY_SCOPE,dataEntryValues());dataEntryDraftStatus();}}
+function applyDataEntryDraft(values){for(const [id,value]of Object.entries(values)){if(el(id))el(id).value=value;}}
+function syncDataEntryDrafts(restore=false){
+  const next=dataEntryScope();
+  if(next===DATA_ENTRY_SCOPE){if(restore&&next){applyDataEntryDraft(readDataEntryDraft(next));dataEntryDraftStatus();}return;}
+  rememberDataEntryDraft();DATA_ENTRY_SCOPE=next;
+  applyDataEntryDraft(next?readDataEntryDraft(next):Object.fromEntries(Object.keys(dataEntryValues()).map(id=>[id,''])));
+  dataEntryDraftStatus();
+}
+function ensureDataEntryScope(){
+  if(!dataEntryScope()){toast('请先分析一只股票');return false;}
+  if(DATA_ENTRY_SCOPE!==dataEntryScope()){
+    syncDataEntryDrafts();toast('公司已改变，已切换到该公司的草稿，请核对后再保存。');return false;
+  }
+  return true;
+}
+function clearSavedDataEntry(scope,kind,sent,clearIds){
+  const active=DATA_ENTRY_SCOPE===scope&&dataEntryScope()===scope;
+  if(active)rememberDataEntryDraft();
+  const values=readDataEntryDraft(scope);
+  // A completed A-company write may update A's draft, never B's visible form.
+  // Likewise, editing a new entry while saving must not erase the new input.
+  if(!DATA_ENTRY_FIELDS[kind].every(id=>values[id]===sent[id]))return;
+  for(const id of clearIds)values[id]='';
+  persistDataEntryDraft(scope,values);
+  if(active){applyDataEntryDraft(values);dataEntryDraftStatus();}
+}
+
 const SENT_COLOR = {"正面":"#4169d8","偏正面":"#f97316","中性":"#64748b","偏负面":"#0ea5e9","负面":"#8b78b9"};
 function setDhExamples(){
   const sector = (CURRENT && CURRENT.data && CURRENT.data.sector) || "";
@@ -993,7 +1062,7 @@ function renderDhList(j){
       const title=node('div',`${Object.hasOwn(KIND_ICON,n.kind)?KIND_ICON[n.kind]:'•'} ${n.title||'(无标题)'} `);
       title.style.cssText='font-size:13px;font-weight:600';
       if(n.tag){const tag=node('span',n.tag,'tag');tag.style.fontSize='10px';title.append(tag);}
-      const meta=node('div',`${n.date||''}　来源：${n.source||'—'}　可信度：${n.credibility??'—'}　情绪：`);
+      const meta=node('div',`${n.date||''}　来源：${n.source||'—'}　来源类型：${n.credibility??'—'}　情绪：`);
       meta.style.cssText='font-size:11px;color:#64748b;margin-top:2px';
       const sentiment=node('b',n.sentiment||'中性');sentiment.style.color=c;meta.append(sentiment);
       const url=externalSourceUrl(n.url);
@@ -1042,6 +1111,8 @@ async function collectData(){
 }
 
 async function addDataNote(){
+  if(!ensureDataEntryScope())return;
+  rememberDataEntryDraft();const scope=DATA_ENTRY_SCOPE,sent=dataEntryValues('note');
   const code = curCode();
   const title = el("dhTitle").value.trim(), content = el("dhContent").value.trim();
   if(!code){ toast("请先分析一只股票"); return; }
@@ -1053,15 +1124,17 @@ async function addDataNote(){
       body:JSON.stringify({code:code, title:title, content:content, date:el("dhDate").value,
                            source:el("dhSource").value.trim(), url:el("dhUrl").value.trim()})});
     const j = await r.json();
-    if(!isCurrent()) return;
     if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
+    clearSavedDataEntry(scope,'note',sent,['dhTitle','dhContent','dhUrl']);
+    if(!isCurrent()) return;
     toast("已存入证据库（情绪：" + (j.sentiment||"中性") + "）");
-    el("dhTitle").value=""; el("dhContent").value=""; el("dhUrl").value="";
     loadDataHub();
   }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
 }
 
 async function addDataMetric(){
+  if(!ensureDataEntryScope())return;
+  rememberDataEntryDraft();const scope=DATA_ENTRY_SCOPE,sent=dataEntryValues('metric');
   const code = curCode();
   const metric = el("dhMetric").value.trim(), value = el("dhValue").value;
   if(!code){ toast("请先分析一只股票"); return; }
@@ -1073,10 +1146,10 @@ async function addDataMetric(){
       body:JSON.stringify({code:code, metric:metric, value:parseFloat(value),
                            unit:el("dhUnit").value.trim(), date:el("dhMDate").value})});
     const j = await r.json();
-    if(!isCurrent()) return;
     if(!r.ok||j.detail) throw new Error(j.detail||'保存失败');
+    clearSavedDataEntry(scope,'metric',sent,['dhValue','dhMetric']);
+    if(!isCurrent()) return;
     toast("已记录指标");
-    el("dhValue").value=""; el("dhMetric").value="";
     loadDataHub();
   }catch(e){ if(isCurrent()) toast("保存失败："+e.message); }
 }
@@ -1286,12 +1359,32 @@ async function loadSamples(){
 }
 
 /* ---------------- 认证 ---------------- */
+let AUTH_PREVIOUS_FOCUS=null;
 function showAuth(tab){
+  if(!el("authModal").classList.contains("show"))AUTH_PREVIOUS_FOCUS=document.activeElement;
   el("authModal").classList.add("show");
   el("authTitle").textContent = tab==="login"?"登录账户":"注册账户";
   el("authTab").value=tab;
+  el("authMsg").textContent="";
+  el("authUser").focus();
 }
-function closeAuth(){ el("authModal").classList.remove("show"); }
+function closeAuth(){
+  el("authModal").classList.remove("show");
+  if(AUTH_PREVIOUS_FOCUS?.isConnected)AUTH_PREVIOUS_FOCUS.focus();
+  AUTH_PREVIOUS_FOCUS=null;
+}
+window.addEventListener('keydown',event=>{
+  const modal=el('authModal');
+  if(!modal?.classList.contains('show'))return;
+  if(event.key==='Escape'){event.preventDefault();closeAuth();return;}
+  if(event.key!=='Tab')return;
+  const fields=[...modal.querySelectorAll('input:not([type=hidden]),button,select,textarea,[tabindex]')].filter(node=>!node.disabled&&node.tabIndex!==-1);
+  if(!fields.length){event.preventDefault();return;}
+  const first=fields[0],last=fields[fields.length-1],focused=document.activeElement;
+  if(!modal.contains(focused)){event.preventDefault();(event.shiftKey?last:first).focus();}
+  else if(event.shiftKey&&focused===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&focused===last){event.preventDefault();first.focus();}
+});
 async function submitAuth(){
   const tab=el("authTab").value;
   const u=el("authUser").value.trim(), p=el("authPwd").value;
@@ -1563,6 +1656,12 @@ async function runSingleMaster(key){
 
 /* ---------------- 初始化 ---------------- */
 window.addEventListener("DOMContentLoaded",()=>{
+  for(const id of Object.values(DATA_ENTRY_FIELDS).flat()){
+    el(id)?.addEventListener('input',rememberDataEntryDraft);
+    el(id)?.addEventListener('change',rememberDataEntryDraft);
+  }
+  window.addEventListener('pagehide',rememberDataEntryDraft);
+  window.addEventListener('pageshow',()=>syncDataEntryDrafts(true));
   updateAuthUI(); loadSamples();
   el("analyzeBtn").onclick=analyze;
   el("modeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ el("modeSeg").dataset.mode=b.dataset.v; el("modeSeg").querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); });

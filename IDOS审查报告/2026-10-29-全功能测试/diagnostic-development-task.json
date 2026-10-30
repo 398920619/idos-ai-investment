@@ -1,0 +1,43 @@
+{
+  "suggestion": {
+    "key": "macro_baseline_cn_cpi",
+    "title": "中国CPI同比：现有回测未优于简单基准",
+    "evidence": "{\"comparison\": [{\"horizon\": 35, \"points\": 12, \"rmse_model\": 1.1256746890707514, \"rmse_naive\": 1.0331989159885913}, {\"horizon\": 36, \"points\": 12, \"rmse_model\": 1.16494852648689, \"rmse_naive\": 1.0939226054281295}], \"model_version\": \"damped-ar1-rolling/20261020.2\", \"record_id\": \"macrof-c2bf6cc3a3e6c43c6a18828d019cb1cad95fc2a2baca26a375c874454b14cc4a\"}",
+    "files": [
+      "backend/rolling_forecast.py"
+    ],
+    "proposal": "先检验简单基准是否更适合展示，避免复杂度掩盖误差。",
+    "priority": "P1",
+    "category": "research",
+    "impact": "已保存样本中模型误差更大；样本少或使用修订序列时结论仍有限。",
+    "root_cause": "此比较只表明误差排序；尚未证明是拟合、结构变化或数据口径造成。",
+    "minimum_solution": "按相同目标期限核对输入、样本数和基准定义；考虑展示基准与模型并列。",
+    "full_solution": "使用可得历史版本做滚动留出评估，只有稳定改善时才增加模型复杂度。",
+    "cost": "现有结果比较不调用 AI；补齐历史数据版本与评估需要工时，未知。",
+    "acceptance": "在相同样本和期限下可复算；若未改善，明确保留基准或暂停该预测，不把误差更大包装成升级。",
+    "inaction_cost": "用户可能误以为复杂模型已经优于最简单的预测。",
+    "recommendation": "优先复核；没有改善证据就不增加算法",
+    "limits": "规则发现线索；尚未复现完整运行或独立核验研究结论。",
+    "schema": "idos-advice/2",
+    "fingerprint": "6bde6538d9039e8a6d2897a0bcd0a56c5a308b0d1ffa774a2a1b8b2d9e43dba2",
+    "status": "待决定",
+    "first_seen": "2026-10-22T05:59:25.588040+00:00",
+    "last_seen": "2026-10-29T02:06:43.265407+00:00",
+    "last_checked": "2026-10-29T02:06:43.265407+00:00",
+    "observation_status": "detected",
+    "baseline": "056efd821034f8362099883ada7899eedef849bfd45129ef6bc3da68865f7925",
+    "last_changed": "2026-10-28T13:58:17.557383+00:00"
+  },
+  "current_baseline": "b39c140b73dd6e023dd292bb277591f44ad7e4af1af239c8914e9d229fa56234",
+  "instruction": "在隔离工作区复现问题并生成候选版本。禁止覆盖正式数据库与配置。交付同案例对照、测试、独立端口预览、迁移和回滚方案。用户验收前不得切换正式版。不要读取或导出密钥。",
+  "candidate_requirements": [
+    "source_hash",
+    "config_hash（脱敏）",
+    "migration_hash",
+    "test_results",
+    "comparison",
+    "preview_url",
+    "rollback_plan"
+  ],
+  "publish_available": false
+}

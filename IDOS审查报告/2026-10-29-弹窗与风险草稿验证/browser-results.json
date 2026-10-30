@@ -1,0 +1,1355 @@
+[
+  {
+    "name": "诊断取消不提交、按钮和焦点恢复",
+    "card": "1 · P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n待决定 · 本轮仍检出\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决",
+    "focus": "安排开发",
+    "open": false
+  },
+  {
+    "name": "诊断安排开发保存空意见",
+    "card": "1 · P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n安排开发 · 本轮仍检出\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决"
+  },
+  {
+    "name": "诊断继续修改保存多行意见",
+    "card": "1 · P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n继续修改 · 本轮仍检出\n\n你的决定依据：QA隔离意见第一行 第二行，不代表真实结论\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决"
+  },
+  {
+    "name": "诊断暂缓移入其他建议",
+    "card": "P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n暂缓 · 本轮仍检出\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决"
+  },
+  {
+    "name": "诊断拒绝保存",
+    "card": "P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n拒绝 · 本轮仍检出\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决"
+  },
+  {
+    "name": "诊断确认已解决保存复核依据",
+    "card": "P2 · QA隔离测试：诊断意见入口\n\n仅测试按钮与保存，不代表真实研究缺陷\n\n确认已解决 · 本轮仍检出\n\n你的决定依据：QA隔离验收案例，不代表真实建议已解决\n\n查看案例证据、原因、完整方案和不做的代价\n导出具体开发任务安排开发继续修改暂缓拒绝确认已解决"
+  },
+  {
+    "name": "长期记忆取消不写入",
+    "text": "已确认 · 2026-10-29T06:41:26.355779+00:00\n\nQA隔离测试：第一行 第二行；不是用户个人资料\n\n编辑删除"
+  },
+  {
+    "name": "长期记忆空内容拦截",
+    "dialog": "修改长期记忆\n\n仅在你确认保存后更新；不会自动发送给 AI。\n\n记忆内容\n\n请填写记忆内容\n\n取消\n确认保存"
+  },
+  {
+    "name": "长期记忆多行编辑保存",
+    "text": "已确认 · 2026-10-29T06:42:58.293782+00:00QA隔离编辑后第一行\n第二行保持换行；不是用户个人资料编辑删除"
+  },
+  {
+    "name": "长期记忆删除确认提示",
+    "dialog": "删除长期记忆\n\n删除这条长期记忆？删除后无法恢复。\n\n取消\n确认删除",
+    "focus": "确认删除"
+  },
+  {
+    "name": "长期记忆删除取消保留记录",
+    "text": "已确认 · 2026-10-29T06:42:58.293782+00:00QA隔离编辑后第一行\n第二行保持换行；不是用户个人资料编辑删除"
+  },
+  {
+    "name": "候选意见取消不改变版本",
+    "card": "QA隔离测试：回滚入口（仅取消）\n\n已启用 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n恢复此候选启用前版本\n公司报告栏目名称与实际研究结构一致\n\n等待验收 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n我已查看差异、验证材料与限制，验收本版本\n验收通过，正式启用继续修改暂缓拒绝"
+  },
+  {
+    "name": "候选继续修改记录保存",
+    "card": "QA隔离测试：回滚入口（仅取消）\n\n已启用 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n恢复此候选启用前版本\n公司报告栏目名称与实际研究结构一致\n\n继续修改 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n我已查看差异、验证材料与限制，验收本版本\n验收通过，正式启用继续修改暂缓拒绝"
+  },
+  {
+    "name": "候选暂缓记录保存",
+    "card": "QA隔离测试：回滚入口（仅取消）\n\n已启用 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n恢复此候选启用前版本\n公司报告栏目名称与实际研究结构一致\n\n暂缓 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n我已查看差异、验证材料与限制，验收本版本\n验收通过，正式启用继续修改暂缓拒绝"
+  },
+  {
+    "name": "候选拒绝记录保存",
+    "card": "QA隔离测试：回滚入口（仅取消）\n\n已启用 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n恢复此候选启用前版本\n公司报告栏目名称与实际研究结构一致\n\n拒绝 · 准备于 2026/10/29 14:41:26\n\n修改前：⑦ IDOS 五步分析报告\n\n修改后：⑦ 公司研究报告\n\n更新分析页栏目标题；不改计算、公司事实或数据。\n\n打开真实差异预览\n验证、限制、版本指纹与回滚方案\n我已查看差异、验证材料与限制，验收本版本\n验收通过，正式启用继续修改暂缓拒绝"
+  },
+  {
+    "name": "回滚确认可打开但未执行最终动作",
+    "dialog": "恢复候选启用前版本\n\n恢复此候选修改前的文件？后续已有其他修改时会停止回滚。\n\n取消\n确认恢复"
+  },
+  {
+    "name": "P1复盘必填检查未回退",
+    "dialog": "登记实际结果\n\nQA · QA隔离复盘（仅测试弹窗）；原始预测保留，结算结果不能覆盖。\n\n实际值\n实际值来源\n实际值版本 / 发布日期\n错误归因（可选）\n\n请填写实际值\n\n取消\n保存实际结果"
+  },
+  {
+    "name": "原风险演示显式计算",
+    "output": "新增仓位可行区间：0–5.00%\n\n仅计算现金加仓或等金额换仓的可行上限，不是最优仓位或买入建议；已有超限须先复核。共同情景包括汇率、费用和跳空的假设应由用户纳入。没有概率校准，不计算CVaR；不保证最大回撤。\n\n限制来自：压力：消费共同下行（虚构）\n\n共同压力损失、约束、敏感性及输入"
+  },
+  {
+    "name": "多持仓多情景部分输入基线",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "code",
+        "value": "QA-SECOND"
+      },
+      {
+        "field": "sector",
+        "value": ""
+      },
+      {
+        "field": "country",
+        "value": ""
+      },
+      {
+        "field": "weight",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      },
+      {
+        "field": "loss",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "QA未完成第二情景"
+      },
+      {
+        "field": "source",
+        "value": ""
+      },
+      {
+        "field": "target_loss",
+        "value": ""
+      },
+      {
+        "field": "loss",
+        "value": "0"
+      },
+      {
+        "field": "loss",
+        "value": "-12.5"
+      }
+    ],
+    "output": "输入已改变，请重新计算。",
+    "raw": "",
+    "review": "QA复盘隔离值，不能串入风险",
+    "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。"
+  },
+  {
+    "name": "后退恢复全部动态输入",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "code",
+        "value": "QA-SECOND"
+      },
+      {
+        "field": "sector",
+        "value": ""
+      },
+      {
+        "field": "country",
+        "value": ""
+      },
+      {
+        "field": "weight",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      },
+      {
+        "field": "loss",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "QA未完成第二情景"
+      },
+      {
+        "field": "source",
+        "value": ""
+      },
+      {
+        "field": "target_loss",
+        "value": ""
+      },
+      {
+        "field": "loss",
+        "value": "0"
+      },
+      {
+        "field": "loss",
+        "value": "-12.5"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "",
+    "review": "QA复盘隔离值，不能串入风险",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。",
+    "sameFields": true
+  },
+  {
+    "name": "刷新恢复未完成行、零和负值",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "code",
+        "value": "QA-SECOND"
+      },
+      {
+        "field": "sector",
+        "value": ""
+      },
+      {
+        "field": "country",
+        "value": ""
+      },
+      {
+        "field": "weight",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      },
+      {
+        "field": "loss",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "QA未完成第二情景"
+      },
+      {
+        "field": "source",
+        "value": ""
+      },
+      {
+        "field": "target_loss",
+        "value": ""
+      },
+      {
+        "field": "loss",
+        "value": "0"
+      },
+      {
+        "field": "loss",
+        "value": "-12.5"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。",
+    "sameFields": true
+  },
+  {
+    "name": "不完整草稿不能计算",
+    "notice": "请填完整资金、权重与压力损失；未知值不要当作零",
+    "output": "草稿已恢复，请核对输入后重新计算。"
+  },
+  {
+    "name": "改代码不丢压力损失",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "code",
+        "value": "QA-RENAMED"
+      },
+      {
+        "field": "sector",
+        "value": ""
+      },
+      {
+        "field": "country",
+        "value": ""
+      },
+      {
+        "field": "weight",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      },
+      {
+        "field": "loss",
+        "value": ""
+      },
+      {
+        "field": "name",
+        "value": "QA未完成第二情景"
+      },
+      {
+        "field": "source",
+        "value": ""
+      },
+      {
+        "field": "target_loss",
+        "value": ""
+      },
+      {
+        "field": "loss",
+        "value": "0"
+      },
+      {
+        "field": "loss",
+        "value": "-12.5"
+      }
+    ],
+    "output": "输入已改变，请重新计算。",
+    "raw": "",
+    "review": "",
+    "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。"
+  },
+  {
+    "name": "删除行刷新后不复活",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "{\n  \"capital\": 1000000,\n  \"funding_code\": null,\n  \"currency\": \"CNY\",\n  \"horizon\": \"12个月\",\n  \"basis\": \"虚构演示：不是用户组合或真实预测\",\n  \"target\": {\n    \"code\": \"DEMO-B\",\n    \"sector\": \"消费\",\n    \"country\": \"中国\"\n  },\n  \"cash_weight\": 0.6,\n  \"cash_reserve\": 0.2,\n  \"loss_budget\": 0.1,\n  \"company_cap\": 0.15,\n  \"sector_cap\": 0.5,\n  \"country_cap\": 1,\n  \"liquidity_cap\": 0.1,\n  \"holdings\": [\n    {\n      \"code\": \"DEMO-A\",\n      \"sector\": \"消费\",\n      \"country\": \"中国\",\n      \"weight\": 0.4\n    }\n  ],\n  \"scenarios\": [\n    {\n      \"name\": \"消费共同下行（虚构）\",\n      \"source\": \"人为演示假设，未校准\",\n      \"target_loss\": 0.4,\n      \"losses\": {\n        \"DEMO-A\": 0.2\n      }\n    }\n  ]\n}",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。"
+  },
+  {
+    "name": "非法JSON刷新保留文本但不覆盖表单",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "{ QA invalid JSON",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。"
+  },
+  {
+    "name": "非法JSON显式导入失败不改已有字段",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "{ QA invalid JSON",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。",
+    "notice": "Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+  },
+  {
+    "name": "独立标签不加载另一标签组合",
+    "fields": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "holdingRows": 0
+  },
+  {
+    "name": "各标签币种草稿独立",
+    "otherCurrency": null,
+    "other": "HKD",
+    "original": "CNY"
+  },
+  {
+    "name": "合法JSON导入后计算结果保持",
+    "output": "新增仓位可行区间：0–5.00%\n\n仅计算现金加仓或等金额换仓的可行上限，不是最优仓位或买入建议；已有超限须先复核。共同情景包括汇率、费用和跳空的假设应由用户纳入。没有概率校准，不计算CVaR；不保证最大回撤。\n\n限制来自：压力：消费共同下行（虚构）\n\n共同压力损失、约束、敏感性及输入",
+    "raw": ""
+  },
+  {
+    "name": "真实断连时保留记忆输入并可重试",
+    "dialog": "修改长期记忆\n\n仅在你确认保存后更新；不会自动发送给 AI。\n\n记忆内容\n\n保存未完成：Failed to fetch。输入已保留，请重试。\n\n取消\n确认保存",
+    "disabled": false,
+    "value": "QA隔离网络失败后保留\n重试仍只保存本机"
+  },
+  {
+    "name": "网络恢复后重试成功",
+    "dialogClosed": true,
+    "text": "已确认 · 2026-10-29T06:45:28.697383+00:00QA隔离网络失败后保留\n重试仍只保存本机编辑删除"
+  },
+  {
+    "name": "聊天删除确认可打开",
+    "dialog": "删除本地会话\n\n删除这段本地会话及消息？可先取消并导出备份。删除后无法恢复。\n\n取消\n确认删除"
+  },
+  {
+    "name": "聊天删除取消保留会话并恢复焦点",
+    "disabled": false,
+    "focus": "删除会话",
+    "sessions": [
+      {
+        "id": "13367a76db7d47098a610231d49b3859",
+        "title": "新对话"
+      }
+    ]
+  },
+  {
+    "name": "原聊天重命名保存正常",
+    "sessions": "QA本轮弹窗兼容\n新对话\n重命名\n删除会话\n导出\n本机已恢复"
+  },
+  {
+    "name": "浏览器尺寸设置未生效：仅桌面布局观察",
+    "dialogClientWidth": 518,
+    "dialogScrollWidth": 518,
+    "left": 380,
+    "right": 900,
+    "textarea": "QA隔离网络失败后保留\n重试仍只保存本机",
+    "viewport": 1280
+  },
+  {
+    "name": "多行弹窗键盘焦点限定",
+    "focus": "确认保存",
+    "inside": true
+  },
+  {
+    "name": "多行弹窗Escape取消",
+    "open": 0
+  },
+  {
+    "name": "实际390px多行弹窗布局",
+    "dialogClientWidth": 352,
+    "dialogScrollWidth": 352,
+    "left": 18,
+    "pageOverflow": false,
+    "right": 372,
+    "textarea": "QA隔离网络失败后保留\n重试仍只保存本机",
+    "viewport": 390
+  },
+  {
+    "name": "实际390px风险草稿布局",
+    "overflow": false,
+    "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。",
+    "width": 390
+  },
+  {
+    "name": "结构错误JSON不再部分清空表单",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "输入已改变，旧结果已清除。",
+    "raw": "{\"capital\":123,\"holdings\":{}}",
+    "review": "",
+    "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。",
+    "sameFields": true,
+    "notice": "组合 JSON 结构无效：目标需为对象，持仓和情景需为对象数组；原表单已保留。"
+  },
+  {
+    "name": "结构错误JSON刷新后原组合仍保留",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "{\"capital\":123,\"holdings\":{}}",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。",
+    "sameFields": true
+  },
+  {
+    "name": "前进后退往返不丢风险草稿",
+    "fields": [
+      {
+        "field": "capital",
+        "value": "1000000"
+      },
+      {
+        "field": "currency",
+        "value": "CNY"
+      },
+      {
+        "field": "horizon",
+        "value": "12个月"
+      },
+      {
+        "field": "funding_code",
+        "value": ""
+      },
+      {
+        "field": "basis",
+        "value": "虚构演示：不是用户组合或真实预测"
+      },
+      {
+        "field": "cash_weight",
+        "value": "60"
+      },
+      {
+        "field": "cash_reserve",
+        "value": "20"
+      },
+      {
+        "field": "loss_budget",
+        "value": "10"
+      },
+      {
+        "field": "company_cap",
+        "value": "15"
+      },
+      {
+        "field": "sector_cap",
+        "value": "50"
+      },
+      {
+        "field": "country_cap",
+        "value": "100"
+      },
+      {
+        "field": "liquidity_cap",
+        "value": "10"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-B"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "code",
+        "value": "DEMO-A"
+      },
+      {
+        "field": "sector",
+        "value": "消费"
+      },
+      {
+        "field": "country",
+        "value": "中国"
+      },
+      {
+        "field": "weight",
+        "value": "40"
+      },
+      {
+        "field": "name",
+        "value": "消费共同下行（虚构）"
+      },
+      {
+        "field": "source",
+        "value": "人为演示假设，未校准"
+      },
+      {
+        "field": "target_loss",
+        "value": "40"
+      },
+      {
+        "field": "loss",
+        "value": "20"
+      }
+    ],
+    "output": "草稿已恢复，请核对输入后重新计算。",
+    "raw": "{\"capital\":123,\"holdings\":{}}",
+    "review": "",
+    "status": "已恢复本标签页的输入草稿（含未填完的行）；未核验，不会自动计算。",
+    "sameFields": true
+  }
+]

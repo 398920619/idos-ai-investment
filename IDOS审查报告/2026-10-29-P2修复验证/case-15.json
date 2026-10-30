@@ -1,0 +1,39 @@
+{
+  "name": "768宽度表单可用",
+  "controls": {
+    "dhMDate": {
+      "label": [
+        "指标日期"
+      ],
+      "left": 126,
+      "right": 256.5,
+      "width": 130.5
+    },
+    "dhMetric": {
+      "label": [
+        "指标名称"
+      ],
+      "left": 126,
+      "right": 279.5,
+      "width": 153.5
+    },
+    "dhUnit": {
+      "label": [
+        "指标单位"
+      ],
+      "left": 62,
+      "right": 215.5,
+      "width": 153.5
+    },
+    "dhValue": {
+      "label": [
+        "指标数值"
+      ],
+      "left": 348.828125,
+      "right": 502.328125,
+      "width": 153.5
+    }
+  },
+  "overflow": false,
+  "width": 768
+}

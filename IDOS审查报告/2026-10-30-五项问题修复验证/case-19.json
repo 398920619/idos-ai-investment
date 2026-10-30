@@ -1,0 +1,6 @@
+{
+  "name": "报告导出参数逐字段一致（忽略JSON键序）",
+  "company": "600519",
+  "assumptionsMatch": true,
+  "note": "前一观察使用JSON字符串比较，差异仅为键顺序；逐字段核对无参数差异。"
+}

@@ -1,0 +1,179 @@
+- complementary:
+  - strong: QA隔离回归 · 8031端口 · 财务原值不改 · 故障模拟与真实操作分别记录
+  - button "切换风险草稿写入失败模拟"
+  - button "触发QA pageshow恢复事件"
+  - text: 故障模拟未开启
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "600519"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/30 09:34:10
+  - heading "贵州茅台 600519" [level=2]:
+    - text: 贵州茅台
+    - generic: "600519"
+  - generic: 估值已完成
+  - paragraph: 财务期间 未取得 · 行情时点 未取得 · 离线样例
+  - text: 当前报价
+  - strong: 1,680 CNY/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 1,194.27 CNY/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 1,195.76 CNY/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：DDM、PE、PEG
+  - paragraph: 待补条件：DCF、PB、EV/EBITDA。可展开模型说明，按来源补充缺失字段。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究":
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ⑩ 数据记录中心
+- generic: 采集 → 归档 → 佐证 → 闭环
+- button "📥 采集新闻/研报"
+- text: 自动抓取东方财富个股新闻（A股/港股/美股）与券商研报（A股），按标题+日期去重入库
+- paragraph: 为什么需要它：财报只告诉你上个季度发生了什么；新闻、门店动销、价格与库存告诉你现在正在发生什么。 判断「核心产品 / 竞品还卖不卖得动」，靠的正是这些财报之外的证据。每条记录都保留原文链接，可自行点开核对。 不同行业关注指标不同：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。
+- heading "📚 证据库 1 条" [level=3]:
+  - text: 📚 证据库
+  - generic: 1 条
+- text: 记录类型
+- combobox "记录类型":
+  - option "全部类型" [selected]
+  - option "新闻"
+  - option "券商研报"
+  - option "一手观察"
+- text: 时间范围
+- combobox "时间范围":
+  - option "近 90 天"
+  - option "近 180 天" [selected]
+  - option "近 1 年"
+- generic: ✍️ QA观察第一条-R2 其他
+- generic: 2026-10-30 来源：用户录入 来源类型：用户录入 情绪：中性
+- generic: QA隔离测试，不是茅台经营事实
+- heading "✍️ 录入一手观察" [level=3]
+- text: 标题
+- textbox "标题":
+  - /placeholder: 例：华东经销商中秋打款进度 / 核心产品批价周环比
+- text: 内容
+- textbox "内容":
+  - /placeholder: 例：核心大单品批价较上月回落5%，渠道库存约1.5个月，宴席场景恢复弱于预期。请替换为你调研的经销商/终端情况。
+- text: 观察日期
+- textbox "观察日期"
+- text: 观察来源
+- textbox "观察来源":
+  - /placeholder: 来源（本人到店/朋友转述…）
+- text: 原文链接（可选）
+- textbox "原文链接（可选）":
+  - /placeholder: https://...
+- button "＋ 存入证据库"
+- paragraph: 系统会自动标注情绪与来源类型；来源类型不代表内容已核验。用户录入的证据权重低于财报与研报，用于提示而非定论。
+- heading "📈 录入结构化指标" [level=3]
+- text: 指标名称
+- textbox "指标名称":
+  - /placeholder: 例：批价溢价率 / 渠道库存月数 / 开瓶率
+  - text: QA计数第二条未提交
+- text: 指标数值
+- spinbutton "指标数值" [active]: "2"
+- text: 指标单位
+- textbox "指标单位":
+  - /placeholder: 单位 %/家/万件
+  - text: QA-count
+- text: 指标日期
+- textbox "指标日期"
+- button "＋ 记录"
+- paragraph: 单点数字没有意义，趋势才有。同一个指标累计 4 个以上观测点后，专家流水线会自动把它作为「放量期/退潮期」证据引入。提示：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。
+- button "上一步"
+- generic: 新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- generic: 已存入证据库（情绪：中性）
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

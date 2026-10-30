@@ -1,0 +1,9 @@
+{
+  "name": "浏览器尺寸设置未生效：仅桌面布局观察",
+  "dialogClientWidth": 518,
+  "dialogScrollWidth": 518,
+  "left": 380,
+  "right": 900,
+  "textarea": "QA隔离网络失败后保留\n重试仍只保存本机",
+  "viewport": 1280
+}

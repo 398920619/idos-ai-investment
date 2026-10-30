@@ -1,0 +1,26 @@
+{
+  "feedback_retry_records": 2,
+  "memory_retry_records": 2,
+  "forecasts": [
+    [
+      "QA到期复盘夹具：计数验证，非真实预测",
+      5,
+      true
+    ],
+    [
+      "QA第二轮重试判断，非真实预测",
+      0,
+      false
+    ],
+    [
+      "QA第二轮重试判断，非真实预测",
+      1,
+      false
+    ],
+    [
+      "QA乱序列表新增判断",
+      2,
+      false
+    ]
+  ]
+}

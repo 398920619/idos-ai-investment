@@ -1,0 +1,470 @@
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码": "600519"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值"
+  - button "查看建设银行"
+  - button "查看贵州茅台" [active]
+  - button "检查数据更新"
+  - paragraph: 贵州茅台：6 项模型可计算；其余模型的适用性和所缺条件见下方。
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - paragraph: 快照 a152e0baa216 · 核心字段 16/19；这不是可信度评分。
+  - generic "核对字段与原始财报"
+  - paragraph: 尚未完成同口径多来源核验，空列表不代表没有冲突
+  - generic "EBITDA · 已按接口明细推导，原文口径待核验"
+  - paragraph: 合并净利润 + 所得税费用 + 费用化利息 + 折旧摊销
+  - paragraph: 金额保留原币：CNY
+  - paragraph: 合并净利润：85310324833.67
+  - paragraph: 所得税费用：29444936771.41
+  - paragraph: 费用化利息：28734948.29
+  - paragraph: 当期折旧摊销：2259387054.28
+  - paragraph: 计算值：117043383607.65；披露值：未取得；差额：无法对比
+  - paragraph: 算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对
+  - generic "FCFF · 计算待补数据"
+  - generic "FCFF 财报研究起点 · 已按接口明细推导，原文口径待核验"
+  - paragraph: 合并净利润 · 接口一致，非独立审计 · 差额 0
+  - paragraph: 经营现金流 · 接口一致，非独立审计 · 差额 0
+  - button "采集资料并生成研究报告"
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph: 报告将使用本次已计算的数据与参数。
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司":
+    - option "建设银行（A股） · 601939"
+    - option "贵州茅台 · 600519" [selected]
+    - option "五粮液 · 000858"
+    - option "宁德时代 · 300750"
+    - option "招商银行 · 600036"
+    - option "中国平安 · 601318"
+    - option "腾讯控股 · 00700"
+    - option "美团-W · 03690"
+    - option "建设银行（H股） · 00939"
+    - option "大秦铁路 · 601006"
+    - option "苹果公司 Apple · AAPL"
+    - option "微软 Microsoft · MSFT"
+    - option "特斯拉 Tesla · TSLA"
+  - strong: 贵州茅台 · 600519 · 原接口实时数据
+  - paragraph: 行情：1346.14 CNY ｜ 行情时间：2026-10-29 10:15:30 ｜ 财报期末：2025-12-31
+  - paragraph: 财报及金额输入：CNY 原币；股价：CNY；每股股息：CNY。估值展示币种见下方模型。
+  - paragraph: 预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。
+  - region "财报更新核对":
+    - heading "财报发现与更新确认" [level=3]
+    - paragraph: 当前模型财报期末：2025-12-31。发现新披露后仍需单独核对完整年度数据；不会把季度或半年报直接换入全年模型。
+    - button "重新检查披露"
+    - button "核对年度数据更新"
+    - paragraph: 发现 2 条较新披露线索 · 尚未纳入模型
+    - paragraph: 检查时间：2026/10/29 10:15:40 · 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 A 股：最近 540 天、最新 100 条公司公告，包含年报、半年报、一季报和三季报。三季报按年初至今累计期间识别，不视作单季。
+    - table:
+      - row "披露文件 报告期末 / 类型 披露日期 来源":
+        - columnheader "披露文件"
+        - columnheader "报告期末 / 类型"
+        - columnheader "披露日期"
+        - columnheader "来源"
+      - row "贵州茅台:贵州茅台2026年半年度报告 2026-06-30 / 半年度 2026-08-15 公司公告 / 东方财富公开镜像 · 查看原文":
+        - cell "贵州茅台:贵州茅台2026年半年度报告"
+        - cell "2026-06-30 / 半年度"
+        - cell "2026-08-15"
+        - cell "公司公告 / 东方财富公开镜像 · 查看原文":
+          - text: 公司公告 / 东方财富公开镜像 ·
+          - link "查看原文":
+            - /url: https://pdf.dfcfw.com/pdf/H2_AN202608141827994408_1.pdf
+      - row "贵州茅台:贵州茅台2026年第一季度报告 2026-03-31 / 第一季度 2026-04-25 公司公告 / 东方财富公开镜像 · 查看原文":
+        - cell "贵州茅台:贵州茅台2026年第一季度报告"
+        - cell "2026-03-31 / 第一季度"
+        - cell "2026-04-25"
+        - cell "公司公告 / 东方财富公开镜像 · 查看原文":
+          - text: 公司公告 / 东方财富公开镜像 ·
+          - link "查看原文":
+            - /url: https://pdf.dfcfw.com/pdf/H2_AN202604241821559413_1.pdf
+    - generic "其他已发现披露（3 条）"
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数": "5"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）": "8"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）": "2"
+  - text: WACC（%）
+  - spinbutton "WACC（%）": "9"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）": "10"
+  - text: 参考 PE
+  - spinbutton "参考 PE": "20"
+  - text: 参考 PB
+  - spinbutton "参考 PB": "1"
+  - text: 目标 PEG
+  - spinbutton "目标 PEG": "1"
+  - text: 盈利增长（%）
+  - spinbutton "盈利增长（%）": "15"
+  - text: 参考 EV/EBITDA
+  - spinbutton "参考 EV/EBITDA": "10"
+  - text: 规范 FCFF
+  - spinbutton "规范 FCFF"
+  - generic "检查 / 修改财务数据"
+  - paragraph: 财报金额保留财报原币；股价和股息分别使用各自标注币种。港股仅在汇率可靠时换算估值。银行普通股每股净资产优先于归母净资产除股数。
+  - text: 股价（报价币种）
+  - spinbutton "股价（报价币种）": "1346.14"
+  - text: 普通股每股净资产（财报原币）
+  - spinbutton "普通股每股净资产（财报原币）"
+  - text: 总股数
+  - spinbutton "总股数": "1250081601"
+  - text: 归母净利润
+  - spinbutton "归母净利润": "82320067101.68"
+  - text: 收入
+  - spinbutton "收入": "172054171890.91"
+  - text: 归母净资产
+  - spinbutton "归母净资产": "244637811032.18"
+  - text: EBITDA
+  - spinbutton "EBITDA": "117043383607.65"
+  - text: 净债务（净现金为负）
+  - spinbutton "净债务（净现金为负）": "-42893789290.88"
+  - text: 每股股利（股息原币）
+  - spinbutton "每股股利（股息原币）": "51.981230000000004"
+  - text: 经营现金流减资本支出（近似值）
+  - spinbutton "经营现金流减资本支出（近似值）": "58394610072.94"
+  - text: 经营 EBIT（需剔除非经营项）
+  - spinbutton "经营 EBIT（需剔除非经营项）"
+  - text: 规范税率（%）
+  - spinbutton "规范税率（%）"
+  - text: 当期折旧摊销
+  - spinbutton "当期折旧摊销": "2259387054.28"
+  - text: 资本支出
+  - spinbutton "资本支出": "3127594916.41"
+  - text: 经营营运资本增加额
+  - spinbutton "经营营运资本增加额"
+  - paragraph: 修改或补充财务数据必须填写出处与期间，结果保存为新快照，原始快照保留。
+  - text: 数据来源、文档及页码
+  - textbox "数据来源、文档及页码":
+    - /placeholder: 例如：2025 年报，第 123 页
+  - text: 数据期间
+  - textbox "数据期间": 2025-12-31
+  - text: 金额币种
+  - textbox "金额币种":
+    - /placeholder: CNY / HKD / USD
+    - text: CNY
+  - checkbox "标记为用户提供、未经独立核验的数据"
+  - text: 标记为用户提供、未经独立核验的数据
+  - text: 白酒分层
+  - combobox "白酒分层":
+    - option "高端" [selected]
+    - option "次高端"
+    - option "区域"
+  - generic "补充白酒渠道数据，查看校正前后差异"
+  - text: DCF 现金流口径
+  - combobox "DCF 现金流口径":
+    - option "财报推导 FCFF 研究起点（待规范化）" [selected]
+    - option "规范 FCFF（经营项和税率需核验）"
+    - option "旧版近似值，仅用于对照"
+  - generic "逐年现金流预测：允许先负后正"
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - paragraph: 输入1–5家候选代码。只统计行业标签相同、财报期末一致的年末数据；每个倍数至少3个有效样本才允许带入。选择实时模式时接口失败不会回退样例。
+  - textbox "可比公司代码":
+    - /placeholder: 代码以逗号分隔，不含当前公司
+  - button "计算所选样本均值 / 中位数"
+  - generic "亏损 / 转型模型与情景设置"
+  - text: 公司类型
+  - combobox "公司类型":
+    - option "自动识别（亏损或PE>200触发）" [selected]
+    - option "SaaS"
+    - option "高折旧制造"
+    - option "生物科技"
+    - option "早期科技"
+    - option "转型"
+    - option "资产型"
+  - paragraph: 高级JSON可填写前瞻盈利、分部、管线、参数来源和情景概率；空白表示无额外假设；高级JSON中的同名参数优先于上方输入框。不要将文档案例数值当成已核验数据。
+  - textbox "高级估值参数":
+    - /placeholder: "{\"forward_profit\":100000000,\"forward_years\":3,\"evidence\":{\"peer_pe\":{\"source\":\"待填写报告及页码\",\"as_of\":\"2026-09-16\",\"reason\":\"待论证\"}}}"
+  - button "载入虚构公司完整样品"
+  - checkbox "启用假设性 Student-t 肥尾因子实验（非真实概率）"
+  - text: 启用假设性 Student-t 肥尾因子实验（非真实概率）
+  - paragraph: 默认只给三情景和极端下行压力值。实验采用 df=4、300次抽样，无效样本不隐藏；不能用作凯利胜率。
+  - button "按当前假设重新计算"
+  - button "恢复本次接口数据"
+  - heading "贵州茅台 · 白酒" [level=3]
+  - paragraph: 每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。
+  - heading "发现更新财报 · 当前模型尚未纳入" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29T02:15:40.269357+00:00
+  - paragraph: 发现较新披露，尚未纳入当前年度模型；需继续核对完整期间与财务口径。
+  - paragraph:
+    - text: 半年度期末 2026-06-30 · 公布 2026-08-15 · 来源核验 目录观察，金额未独立核验
+    - link "贵州茅台:贵州茅台2026年半年度报告":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202608141827994408_1.pdf
+  - paragraph:
+    - text: 第一季度期末 2026-03-31 · 公布 2026-04-25 · 来源核验 目录观察，金额未独立核验
+    - link "贵州茅台:贵州茅台2026年第一季度报告":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202604241821559413_1.pdf
+  - text: 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 A 股：最近 540 天、最新 100 条公司公告，包含年报、半年报、一季报和三季报。三季报按年初至今累计期间识别，不视作单季。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: DCF
+  - strong: "921.82"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PE
+  - strong: 1,317.04
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "850.73"
+  - generic: CNY / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "987.78"
+  - generic: CNY / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "195.7"
+  - generic: CNY / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic: EV/EBITDA
+  - strong: "963.14"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "DCF · 加权资本成本 8% → 1,075.31 CNY/股 9% → 921.82 CNY/股 10% → 806.82 CNY/股 1,346.14 CNY/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 1,075.31 CNY/股"
+        - cell "9% → 921.82 CNY/股"
+        - cell "10% → 806.82 CNY/股"
+        - cell "1,346.14 CNY/股"
+      - row "DDM · 股权资本成本 9% → 976.17 CNY/股 10% → 850.73 CNY/股 11% → 753.28 CNY/股 1,346.14 CNY/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 976.17 CNY/股"
+        - cell "10% → 850.73 CNY/股"
+        - cell "11% → 753.28 CNY/股"
+        - cell "1,346.14 CNY/股"
+      - row "PE · 参考市盈率 15倍 → 987.78 CNY/股 20倍 → 1,317.04 CNY/股 25倍 → 1,646.29 CNY/股 1,346.14 CNY/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 987.78 CNY/股"
+        - cell "20倍 → 1,317.04 CNY/股"
+        - cell "25倍 → 1,646.29 CNY/股"
+        - cell "1,346.14 CNY/股"
+      - row "PEG · 参考 PEG 0.75倍 → 740.83 CNY/股 1倍 → 987.78 CNY/股 1.25倍 → 1,234.72 CNY/股 1,346.14 CNY/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 740.83 CNY/股"
+        - cell "1倍 → 987.78 CNY/股"
+        - cell "1.25倍 → 1,234.72 CNY/股"
+        - cell "1,346.14 CNY/股"
+      - row "PB · 参考市净率 0.75倍 → 146.77 CNY/股 1倍 → 195.7 CNY/股 1.25倍 → 244.62 CNY/股 1,346.14 CNY/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 146.77 CNY/股"
+        - cell "1倍 → 195.7 CNY/股"
+        - cell "1.25倍 → 244.62 CNY/股"
+        - cell "1,346.14 CNY/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 729.07 CNY/股 10倍 → 963.14 CNY/股 12.5倍 → 1,197.21 CNY/股 1,346.14 CNY/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 729.07 CNY/股"
+        - cell "10倍 → 963.14 CNY/股"
+        - cell "12.5倍 → 1,197.21 CNY/股"
+        - cell "1,346.14 CNY/股"
+  - paragraph: 渠道数据不完整：展示财报基础估值，未进行渠道校正
+  - paragraph: 增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。
+  - paragraph: 已取得借款、债券、租赁及到期非流动负债小计 − 附注核对现金；未取得的债务项目仍是缺口，不代表零。仅纳入附注可随时支付的库存现金、银行存款及其他货币资金；不将存放央行、同业及买入返售资金直接当作多余现金。财务子公司业务仍需分部评估。
+  - paragraph: 扣除已披露少数股东权益及其他权益工具账面值；合计只扣一次，不再叠加其优先股、永续债分项。账面值不等于公允价值。
+  - paragraph: 净债务采用已取得项目的条件性小计，尚未确认：短期借款、长期借款、应付债券、应付短期债券、其他应付款、融资及金融业务的债务性质与经营现金流范围尚未完整核验；缺项没有证明为零，企业价值转股权价值需进一步核验。
+  - paragraph: 估值不确定性极高：模型分歧超阈值，需核查增长、折现率和参考倍数；分歧本身不能证明渠道风险
+  - paragraph: 主要模型分歧 42.9%（最高值 / 最低值 − 1）
+  - heading "DCF · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 两阶段现金流折现减净债务及已提供的其他权益扣减，再除股数（现金流口径见下方）
+  - paragraph: 财报推导FCFF研究起点；税率、一次性项目与营运资本待规范化，不是已核验的未来现金流预测
+  - paragraph: 财报基础值，未作渠道校正
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 采用的基础现金流 / 股利
+  - definition: 59,575,333,349.58577
+  - term: 生效预测增长
+  - definition: 8%
+  - term: 生效永续增长
+  - definition: 2%
+  - term: 折现率
+  - definition: 9%
+  - term: 预测年数
+  - definition: "5"
+  - term: 现金流比例
+  - definition: 100%
+  - term: 净债务
+  - definition: "-42,893,789,290.88"
+  - term: 其他权益扣减
+  - definition: 9,321,442,876.89
+  - term: 股数
+  - definition: 1,250,081,601
+  - paragraph: 终值占比 74.1%
+  - heading "DDM · 条件性参考" [level=3]
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - paragraph: 两阶段每股股利折现
+  - paragraph: 2025 财年已披露实施分红合计（含中期/季度）
+  - paragraph: 财报基础值，未作渠道校正
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 采用的基础现金流 / 股利
+  - definition: "51.98123"
+  - term: 生效预测增长
+  - definition: 8%
+  - term: 生效永续增长
+  - definition: 2%
+  - term: 折现率
+  - definition: 10%
+  - term: 预测年数
+  - definition: "5"
+  - term: 现金流比例
+  - definition: 100%
+  - paragraph: 终值占比 71.1%
+  - heading "PE · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 每股盈利 × 参考 PE
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "65.851755"
+  - term: 采用PE
+  - definition: "20"
+  - heading "PEG · 辅助比较" [level=3]
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - paragraph: 每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "65.851755"
+  - term: 采用PE
+  - definition: "15"
+  - heading "PB · 辅助比较" [level=3]
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 每股净资产 × 参考 PB
+  - paragraph: 归母净资产 / 总股数；其他权益工具是否存在尚待核验
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股净资产
+  - definition: "195.697474"
+  - term: 采用PB
+  - definition: "1"
+  - heading "EV/EBITDA · 辅助比较" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: (EBITDA × 参考 EV/EBITDA − 净债务 − 已提供其他权益扣减) / 股数；未提供不代表已核实为零
+  - paragraph: 集团合并EBITDA；少数股东权益、租赁及非经营资产未完整桥接时，仅作研究情景，不是最终普通股公允价值
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: EBITDA
+  - definition: 117,043,383,607.65
+  - term: 采用EV/EBITDA
+  - definition: "10"
+  - term: 净债务
+  - definition: "-42,893,789,290.88"
+  - term: 股数
+  - definition: 1,250,081,601
+  - term: 其他权益扣减
+  - definition: 9,321,442,876.89
+  - heading "情景与证据 · 每个数字都应可追问" [level=3]
+  - paragraph: 默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。
+  - paragraph: 未提供概率，不计算加权期望；三情景并不自动各占三分之一
+  - generic "DCF · 情景 / 参数依据"
+  - generic "DDM · 情景 / 参数依据"
+  - generic "PE · 情景 / 参数依据"
+  - generic "PEG · 情景 / 参数依据"
+  - generic "PB · 情景 / 参数依据"
+  - generic "EV/EBITDA · 情景 / 参数依据"
+  - generic "EBITDA 计算链"
+  - generic "FCFF 计算链"
+  - generic "FCFF 财报研究起点 计算链"
+  - button "导出本次核验 JSON"
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 用户指定的真实自选池 · 成功 1 / 1 · 2026-10-29T01:27:58.925569+00:00
+  - article:
+    - heading "腾讯控股 · 00700" [level=3]
+    - paragraph: 384 HKD · 2026/10/29 09:10:42
+    - paragraph: 财报期末：2025-12-31
+    - paragraph: 自由现金流为正（当前取得的报告期）；净利润为正（当前取得的报告期）
+    - paragraph: 缺失：普通股利润归属调整、其他权益工具合计、附注核对的抵扣现金、其他权益工具利润分配
+    - button "打开公司研究"
+    - button "加入关注"
+  - generic "扫描范围与规则"
+  - paragraph: 自选监测扫描指定代码；市场筛选先读取腾讯A股列表，要求PE-TTM、PB、市值为正，再按市值降序深查至多30家公司。排序不是机会评分。仅展示已取得的财务条件、缺失字段及失败记录；不提供虚构评分、胜率或历史分位。
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

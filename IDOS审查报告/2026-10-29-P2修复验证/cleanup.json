@@ -1,0 +1,12 @@
+{
+  "normal_service": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "ai_ready": true,
+      "data_mode": "auto"
+    }
+  },
+  "isolated_8027_stopped": true,
+  "isolated_browser_tabs_closed": true
+}

@@ -1,0 +1,11 @@
+{
+  "dhContent": "QA归属验证，不是经营事实；不得归入腾讯",
+  "dhDate": "2026-10-30",
+  "dhMDate": "2026-10-29",
+  "dhMetric": "QA-P1仅属于茅台的计数",
+  "dhSource": "QA隔离来源A",
+  "dhTitle": "QA-P1仅属于茅台600519的观察",
+  "dhUnit": "QA-count",
+  "dhUrl": "https://example.invalid/QA-A",
+  "dhValue": "7"
+}

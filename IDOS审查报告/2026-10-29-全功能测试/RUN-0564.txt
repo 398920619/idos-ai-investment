@@ -1,0 +1,1 @@
+[{"level":"error","message":"Error: prompt() is not supported.\n    at b.onclick (http://127.0.0.1:8027/static/studio.js?v=20261029-draft-flow-40:68:376)","timestamp":"2026-10-29T03:18:06.142Z","url":"http://127.0.0.1:8027/static/studio.js?v=20261029-draft-flow-40"}]

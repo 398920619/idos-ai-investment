@@ -1,0 +1,76 @@
+- main:
+  - heading "QA 隔离草稿组件测试" [level=1]
+  - paragraph: 这里只验证未经修改的草稿组件。所有公司、期间、金额均为合成夹具，不是真实金融数据；不连接估值服务。本页与正常研究页面分开记录。
+  - text: 合成测试范围
+  - combobox "合成测试范围":
+    - option "QA-A / 2025 / CNY财报 / HKD报价" [selected]
+    - option "QA-A / 2024 / CNY财报 / HKD报价"
+    - option "QA-B / 2025 / CNY财报 / HKD报价"
+    - option "QA-A / 2025 / CNY财报 / CNY报价"
+    - option "QA-A / 2025 / HKD财报 / HKD报价"
+    - option "QA-A / 2025 / 来源类型另一个范围（合成）"
+    - option "QA-A / 2025 / 新快照已有FCFF=7（合成）"
+  - button "模拟保存失败"
+  - button "恢复保存能力"
+  - button "模拟读取失败并重建组件"
+  - button "恢复读取并重建组件"
+  - status: QA 已模拟本地保存失败，现有输入应保留；不是浏览器权限变更。
+  - heading "估值假设 · PE" [level=3]
+  - paragraph: 比例按百分比填写，例如 9 表示 9%。修改仅在点击重算后生效。 当前数值是研究假设，不能视为财报预测。新建默认增长为 8%，不从 ROE×留存率自动推导；恢复默认会改变旧假设，已有保存报告保持原版本。
+  - text: 分布模型
+  - combobox "分布模型":
+    - option "自动选择适用模型"
+    - option "PE" [selected]
+  - text: 参考 PE（倍）
+  - spinbutton "参考 PE（倍）": "20"
+  - button "按当前假设重算"
+  - button "恢复默认并重算"
+  - status: 有 1 项补充草稿尚未保存：股权激励费用。保存仅提交当前字段，图表仍使用已应用数据。
+  - generic "数据缺口与来源（27项可补）"
+  - generic: 查看字段出处和模型缺口；补充会建立新快照，不会改写已有报告或原始数据。
+  - button "查看数据来源"
+  - button "查看可用模型"
+  - text: 选择缺失字段
+  - combobox "要补充的缺失字段":
+    - option "营业收入"
+    - option "归母净利润"
+    - option "归母净资产"
+    - option "少数股东权益"
+    - option "其他权益工具合计"
+    - option "其他权益扣减"
+    - option "优先股股息及永续债利息"
+    - option "附注核对的抵扣现金"
+    - option "经营现金流"
+    - option "资本支出"
+    - option "经营现金流减资本支出"
+    - option "规范 FCFF" [selected]
+    - option "净债务"
+    - option "ROE（%）"
+    - option "每股股息"
+    - option "EBITDA"
+    - option "普通股每股净资产"
+    - option "经营 EBIT"
+    - option "规范税率（%）"
+    - option "折旧摊销"
+    - option "经营营运资本增加"
+    - option "使用权资产新增"
+    - option "当期费用化利息（非未来利息或净额）"
+    - option "当期新增融资租赁资产（非全部租赁或期末余额）"
+    - option "股权激励费用"
+    - option "税前利润"
+    - option "所得税费用"
+  - generic: 字段值（原始单位）
+  - spinbutton "字段值（原始单位）"
+  - generic: 来源、文档名称及页码
+  - textbox "来源、文档名称及页码"
+  - generic: 数据期间 / 财报期末
+  - textbox "数据期间 / 财报期末": 2025-12-31
+  - generic: 金额币种（如 CNY）
+  - textbox "金额币种（如 CNY）": CNY
+  - checkbox "标记为用户提供、未经独立核验的数据"
+  - generic: 标记为用户提供、未经独立核验的数据
+  - paragraph: 草稿本地保存或读取未完成，当前页面输入仍保留；请重试本地保存，刷新前请先留存输入。
+  - button "重试本地保存草稿"
+  - paragraph: 金额填写原币金额，股数填写股，不自动换算“亿 / 万”。仅补缺失项，已有数值不会被覆盖。
+  - button "保存补充为新快照并重算"
+  - button "清除当前字段草稿" [active]

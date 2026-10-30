@@ -1,0 +1,2945 @@
+{
+  "research_pack_id": "a017fccf9bfed6e0093d88ee8615ab48e3589299eb2683a750a31e609fc855e0",
+  "generated_at": "2026-10-30T01:31:27.562Z",
+  "data_source": "sample",
+  "input": {
+    "stock": {
+      "code": "600519",
+      "name": "贵州茅台",
+      "market": "A",
+      "currency": "CNY",
+      "payout_ratio": 0.52,
+      "roe": 30,
+      "sector": "白酒/消费",
+      "is_financial": false,
+      "note": "高ROE、高分红、净现金，DDM/DCF皆适用",
+      "data_source": "sample",
+      "notes": [
+        "原项目静态样例，非实时行情；财务字段未经本次核验"
+      ],
+      "default_assumptions": {
+        "years": 5,
+        "growth": 0.08,
+        "terminal_growth": 0.02,
+        "wacc": 0.09,
+        "cost_equity": 0.1,
+        "sustainable_roe": 0.12,
+        "terminal_roe": 0.1,
+        "peer_pe": 20,
+        "peer_ps": 3,
+        "peer_pb": 1,
+        "target_peg": 1,
+        "earnings_growth": 0.15,
+        "peer_ev_ebitda": 10,
+        "cashflow_basis": "derived"
+      },
+      "assumption_basis": {
+        "growth": {
+          "kind": "research_assumption",
+          "default": 0.08,
+          "note": "预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。"
+        },
+        "sustainable_roe": {
+          "kind": "research_assumption",
+          "note": "指定年报普通股 ROE 可作研究起点；接口未核验期间的 ROE 不自动作为可持续值。"
+        }
+      },
+      "assumption_note": "预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。",
+      "field_provenance": {
+        "price": {
+          "value": 1680,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "shares": {
+          "value": 1256000000,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "revenue": {
+          "value": 150000000000,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "net_income": {
+          "value": 75000000000,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "fcf": {
+          "value": 70000000000,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "net_debt": {
+          "value": -50000000000,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "equity": {
+          "value": null,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "missing"
+        },
+        "ebitda": {
+          "value": null,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "missing"
+        },
+        "roe": {
+          "value": 30,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "dps": {
+          "value": 30,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "payout_ratio": {
+          "value": 0.52,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "sample"
+        },
+        "ordinary_bvps": {
+          "value": null,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "missing"
+        },
+        "bank_model_roe": {
+          "value": null,
+          "source": "sample",
+          "observation_period": null,
+          "published_at": null,
+          "fetched_at": null,
+          "status": "missing"
+        }
+      },
+      "research_pack_id": "1340a0311b4e03b926e2d55f2d7c285a0a8ef596d84bc80a6f5faed7217481a0",
+      "research_data_status": {
+        "available": [
+          "price",
+          "shares",
+          "revenue",
+          "net_income",
+          "fcf",
+          "net_debt",
+          "roe",
+          "dps"
+        ],
+        "missing": [
+          "ordinary_income_adjustment",
+          "minority_equity",
+          "other_equity_instruments",
+          "equity_bridge_adjustment",
+          "cash_for_debt_bridge",
+          "right_of_use_additions",
+          "other_equity_distributions",
+          "equity",
+          "ocf",
+          "capex",
+          "ebitda"
+        ]
+      },
+      "price": 1680,
+      "shares": 1256000000,
+      "net_income": 75000000000,
+      "revenue": 150000000000,
+      "net_debt": -50000000000,
+      "dps": 30,
+      "fcf": 70000000000
+    },
+    "assumptions": {
+      "years": 5,
+      "growth": 0.08,
+      "terminal_growth": 0.02,
+      "wacc": 0.09,
+      "cost_equity": 0.1,
+      "sustainable_roe": 0.12,
+      "terminal_roe": 0.1,
+      "peer_pe": 20,
+      "peer_ps": 3,
+      "peer_pb": 1,
+      "target_peg": 1,
+      "earnings_growth": 0.15,
+      "peer_ev_ebitda": 10,
+      "company_type": "auto",
+      "simulate_tail": false,
+      "liquor_tier": "高端",
+      "cashflow_factor": 1,
+      "cashflow_basis": "derived"
+    },
+    "channel": {}
+  },
+  "result": {
+    "category": "白酒",
+    "models": [
+      {
+        "model": "DCF",
+        "status": "missing",
+        "value": null,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "bridge_review": {
+          "status": "conditional",
+          "title": "企业价值到普通股价值：条件性桥接",
+          "rows": [
+            {
+              "key": "net_debt",
+              "label": "净债务",
+              "value": -50000000000,
+              "source": "sample",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            },
+            {
+              "key": "equity_bridge_adjustment",
+              "label": "其他权益扣减",
+              "value": null,
+              "source": "来源待核验",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "shares",
+              "label": "每股分母",
+              "value": 1256000000,
+              "source": "sample",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            }
+          ],
+          "gaps": [
+            "非经营投资及多余现金的价值、相关税负与现金流是否已包含，尚未完整核验；不自动加回账面资产",
+            "少数股东权益、优先股及其他索偿权需与合并经营现金流匹配；账面值不自动等于公允价值",
+            "股数需核对库存股、期后回购和潜在稀释；当前股数不是期间加权平均股数"
+          ],
+          "reference": null,
+          "note": "该结果只反映已纳入项目。缺项没有被证明为零，不能视作完整普通股公允价值；不得重复加回已含收益的投资或重复扣除租赁。"
+        },
+        "reason": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。",
+        "missing_conditions": [
+          "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。"
+        ],
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "fcff_estimate",
+            "value": null,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 1256000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "net_debt",
+            "value": -50000000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "equity_bridge_adjustment",
+            "value": null,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "fcff",
+            "value": null,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "growth",
+            "value": 0.08,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+            "verification": "unverified"
+          },
+          {
+            "key": "terminal_growth",
+            "value": 0.02,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "wacc",
+            "value": 0.09,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "years",
+            "value": 5,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_factor",
+            "value": 1,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_basis",
+            "value": "derived",
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.06,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.09999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.08,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.09,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.08,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "fcff_estimate",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "fcff",
+                "value": null,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "growth",
+                "value": 0.020000000000000004,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "wacc",
+                "value": 0.12,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_basis",
+                "value": "derived",
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "missing",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "explanation": "正向模型条件未满足；先补齐来源、输入或适用性条件。"
+        },
+        "limitations": "FCFF待补：税前利润加利息（未剔除非经营项）、历史有效税率（非未来税率）、当期折旧摊销、资本支出、现金流附注推导营运资本增加额。负现金流可提供逐年fcff_path与融资依据，不应按固定增长率硬推转正。"
+      },
+      {
+        "model": "DDM",
+        "status": "ok",
+        "value": 490.9828,
+        "role": "条件性参考",
+        "suitability_reason": "需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "basis": "数据接口提供的每股股利",
+        "channel_status": "财报基础值，未作渠道校正",
+        "effective_inputs": {
+          "base_cashflow": 30,
+          "growth": 0.08,
+          "terminal_growth": 0.02,
+          "discount_rate": 0.1,
+          "years": 5,
+          "cashflow_factor": 1
+        },
+        "terminal_share": 0.7107559682945329,
+        "formula": "两阶段每股股利折现",
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "dps",
+            "value": 30,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "growth",
+            "value": 0.08,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+            "verification": "unverified"
+          },
+          {
+            "key": "terminal_growth",
+            "value": 0.02,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cost_equity",
+            "value": 0.1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "years",
+            "value": 5,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "cashflow_factor",
+            "value": 1,
+            "kind": "用户输入假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 320.7401,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 24,
+              "growth": 0.06,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.11,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 24,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.06,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.11,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 490.9828,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 30,
+              "growth": 0.08,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.1,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 30,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.08,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 734.0951,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 36,
+              "growth": 0.1,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.09000000000000001,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 36,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.09000000000000001,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 111.2727,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "base_cashflow": 11.999999999999996,
+              "growth": 0.020000000000000004,
+              "terminal_growth": 0.02,
+              "discount_rate": 0.13,
+              "years": 5,
+              "cashflow_factor": 1
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "dps",
+                "value": 11.999999999999996,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "growth",
+                "value": 0.020000000000000004,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "terminal_growth",
+                "value": 0.02,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cost_equity",
+                "value": 0.13,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "years",
+                "value": 5,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "cashflow_factor",
+                "value": 1,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "growth",
+            "change": "+1个百分点",
+            "before": 0.08,
+            "after": 0.09,
+            "value": 511.3852,
+            "delta": 20.4024,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "terminal_growth",
+            "change": "+1个百分点",
+            "before": 0.02,
+            "after": 0.03,
+            "value": 544.7455,
+            "delta": 53.7627,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "cost_equity",
+            "change": "+1个百分点",
+            "before": 0.1,
+            "after": 0.11,
+            "value": 434.7387,
+            "delta": -56.2441,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "cashflow_factor",
+            "change": "+1%（相对变化）",
+            "before": 1,
+            "after": 1.01,
+            "value": null,
+            "delta": null,
+            "status": "missing",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "search_range": [
+            -0.5,
+            1
+          ],
+          "horizon_years": 5,
+          "implied_growth": 0.41371934,
+          "label": "预测期每股股利增长率",
+          "value": 0.41371934,
+          "unit": "比例",
+          "target_price": 1680,
+          "forward_price": 1680,
+          "relative_error": 0,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "数据接口提供的每股股利"
+      },
+      {
+        "model": "PE",
+        "status": "ok",
+        "value": 1194.2675,
+        "role": "主要方法候选",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "share_basis_note": "归母净利润 / 当前快照股数；普通股利润归属、库存股和潜在稀释仍需核验",
+        "ordinary_income": 75000000000,
+        "effective_inputs": {
+          "每股盈利": 59.71337579617835,
+          "采用PE": 20
+        },
+        "formula": "每股盈利 × 参考 PE",
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "net_income",
+            "value": 75000000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 1256000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "peer_pe",
+            "value": 20,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 764.3312,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 47.77070063694268,
+              "采用PE": 16
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 60000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pe",
+                "value": 16,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 1194.2675,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 59.71337579617835,
+              "采用PE": 20
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 75000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pe",
+                "value": 20,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 1719.7452,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 71.65605095541402,
+              "采用PE": 24
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 90000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pe",
+                "value": 24,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 191.0828,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 23.885350318471332,
+              "采用PE": 7.999999999999998
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 29999999999.999992,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pe",
+                "value": 7.999999999999998,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": 28.1344,
+          "basis": "归母净利润 / 当前快照股数；普通股利润归属、库存股和潜在稀释仍需核验",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "peer_pe",
+            "change": "+1%（相对变化）",
+            "before": 20,
+            "after": 20.2,
+            "value": 1206.2102,
+            "delta": 11.9427,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "fixed_pe": 20,
+          "implied_net_income": 105504000000,
+          "label": "所需归母净利润",
+          "value": 105504000000,
+          "unit": "CNY（与输入财务数据同一金额单位）",
+          "target_price": 1680,
+          "forward_price": 1680,
+          "relative_error": 0,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "依赖输入口径与研究假设；多模型不一定提供独立证据"
+      },
+      {
+        "model": "PEG",
+        "status": "ok",
+        "value": 895.7006,
+        "role": "辅助比较",
+        "suitability_reason": "目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "share_basis_note": "归母净利润 / 当前快照股数；普通股利润归属、库存股和潜在稀释仍需核验",
+        "ordinary_income": 75000000000,
+        "effective_inputs": {
+          "每股盈利": 59.71337579617835,
+          "采用PE": 15
+        },
+        "formula": "每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）",
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "net_income",
+            "value": 75000000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 1256000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "target_peg",
+            "value": 1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          },
+          {
+            "key": "earnings_growth",
+            "value": 0.15,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 573.2484,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 47.77070063694268,
+              "采用PE": 12
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 60000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "target_peg",
+                "value": 0.8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 895.7006,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 59.71337579617835,
+              "采用PE": 15
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 75000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "target_peg",
+                "value": 1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 1289.8089,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 71.65605095541402,
+              "采用PE": 18
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 90000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "target_peg",
+                "value": 1.2,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": 143.3121,
+            "status": "ok",
+            "reason": null,
+            "effective_inputs": {
+              "每股盈利": 23.885350318471332,
+              "采用PE": 5.999999999999998
+            },
+            "probability": null,
+            "inputs": [
+              {
+                "key": "net_income",
+                "value": 29999999999.999992,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "target_peg",
+                "value": 0.3999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              },
+              {
+                "key": "earnings_growth",
+                "value": 0.15,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "研究者假设；需以财报、预测或资本成本估计单独论证",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "当前报价及财务口径，来源仍须核验",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [
+          {
+            "parameter": "target_peg",
+            "change": "+1%（相对变化）",
+            "before": 1,
+            "after": 1.01,
+            "value": 904.6576,
+            "delta": 8.957,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          },
+          {
+            "parameter": "earnings_growth",
+            "change": "+1个百分点",
+            "before": 0.15,
+            "after": 0.16,
+            "value": 955.414,
+            "delta": 59.7134,
+            "status": "ok",
+            "note": "单变量重算，其他输入固定；非联合情景"
+          }
+        ],
+        "reverse_valuation": {
+          "status": "solved",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "implied_earnings_growth": 0.281344,
+          "label": "目标 PEG 下所需盈利增长率",
+          "value": 0.281344,
+          "unit": "比例",
+          "target_price": 1680,
+          "forward_price": 1680,
+          "relative_error": 0,
+          "explanation": "将反解条件代回同一正向模型，与当前股价核对（容差 0.1%）。"
+        },
+        "limitations": "依赖输入口径与研究假设；多模型不一定提供独立证据"
+      },
+      {
+        "model": "PB",
+        "status": "missing",
+        "value": null,
+        "role": "辅助比较",
+        "suitability_reason": "账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "reason": "缺少有效金额：equity",
+        "missing_conditions": [
+          "缺少有效金额：equity"
+        ],
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "equity",
+            "value": null,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 1256000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "peer_pb",
+            "value": 1,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少有效金额：equity",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 0.8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少有效金额：equity",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 1,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少有效金额：equity",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 1.2,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少有效金额：equity",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "equity",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "peer_pb",
+                "value": 0.3999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "缺少有效金额：equity",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "missing",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "explanation": "正向模型条件未满足；先补齐来源、输入或适用性条件。"
+        },
+        "limitations": "缺少有效金额：equity"
+      },
+      {
+        "model": "EV/EBITDA",
+        "status": "missing",
+        "value": null,
+        "role": "辅助比较",
+        "suitability_reason": "根据业务类型初选；数据是否充分及参数依据仍需逐项检查",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "valuation_ready": true,
+        "price_comparable": true,
+        "comparison_reason": "",
+        "bridge_review": {
+          "status": "conditional",
+          "title": "企业价值到普通股价值：条件性桥接",
+          "rows": [
+            {
+              "key": "net_debt",
+              "label": "净债务",
+              "value": -50000000000,
+              "source": "sample",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            },
+            {
+              "key": "equity_bridge_adjustment",
+              "label": "其他权益扣减",
+              "value": null,
+              "source": "来源待核验",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "未提供，不代表已核验为零"
+            },
+            {
+              "key": "shares",
+              "label": "每股分母",
+              "value": 1256000000,
+              "source": "sample",
+              "period": "期间未单列",
+              "basis": null,
+              "status": "已用于算术，经济口径仍需核验"
+            }
+          ],
+          "gaps": [
+            "非经营投资及多余现金的价值、相关税负与现金流是否已包含，尚未完整核验；不自动加回账面资产",
+            "少数股东权益、优先股及其他索偿权需与合并经营现金流匹配；账面值不自动等于公允价值",
+            "股数需核对库存股、期后回购和潜在稀释；当前股数不是期间加权平均股数"
+          ],
+          "reference": null,
+          "note": "该结果只反映已纳入项目。缺项没有被证明为零，不能视作完整普通股公允价值；不得重复加回已含收益的投资或重复扣除租赁。"
+        },
+        "reason": "缺少或无效参数：EBITDA",
+        "missing_conditions": [
+          "缺少或无效参数：EBITDA"
+        ],
+        "calculation_currency": "CNY",
+        "evidence": [
+          {
+            "key": "ebitda",
+            "value": null,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "net_debt",
+            "value": -50000000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "shares",
+            "value": 1256000000,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+          },
+          {
+            "key": "equity_bridge_adjustment",
+            "value": null,
+            "kind": "演示样例",
+            "source": "静态或虚构样例，不是本次接口取得的市场事实",
+            "as_of": null,
+            "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+          },
+          {
+            "key": "peer_ev_ebitda",
+            "value": 10,
+            "kind": "默认研究假设",
+            "source": "无外部取值证据",
+            "as_of": "未提供",
+            "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+            "verification": "unverified"
+          }
+        ],
+        "scenarios": [
+          {
+            "key": "bear",
+            "label": "悲观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少或无效参数：EBITDA",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 8,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基准",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少或无效参数：EBITDA",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 10,
+                "kind": "默认研究假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "bull",
+            "label": "乐观",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少或无效参数：EBITDA",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 12,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          },
+          {
+            "key": "tail",
+            "label": "极端压力",
+            "currency": "CNY",
+            "calculation_currency": "CNY",
+            "fx_conversion": null,
+            "original_value": null,
+            "value": null,
+            "status": "missing",
+            "reason": "缺少或无效参数：EBITDA",
+            "effective_inputs": null,
+            "probability": null,
+            "inputs": [
+              {
+                "key": "ebitda",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "net_debt",
+                "value": -50000000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "shares",
+                "value": 1256000000,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。"
+              },
+              {
+                "key": "equity_bridge_adjustment",
+                "value": null,
+                "kind": "演示样例",
+                "source": "静态或虚构样例，不是本次接口取得的市场事实",
+                "as_of": null,
+                "reason": "本模型财务输入；金额、周期、归属及币种必须一致"
+              },
+              {
+                "key": "peer_ev_ebitda",
+                "value": 3.999999999999999,
+                "kind": "用户输入假设",
+                "source": "无外部取值证据",
+                "as_of": "未提供",
+                "reason": "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数",
+                "verification": "unverified"
+              }
+            ]
+          }
+        ],
+        "weighted_value": null,
+        "distribution": {
+          "status": "not_calibrated",
+          "note": "尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率"
+        },
+        "market_metric": {
+          "value": null,
+          "basis": "缺少有效金额：ebitda",
+          "observed_at": null,
+          "financial_period": null
+        },
+        "benchmarks": {
+          "industry": null,
+          "historical": null,
+          "note": "未接入完整行业/历史基准；可比样本工具另列实际名单、日期、口径与排除项，默认倍数不是行业平均"
+        },
+        "sensitivity": [],
+        "reverse_valuation": {
+          "status": "missing",
+          "note": "固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。",
+          "fixed_assumptions": {
+            "years": 5,
+            "growth": 0.08,
+            "terminal_growth": 0.02,
+            "wacc": 0.09,
+            "cost_equity": 0.1,
+            "sustainable_roe": 0.12,
+            "terminal_roe": 0.1,
+            "peer_pe": 20,
+            "peer_ps": 3,
+            "peer_pb": 1,
+            "target_peg": 1,
+            "earnings_growth": 0.15,
+            "peer_ev_ebitda": 10,
+            "company_type": "auto",
+            "simulate_tail": false,
+            "liquor_tier": "高端",
+            "cashflow_factor": 1,
+            "cashflow_basis": "derived"
+          },
+          "financial_period": null,
+          "observed_at": null,
+          "explanation": "正向模型条件未满足；先补齐来源、输入或适用性条件。"
+        },
+        "limitations": "缺少或无效参数：EBITDA"
+      }
+    ],
+    "channel": {
+      "complete": false,
+      "missing": [
+        "wholesale_price",
+        "factory_price",
+        "inventory_days",
+        "contract_liability_yoy",
+        "source",
+        "observed_at"
+      ],
+      "warnings": [
+        "渠道数据不完整：展示财报基础估值，未进行渠道校正"
+      ],
+      "growth_delta": 0,
+      "terminal_delta": 0
+    },
+    "divergence": null,
+    "warnings": [
+      "渠道数据不完整：展示财报基础估值，未进行渠道校正",
+      "增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。",
+      "有效模型不足两个，尚未完成交叉验证"
+    ],
+    "assumptions": {
+      "years": 5,
+      "growth": 0.08,
+      "terminal_growth": 0.02,
+      "wacc": 0.09,
+      "cost_equity": 0.1,
+      "sustainable_roe": 0.12,
+      "terminal_roe": 0.1,
+      "peer_pe": 20,
+      "peer_ps": 3,
+      "peer_pb": 1,
+      "target_peg": 1,
+      "earnings_growth": 0.15,
+      "peer_ev_ebitda": 10,
+      "company_type": "auto",
+      "simulate_tail": false,
+      "liquor_tier": "高端",
+      "cashflow_factor": 1,
+      "cashflow_basis": "derived"
+    },
+    "currency": "CNY",
+    "quote_currency": "CNY",
+    "valuation_ready": true,
+    "price_comparable": true,
+    "comparison_reason": "",
+    "calculation_currency": "CNY",
+    "note": "每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。",
+    "price": 1680,
+    "scenario_note": "默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。",
+    "probability_basis": "未提供概率，不计算加权期望；三情景并不自动各占三分之一",
+    "method_source": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/younggrowth.pdf",
+    "schema_version": "idos-valuation/2",
+    "valuation_date": null,
+    "target_horizon_years": 5,
+    "unit": "每股",
+    "snapshot_hash": "dbd99ed0f23b58648171bca6d027e95b7b152bf564645903d81294c6cebac806",
+    "research_review": {
+      "freshness": {
+        "status": "unverified",
+        "financial_period": null,
+        "compared_at": "2026-10-30",
+        "records": [],
+        "note": "尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。",
+        "scope": "仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。"
+      },
+      "earnings": {
+        "period": null,
+        "currency": null,
+        "rows": [
+          {
+            "label": "营业利润",
+            "value": null,
+            "period": null,
+            "currency": null,
+            "source": "sample"
+          },
+          {
+            "label": "归母净利润",
+            "value": 75000000000,
+            "period": null,
+            "currency": null,
+            "source": "sample"
+          },
+          {
+            "label": "经营活动现金流净额",
+            "value": null,
+            "period": null,
+            "currency": null,
+            "source": "sample"
+          },
+          {
+            "label": "资本开支现金支出",
+            "value": null,
+            "period": null,
+            "currency": null,
+            "source": "sample"
+          }
+        ],
+        "normalized_profit": null,
+        "bridge": [],
+        "source": null,
+        "note": "可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。",
+        "cash_note": "现金流受营运资本与投资周期影响；单期现金差额不能证明盈利好坏，也不是 FCFF。 金融机构不按此差额判断；其他公司需先补齐一致的期间、币种、单位与报表范围。",
+        "cash_difference": null
+      },
+      "sensitivity": [
+        {
+          "model": "DDM",
+          "parameter": "cost_equity",
+          "label": "股权资本成本",
+          "unit": "%",
+          "currency": "CNY",
+          "rows": [
+            {
+              "parameter_value": 0.09000000000000001,
+              "value": 563.3767,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 0.1,
+              "value": 490.9828,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 0.11,
+              "value": 434.7387,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 1680
+        },
+        {
+          "model": "PE",
+          "parameter": "peer_pe",
+          "label": "参考市盈率",
+          "unit": "倍",
+          "currency": "CNY",
+          "rows": [
+            {
+              "parameter_value": 15,
+              "value": 895.7006,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 20,
+              "value": 1194.2675,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 25,
+              "value": 1492.8344,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 1680
+        },
+        {
+          "model": "PEG",
+          "parameter": "target_peg",
+          "label": "参考 PEG",
+          "unit": "倍",
+          "currency": "CNY",
+          "rows": [
+            {
+              "parameter_value": 0.75,
+              "value": 671.7755,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            },
+            {
+              "parameter_value": 1,
+              "value": 895.7006,
+              "status": "ok",
+              "reason": null,
+              "baseline": true
+            },
+            {
+              "parameter_value": 1.25,
+              "value": 1119.6258,
+              "status": "ok",
+              "reason": null,
+              "baseline": false
+            }
+          ],
+          "quote": 1680
+        }
+      ],
+      "sensitivity_note": "单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。",
+      "dependency_note": "PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。"
+    },
+    "calculations": {
+      "ebitda": {
+        "formula": "合并净利润 + 所得税费用 + 费用化利息 + 折旧摊销",
+        "inputs": {
+          "net_income_consolidated": null,
+          "income_tax_expense": null,
+          "interest_expense": null,
+          "depreciation_amortization": null
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [
+          "net_income_consolidated",
+          "income_tax_expense",
+          "interest_expense",
+          "depreciation_amortization"
+        ],
+        "metadata_gaps": [],
+        "alignment_issues": [],
+        "calculated_value": null,
+        "reported_value": null,
+        "difference": null,
+        "period": null,
+        "currency": null,
+        "status": "计算待补数据",
+        "verification": "算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对",
+        "raw_tables": []
+      },
+      "fcff": {
+        "formula": "经营EBIT × (1−规范税率) + 折旧摊销 − 资本支出 − 经营营运资本增加额",
+        "inputs": {
+          "operating_ebit": null,
+          "normalized_tax_rate": null,
+          "depreciation_amortization": null,
+          "capex": null,
+          "delta_operating_nwc": null
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [
+          "operating_ebit",
+          "normalized_tax_rate",
+          "depreciation_amortization",
+          "capex",
+          "delta_operating_nwc"
+        ],
+        "metadata_gaps": [],
+        "alignment_issues": [],
+        "calculated_value": null,
+        "reported_value": null,
+        "difference": null,
+        "period": null,
+        "currency": null,
+        "status": "计算待补数据",
+        "verification": "算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对",
+        "raw_tables": []
+      },
+      "fcff_estimate": {
+        "formula": "未调整EBIT × (1−历史有效税率) + 折旧摊销 − 资本支出 − 附注营运资本增加额",
+        "inputs": {
+          "ebit_unadjusted": null,
+          "historical_tax_rate": null,
+          "depreciation_amortization": null,
+          "capex": null,
+          "delta_nwc_cashflow": null
+        },
+        "input_labels": {
+          "net_income_consolidated": "合并净利润",
+          "income_tax_expense": "所得税费用",
+          "interest_expense": "费用化利息",
+          "depreciation_amortization": "当期折旧摊销",
+          "operating_ebit": "经营EBIT",
+          "normalized_tax_rate": "规范税率（假设）",
+          "capex": "资本支出",
+          "delta_operating_nwc": "经营营运资本增加额",
+          "ebit_unadjusted": "税前利润加利息（未剔除非经营项）",
+          "historical_tax_rate": "历史有效税率（非未来税率）",
+          "delta_nwc_cashflow": "现金流附注推导营运资本增加额",
+          "pretax_profit": "利润总额",
+          "inventory_decrease": "存货减少",
+          "operating_receivables_decrease": "经营应收减少",
+          "operating_payables_increase": "经营应付增加",
+          "ocf": "经营现金流",
+          "stock_compensation": "股权激励",
+          "finance_lease_additions": "新增融资租赁资产",
+          "working_capital_before": "营运资金变动前经营现金流",
+          "cash_generated_operations": "营运资金变动后经营产生现金",
+          "right_of_use_additions": "新增使用权资产（租赁再投资）"
+        },
+        "missing": [
+          "ebit_unadjusted",
+          "historical_tax_rate",
+          "depreciation_amortization",
+          "capex",
+          "delta_nwc_cashflow"
+        ],
+        "metadata_gaps": [],
+        "alignment_issues": [],
+        "calculated_value": null,
+        "reported_value": null,
+        "difference": null,
+        "period": null,
+        "currency": null,
+        "status": "计算待补数据",
+        "verification": "仅为财报推导研究起点：税前利润含非经营及一次性项目，历史税率不等于规范税率，营运资本附注可能含其他调整；不等于规范FCFF",
+        "raw_tables": [],
+        "bridge_inputs": {
+          "pretax_profit": null,
+          "interest_expense": null,
+          "income_tax_expense": null,
+          "inventory_decrease": null,
+          "operating_receivables_decrease": null,
+          "operating_payables_increase": null
+        },
+        "bridge_formula": "EBIT=利润总额+利息；税率=所得税/利润总额；营运资本增加=−(存货减少+经营应收减少+经营应付增加)"
+      }
+    },
+    "research_pack_id": "a017fccf9bfed6e0093d88ee8615ab48e3589299eb2683a750a31e609fc855e0"
+  }
+}

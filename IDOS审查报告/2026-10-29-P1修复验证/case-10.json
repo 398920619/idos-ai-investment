@@ -1,0 +1,6 @@
+{
+  "name": "重命名失败保留输入并恢复保存按钮",
+  "error": "保存未完成：Failed to fetch。输入已保留，请重试。",
+  "saveDisabled": false,
+  "title": "QA-P1 重命名验证 <标签>"
+}

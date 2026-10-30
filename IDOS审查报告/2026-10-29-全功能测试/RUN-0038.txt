@@ -1,0 +1,41 @@
+URL http://127.0.0.1:8012/economy
+- banner:
+  - link "IDOS":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 未来展望 · 现实证据 · 后续检验
+  - heading "经济预测" [level=1]
+  - paragraph: 先看中美经济方向，再看增长与通胀的历史和未来。点开图旁依据，核对日期、口径与来源。
+  - button "读取最新已采集结果" [disabled]
+  - status: 正在读取宏观快照与机构出版物参照，不调用AI…
+  - navigation "经济图表目录":
+    - link "中美时钟":
+      - /url: "#macro-observation"
+    - link "增长与通胀展望":
+      - /url: "#macroReader"
+    - link "行业传导":
+      - /url: "#macro-transmission"
+  - heading "行业因子传导" [level=2]
+  - generic "条件冲击推演 · 假设变化如何传导"
+  - generic "宏观报告 · 保存、读取与导出"

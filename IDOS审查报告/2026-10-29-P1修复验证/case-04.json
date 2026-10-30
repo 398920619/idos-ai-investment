@@ -1,0 +1,23 @@
+{
+  "name": "隔离登记请求失败后保留输入",
+  "error": "Failed to fetch",
+  "submitDisabled": false,
+  "values": [
+    {
+      "label": "idos-input-dialog-2-actual",
+      "value": "0"
+    },
+    {
+      "label": "idos-input-dialog-2-source",
+      "value": "QA独立合成夹具，不是真实财务来源"
+    },
+    {
+      "label": "idos-input-dialog-2-vintage",
+      "value": "QA-P1-2026-10-29"
+    },
+    {
+      "label": "idos-input-dialog-2-attribution",
+      "value": "QA仅验证交互与原预测保留"
+    }
+  ]
+}

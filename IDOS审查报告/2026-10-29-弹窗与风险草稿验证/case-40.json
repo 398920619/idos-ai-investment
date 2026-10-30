@@ -1,0 +1,103 @@
+{
+  "name": "结构错误JSON不再部分清空表单",
+  "fields": [
+    {
+      "field": "capital",
+      "value": "1000000"
+    },
+    {
+      "field": "currency",
+      "value": "CNY"
+    },
+    {
+      "field": "horizon",
+      "value": "12个月"
+    },
+    {
+      "field": "funding_code",
+      "value": ""
+    },
+    {
+      "field": "basis",
+      "value": "虚构演示：不是用户组合或真实预测"
+    },
+    {
+      "field": "cash_weight",
+      "value": "60"
+    },
+    {
+      "field": "cash_reserve",
+      "value": "20"
+    },
+    {
+      "field": "loss_budget",
+      "value": "10"
+    },
+    {
+      "field": "company_cap",
+      "value": "15"
+    },
+    {
+      "field": "sector_cap",
+      "value": "50"
+    },
+    {
+      "field": "country_cap",
+      "value": "100"
+    },
+    {
+      "field": "liquidity_cap",
+      "value": "10"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-B"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "code",
+      "value": "DEMO-A"
+    },
+    {
+      "field": "sector",
+      "value": "消费"
+    },
+    {
+      "field": "country",
+      "value": "中国"
+    },
+    {
+      "field": "weight",
+      "value": "40"
+    },
+    {
+      "field": "name",
+      "value": "消费共同下行（虚构）"
+    },
+    {
+      "field": "source",
+      "value": "人为演示假设，未校准"
+    },
+    {
+      "field": "target_loss",
+      "value": "40"
+    },
+    {
+      "field": "loss",
+      "value": "20"
+    }
+  ],
+  "output": "输入已改变，旧结果已清除。",
+  "raw": "{\"capital\":123,\"holdings\":{}}",
+  "review": "",
+  "status": "输入草稿已在本标签页暂存；未核验，不会自动计算。",
+  "sameFields": true,
+  "notice": "组合 JSON 结构无效：目标需为对象，持仓和情景需为对象数组；原表单已保留。"
+}

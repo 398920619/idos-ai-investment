@@ -74,7 +74,7 @@ app.include_router(business_api.router)
 import macro_outlook
 app.include_router(macro_outlook.router)
 
-APP_BUILD='20261028-compat-review-36'
+APP_BUILD='20261029-draft-flow-40'
 
 @app.get('/api/app-version')
 def app_version():
@@ -159,10 +159,18 @@ def _read_upload_text(file: UploadFile):
         if name.endswith(".docx"):
             try:
                 from docx import Document
+                from docx.table import Table
                 d = Document(io.BytesIO(data))
-                return "\n".join(p.text for p in d.paragraphs if p.text.strip())
-            except Exception:
-                return ""
+                blocks = d.iter_inner_content() if hasattr(d, 'iter_inner_content') else [*d.paragraphs, *d.tables]
+                texts = []
+                for block in blocks:
+                    text = '\n'.join('\t'.join(cell.text for cell in row.cells) for row in block.rows) if isinstance(block, Table) else block.text
+                    if text.strip(): texts.append(text)
+            except Exception as exc:
+                raise ValueError('Word附件正文读取失败，请检查文件是否损坏，或改用可提取文字的Word/PDF后重试') from exc
+            if not texts:
+                raise ValueError('Word附件没有可提取正文，可能为空白或只有图片；请补充文字或OCR后重试')
+            return '\n'.join(texts)
         for enc in ("utf-8", "gbk", "latin-1"):
             try:
                 return data.decode(enc)
@@ -200,6 +208,11 @@ def analyze(
     file: UploadFile = File(None),
 ):
     ai_enabled = include_ai and mode == "full"
+    # A damaged Word file must fail before fetching market data or creating a
+    # financial snapshot. Valid text is reused below, not read a second time.
+    word_text = None
+    if file is not None and (file.filename or '').lower().endswith('.docx'):
+        word_text = _read_upload_text(file)
     try:
         if research_pack_id:
             from research_pack import get
@@ -230,7 +243,7 @@ def analyze(
     except (ValueError,TypeError):raise HTTPException(400,detail="研报出处格式无效")
     extra_context = ""
     if file is not None and file.filename:
-        txt = _read_upload_text(file)
+        txt = word_text if word_text is not None else _read_upload_text(file)
         if txt:
             extra_context = f"\n\n【用户上传补充材料({file.filename})】：\n{txt[:60000]}"
 

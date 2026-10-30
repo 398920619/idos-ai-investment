@@ -13,10 +13,10 @@ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve
 function result(code='A',pack='pack-a') {return {data:{code,currency:'CNY',financial_currency:'CNY',report_date:'2025-12-31',shares:100},
  research_pack_id:pack,valuation:{model:'DCF',assumptions:{growth:.08,wacc:.1,terminal_growth:.02,years:5},channel:{},simulation:{runs:11,seed:7,dispersion:0}},
  industry_valuation:{models:[{model:'DCF',status:'ok'},{model:'PE',status:'ok'}]}};}
-function environment(handler=()=>response(result())){
+function environment(handler=()=>response(result()),draftStorage){
  const host=new Element('div'),calls=[],applied=[];
  const context={window:{},document:{createElement:tag=>new Element(tag)},fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return handler(url,options);}};
- vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../valuation-editor.js'),'utf8'),context);
+ vm.createContext(context);if(draftStorage){context.window.localStorage=draftStorage;vm.runInContext(fs.readFileSync(path.join(__dirname,'../field-drafts.js'),'utf8'),context);}vm.runInContext(fs.readFileSync(process.env.IDOS_REVIEW_EDITOR_SOURCE||path.join(__dirname,'../valuation-editor.js'),'utf8'),context);
  const api=context.window.IDOSValuationEditor,controller=api.mount(host,{onResult:value=>applied.push(value)});controller.update(result());
  return {api,controller,host,calls,applied,control:name=>find(host,'ve',name),param:name=>find(host,'veParam',name)};
 }
@@ -49,6 +49,34 @@ test('forced fresh analysis of the same company and pack invalidates the old pen
 test('repeated clicks issue one request and reset uses the same snapshot',async()=>{
  const pending=deferred(),env=environment(()=>pending.promise);const calculation=env.control('reset').onclick();await env.control('apply').onclick();await env.control('reset').onclick();
  assert.equal(env.calls.length,1);assert.equal(env.calls[0].body.reset_defaults,true);assert.equal(env.calls[0].body.research_pack_id,'pack-a');pending.resolve(response(result()));await calculation;
+});
+test('model-card focus during recomputation cannot rebuild enabled controls or switch the editing model',async()=>{
+ const wait=deferred(),e=environment(()=>wait.promise),original=e.param('wacc');
+ const pending=e.control('apply').onclick();e.controller.focus({model:'PE',section:'assumptions'});
+ assert.equal(e.param('wacc'),original);assert.equal(original.disabled,true);assert.equal(e.param('peer_pe'),undefined);assert.equal(e.controller.getContext().editing_model,'DCF');
+ assert.match(e.control('status').textContent,/等待完成/);wait.resolve(response(result()));await pending;
+ e.controller.focus({model:'PE'});assert.ok(e.param('peer_pe'));assert.equal(e.param('peer_pe').disabled,false);
+});
+test('busy editor ignores late input and model-change events without mutating the sent assumptions',async()=>{
+ const wait=deferred(),e=environment(()=>wait.promise);e.param('wacc').value='9';e.param('wacc').oninput();const pending=e.control('apply').onclick();
+ e.param('wacc').value='30';e.param('wacc').oninput();e.control('model').value='PE';e.control('model').onchange();
+ assert.equal(e.controller.getContext().assumptions.wacc,.09);assert.equal(e.controller.getContext().model,'DCF');assert.equal(e.control('model').value,'DCF');assert.equal(e.param('wacc').disabled,true);
+ const returned=result();returned.valuation.assumptions.wacc=.09;wait.resolve(response(returned));await pending;
+ assert.equal(Number(e.param('wacc').value),9);assert.equal(e.calls[0].body.assumptions.wacc,.09);
+});
+test('opening missing fields while computing keeps all supplement controls locked',async()=>{
+ const wait=deferred(),e=environment(()=>wait.promise);const pending=e.control('apply').onclick();e.controller.focus({section:'fields'});
+ for(const name of ['field','field-value','field-source','field-period','field-currency','user-supplied','supplement'])assert.equal(e.control(name).disabled,true,name);
+ wait.resolve(response(result()));await pending;assert.equal(e.control('field').disabled,false);
+});
+test('busy focus does not strand error recovery or lose the original draft',async()=>{
+ const wait=deferred(),e=environment(()=>wait.promise);e.param('wacc').value='9';e.param('wacc').oninput();const pending=e.control('apply').onclick();e.controller.focus({model:'PE'});
+ wait.resolve({ok:false,json:async()=>({detail:'QA failure'})});await pending;
+ assert.equal(e.controller.getContext().assumptions.wacc,.09);assert.equal(e.control('apply').disabled,false);assert.equal(e.param('wacc').disabled,false);assert.match(e.control('status').textContent,/QA failure/);
+ e.controller.focus({model:'PE'});assert.equal(e.param('peer_pe').disabled,false);
+});
+test('a destroyed editor ignores focus requests',()=>{
+ const e=environment();e.controller.destroy();assert.doesNotThrow(()=>e.controller.focus({model:'PE',section:'fields'}));assert.equal(e.host.children.length,0);assert.equal(e.calls.length,0);
 });
 test('missing-field supplement requires explicit user marker and carries source period and currency',async()=>{
  const env=environment();env.control('field').value='equity';env.control('field').onchange();env.control('field-value').value='1500';
@@ -109,7 +137,7 @@ test('workbench and editor use the same percentage parameter definitions',()=>{
 function handoffEnvironment(handoff,handler){
  const env=environment(),fields={},calls=[];const source=fs.readFileSync(path.join(__dirname,'../../upgrade/app.js'),'utf8');
  const fn=source.slice(source.indexOf('async function restoreHandoff('),source.indexOf('async function load('));
- const context={revision:0,currentStock:null,lastResult:null,editor:env.api,reportAvailability(){},
+ const context={revision:0,currentStock:null,lastResult:null,editor:env.api,reportAvailability(){},node:(tag,text)=>{const e=new Element(tag);e.textContent=text;return e;},
    assumptions:{growth:'增长',wacc:'折现率'},channel:{contract_liability_yoy:'同比',source:'来源'},
    sessionStorage:{getItem:()=>JSON.stringify(handoff)},$:key=>fields[key]||(fields[key]=new Element('input')),
    jsonRequest:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return handler();},
@@ -187,4 +215,116 @@ test('compact A-share date prefills supplement and accepts only the same reporti
  assert.throws(()=>env.api.annotateFinancialChanges({...original,equity:200},original,['equity'],{...metadata,period:'2024-12-31'}),/期间/);
  for(const invalid of ['20250230','2025-02-30','unknown','2025'])assert.equal(env.api.reportDate(invalid),'');
  assert.equal(env.api.reportDate('20261026161450'),'2026-10-26');
+});
+test('failed frozen handoff leaves a clear retryable state without substituting live data',async()=>{
+ const env=handoffEnvironment({code:'A',research_pack_id:'missing',assumptions:{wacc:.09},channel:{}},()=>{throw Error('研究快照不存在');});
+ assert.equal(await env.context.restoreHandoff('A'),true);
+ assert.equal(env.calls.length,1);assert.equal(env.context.currentStock,null);assert.equal(env.context.lastResult,null);
+ assert.match(env.fields.result.textContent,/恢复.*失败/);assert.match(env.fields.dataStatus.textContent,/未恢复/);assert.equal(env.fields.calculate.disabled,true);
+});
+test('a late handoff failure cannot replace the current company status',async()=>{
+ const pending=deferred(),env=handoffEnvironment({code:'A',research_pack_id:'old',assumptions:{},channel:{}},()=>pending.promise);
+ const action=env.context.restoreHandoff('A');env.context.revision++;env.context.currentStock={code:'B'};env.context.$('loadStatus').textContent='B正常';
+ pending.reject(Error('A已失效'));await action;assert.equal(env.fields.loadStatus.textContent,'B正常');assert.equal(env.context.currentStock.code,'B');
+});
+test('source periods and supplement date defaults use each field own observation',()=>{
+ const env=environment(),payload=result();Object.assign(payload.data,{price:10,dps:2,roe:12,as_of:'2026-10-29T10:00:00+08:00',shares_as_of:'2026-09-30',dps_period:'TTM',roe_period:'2026-06-30'});
+ env.controller.update(payload,{force:true});
+ assert.match(env.host.textContent,/报价：.*期间 2026-10-29/);assert.match(env.host.textContent,/普通股股数：.*期间 2026-09-30/);assert.match(env.host.textContent,/每股股息：.*期间 TTM/);
+ delete payload.data.shares_as_of;env.controller.update(payload,{force:true});assert.match(env.host.textContent,/普通股股数：.*期间 待核验/);
+ const original=JSON.stringify(payload);env.control('field').value='dps';env.control('field').onchange();assert.equal(env.control('field-period').value,'');assert.equal(JSON.stringify(payload),original);
+});
+test('HTML gateway failure preserves drafts and permits successful retry',async()=>{
+ let fail=true;const env=environment(()=>fail?{ok:false,status:502,json:async()=>{throw SyntaxError('Unexpected <');}}:response(result()));
+ env.param('wacc').value='9';env.param('wacc').oninput();await env.control('apply').onclick();assert.match(env.control('status').textContent,/502/);assert.equal(env.controller.getContext().assumptions.wacc,.09);assert.equal(env.control('apply').disabled,false);
+ fail=false;await env.control('apply').onclick();assert.equal(env.applied.length,1);
+});
+test('explicit field evidence dates take precedence and missing share/dividend dates stay blank',()=>{
+ const env=environment(),payload=result();payload.data.dps=1;payload.data.dps_period='TTM';payload.data.field_provenance={dps:{source:'原始派息记录',period:'2025-06-30'},shares:{source:'股份变更记录',observation_period:'2026-09-01'}};
+ env.controller.update(payload,{force:true});assert.match(env.host.textContent,/每股股息：.*期间 2025-06-30/);assert.match(env.host.textContent,/普通股股数：.*期间 2026-09-01/);
+ delete payload.data.dps;delete payload.data.dps_period;delete payload.data.field_provenance.dps;env.controller.update(payload,{force:true});env.control('field').value='dps';env.control('field').onchange();assert.equal(env.control('field-period').value,'');
+});
+function chooseField(e,key){e.control('field').value=key;e.control('field').onchange();}
+function editField(e,key,value){e.control('field-'+key).value=value;e.control('field-'+key).oninput();}
+test('field switching preserves independent values sources dates currencies and confirmation',()=>{
+ const e=environment();chooseField(e,'equity');editField(e,'value','1200');editField(e,'source','来源A');editField(e,'period','2024-12-31');editField(e,'currency','USD');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();
+ chooseField(e,'ocf');assert.equal(e.control('field-source').value,'');assert.equal(e.control('user-supplied').checked,false);editField(e,'value','-50');editField(e,'source','来源B');
+ chooseField(e,'equity');assert.equal(e.control('field-value').value,'1200');assert.equal(e.control('field-source').value,'来源A');assert.equal(e.control('field-period').value,'2024-12-31');assert.equal(e.control('field-currency').value,'USD');assert.equal(e.control('user-supplied').checked,true);
+ chooseField(e,'ocf');assert.equal(e.control('field-value').value,'-50');assert.equal(e.control('field-source').value,'来源B');assert.equal(e.controller.getContext().pending_fields.length,2);
+});
+test('offscreen drafts block ordinary apply and can be explicitly cleared without resetting assumptions',async()=>{
+ const e=environment();chooseField(e,'equity');editField(e,'source','尚未提交');chooseField(e,'ocf');
+ assert.equal(e.controller.isDirty(),true);assert.equal(e.controller.getContext().pending_field,null);await e.control('apply').onclick();assert.equal(e.calls.length,0);
+ chooseField(e,'equity');e.control('discard-field').onclick();assert.equal(e.controller.isDirty(),false);assert.equal(e.controller.getContext().assumptions.wacc,.1);await e.control('apply').onclick();assert.equal(e.calls.length,1);
+});
+test('saving one field sends only it and preserves another draft across new-snapshot rerender',async()=>{
+ const updated=result('A','pack-new');updated.data.equity=1200;const e=environment(()=>response(updated));
+ chooseField(e,'ocf');editField(e,'value','30');editField(e,'source','现金流出处');
+ chooseField(e,'equity');editField(e,'value','1200');editField(e,'source','净资产出处');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();
+ await e.control('supplement').onclick();assert.deepEqual(e.calls[0].body.field_updates.map(x=>x.field),['equity']);assert.equal(e.controller.isDirty(),true);
+ e.controller.update(updated);chooseField(e,'ocf');assert.equal(e.control('field-value').value,'30');assert.equal(e.control('field-source').value,'现金流出处');assert.equal(e.controller.getContext().pending_fields.length,1);
+});
+test('failed save keeps all drafts and switching fields does not strand retry',async()=>{
+ const e=environment(()=>({ok:false,json:async()=>({detail:'出处需要核对'})}));chooseField(e,'ocf');editField(e,'source','现金出处');chooseField(e,'equity');editField(e,'value','100');editField(e,'source','权益出处');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();await e.control('supplement').onclick();
+ chooseField(e,'ocf');assert.equal(e.control('field-source').value,'现金出处');chooseField(e,'equity');assert.equal(e.control('field-value').value,'100');assert.equal(e.control('user-supplied').checked,true);assert.equal(e.control('supplement').disabled,false);
+});
+test('resetting model assumptions does not discard pending supplements for the same period',async()=>{
+ const e=environment();chooseField(e,'equity');editField(e,'source','未保存来源');await e.control('reset').onclick();chooseField(e,'equity');assert.equal(e.control('field-source').value,'未保存来源');assert.equal(e.controller.isDirty(),true);assert.deepEqual(e.calls[0].body.field_updates,[]);
+});
+test('different company or report period never inherits pending field drafts',()=>{
+ for(const change of ['company','period']){const e=environment();chooseField(e,'equity');editField(e,'value','999');editField(e,'source','旧草稿');const next=result(change==='company'?'B':'A','new');if(change==='period')next.data.report_date='2026-06-30';e.controller.update(next,{force:true});chooseField(e,'equity');assert.equal(e.control('field-value').value,'');assert.equal(e.control('field-source').value,'');assert.equal(e.controller.isDirty(),false);}
+});
+test('checkbox-only draft is tracked and cannot leak its confirmation to another field',()=>{
+ const e=environment();chooseField(e,'equity');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();chooseField(e,'ocf');assert.equal(e.control('user-supplied').checked,false);assert.equal(e.controller.isDirty(),true);chooseField(e,'equity');assert.equal(e.control('user-supplied').checked,true);
+});
+test('clearing the current draft preserves other pending fields and ordinary parameter changes',async()=>{
+ const e=environment();e.param('wacc').value='9';e.param('wacc').oninput();chooseField(e,'equity');editField(e,'source','A');chooseField(e,'ocf');editField(e,'source','B');e.control('discard-field').onclick();
+ assert.equal(e.controller.getContext().pending_fields.length,1);assert.equal(e.controller.getContext().assumptions.wacc,.09);await e.control('apply').onclick();assert.equal(e.calls.length,0);chooseField(e,'equity');assert.equal(e.control('field-source').value,'A');
+});
+test('same snapshot refresh and external context reads cannot mutate retained drafts',()=>{
+ const e=environment();chooseField(e,'equity');editField(e,'source','原草稿');const c=e.controller.getContext();c.pending_fields[0].source='外部修改';e.controller.update(result());chooseField(e,'ocf');chooseField(e,'equity');assert.equal(e.control('field-source').value,'原草稿');assert.equal(e.controller.isDirty(),true);
+});
+test('a late save cannot carry old-company drafts into another company',async()=>{
+ const pending=deferred(),e=environment(()=>pending.promise);chooseField(e,'equity');editField(e,'value','10');editField(e,'source','A出处');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();const action=e.control('supplement').onclick();
+ e.controller.update(result('B','pack-b'),{force:true});chooseField(e,'equity');editField(e,'source','B草稿');pending.resolve(response(result('A','pack-new')));await action;assert.equal(e.controller.getContext().code,'B');assert.equal(e.control('field-source').value,'B草稿');assert.equal(e.applied.length,0);
+});
+test('a field resolved by server derivation keeps its unsubmitted draft inspectable but cannot overwrite the new value',async()=>{
+ const updated=result('A','new');updated.data.equity=100;updated.data.fcf=20;const e=environment(()=>response(updated));
+ chooseField(e,'fcf');editField(e,'value','999');editField(e,'source','未核验草稿');chooseField(e,'equity');editField(e,'value','100');editField(e,'source','出处');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();await e.control('supplement').onclick();
+ chooseField(e,'fcf');assert.equal(e.control('field-value').value,'999');assert.match(e.host.textContent,/已有值，草稿未应用/);await e.control('supplement').onclick();assert.equal(e.calls.length,1);assert.match(e.control('status').textContent,/不覆盖已有数值/);e.control('discard-field').onclick();assert.equal(e.controller.isDirty(),false);assert.equal(e.control('field').children.some(option=>option.value==='fcf'),false);
+});
+test('changing the displayed model preserves supplemental drafts and does not submit them',async()=>{
+ const e=environment();chooseField(e,'equity');editField(e,'source','未提交出处');e.control('model').value='PE';e.control('model').onchange();chooseField(e,'ocf');chooseField(e,'equity');assert.equal(e.control('field-source').value,'未提交出处');await e.control('apply').onclick();assert.equal(e.calls.length,0);assert.equal(e.controller.getContext().model,'PE');
+});
+function localDraftStorage(){const data=new Map();return{data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};}
+test('refresh restores local drafts with all metadata without changing financial inputs or calling API',()=>{
+ const storage=localDraftStorage(),first=environment(undefined,storage);chooseField(first,'equity');editField(first,'value','123');editField(first,'source','草稿出处');editField(first,'period','2024-12-31');editField(first,'currency','USD');first.control('user-supplied').checked=true;first.control('user-supplied').onchange();first.controller.destroy();
+ const second=environment(undefined,storage);assert.equal(second.control('field').value,'equity');chooseField(second,'equity');assert.equal(second.control('field-value').value,'123');assert.equal(second.control('field-source').value,'草稿出处');assert.equal(second.control('field-period').value,'2024-12-31');assert.equal(second.control('field-currency').value,'USD');assert.equal(second.control('user-supplied').checked,true);assert.equal(second.calls.length,0);assert.equal(second.controller.isDirty(),true);assert.equal(second.controller.getContext().research_pack_id,'pack-a');
+});
+test('persistent drafts isolate companies periods currencies and sample records then restore original context',()=>{
+ const storage=localDraftStorage(),e=environment(undefined,storage);chooseField(e,'equity');editField(e,'source','A期末草稿');
+ for(const change of [{code:'B'},{report_date:'2026-06-30'},{financial_currency:'USD'},{currency:'HKD'},{data_source:'sample'}]){const next=result('A','new');Object.assign(next.data,change);e.controller.update(next,{force:true});chooseField(e,'equity');assert.equal(e.control('field-source').value,'');}
+ e.controller.update(result(),{force:true});chooseField(e,'equity');assert.equal(e.control('field-source').value,'A期末草稿');
+});
+test('cleared and submitted local drafts stay cleared after refresh while other fields survive',async()=>{
+ const storage=localDraftStorage(),updated=result('A','new');updated.data.equity=10;const e=environment(()=>response(updated),storage);chooseField(e,'ocf');editField(e,'source','另一项');chooseField(e,'equity');editField(e,'value','10');editField(e,'source','出处');e.control('user-supplied').checked=true;e.control('user-supplied').onchange();await e.control('supplement').onclick();
+ const reload=environment(undefined,storage);chooseField(reload,'equity');assert.equal(reload.control('field-value').value,'');chooseField(reload,'ocf');assert.equal(reload.control('field-source').value,'另一项');reload.control('discard-field').onclick();assert.equal(environment(undefined,storage).controller.isDirty(),false);
+});
+test('quota failure retains in-page input and queued clear; retry persists deletion instead of resurrecting it',()=>{
+ const storage=localDraftStorage(),e=environment(undefined,storage);chooseField(e,'equity');editField(e,'source','最初草稿');const set=storage.setItem,remove=storage.removeItem;storage.setItem=storage.removeItem=()=>{throw Error('quota');};editField(e,'source','编辑后');assert.match(e.host.textContent,/本地保存或读取未完成/);assert.equal(e.control('field-source').value,'编辑后');e.control('discard-field').onclick();storage.setItem=set;storage.removeItem=remove;e.control('retry-drafts').onclick();assert.equal(environment(undefined,storage).controller.isDirty(),false);
+});
+test('corrupt local draft cannot block valid fields or become verified data',()=>{
+ const storage=localDraftStorage(),first=environment(undefined,storage);chooseField(first,'equity');editField(first,'source','正常草稿');chooseField(first,'ocf');editField(first,'source','损坏项');const k=[...storage.data.keys()].find(x=>x.endsWith('/ocf'));storage.setItem(k,'broken-json');const e=environment(undefined,storage);chooseField(e,'equity');assert.equal(e.control('field-source').value,'正常草稿');chooseField(e,'ocf');assert.equal(e.control('field-source').value,'');assert.match(e.host.textContent,/格式异常/);assert.equal(e.calls.length,0);
+});
+test('independent tabs writing different fields do not erase each other local drafts',()=>{
+ const storage=localDraftStorage(),a=environment(undefined,storage),b=environment(undefined,storage);chooseField(a,'equity');editField(a,'source','A');chooseField(b,'ocf');editField(b,'source','B');a.control('discard-field').onclick();const c=environment(undefined,storage);chooseField(c,'ocf');assert.equal(c.control('field-source').value,'B');
+});
+test('disabled browser storage cannot break existing calculations or destroy in-page edits',async()=>{
+ const storage={getItem(){throw Error('denied');},setItem(){throw Error('denied');},removeItem(){throw Error('denied');}},e=environment(undefined,storage);assert.match(e.host.textContent,/本地保存或读取未完成/);await e.control('apply').onclick();assert.equal(e.applied.length,1);chooseField(e,'equity');editField(e,'source','仍在页面');chooseField(e,'ocf');chooseField(e,'equity');assert.equal(e.control('field-source').value,'仍在页面');
+});
+test('missing financial period does not persist or borrow a report date',()=>{
+ const storage=localDraftStorage(),e=environment(undefined,storage),payload=result();delete payload.data.report_date;e.controller.update(payload,{force:true});chooseField(e,'equity');editField(e,'source','未知期间草稿');assert.equal(e.control('field-period').value,'');assert.match(e.host.textContent,/缺少可核对的公司或财报期间/);assert.equal(storage.data.size,0);
+});
+test('oversized input is never falsely reported as persisted and can be corrected',()=>{
+ const storage=localDraftStorage(),e=environment(undefined,storage);chooseField(e,'equity');editField(e,'source','x'.repeat(12001));assert.match(e.host.textContent,/尚未保存到本机/);assert.equal(e.control('field-source').value.length,12001);editField(e,'source','有效长度');assert.doesNotMatch(e.host.textContent,/尚未保存到本机/);const reload=environment(undefined,storage);assert.equal(reload.control('field-source').value,'有效长度');
 });

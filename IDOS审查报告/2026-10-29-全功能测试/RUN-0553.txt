@@ -1,0 +1,1 @@
+{"artifact":"/Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/2026-10-29-全功能测试/QA-only-business.pdf","businessVersion":"80257a24b60a4d0189e3fcac612e9387","bytes":50457}

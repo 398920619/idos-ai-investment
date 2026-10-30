@@ -1,0 +1,5 @@
+{
+  "name": "登录Escape关闭并恢复入口焦点",
+  "focus": "登录",
+  "open": false
+}

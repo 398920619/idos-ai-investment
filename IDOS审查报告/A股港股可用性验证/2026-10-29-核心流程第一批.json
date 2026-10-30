@@ -1,0 +1,73 @@
+{
+  "build": "20261029-core-flow-37",
+  "review_date": "2026-10-29",
+  "timezone": "Asia/Shanghai",
+  "scope": "核心使用流程的异步状态一致性和失败恢复；保持现有计算逻辑与入口",
+  "fixed_findings": [
+    {
+      "priority": "P1",
+      "problem": "同一公司不同保存报告请求乱序返回，旧响应或旧错误覆盖最后选择；生成报告期间选择保存报告也会被随后生成结果覆盖",
+      "resolution": "报告展示单独记录用户请求顺序；只展示最后一次选择的响应，后台报告生成及保存流程不变",
+      "code": "idos_app/upgrade/app.js"
+    },
+    {
+      "priority": "P1",
+      "problem": "市场筛选、自选扫描和启动缓存读取并行时，过期返回可能覆盖当前雷达结果",
+      "resolution": "雷达使用独立请求序号，过期结果和错误不再替换当前展示；按钮恢复与原有扫描逻辑保留",
+      "code": "idos_app/upgrade/app.js"
+    },
+    {
+      "priority": "P2",
+      "problem": "估值请求失败后被加载流程写成0项可计算，重试成功后可能仍显示旧错误；高级JSON错误提示不易理解",
+      "resolution": "成功提示以实际计算成功为条件；错误状态与导出、报告可用性同步，重试成功恢复正确提示；JSON语法错误提供中文提示",
+      "code": "idos_app/upgrade/app.js"
+    }
+  ],
+  "compatibility": {
+    "fixed_input_cases": 8,
+    "exact_model_output_json_equal": true,
+    "fixtures": "4份原有真实接口快照，4份已有离线样例仅用于回归，不填入真实公司",
+    "existing_report_records_checked": 41,
+    "existing_reports_unchanged": true,
+    "valuation_engine_changed": false,
+    "default_assumptions_changed": false
+  },
+  "tests": {
+    "backend": 775,
+    "frontend": 261,
+    "upgrade": 28,
+    "total": 1064,
+    "all_passed": true,
+    "frontend_new_cases": 11,
+    "diff_check": "passed"
+  },
+  "actual_browser": [
+    {
+      "company": "腾讯 00700",
+      "checks": [
+        "正常显示7个模型",
+        "先后打开两种保存报告，最终展示最近可复核版本，17张表可渲染",
+        "实际输入非法高级JSON后显示中文错误并禁用导出；清空非法输入重算后恢复7个模型及导出按钮",
+        "真实自选扫描成功1/1"
+      ]
+    },
+    {
+      "company": "紫金矿业 601899",
+      "checks": [
+        "切换公司时清空腾讯报告",
+        "正常显示6个模型，CNY币种与来源展示正常"
+      ]
+    },
+    {
+      "checks": [
+        "本轮检查的页面控制台未发现警告或错误"
+      ]
+    }
+  ],
+  "limitations": [
+    "确定性的乱序请求由自动化测试覆盖，实际浏览器验证正常操作与错误恢复；没有伪造或延迟真实接口返回来充当实际数据",
+    "本轮未重新调用AI生成新报告，也未实际运行全A股市场筛选；相关状态竞争由测试覆盖",
+    "更新季度披露尚未自动纳入年度模型，仍需可靠的期间对齐和TTM数据",
+    "阿里每股DCF、EV/EBITDA、SOTP及腾讯历史每股DCF的来源口径缺口按原有规则保留，没有编造数据"
+  ]
+}

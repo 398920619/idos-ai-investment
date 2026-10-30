@@ -1,0 +1,10 @@
+{
+  "name": "实际390px多行弹窗布局",
+  "dialogClientWidth": 352,
+  "dialogScrollWidth": 352,
+  "left": 18,
+  "pageOverflow": false,
+  "right": 372,
+  "textarea": "QA隔离网络失败后保留\n重试仍只保存本机",
+  "viewport": 390
+}

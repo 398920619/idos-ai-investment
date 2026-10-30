@@ -1,0 +1,1 @@
+当前浏览器CDP不支持Page.addScriptToEvaluateOnNewDocument；未注入、未改变存储。真实页面故障分支尚未执行，已有自动化回归另列。

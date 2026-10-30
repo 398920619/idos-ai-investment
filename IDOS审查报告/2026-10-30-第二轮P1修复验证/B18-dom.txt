@@ -1,0 +1,853 @@
+- complementary:
+  - strong: QA隔离回归 · 8033端口 · 财务原值不改 · 故障模拟与真实操作分别记录
+  - button "切换风险草稿写入失败模拟"
+  - button "触发QA pageshow恢复事件"
+  - text: 故障模拟未开启
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+  - generic: 仅本机保存 · 你决定正式升级
+- main:
+  - paragraph: EVIDENCE → REVIEW → IMPROVE
+  - heading "让每一次研究，都能被检验。" [level=1]
+  - paragraph: 保存判断，核对证据，控制组合风险。系统发现问题，你验收改进。
+  - navigation "本页研究工具":
+    - link "问题诊断":
+      - /url: "#upgrades"
+    - link "证据报告":
+      - /url: "#reports"
+    - link "组合风险预算":
+      - /url: "#risk"
+    - link "研究复盘":
+      - /url: "#review"
+    - link "问题反馈":
+      - /url: "#feedback"
+    - link "长期记忆":
+      - /url: "#memory"
+  - status: 已完成，本次操作仅在本机保存。
+  - heading "问题诊断与升级建议" [level=2]
+  - paragraph: 先解决影响研究判断的问题。每条建议列明案例、已知与未知原因、最小方案和验证标准；你决定做、延后或不做。
+  - paragraph: 规则巡检：已关闭 · 上次：未安排 · 下次：未安排 · 错误：无 · 本轮 AI 调用：尚无新版记录
+  - checkbox "启用本地规则巡检"
+  - text: 启用本地规则巡检
+  - text: 间隔（分钟）
+  - spinbutton "间隔（分钟）": "60"
+  - button "保存设置"
+  - button "立即诊断 · 不调用 AI"
+  - paragraph: 规则诊断只检查已保存研究和已加载数据；没有发现问题不代表研究已被证实。本地服务停止或电脑关机时巡检停止。 新规范巡检尚未运行，请点击立即诊断。
+  - heading "当前优先处理的三项问题" [level=3]
+  - paragraph: 按影响研究判断的严重程度排序。P0：可能直接造成错误结果；P1：核心数据或研究受阻；P2：局部完整性与覆盖；P3：文字和工程整理。未知成本明确标注，不虚构收益。
+  - paragraph: 当前没有未决定的新版研究问题；可能尚未巡检、已有决定或未加载资料，不能据此认定系统可靠。
+  - generic "其他建议、已决定事项与历史问题"
+  - generic "工程工具 · 文字修补候选、验收与回滚"
+  - heading "证据报告 · 管理层固定必备" [level=2]
+  - text: 公司代码
+  - textbox "公司代码": "601939"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "实时，失败明确提示"
+    - option "演示样品" [selected]
+  - button "载入公司"
+  - paragraph: 建设银行（A股） · official_reference · 财报 2025-12-31 · 行情 缺失
+  - generic "核对财务、假设与渠道输入"
+  - heading "补充可追溯证据" [level=3]
+  - text: 章节
+  - combobox "章节":
+    - option "一页研究结论" [selected]
+    - option "商业模式与价值链"
+    - option "行业、竞争与市场边界"
+    - option "产品、地区、渠道与经营驱动"
+    - option "管理层与公司治理"
+    - option "财务质量与资本配置"
+    - option "SWOT 与 TOWS"
+    - option "估值与反向估值"
+    - option "失败路径与反对证据"
+    - option "跟踪指标与下一步研究"
+    - option "来源、假设与版本"
+  - text: 管理层主题
+  - combobox "管理层主题":
+    - option "董事长、CEO、CFO及任期" [selected]
+    - option "持股、激励、稀释与利益冲突"
+    - option "历史承诺与实际兑现"
+    - option "并购、回购、分红和扩产回报"
+    - option "关联交易、审计与披露"
+    - option "核心人员变动与接班梯队"
+    - option "人才培养和创始人依赖"
+  - text: 主张
+  - textbox "主张":
+    - /placeholder: 例如：本期回购金额与股数变化
+  - text: 来源链接 / 文件页码
+  - textbox "来源链接 / 文件页码"
+  - text: 数据所属日期
+  - textbox "数据所属日期"
+  - text: 经营机制
+  - textbox "经营机制"
+  - text: 影响变量
+  - textbox "影响变量"
+  - text: 观察指标
+  - textbox "观察指标"
+  - text: 推翻条件
+  - textbox "推翻条件"
+  - button "加入待核验证据"
+  - button "生成可复核报告"
+  - button "导出 Markdown 与版本"
+  - button "导出完整快照 JSON" [active]
+  - button "打印 / 保存 PDF"
+  - generic "本机已保存的报告"
+  - heading "建设银行（A股） · 核心研究" [level=1]
+  - paragraph: 财务研究期：2025-12-31。事实、假设与研究观点分别核验；完整明细见附录。
+  - heading "一页结论" [level=2]
+  - paragraph: 尚未形成可引用的核心判断，不能由估值数值代替经营结论。
+  - heading "三个决定性问题" [level=2]
+  - paragraph:
+    - strong: 增长来自何处，能否持续？
+  - paragraph: 关键证据尚未取得，列入研究缺口。
+  - paragraph:
+    - strong: 竞争优势能否维持？
+  - paragraph: 关键证据尚未取得，列入研究缺口。
+  - paragraph:
+    - strong: 什么会推翻当前判断？
+  - paragraph: 关键证据尚未取得，列入研究缺口。
+  - heading "管理层与公司治理" [level=2]
+  - paragraph: 尚无可引用判断，详见资料缺口。
+  - heading "财务质量与资本配置" [level=2]
+  - paragraph: 尚无可引用判断，详见资料缺口。
+  - heading "市场预期与研究分歧" [level=2]
+  - paragraph: 尚无可引用判断，详见资料缺口。
+  - heading "市场、政策与业务传导" [level=2]
+  - paragraph: 尚无可引用判断，详见资料缺口。
+  - heading "财务计算与研究缺口" [level=2]
+  - heading "财报更新核对" [level=3]
+  - paragraph: 当前财务期末：2025-12-31；目录比对日期：2026-10-30
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - paragraph: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - heading "盈利质量" [level=3]
+  - paragraph: 可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。
+  - paragraph: 现金流受营运资本与投资周期影响；单期现金差额不能证明盈利好坏，也不是 FCFF。 金融机构不按此差额判断；其他公司需先补齐一致的期间、币种、单位与报表范围。
+  - heading "模型分层与敏感性" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - paragraph: "| 模型 / 参数 | 较低参数情景 | 当前假设 | 较高参数情景 |"
+  - paragraph: "| --- | --- | --- | --- |"
+  - paragraph: "| PB-ROE / 股权资本成本 | 9.00% → 15.21 CNY/股 | 10.00% → 13.31 CNY/股 | 11.00% → 11.83 CNY/股 |"
+  - paragraph: "| RIM / 股权资本成本 | 9.00% → 15.14 CNY/股 | 10.00% → 13.25 CNY/股 | 11.00% → 11.78 CNY/股 |"
+  - paragraph: "| PB / 参考市净率 | 0.75倍 → 9.93 CNY/股 | 1.00倍 → 13.24 CNY/股 | 1.25倍 → 16.55 CNY/股 |"
+  - heading "估值成立的条件" [level=2]
+  - list:
+    - paragraph: PB-ROE：13.3062 CNY/股；根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+    - paragraph: RIM：13.249 CNY/股；根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+    - paragraph: PB：13.24 CNY/股；账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 模型参数、情景、币种桥接及无法计算的方法见附录；不将各模型简单平均。
+  - heading "跟踪与改变判断" [level=2]
+  - paragraph: 优先补齐上述决定性问题，再评估是否需要调整估值假设。
+  - paragraph: SWOT/TOWS：缺少 S、W、O、T、SO、ST、WO、WT；原因与已有内容可展开核对。
+  - heading "SWOT：内部能力与外部环境" [level=2]
+  - heading "S · 内部优势" [level=3]
+  - paragraph: 证据不足，需专项检索；不能将空白解释为不存在该因素。
+  - heading "W · 内部弱点" [level=3]
+  - paragraph: 证据不足，需专项检索；不能将空白解释为不存在该因素。
+  - heading "O · 外部机会" [level=3]
+  - paragraph: 证据不足，需专项检索；不能将空白解释为不存在该因素。
+  - heading "T · 外部威胁" [level=3]
+  - paragraph: 证据不足，需专项检索；不能将空白解释为不存在该因素。
+  - heading "TOWS：企业策略与验证条件" [level=2]
+  - paragraph: 以下讨论企业经营选择，不能直接转化为投资者买卖指令。
+  - heading "SO" [level=3]
+  - paragraph: 待补交叉证据与策略论证；不自动拼接通用建议。
+  - heading "ST" [level=3]
+  - paragraph: 待补交叉证据与策略论证；不自动拼接通用建议。
+  - heading "WO" [level=3]
+  - paragraph: 待补交叉证据与策略论证；不自动拼接通用建议。
+  - heading "WT" [level=3]
+  - paragraph: 待补交叉证据与策略论证；不自动拼接通用建议。
+  - heading "核验附录" [level=1]
+  - heading "IDOS 研究报告：建设银行（A股）" [level=1]
+  - paragraph:
+    - text: 结构化研究报告；未提供证据的章节保持未知。用户填写的来源不代表已独立核验。投资流派是分析框架，不代表真实人物评价。
+    - text: 版本：74ba0ab175f650a41ab629ae9b0fedab1e8c8b3c51a5afd605b2abe47d5f0a09
+  - heading "数据完整性与口径" [level=2]
+  - paragraph:
+    - text: 字段覆盖、计算口径与对账结果如下；取得数据不代表已经核验
+    - text: 核心字段 1/8；缺失：股价、普通股股数、营业收入、净利润、净资产、ROE、每股股利。字段数量不代表可信度。
+    - text: 报价币种：CNY；财报币种：CNY；需要同口径核验。
+  - heading "一页研究结论" [level=2]
+  - paragraph:
+    - text: 待研究：以下问题尚缺证据
+    - text: 本次可计算模型：PB-ROE、RIM、PB。财务与行情日期：2025-12-31 / 未提供；数据模式：official_reference。
+    - text: 主要待核验事项：经营驱动、管理层资本配置与情景参数。模型结果不能替代这些证据。
+  - heading "商业模式与价值链" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：收入来自哪些客户、产品和合同？利润由销量、价格还是服务贡献？
+    - listitem: 研究问题：分部是否包含金融业务、合营投资或内部交易？集团估值是否需要拆分？
+  - heading "行业、竞争与市场边界" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：竞争优势对应什么可观测证据：成本、技术、转换成本还是渠道？
+    - listitem: 研究问题：产能、需求和价格处于什么阶段？哪些竞争者会破坏利润？
+  - heading "产品、地区、渠道与经营驱动" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：拆解销量×单价、产品结构、地区和毛利率；列出缺失分部数据。
+  - heading "管理层与公司治理" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 董事长、CEO、CFO及任期：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 持股、激励、稀释与利益冲突：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 历史承诺与实际兑现：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 并购、回购、分红和扩产回报：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 关联交易、审计与披露：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 核心人员变动与接班梯队：专项证据不足，暂时无法判断；列入后续核验
+    - listitem: 人才培养和创始人依赖：专项证据不足，暂时无法判断；列入后续核验
+  - heading "财务质量与资本配置" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - heading "SWOT 与 TOWS" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：需要S/W/O/T证据及SO/ST/WO/WT的交叉逻辑；资料不足的象限明确待补。
+  - heading "市场预期与研究分歧" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：比较同一预测年度的收入、利润、估值假设和报告日期，禁止把评级平均当共识。
+    - text: 研究问题：区分论证质量与事后收益；用已到期预测检验误差，不使用未来信息。
+    - text: 反向估值须固定其他参数后求解一个变量；市场价格不能唯一确定增长、利润率和终值倍数。未取得一致预期时不虚构市场预测。
+  - heading "估值与反向估值" [level=2]
+  - paragraph: 模型已计算，假设未校准
+  - heading "PB-ROE" [level=3]
+  - paragraph:
+    - text: 定位：主要方法候选；根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+    - text: 每股净资产 × (可持续 ROE − g) / (权益成本 − g)
+    - text: 基准值：13.3062 CNY/股
+  - list:
+    - listitem: 悲观：8.8855；ok
+    - listitem: 基准：13.3062；ok
+    - listitem: 乐观：18.9899；ok
+    - listitem: 极端压力：2.4554；ok
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "ordinary_bvps 13.24 官方固定年报 来源 / 2025-12-31":
+        - cell "ordinary_bvps"
+        - cell "13.24"
+        - cell "官方固定年报"
+        - cell "来源 / 2025-12-31":
+          - link "来源":
+            - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032701092.pdf
+          - text: / 2025-12-31
+      - row "sustainable_roe 0.1004 默认研究假设 来源；仅支持历史ROE，不证明未来可持续 / 2025-12-31":
+        - cell "sustainable_roe"
+        - cell "0.1004"
+        - cell "默认研究假设"
+        - cell "来源；仅支持历史ROE，不证明未来可持续 / 2025-12-31":
+          - link "来源":
+            - /url: https://ebank.ccb.com/chn/home/investor/summary/cwzy/index.shtml
+          - text: ；仅支持历史ROE，不证明未来可持续 / 2025-12-31
+      - row "cost_equity 0.1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "cost_equity"
+        - cell "0.1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "terminal_growth 0.02 默认研究假设 无外部取值证据 / 未提供":
+        - cell "terminal_growth"
+        - cell "0.02"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+    - rowgroup:
+      - row "sustainable_roe +1个百分点 14.9612 1.655":
+        - cell "sustainable_roe"
+        - cell "+1个百分点"
+        - cell "14.9612"
+        - cell "1.655"
+      - row "cost_equity +1个百分点 11.8277 -1.4785":
+        - cell "cost_equity"
+        - cell "+1个百分点"
+        - cell "11.8277"
+        - cell "-1.4785"
+      - row "terminal_growth +1个百分点 13.3157 0.0095":
+        - cell "terminal_growth"
+        - cell "+1个百分点"
+        - cell "13.3157"
+        - cell "0.0095"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "RIM" [level=3]
+  - paragraph:
+    - text: 定位：主要方法候选；根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+    - text: 每股净资产 + 逐年 ROE 衰减后的剩余收益现值 + 终值；账面净资产按 g 增长
+    - text: 基准值：13.249 CNY/股
+  - list:
+    - listitem: 悲观：8.8355；ok
+    - listitem: 基准：13.249；ok
+    - listitem: 乐观：18.9234；ok
+    - listitem: 极端压力：2.4158；ok
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "ordinary_bvps 13.24 官方固定年报 来源 / 2025-12-31":
+        - cell "ordinary_bvps"
+        - cell "13.24"
+        - cell "官方固定年报"
+        - cell "来源 / 2025-12-31":
+          - link "来源":
+            - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032701092.pdf
+          - text: / 2025-12-31
+      - row "sustainable_roe 0.1004 默认研究假设 来源；仅支持历史ROE，不证明未来可持续 / 2025-12-31":
+        - cell "sustainable_roe"
+        - cell "0.1004"
+        - cell "默认研究假设"
+        - cell "来源；仅支持历史ROE，不证明未来可持续 / 2025-12-31":
+          - link "来源":
+            - /url: https://ebank.ccb.com/chn/home/investor/summary/cwzy/index.shtml
+          - text: ；仅支持历史ROE，不证明未来可持续 / 2025-12-31
+      - row "terminal_roe 0.1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "terminal_roe"
+        - cell "0.1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "cost_equity 0.1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "cost_equity"
+        - cell "0.1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "terminal_growth 0.02 默认研究假设 无外部取值证据 / 未提供":
+        - cell "terminal_growth"
+        - cell "0.02"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "years 5 默认研究假设 无外部取值证据 / 未提供":
+        - cell "years"
+        - cell "5"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+    - rowgroup:
+      - row "sustainable_roe +1个百分点 13.4728 0.2238":
+        - cell "sustainable_roe"
+        - cell "+1个百分点"
+        - cell "13.4728"
+        - cell "0.2238"
+      - row "terminal_roe +1个百分点 14.6801 1.4311":
+        - cell "terminal_roe"
+        - cell "+1个百分点"
+        - cell "14.6801"
+        - cell "1.4311"
+      - row "cost_equity +1个百分点 11.7777 -1.4713":
+        - cell "cost_equity"
+        - cell "+1个百分点"
+        - cell "11.7777"
+        - cell "-1.4713"
+      - row "terminal_growth +1个百分点 13.249 0.0":
+        - cell "terminal_growth"
+        - cell "+1个百分点"
+        - cell "13.249"
+        - cell "0.0"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "DCF" [level=3]
+  - paragraph:
+    - text: 定位：不适用；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - text: 金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - text: 基准值：未计算：金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+  - list:
+    - listitem: 悲观：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 基准：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 乐观：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 极端压力：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "fcff_estimate 未提供 official_reference 原 data_provider 接口；不等于逐字段已核验 / 2025-12-31":
+        - cell "fcff_estimate"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "原 data_provider 接口；不等于逐字段已核验 / 2025-12-31"
+      - row "shares 未提供 official_reference official_reference / None":
+        - cell "shares"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / None"
+      - row "net_debt 未提供 official_reference official_reference / 2025-12-31":
+        - cell "net_debt"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "equity_bridge_adjustment 未提供 official_reference 原 data_provider 接口；不等于逐字段已核验 / 2025-12-31":
+        - cell "equity_bridge_adjustment"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "原 data_provider 接口；不等于逐字段已核验 / 2025-12-31"
+      - row "fcff 未提供 用户输入假设 无外部取值证据 / 未提供":
+        - cell "fcff"
+        - cell "未提供"
+        - cell "用户输入假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "growth 0.08 默认研究假设 无外部取值证据 / 未提供":
+        - cell "growth"
+        - cell "0.08"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "terminal_growth 0.02 默认研究假设 无外部取值证据 / 未提供":
+        - cell "terminal_growth"
+        - cell "0.02"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "wacc 0.09 默认研究假设 无外部取值证据 / 未提供":
+        - cell "wacc"
+        - cell "0.09"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "years 5 默认研究假设 无外部取值证据 / 未提供":
+        - cell "years"
+        - cell "5"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "cashflow_factor 1 用户输入假设 无外部取值证据 / 未提供":
+        - cell "cashflow_factor"
+        - cell "1"
+        - cell "用户输入假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "cashflow_basis derived 默认研究假设 无外部取值证据 / 未提供":
+        - cell "cashflow_basis"
+        - cell "derived"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "DDM" [level=3]
+  - paragraph:
+    - text: 定位：条件性参考；需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+    - text: 缺少或无效参数：每股股利
+    - text: 基准值：未计算：缺少或无效参数：每股股利
+  - list:
+    - listitem: 悲观：None；缺少或无效参数：每股股利
+    - listitem: 基准：None；缺少或无效参数：每股股利
+    - listitem: 乐观：None；缺少或无效参数：每股股利
+    - listitem: 极端压力：None；缺少或无效参数：每股股利
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "dps 未提供 official_reference official_reference / 2025-12-31":
+        - cell "dps"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "growth 0.08 默认研究假设 无外部取值证据 / 未提供":
+        - cell "growth"
+        - cell "0.08"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "terminal_growth 0.02 默认研究假设 无外部取值证据 / 未提供":
+        - cell "terminal_growth"
+        - cell "0.02"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "cost_equity 0.1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "cost_equity"
+        - cell "0.1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "years 5 默认研究假设 无外部取值证据 / 未提供":
+        - cell "years"
+        - cell "5"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "cashflow_factor 1 用户输入假设 无外部取值证据 / 未提供":
+        - cell "cashflow_factor"
+        - cell "1"
+        - cell "用户输入假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "PE" [level=3]
+  - paragraph:
+    - text: 定位：辅助比较；根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+    - text: 缺少有效金额：net_income
+    - text: 基准值：未计算：缺少有效金额：net_income
+  - list:
+    - listitem: 悲观：None；缺少有效金额：net_income
+    - listitem: 基准：None；缺少有效金额：net_income
+    - listitem: 乐观：None；缺少有效金额：net_income
+    - listitem: 极端压力：None；缺少有效金额：net_income
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "net_income 未提供 official_reference official_reference / 2025-12-31":
+        - cell "net_income"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "shares 未提供 official_reference official_reference / None":
+        - cell "shares"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / None"
+      - row "peer_pe 20 默认研究假设 无外部取值证据 / 未提供":
+        - cell "peer_pe"
+        - cell "20"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "PEG" [level=3]
+  - paragraph:
+    - text: 定位：辅助比较；目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+    - text: 缺少有效金额：net_income
+    - text: 基准值：未计算：缺少有效金额：net_income
+  - list:
+    - listitem: 悲观：None；缺少有效金额：net_income
+    - listitem: 基准：None；缺少有效金额：net_income
+    - listitem: 乐观：None；缺少有效金额：net_income
+    - listitem: 极端压力：None；缺少有效金额：net_income
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "net_income 未提供 official_reference official_reference / 2025-12-31":
+        - cell "net_income"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "shares 未提供 official_reference official_reference / None":
+        - cell "shares"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / None"
+      - row "target_peg 1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "target_peg"
+        - cell "1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+      - row "earnings_growth 0.15 默认研究假设 无外部取值证据 / 未提供":
+        - cell "earnings_growth"
+        - cell "0.15"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "PB" [level=3]
+  - paragraph:
+    - text: 定位：辅助比较；账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+    - text: 每股净资产 × 参考 PB
+    - text: 基准值：13.24 CNY/股
+  - list:
+    - listitem: 悲观：10.592；ok
+    - listitem: 基准：13.24；ok
+    - listitem: 乐观：15.888；ok
+    - listitem: 极端压力：5.296；ok
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "equity 未提供 official_reference official_reference / 2025-12-31":
+        - cell "equity"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "shares 未提供 official_reference official_reference / None":
+        - cell "shares"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / None"
+      - row "peer_pb 1 默认研究假设 无外部取值证据 / 未提供":
+        - cell "peer_pb"
+        - cell "1"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+    - rowgroup:
+      - row "peer_pb +1%（相对变化） 13.3724 0.1324":
+        - cell "peer_pb"
+        - cell "+1%（相对变化）"
+        - cell "13.3724"
+        - cell "0.1324"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "EV/EBITDA" [level=3]
+  - paragraph:
+    - text: 定位：不适用；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - text: 金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - text: 基准值：未计算：金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+  - list:
+    - listitem: 悲观：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 基准：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 乐观：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+    - listitem: 极端压力：None；金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型
+  - table:
+    - rowgroup:
+      - row "参数 实际值 性质 来源 / 日期":
+        - columnheader "参数"
+        - columnheader "实际值"
+        - columnheader "性质"
+        - columnheader "来源 / 日期"
+    - rowgroup:
+      - row "ebitda 未提供 official_reference official_reference / 2025-12-31":
+        - cell "ebitda"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "net_debt 未提供 official_reference official_reference / 2025-12-31":
+        - cell "net_debt"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / 2025-12-31"
+      - row "shares 未提供 official_reference official_reference / None":
+        - cell "shares"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "official_reference / None"
+      - row "equity_bridge_adjustment 未提供 official_reference 原 data_provider 接口；不等于逐字段已核验 / 2025-12-31":
+        - cell "equity_bridge_adjustment"
+        - cell "未提供"
+        - cell "official_reference"
+        - cell "原 data_provider 接口；不等于逐字段已核验 / 2025-12-31"
+      - row "peer_ev_ebitda 10 默认研究假设 无外部取值证据 / 未提供":
+        - cell "peer_ev_ebitda"
+        - cell "10"
+        - cell "默认研究假设"
+        - cell "无外部取值证据 / 未提供"
+  - table:
+    - rowgroup:
+      - row "敏感变量 变动 重算每股值 每股差额":
+        - columnheader "敏感变量"
+        - columnheader "变动"
+        - columnheader "重算每股值"
+        - columnheader "每股差额"
+  - paragraph:
+    - text: "反向估值：status：missing；note：固定其他输入的单变量条件，不是市场一致预测，也不是实现概率。；fixed_assumptions：{'years': 5, 'growth': 0.08, 'terminal_growth': 0.02, 'wacc': 0.09, 'cost_equity': 0.1, 'sustainable_roe': 0.1004, 'terminal_roe': 0.1, 'peer_pe': 20, 'peer_ps': 3, 'peer_pb': 1, 'target_peg': 1, 'earnings_growth': 0.15, 'peer_ev_ebitda': 10, 'cashflow_basis': 'derived'}；financial_period：2025-12-31；observed_at：未提供；explanation：缺少有效现价，不能计算相对现价指标。"
+    - text: 分布限制：尚无经校准的参数分布；极端压力值不是分位数，也不是发生概率
+  - heading "失败路径与反对证据" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - list:
+    - listitem: 研究问题：列出最强反对论点、传导路径、最先出现的指标和论点失效条件。
+  - heading "组合约束与仓位" [level=2]
+  - paragraph:
+    - text: 待研究：以下问题尚缺证据
+    - text: 需要现有持仓、最大可接受损失、流动性与共同压力情景。未校准的估值情景概率不能充当凯利胜率；未提供组合输入时不输出个性化仓位。
+  - heading "跟踪指标与下一步研究" [level=2]
+  - paragraph:
+    - text: 待研究：以下问题尚缺证据
+    - text: 下一步：补齐影响估值最大的未知证据；为论点设置目标期和推翻条件后进入研究复盘。当前不自动输出买卖指令。
+  - heading "来源、假设与版本" [level=2]
+  - paragraph:
+    - text: 保留本次快照、来源及假设，支持复查
+    - text: 计算快照：c586b789753cf0072fca70a0f0a81653e77b96b7f867b8a4290716e6b3525581；公式版本：idos-valuation/2。每个模型输入及来源见估值章节；完整快照随JSON导出。
+  - heading "市场、政策与业务传导" [level=2]
+  - paragraph: 待研究：以下问题尚缺证据
+  - heading "组合风险预算" [level=2]
+  - paragraph: 计算共同压力情景下，由现金出资的新增仓位上限。不是最优仓位，不保证最大回撤。凯利保留在深度分析的高级工具中。
+  - button "载入明确标注的虚构演示"
+  - status: 输入草稿已在本标签页暂存；未核验，不会自动计算。
+  - text: 资金基数
+  - spinbutton "资金基数": "1000000"
+  - text: 统一计价币种
+  - textbox "统一计价币种": CNY
+  - text: 持有期
+  - textbox "持有期": 12个月
+  - text: 换出股票代码（留空为现金加仓）
+  - textbox "换出股票代码（留空为现金加仓）"
+  - text: 压力假设依据
+  - textbox "压力假设依据": 虚构演示：不是用户组合或真实预测
+  - text: 现有现金（%）
+  - spinbutton "现有现金（%）": "60"
+  - text: 需要保留现金（%）
+  - spinbutton "需要保留现金（%）": "20"
+  - text: 组合压力损失预算（%）
+  - spinbutton "组合压力损失预算（%）": "10"
+  - text: 单公司上限（%）
+  - spinbutton "单公司上限（%）": "15"
+  - text: 行业上限（%）
+  - spinbutton "行业上限（%）": "50"
+  - text: 国家上限（%）
+  - spinbutton "国家上限（%）": "100"
+  - text: 按流动性允许新增（%）
+  - spinbutton "按流动性允许新增（%）": "10"
+  - text: 目标股票代码
+  - textbox "目标股票代码": DEMO-B
+  - text: 目标行业
+  - textbox "目标行业": 消费
+  - text: 目标国家
+  - textbox "目标国家": 中国
+  - heading "现有持仓" [level=3]
+  - text: 代码
+  - textbox "代码": DEMO-A
+  - text: 行业
+  - textbox "行业": 消费
+  - text: 国家
+  - textbox "国家": 中国
+  - text: 现有权重（%）
+  - spinbutton "现有权重（%）": "40"
+  - button "移除持仓输入"
+  - button "＋ 添加持仓"
+  - heading "共同压力情景" [level=3]
+  - paragraph: 每个情景必须覆盖所有持仓。损失为正，盈利为负；汇率、费用与跳空影响应包含在损失假设内。
+  - text: 共同情景名称
+  - textbox "共同情景名称": 消费共同下行（虚构）
+  - text: 情景来源 / 依据
+  - textbox "情景来源 / 依据": 人为演示假设，未校准
+  - text: 目标股票压力损失（%）
+  - spinbutton "目标股票压力损失（%）": "50"
+  - text: DEMO-A 压力损失（%）
+  - spinbutton "DEMO-A 压力损失（%）": "20"
+  - button "移除情景输入"
+  - button "＋ 添加情景"
+  - generic "高级：查看或导入组合 JSON"
+  - button "计算可行上限"
+  - article:
+    - heading "新增仓位可行区间：0–4.00%" [level=3]
+    - paragraph: 仅计算现金加仓或等金额换仓的可行上限，不是最优仓位或买入建议；已有超限须先复核。共同情景包括汇率、费用和跳空的假设应由用户纳入。没有概率校准，不计算CVaR；不保证最大回撤。
+  - paragraph: 限制来自：压力：消费共同下行（虚构）
+  - generic "共同压力损失、约束、敏感性及输入"
+  - heading "研究跟踪与复盘" [level=2]
+  - paragraph: 在结果发生前冻结判断；到期再记录实际结果。预测误差与投资收益分开，不用一次盈亏奖励“专家”。
+  - status: 未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。
+  - text: 论点
+  - textbox "论点"
+  - text: 观察指标
+  - textbox "观察指标":
+    - /placeholder: 例如：季度毛利率（%）
+  - text: 目标期
+  - textbox "目标期":
+    - /placeholder: 例如：2026Q4
+  - text: 复核日期
+  - textbox "复核日期"
+  - text: 预测值
+  - spinbutton "预测值"
+  - text: 可容忍绝对误差
+  - spinbutton "可容忍绝对误差"
+  - text: 证据来源
+  - textbox "证据来源"
+  - text: 模型 / 参数版本
+  - textbox "模型 / 参数版本"
+  - text: 评价标准
+  - textbox "评价标准":
+    - /placeholder: 明确口径及实际值采用哪个版本
+  - text: 数据与参数快照
+  - textbox "数据与参数快照"
+  - button "冻结研究判断"
+  - region "反馈实际问题":
+    - heading "反馈实际问题" [level=3]
+    - text: 类型
+    - combobox "类型":
+      - option "数据错误" [selected]
+      - option "引用错误"
+      - option "参数错误"
+      - option "操作失败"
+      - option "研究价值"
+    - text: 问题与复现证据
+    - textbox "问题与复现证据"
+    - button "保存反馈，供巡检复核"
+  - heading "我确认的长期记忆" [level=2]
+  - paragraph: 仅手动确认后保存。聊天里可选择是否使用；用于回答时会发给配置的 AI 服务。不要保存密钥或敏感凭据。
+  - text: 研究偏好或需要长期保留的说明
+  - textbox "研究偏好或需要长期保留的说明"
+  - checkbox "我确认将以上内容存为长期记忆"
+  - text: 我确认将以上内容存为长期记忆
+  - button "确认保存"

@@ -1,0 +1,414 @@
+- complementary:
+  - strong: QA隔离回归 · 8031端口 · 财务原值不改 · 故障模拟与真实操作分别记录
+  - button "切换风险草稿写入失败模拟"
+  - button "触发QA pageshow恢复事件"
+  - text: 故障模拟未开启
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码": "09988"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值" [active]
+  - button "查看建设银行"
+  - button "查看贵州茅台"
+  - button "检查数据更新"
+  - paragraph: 阿里巴巴-W：5 项模型可计算；其余模型的适用性和所缺条件见下方。
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - paragraph: 快照 84fed69e4998 · 核心字段 13/19；这不是可信度评分。
+  - generic "核对字段与原始财报"
+  - paragraph: 尚未完成同口径多来源核验，空列表不代表没有冲突
+  - generic "EBITDA · 已按接口明细推导，原文口径待核验"
+  - paragraph: 经营利润 + 折旧摊销（经营口径）
+  - paragraph: 金额保留原币：CNY
+  - paragraph: 经营EBIT：50150000000
+  - paragraph: 当期折旧摊销：45014000000
+  - paragraph: 计算值：95164000000；披露值：未取得；差额：无法对比
+  - paragraph: 算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对
+  - generic "FCFF · 口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+  - generic "FCFF 财报研究起点 · 口径待核验：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。"
+  - button "采集资料并生成研究报告"
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph: 报告将使用本次已计算的数据与参数。
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司":
+    - option "建设银行（A股） · 601939"
+    - option "贵州茅台 · 600519"
+    - option "五粮液 · 000858"
+    - option "宁德时代 · 300750"
+    - option "招商银行 · 600036"
+    - option "中国平安 · 601318"
+    - option "腾讯控股 · 00700"
+    - option "美团-W · 03690"
+    - option "建设银行（H股） · 00939"
+    - option "大秦铁路 · 601006"
+    - option "苹果公司 Apple · AAPL"
+    - option "微软 Microsoft · MSFT"
+    - option "特斯拉 Tesla · TSLA"
+    - option "阿里巴巴-W · 09988" [selected]
+  - strong: 阿里巴巴-W · 09988 · 原接口实时数据
+  - paragraph: 行情：95.45 HKD ｜ 行情时间：2026/10/30 09:20:12 ｜ 财报期末：2026-03-31
+  - paragraph: 财报及金额输入：CNY 原币；股价：HKD；每股股息：HKD。估值展示币种见下方模型。
+  - paragraph: 最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡
+  - paragraph: 预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。
+  - region "财报更新核对":
+    - heading "财报发现与更新确认" [level=3]
+    - paragraph: 当前模型财报期末：2026-03-31。发现新披露后仍需单独核对完整年度数据；不会把季度或半年报直接换入全年模型。
+    - button "重新检查披露"
+    - button "核对年度数据更新"
+    - paragraph: 发现 2 条较新披露线索 · 尚未纳入模型
+    - paragraph: 检查时间：2026/10/30 09:39:31 · 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 阿里：官方财报与当前季度目录；网站目录更新时间不当作公告发布日期。
+    - table:
+      - row "披露文件 报告期末 / 类型 披露日期 来源":
+        - columnheader "披露文件"
+        - columnheader "报告期末 / 类型"
+        - columnheader "披露日期"
+        - columnheader "来源"
+      - row "June Quarter 2026 Results 2026-06-30 / 季度业绩演示材料 未核验（不取网址或网站更新日） 阿里巴巴官方投资者关系网站 · 查看原文":
+        - cell "June Quarter 2026 Results"
+        - cell "2026-06-30 / 季度业绩演示材料"
+        - cell "未核验（不取网址或网站更新日）"
+        - cell "阿里巴巴官方投资者关系网站 · 查看原文":
+          - text: 阿里巴巴官方投资者关系网站 ·
+          - link "查看原文":
+            - /url: https://data.alibabagroup.com/ecms-files/1567773279/a9d0a2f3-beca-402c-b3c1-526c2064d10f/June%20Quarter%202026%20Results.pdf
+      - row "阿里巴巴 2026 年 6 月季度业绩 2026-06-30 / 季度业绩 2026-08-20 已核验的官方披露 · 查看原文":
+        - cell "阿里巴巴 2026 年 6 月季度业绩"
+        - cell "2026-06-30 / 季度业绩"
+        - cell "2026-08-20"
+        - cell "已核验的官方披露 · 查看原文":
+          - text: 已核验的官方披露 ·
+          - link "查看原文":
+            - /url: https://data.alibabagroup.com/ecms-files/1532295521/fa5d65fc-9b3e-4e82-a8fc-4ce1c3e2c407/Alibaba%20Group%20Announces%20June%20Quarter%202026%20Results.pdf
+    - generic "其他已发现披露（10 条）"
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数": "5"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）": "8"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）": "2"
+  - text: WACC（%）
+  - spinbutton "WACC（%）": "9"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）": "10"
+  - text: 参考 PE
+  - spinbutton "参考 PE": "20"
+  - text: 参考 PS
+  - spinbutton "参考 PS": "3"
+  - text: 参考 PB
+  - spinbutton "参考 PB": "1"
+  - text: 目标 PEG
+  - spinbutton "目标 PEG": "1"
+  - text: 盈利增长（%）
+  - spinbutton "盈利增长（%）": "15"
+  - text: 参考 EV/EBITDA
+  - spinbutton "参考 EV/EBITDA": "10"
+  - text: 规范 FCFF
+  - spinbutton "规范 FCFF"
+  - text: 控股折价（%）
+  - spinbutton "控股折价（%）"
+  - text: 总部成本现值
+  - spinbutton "总部成本现值"
+  - generic "检查 / 修改财务数据"
+  - text: DCF 现金流口径
+  - combobox "DCF 现金流口径":
+    - option "财报推导 FCFF 研究起点（待规范化）" [selected]
+    - option "规范 FCFF（经营项和税率需核验）"
+    - option "旧版近似值，仅用于对照"
+  - generic "逐年现金流预测：允许先负后正"
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - generic "亏损 / 转型模型与情景设置"
+  - option "自动识别（亏损或PE>200触发）" [selected]
+  - option "SaaS"
+  - option "高折旧制造"
+  - option "生物科技"
+  - option "早期科技"
+  - option "转型"
+  - option "资产型"
+  - button "按当前假设重新计算"
+  - button "恢复本次接口数据"
+  - heading "阿里巴巴-W · 平台与云业务（分部待核验）" [level=3]
+  - paragraph: 每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。
+  - heading "发现更新财报 · 当前模型尚未纳入" [level=4]
+  - paragraph: 模型财报期末 2026-03-31 · 本次目录比对 2026-10-30T01:39:31.309448+00:00
+  - paragraph: 发现较新披露，尚未纳入当前年度模型；需继续核对完整期间与财务口径。
+  - paragraph:
+    - text: 季度业绩演示材料期末 2026-06-30 · 公布 未核验 · 来源核验 目录观察，金额未独立核验
+    - link "June Quarter 2026 Results":
+      - /url: https://data.alibabagroup.com/ecms-files/1567773279/a9d0a2f3-beca-402c-b3c1-526c2064d10f/June%20Quarter%202026%20Results.pdf
+  - paragraph:
+    - text: 季度业绩期末 2026-06-30 · 公布 2026-08-20 · 来源核验 目录观察，金额未独立核验
+    - link "阿里巴巴 2026 年 6 月季度业绩":
+      - /url: https://data.alibabagroup.com/ecms-files/1532295521/fa5d65fc-9b3e-4e82-a8fc-4ce1c3e2c407/Alibaba%20Group%20Announces%20June%20Quarter%202026%20Results.pdf
+  - text: 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 阿里：官方财报与当前季度目录；网站目录更新时间不当作公告发布日期。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: PE
+  - strong: "125.35"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PS
+  - strong: "181.75"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "16.22"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "94.01"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "62.79"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（3 项）"
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PE · 参考市盈率 15倍 → 94.01 HKD/股 20倍 → 125.35 HKD/股 25倍 → 156.69 HKD/股 95.45 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 94.01 HKD/股"
+        - cell "20倍 → 125.35 HKD/股"
+        - cell "25倍 → 156.69 HKD/股"
+        - cell "95.45 HKD/股"
+      - row "PS · 参考市销率 2.25倍 → 136.31 HKD/股 3倍 → 181.75 HKD/股 3.75倍 → 227.19 HKD/股 95.45 HKD/股":
+        - cell "PS · 参考市销率"
+        - cell "2.25倍 → 136.31 HKD/股"
+        - cell "3倍 → 181.75 HKD/股"
+        - cell "3.75倍 → 227.19 HKD/股"
+        - cell "95.45 HKD/股"
+      - row "DDM · 股权资本成本 9% → 18.61 HKD/股 10% → 16.22 HKD/股 11% → 14.36 HKD/股 95.45 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 18.61 HKD/股"
+        - cell "10% → 16.22 HKD/股"
+        - cell "11% → 14.36 HKD/股"
+        - cell "95.45 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 70.51 HKD/股 1倍 → 94.01 HKD/股 1.25倍 → 117.52 HKD/股 95.45 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 70.51 HKD/股"
+        - cell "1倍 → 94.01 HKD/股"
+        - cell "1.25倍 → 117.52 HKD/股"
+        - cell "95.45 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 47.09 HKD/股 1倍 → 62.79 HKD/股 1.25倍 → 78.48 HKD/股 95.45 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 47.09 HKD/股"
+        - cell "1倍 → 62.79 HKD/股"
+        - cell "1.25倍 → 78.48 HKD/股"
+        - cell "95.45 HKD/股"
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股。1 CNY = 1.177843 HKD，汇率日期 2026-10-29，来源 欧洲央行 ECB。
+  - paragraph: 增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。
+  - paragraph: 净债务需有息负债与现金；总负债不得替代有息负债
+  - paragraph: 主要模型分歧 45.0%（最高值 / 最低值 − 1）
+  - heading "PE · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 每股盈利 × 参考 PE
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "5.321285"
+  - term: 采用PE
+  - definition: "20"
+  - heading "PS · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 每股收入 × 参考 PS（市值口径）
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股收入
+  - definition: "51.435639"
+  - term: 采用PS
+  - definition: "3"
+  - heading "DCF · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 缺少计算条件：阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。
+  - heading "SOTP · 主要方法候选" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 缺少计算条件：已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减
+  - heading "已核对：分部经营数据（尚未完成 SOTP 估值）" [level=4]
+  - paragraph: 财报期末 2026-03-31 · 原币 CNY · 经调整 EBITA
+  - table:
+    - row "分部 收入（亿） 经调整 EBITA（亿）":
+      - columnheader "分部"
+      - columnheader "收入（亿）"
+      - columnheader "经调整 EBITA（亿）"
+    - row "中国电商集团 5,542.17 1,075.09":
+      - cell "中国电商集团"
+      - cell "5,542.17"
+      - cell "1,075.09"
+    - row "国际数字商业集团 1,441.7 -20.51":
+      - cell "国际数字商业集团"
+      - cell "1,441.7"
+      - cell "-20.51"
+    - row "云智能集团 1,581.32 142.65":
+      - cell "云智能集团"
+      - cell "1,581.32"
+      - cell "142.65"
+    - row "其他业务 2,543.67 -357.37":
+      - cell "其他业务"
+      - cell "2,543.67"
+      - cell "-357.37"
+  - paragraph: 原文为经调整 EBITA，不能作为 EBITDA；收入包含分部间交易。两项亏损保留负号，不得删掉或按零计值。未分配费用、抵销、股权激励及减值需在估值中明确处理，不能将本期费用直接视为现值。
+  - generic "分部利润与集团经营利润对账"
+  - link "查看分部原页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=254
+  - link "查看调节表原页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=255
+  - generic "仍需补齐的计算条件"
+  - heading "DDM · 条件性参考" [level=3]
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - paragraph: 两阶段每股股利折现
+  - paragraph: 接口每股股息TTM（港元/股）；最近十二个月口径，特别股息是否包含需核验，不代表未来可持续股息
+  - paragraph: 下列模型输入保持原币：HKD
+  - term: 采用的基础现金流 / 股利
+  - definition: "0.990945"
+  - term: 生效预测增长
+  - definition: 8%
+  - term: 生效永续增长
+  - definition: 2%
+  - term: 折现率
+  - definition: 10%
+  - term: 预测年数
+  - definition: "5"
+  - term: 现金流比例
+  - definition: 100%
+  - paragraph: 终值占比 71.1%
+  - heading "PEG · 辅助比较" [level=3]
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - paragraph: 每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "5.321285"
+  - term: 采用PE
+  - definition: "15"
+  - heading "PB · 辅助比较" [level=3]
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 每股净资产 × 参考 PB
+  - paragraph: 归母净资产 / 总股数；其他权益工具是否存在尚待核验
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股净资产
+  - definition: "53.305605"
+  - term: 采用PB
+  - definition: "1"
+  - heading "EV/EBITDA · 辅助比较" [level=3]
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - paragraph: 缺少计算条件：经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。
+  - heading "已完成：企业价值情景（尚未到每股价值）" [level=4]
+  - paragraph: 11,208.8262 亿 HKD（总额）
+  - paragraph: 经营 EBITDA × 假设 EV/EBITDA 倍数：951.64 亿 CNY（总额） × 10 倍
+  - paragraph: 仅完成企业价值情景；倍数是研究假设。尚未扣减债务及其他权益，也未加回非经营资产，不是普通股价值或每股价格。
+  - paragraph: 1 CNY = 1.177843 HKD；汇率日期 2026-10-29，来源 欧洲央行 ECB。
+  - generic "已核对的债务披露（财报原币，尚未用于权益扣减）"
+  - heading "情景与证据 · 每个数字都应可追问" [level=3]
+  - paragraph: 默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。
+  - paragraph: 未提供概率，不计算加权期望；三情景并不自动各占三分之一
+  - paragraph: 财报及模型输入保持原币；每股估值统一换算 HKD。1 CNY = 1.177843 HKD；汇率日期 2026-10-29，来源 欧洲央行 ECB。参考汇率非可成交汇率。
+  - link "查看官方汇率来源":
+    - /url: https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml
+  - generic "PE · 情景 / 参数依据"
+  - generic "PS · 情景 / 参数依据"
+  - generic "DCF · 情景 / 参数依据"
+  - generic "SOTP · 情景 / 参数依据"
+  - generic "DDM · 情景 / 参数依据"
+  - generic "PEG · 情景 / 参数依据"
+  - generic "PB · 情景 / 参数依据"
+  - generic "EV/EBITDA · 情景 / 参数依据"
+  - generic "EBITDA 计算链"
+  - generic "FCFF 计算链"
+  - generic "FCFF 财报研究起点 计算链"
+  - button "导出本次核验 JSON"
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 尚未扫描真实自选池 · 成功 0 / 0 · 尚未运行
+  - paragraph: 尚无扫描结果。
+  - generic "扫描范围与规则"
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

@@ -1,0 +1,20 @@
+{
+  "notes": [
+    {
+      "code": "00700",
+      "title": "QA-P1腾讯独立观察",
+      "content": "仅测试保存归属，不是腾讯经营事实",
+      "source": "QA隔离来源B"
+    }
+  ],
+  "metrics": [
+    {
+      "code": "00700",
+      "metric": "QA-P1腾讯独立零计数",
+      "value": 0.0,
+      "unit": "QA-count"
+    }
+  ],
+  "old_maotai_draft_not_saved_to_tencent": true,
+  "zero_metric_preserved": true
+}

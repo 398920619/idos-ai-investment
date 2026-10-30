@@ -1,0 +1,14 @@
+{
+  "normal_service": {
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "ai_ready": true,
+      "data_mode": "auto"
+    }
+  },
+  "new_draft_script_matches_disk": true,
+  "asset_version": "20261029-review-draft-46",
+  "isolated_8029_stopped": true,
+  "note": "本轮仅修改前端，无需重启8012；旧页面需刷新。"
+}

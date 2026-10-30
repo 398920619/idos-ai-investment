@@ -57,8 +57,8 @@ class ReviewFixesTests(unittest.TestCase):
             p={'code':'MSFT','version':'v1','thesis':'收入假设','target_period':'2027FY','due_at':(datetime.now(timezone.utc)+timedelta(days=365)).isoformat(),
                'metric':'收入','source':'年报','evaluation':'同口径核对','prediction':120,'error_tolerance':5,'unit':'百万美元','falsifier':'收入低于110'}
             with self.assertRaises(ValueError):research_ops.freeze_report(p)
-            for _ in range(3):research_ops.freeze_report({**p,'confirmed':True})
-            with self.assertRaises(ValueError):research_ops.freeze_report({**p,'confirmed':True})
+            for i in range(3):research_ops.freeze_report({**p,'confirmed':True,'submission_id':'quota-'+str(i)})
+            with self.assertRaises(ValueError):research_ops.freeze_report({**p,'confirmed':True,'submission_id':'quota-fourth'})
             saved=local_store.records('forecast')[0]['payload']
             self.assertEqual(saved['data_snapshot'],report['snapshot'])
             self.assertEqual(saved['model_version'],'v1')

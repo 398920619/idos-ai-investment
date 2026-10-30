@@ -1,0 +1,111 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 1dbc3449cc
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "腾讯控股 · 00700 · 21 个版本" [selected]
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "宁德时代 · 300750 · 2 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+    - option "麦格米特 · 002851 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-28 23:32:59（北京时间） · 达到审阅条件 · 1dbc3449cc"
+    - option "2026-10-28 17:32:17（北京时间） · 达到审阅条件 · 1e2e01b293" [selected]
+    - option "2026-10-27 13:34:34（北京时间） · 达到审阅条件 · 693947b886"
+    - option "2026-10-27 13:29:43（北京时间） · 仍有缺口 · ed53b0f214 · 可继续"
+    - option "2026-10-27 13:12:50（北京时间） · 仍有缺口 · 420eaec77f"
+    - option "2026-10-26 19:05:08（北京时间） · 仍有缺口 · 63f5dc9e1d"
+    - option "2026-10-26 13:22:29（北京时间） · 达到审阅条件 · a36257c438"
+    - option "2026-10-26 13:20:28（北京时间） · 仍有缺口 · d2fd09be17 · 可继续"
+    - option "2026-10-26 13:16:03（北京时间） · 仍有缺口 · e9d0f95447 · 可继续"
+    - option "2026-10-26 12:55:45（北京时间） · 达到审阅条件 · 44d6dbb82c"
+    - option "2026-10-26 12:53:15（北京时间） · 仍有缺口 · 3172a765ea"
+    - option "2026-10-26 12:50:05（北京时间） · 达到审阅条件 · 4d3fb83f30"
+    - option "2026-10-26 12:35:39（北京时间） · 仍有缺口 · 41eb069210"
+    - option "2026-10-26 12:31:53（北京时间） · 仍有缺口 · e5f4aa84af"
+    - option "2026-10-26 11:25:04（北京时间） · 仍有缺口 · 038aa4b384"
+    - option "2026-10-26 11:22:13（北京时间） · 仍有缺口 · fc83c3011e"
+    - option "2026-10-26 11:19:05（北京时间） · 仍有缺口 · 71b87768c9 · 可继续"
+    - option "2026-10-26 11:05:53（北京时间） · 仍有缺口 · 247aedc2f5"
+    - option "2026-10-22 14:32:17（北京时间） · 仍有缺口 · 88e6436a41"
+    - option "2026-10-22 14:29:50（北京时间） · 仍有缺口 · 283b2cc65b"
+    - option "2026-10-22 13:59:53（北京时间） · 仍有缺口 · f1307c0de3"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-28 23:32:59（北京时间） · 1dbc3449cc
+- button "最近可复核版本"
+- generic: 2026-10-28 23:32:59（北京时间） · 1dbc3449cc
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 正在读取保存报告…
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

@@ -1,0 +1,59 @@
+{
+  "build": "20261029-core-flow-38",
+  "review_date": "2026-10-29",
+  "scope": "第二批：快照恢复失败、公司加载失败、字段时点及编辑器失败重试；保留第一批修复和现有计算规则",
+  "fixed": [
+    {
+      "priority": "P1",
+      "problem": "恢复保存快照失败后部分区域停留在加载状态，缺少明确恢复路径",
+      "fix": "展示恢复失败和重试说明，停用未恢复结果的计算与导出；不自动改用新行情或默认参数；忽略过期恢复请求的失败",
+      "file": "idos_app/upgrade/app.js"
+    },
+    {
+      "priority": "P2",
+      "problem": "公司取数失败时来源卡仍显示正在读取",
+      "fix": "结束来源卡加载提示并说明未取得，保留现有重新取数入口",
+      "file": "idos_app/upgrade/app.js"
+    },
+    {
+      "priority": "P2",
+      "problem": "深度分析来源栏将财报日期套用于报价、股份、ROE及TTM股息，补充日期也可能错误预填",
+      "fix": "优先采用字段自身证据日期及专属时点；未知不借用年报；每股股息不再固定标成年度；缺少可确认日期时不预填",
+      "file": "idos_app/static/valuation-editor.js"
+    },
+    {
+      "priority": "P2",
+      "problem": "编辑器遇到HTML网关错误只展示JSON解析异常",
+      "fix": "显示HTTP状态和中文提示，保留草稿及重试按钮；正常请求和字段补充协议保持不变",
+      "file": "idos_app/static/valuation-editor.js"
+    }
+  ],
+  "automated_tests": {
+    "backend": 775,
+    "frontend": 267,
+    "upgrade": 28,
+    "total": 1070,
+    "passed": true,
+    "diff_and_syntax_checks": "passed"
+  },
+  "compatibility": {
+    "frozen_cases": 8,
+    "exact_model_output_json_equal": true,
+    "existing_report_records": 41,
+    "existing_reports_unchanged": true,
+    "engine_and_default_assumptions_changed": false
+  },
+  "actual_browser_verification": [
+    "错误公司名称：来源卡结束加载并显示未取得；重新输入腾讯后恢复7个模型",
+    "腾讯：进入深度分析，报价日期和TTM股息保持自身口径，普通股股份日期待核验",
+    "腾讯：DCF重算与分位数表有效样本1000/1000，返回工作台恢复相同快照和参数",
+    "紫金矿业：6个模型可计算"
+  ],
+  "limitations": [
+    "保存快照丢失、过期响应和HTML502故障由自动化回归覆盖，未修改真实快照或伪造财务输入来演示故障",
+    "未重新调用AI生成新报告，未重跑全部辅助页面",
+    "季度与年度期间对齐及TTM仍有覆盖缺口；发现季度公告不等于已纳入年度模型",
+    "阿里部分每股估值及腾讯历史每股DCF仍缺可靠数据口径，按既有边界保留",
+    "未保存的补充字段在切换选择时的草稿交互仍可进一步完善，本批未改变该交互规则"
+  ]
+}

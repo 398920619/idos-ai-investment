@@ -1,0 +1,10 @@
+{
+  "health": {
+    "status": "ok",
+    "ai_ready": true,
+    "data_mode": "auto"
+  },
+  "static_asset_version": "20261029-dialog-risk-44",
+  "business_service_restarted": false,
+  "note": "本轮仅前端代码变更，正常8012已提供新资源，旧页面需刷新。"
+}

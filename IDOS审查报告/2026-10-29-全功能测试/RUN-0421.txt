@@ -1,0 +1,362 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 10:52:33
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 10:36:09 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 380.2 HKD/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 582 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 582.73 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究":
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ① 股票概览 & 数据审计
+- generic: 当前快照 · 来源可追溯
+- heading "腾讯控股 港股 00700" [level=3]:
+  - text: 腾讯控股
+  - generic: 港股
+  - generic: "00700"
+- generic: 现价
+- generic: 380.2 HKD
+- generic: 总市值
+- generic: 3.46万亿 HKD
+- generic: ROE · 期间待核验
+- generic: 10%
+- generic: 参考分红率 · 期间待核验
+- generic: 18.07%
+- generic: 参考股息率
+- generic: 1.4%
+- generic: 每股FCF · CNY
+- generic: "20.92"
+- generic: 营收 · CNY
+- generic: 7,517.66亿 CNY
+- generic: 净利 · CNY
+- generic: 2,248.42亿 CNY
+- generic "数据来源、股息与财务口径"
+- heading "模型适用性与数据缺口 · 科技" [level=3]
+- paragraph: 7 / 7 项模型可计算。展开某一项查看理由；不同模型不作简单平均。
+- heading "财报更新状态 · 待完整核验" [level=4]
+- paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29
+- paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+- text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+- generic "盈利质量 · 报表利润不等于可持续利润"
+- heading "模型分层 · 条件估值" [level=3]
+- paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+- heading "主要方法候选" [level=4]
+- generic: PE
+- strong: "582"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: PS
+- strong: "291.89"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: DCF
+- strong: "350.62"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "条件性参考" [level=4]
+- generic: DDM
+- strong: "86.98"
+- generic: HKD / 股
+- paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+- heading "辅助比较" [level=4]
+- generic: PEG
+- strong: "436.5"
+- generic: HKD / 股
+- paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+- generic: PB
+- strong: "149.37"
+- generic: HKD / 股
+- paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+- generic: EV/EBITDA
+- strong: "352.5"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "敏感性 · 假设改变，结论如何变化" [level=3]
+- paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+- table:
+  - rowgroup:
+    - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+      - columnheader "模型 / 假设"
+      - columnheader "较低参数情景"
+      - columnheader "当前假设"
+      - columnheader "较高参数情景"
+      - columnheader "本次报价"
+  - rowgroup:
+    - row "PE · 参考市盈率 15倍 → 436.5 HKD/股 20倍 → 582 HKD/股 25倍 → 727.5 HKD/股 380.2 HKD/股":
+      - cell "PE · 参考市盈率"
+      - cell "15倍 → 436.5 HKD/股"
+      - cell "20倍 → 582 HKD/股"
+      - cell "25倍 → 727.5 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "PS · 参考市销率 2.25倍 → 218.92 HKD/股 3倍 → 291.89 HKD/股 3.75倍 → 364.86 HKD/股 380.2 HKD/股":
+      - cell "PS · 参考市销率"
+      - cell "2.25倍 → 218.92 HKD/股"
+      - cell "3倍 → 291.89 HKD/股"
+      - cell "3.75倍 → 364.86 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "DCF · 加权资本成本 8% → 418.58 HKD/股 9% → 350.62 HKD/股 10% → 299.71 HKD/股 380.2 HKD/股":
+      - cell "DCF · 加权资本成本"
+      - cell "8% → 418.58 HKD/股"
+      - cell "9% → 350.62 HKD/股"
+      - cell "10% → 299.71 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "DDM · 股权资本成本 9% → 99.81 HKD/股 10% → 86.98 HKD/股 11% → 77.02 HKD/股 380.2 HKD/股":
+      - cell "DDM · 股权资本成本"
+      - cell "9% → 99.81 HKD/股"
+      - cell "10% → 86.98 HKD/股"
+      - cell "11% → 77.02 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "PEG · 参考 PEG 0.75倍 → 327.37 HKD/股 1倍 → 436.5 HKD/股 1.25倍 → 545.62 HKD/股 380.2 HKD/股":
+      - cell "PEG · 参考 PEG"
+      - cell "0.75倍 → 327.37 HKD/股"
+      - cell "1倍 → 436.5 HKD/股"
+      - cell "1.25倍 → 545.62 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "PB · 参考市净率 0.75倍 → 112.03 HKD/股 1倍 → 149.37 HKD/股 1.25倍 → 186.72 HKD/股 380.2 HKD/股":
+      - cell "PB · 参考市净率"
+      - cell "0.75倍 → 112.03 HKD/股"
+      - cell "1倍 → 149.37 HKD/股"
+      - cell "1.25倍 → 186.72 HKD/股"
+      - cell "380.2 HKD/股"
+    - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 252.98 HKD/股 10倍 → 352.5 HKD/股 12.5倍 → 452.03 HKD/股 380.2 HKD/股":
+      - cell "EV/EBITDA · 参考 EV/EBITDA"
+      - cell "7.5倍 → 252.98 HKD/股"
+      - cell "10倍 → 352.5 HKD/股"
+      - cell "12.5倍 → 452.03 HKD/股"
+      - cell "380.2 HKD/股"
+- generic "PE582 HKD/股"
+- generic "PS291.89 HKD/股"
+- generic "DCF350.62 HKD/股"
+- generic "DDM86.98 HKD/股"
+- generic "PEG436.5 HKD/股"
+- generic "PB149.37 HKD/股"
+- generic "EV/EBITDA352.5 HKD/股"
+- generic "情景、参数依据与模型推导"
+- heading "估值模型选型 PE" [level=3]:
+  - text: 估值模型选型
+  - generic: PE
+- list:
+  - listitem: 统一计算器；分布为未校准的参数实验，不是投资胜率
+  - listitem: 适用模型（部分仍需补齐数据）：PE / PS / DCF / DDM / PEG / PB / EV/EBITDA
+- generic "核对财务字段与原始来源"
+- text: ⛨ 数据审计快照
+- generic: 来源 · 时间戳 · 指纹
+- generic: 标的：腾讯控股 00700
+- generic: 来源：逐字段来源：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=133；https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=218；东方财富港股指标：每股股息TTM(港元)；东方财富港股指标：派息比率(%)；东方财富港股指标：股东权益回报率(%)；财报明细推导（见计算与核验） · idos-data-audit/v1
+- generic: 拉取时间戳：2026-10-29T10:51:21+08:00
+- generic: 数据指纹：60701f0b73e080d5 / 2025
+- table:
+  - rowgroup:
+    - row "字段 显示值与单位 原始数值 来源":
+      - columnheader "字段"
+      - columnheader "显示值与单位"
+      - columnheader "原始数值"
+      - columnheader "来源"
+  - rowgroup:
+    - row "股价 380.2 HKD/股 380.2 接口来源，字段证据待核验":
+      - cell "股价"
+      - cell "380.2 HKD/股"
+      - cell "380.2"
+      - cell "接口来源，字段证据待核验"
+    - row "普通股股数 90.93亿股 9092644829 接口来源，字段证据待核验":
+      - cell "普通股股数"
+      - cell "90.93亿股"
+      - cell "9092644829"
+      - cell "接口来源，字段证据待核验"
+    - row "股本账面金额 — — 接口来源，字段证据待核验":
+      - cell "股本账面金额"
+      - cell "—"
+      - cell "—"
+      - cell "接口来源，字段证据待核验"
+    - row "资本支出 1,128.75亿 CNY 112875000000 接口来源，字段证据待核验":
+      - cell "资本支出"
+      - cell "1,128.75亿 CNY"
+      - cell "112875000000"
+      - cell "接口来源，字段证据待核验"
+    - row "有息负债 — — 接口来源，字段证据待核验":
+      - cell "有息负债"
+      - cell "—"
+      - cell "—"
+      - cell "接口来源，字段证据待核验"
+    - row "净债务 2,653.58亿 CNY 265358000000 接口来源，字段证据待核验":
+      - cell "净债务"
+      - cell "2,653.58亿 CNY"
+      - cell "265358000000"
+      - cell "接口来源，字段证据待核验"
+    - row "总资产 2.04万亿 CNY 2038986000000 接口来源，字段证据待核验":
+      - cell "总资产"
+      - cell "2.04万亿 CNY"
+      - cell "2038986000000"
+      - cell "接口来源，字段证据待核验"
+    - row "归母净利润 2,248.42亿 CNY 224842000000 接口来源，字段证据待核验":
+      - cell "归母净利润"
+      - cell "2,248.42亿 CNY"
+      - cell "224842000000"
+      - cell "接口来源，字段证据待核验"
+    - row "归母净资产 1.15万亿 CNY 1154152000000 接口来源，字段证据待核验":
+      - cell "归母净资产"
+      - cell "1.15万亿 CNY"
+      - cell "1154152000000"
+      - cell "接口来源，字段证据待核验"
+    - row "营业收入 7,517.66亿 CNY 751766000000 接口来源，字段证据待核验":
+      - cell "营业收入"
+      - cell "7,517.66亿 CNY"
+      - cell "751766000000"
+      - cell "接口来源，字段证据待核验"
+    - row "经营现金流 3,030.52亿 CNY 303052000000 接口来源，字段证据待核验":
+      - cell "经营现金流"
+      - cell "3,030.52亿 CNY"
+      - cell "303052000000"
+      - cell "接口来源，字段证据待核验"
+    - row "经营现金流减资本支出 1,901.77亿 CNY 190177000000 接口来源，字段证据待核验":
+      - cell "经营现金流减资本支出"
+      - cell "1,901.77亿 CNY"
+      - cell "190177000000"
+      - cell "接口来源，字段证据待核验"
+    - row "每股收益 24.73 CNY/股 24.7279 接口来源，字段证据待核验":
+      - cell "每股收益"
+      - cell "24.73 CNY/股"
+      - cell "24.7279"
+      - cell "接口来源，字段证据待核验"
+    - row "每股股息 5.31 HKD/股 5.31477437 东方财富港股指标：每股股息TTM(港元)":
+      - cell "每股股息"
+      - cell "5.31 HKD/股"
+      - cell "5.31477437"
+      - cell "东方财富港股指标：每股股息TTM(港元)"
+    - row "净资产收益率 ROE 9.97% 9.966354 东方财富港股指标：股东权益回报率(%)":
+      - cell "净资产收益率 ROE"
+      - cell "9.97%"
+      - cell "9.966354"
+      - cell "东方财富港股指标：股东权益回报率(%)"
+    - row "每股现金流 20.92 CNY/股 20.9155 接口来源，字段证据待核验":
+      - cell "每股现金流"
+      - cell "20.92 CNY/股"
+      - cell "20.9155"
+      - cell "接口来源，字段证据待核验"
+- paragraph: 单位：财报金额：CNY；股价：HKD；股数单位：股。币种不同不能直接比较。
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 利润表":
+    - /url: /api/research/raw/36b8965be4ef5872f9aa0a7635c8d8a60464683873da5d0ebc97e62f6f7a4257
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 现金流量表":
+    - /url: /api/research/raw/120cc163970a8df1e0a67c6ec8b45a3bb70a54af348a100ecb9d1aa5ac80baed
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 资产负债表":
+    - /url: /api/research/raw/cdde9f5328a7ff51a8f2bc7be0d02589cf0fe7d2e93a51c39b6f00d9780be975
+- paragraph:
+  - link "东方财富同报告期币种元数据 · 报告列表":
+    - /url: /api/research/raw/d5676eb2c5c9ccb706124d0bebb1aeba7bf7420152b3b478a292f0adbc62ac4e
+- generic "🔍 交叉验算日志（3 项）"
+- generic "财务质量、现金转化与折现率敏感性"
+- button "上一步"
+- generic: 先看当前结果，再核对数据与财务质量
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- generic: PDF 已生成并开始下载
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

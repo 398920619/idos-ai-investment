@@ -1,0 +1,17 @@
+{
+  "name": "成功响应丢失模拟后草稿保留",
+  "fields": {
+    "fDue": "2099-12-01",
+    "fEvaluation": "只核对提交次数，不核验金融结论",
+    "fMetric": "QA count",
+    "fPeriod": "QA-2099",
+    "fPrediction": "0",
+    "fSnapshot": "QA snapshot\nnot verified company data",
+    "fSource": "QA隔离测试来源",
+    "fThesis": "QA冻结重试：不是投资预测",
+    "fTolerance": "0",
+    "fVersion": "QA-five-fixes"
+  },
+  "notice": "QA隔离：保存已到服务端但成功响应丢失模拟",
+  "status": "未冻结草稿已在本标签页暂存；未核验，不会自动冻结。"
+}

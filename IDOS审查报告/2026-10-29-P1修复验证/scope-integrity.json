@@ -1,0 +1,12 @@
+{
+  "baseline_files": 266,
+  "changed_files": [
+    "idos_app/static/index.html",
+    "idos_app/static/risk-form.js",
+    "idos_app/static/studio.js",
+    "idos_app/static/studio.html",
+    "idos_app/static/chat.js",
+    "idos_app/upgrade/index.html"
+  ],
+  "backend_and_valuation_unchanged": true
+}

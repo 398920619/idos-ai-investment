@@ -1,0 +1,1359 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/29 10:34:21
+  - heading "腾讯控股 00700" [level=2]:
+    - text: 腾讯控股
+    - generic: "00700"
+  - generic: 估值已完成
+  - paragraph: 财务期间 2025-12-31 · 行情时点 2026/10/29 10:19:14 · 接口数据，来源仍需核验
+  - text: 当前报价
+  - strong: 381 HKD/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 582 HKD/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 582.73 HKD/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：PE、PS、DCF、DDM、PEG、PB、EV/EBITDA
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股，1 CNY = 1.176806 HKD。汇率日期 2026-10-28，来源 欧洲央行 ECB。参考汇率非可成交汇率；预测和财报明细仍为原币。
+  - paragraph: DCF / 企业价值倍数结果仍需核对净债务、非经营投资、少数股东权益与股数。可展开“情景、参数依据与模型推导”查看已纳入项目与未核验项。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "📈 历史回测"
+- button "收起向导" [active]
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- text: ① 股票概览 & 数据审计
+- generic: 当前快照 · 来源可追溯
+- heading "腾讯控股 港股 00700" [level=3]:
+  - text: 腾讯控股
+  - generic: 港股
+  - generic: "00700"
+- generic: 现价
+- generic: 381 HKD
+- generic: 总市值
+- generic: 3.46万亿 HKD
+- generic: ROE · 期间待核验
+- generic: 10%
+- generic: 参考分红率 · 期间待核验
+- generic: 18.07%
+- generic: 参考股息率
+- generic: 1.39%
+- generic: 每股FCF · CNY
+- generic: "20.92"
+- generic: 营收 · CNY
+- generic: 7,517.66亿 CNY
+- generic: 净利 · CNY
+- generic: 2,248.42亿 CNY
+- generic "数据来源、股息与财务口径"
+- heading "模型适用性与数据缺口 · 科技" [level=3]
+- paragraph: 7 / 7 项模型可计算。展开某一项查看理由；不同模型不作简单平均。
+- heading "财报更新状态 · 待完整核验" [level=4]
+- paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29
+- paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+- text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+- generic "盈利质量 · 报表利润不等于可持续利润"
+- heading "模型分层 · 条件估值" [level=3]
+- paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+- heading "主要方法候选" [level=4]
+- generic: PE
+- strong: "582"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: PS
+- strong: "291.89"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: DCF
+- strong: "350.62"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "条件性参考" [level=4]
+- generic: DDM
+- strong: "86.98"
+- generic: HKD / 股
+- paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+- heading "辅助比较" [level=4]
+- generic: PEG
+- strong: "436.5"
+- generic: HKD / 股
+- paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+- generic: PB
+- strong: "149.37"
+- generic: HKD / 股
+- paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+- generic: EV/EBITDA
+- strong: "352.5"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "敏感性 · 假设改变，结论如何变化" [level=3]
+- paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+- table:
+  - rowgroup:
+    - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+      - columnheader "模型 / 假设"
+      - columnheader "较低参数情景"
+      - columnheader "当前假设"
+      - columnheader "较高参数情景"
+      - columnheader "本次报价"
+  - rowgroup:
+    - row "PE · 参考市盈率 15倍 → 436.5 HKD/股 20倍 → 582 HKD/股 25倍 → 727.5 HKD/股 381 HKD/股":
+      - cell "PE · 参考市盈率"
+      - cell "15倍 → 436.5 HKD/股"
+      - cell "20倍 → 582 HKD/股"
+      - cell "25倍 → 727.5 HKD/股"
+      - cell "381 HKD/股"
+    - row "PS · 参考市销率 2.25倍 → 218.92 HKD/股 3倍 → 291.89 HKD/股 3.75倍 → 364.86 HKD/股 381 HKD/股":
+      - cell "PS · 参考市销率"
+      - cell "2.25倍 → 218.92 HKD/股"
+      - cell "3倍 → 291.89 HKD/股"
+      - cell "3.75倍 → 364.86 HKD/股"
+      - cell "381 HKD/股"
+    - row "DCF · 加权资本成本 8% → 418.58 HKD/股 9% → 350.62 HKD/股 10% → 299.71 HKD/股 381 HKD/股":
+      - cell "DCF · 加权资本成本"
+      - cell "8% → 418.58 HKD/股"
+      - cell "9% → 350.62 HKD/股"
+      - cell "10% → 299.71 HKD/股"
+      - cell "381 HKD/股"
+    - row "DDM · 股权资本成本 9% → 99.81 HKD/股 10% → 86.98 HKD/股 11% → 77.02 HKD/股 381 HKD/股":
+      - cell "DDM · 股权资本成本"
+      - cell "9% → 99.81 HKD/股"
+      - cell "10% → 86.98 HKD/股"
+      - cell "11% → 77.02 HKD/股"
+      - cell "381 HKD/股"
+    - row "PEG · 参考 PEG 0.75倍 → 327.37 HKD/股 1倍 → 436.5 HKD/股 1.25倍 → 545.62 HKD/股 381 HKD/股":
+      - cell "PEG · 参考 PEG"
+      - cell "0.75倍 → 327.37 HKD/股"
+      - cell "1倍 → 436.5 HKD/股"
+      - cell "1.25倍 → 545.62 HKD/股"
+      - cell "381 HKD/股"
+    - row "PB · 参考市净率 0.75倍 → 112.03 HKD/股 1倍 → 149.37 HKD/股 1.25倍 → 186.72 HKD/股 381 HKD/股":
+      - cell "PB · 参考市净率"
+      - cell "0.75倍 → 112.03 HKD/股"
+      - cell "1倍 → 149.37 HKD/股"
+      - cell "1.25倍 → 186.72 HKD/股"
+      - cell "381 HKD/股"
+    - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 252.98 HKD/股 10倍 → 352.5 HKD/股 12.5倍 → 452.03 HKD/股 381 HKD/股":
+      - cell "EV/EBITDA · 参考 EV/EBITDA"
+      - cell "7.5倍 → 252.98 HKD/股"
+      - cell "10倍 → 352.5 HKD/股"
+      - cell "12.5倍 → 452.03 HKD/股"
+      - cell "381 HKD/股"
+- generic "PE582 HKD/股"
+- generic "PS291.89 HKD/股"
+- generic "DCF350.62 HKD/股"
+- generic "DDM86.98 HKD/股"
+- generic "PEG436.5 HKD/股"
+- generic "PB149.37 HKD/股"
+- generic "EV/EBITDA352.5 HKD/股"
+- generic "情景、参数依据与模型推导"
+- heading "估值模型选型 PE" [level=3]:
+  - text: 估值模型选型
+  - generic: PE
+- list:
+  - listitem: 统一计算器；分布为未校准的参数实验，不是投资胜率
+  - listitem: 适用模型（部分仍需补齐数据）：PE / PS / DCF / DDM / PEG / PB / EV/EBITDA
+- generic "核对财务字段与原始来源"
+- text: ⛨ 数据审计快照
+- generic: 来源 · 时间戳 · 指纹
+- generic: 标的：腾讯控股 00700
+- generic: 来源：逐字段来源：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=133；https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=218；东方财富港股指标：每股股息TTM(港元)；东方财富港股指标：派息比率(%)；东方财富港股指标：股东权益回报率(%)；财报明细推导（见计算与核验） · idos-data-audit/v1
+- generic: 拉取时间戳：2026-10-29T10:34:21+08:00
+- generic: 数据指纹：b566122fa0929efc / 2025
+- table:
+  - rowgroup:
+    - row "字段 显示值与单位 原始数值 来源":
+      - columnheader "字段"
+      - columnheader "显示值与单位"
+      - columnheader "原始数值"
+      - columnheader "来源"
+  - rowgroup:
+    - row "股价 381 HKD/股 381 接口来源，字段证据待核验":
+      - cell "股价"
+      - cell "381 HKD/股"
+      - cell "381"
+      - cell "接口来源，字段证据待核验"
+    - row "普通股股数 90.93亿股 9092644829 接口来源，字段证据待核验":
+      - cell "普通股股数"
+      - cell "90.93亿股"
+      - cell "9092644829"
+      - cell "接口来源，字段证据待核验"
+    - row "股本账面金额 — — 接口来源，字段证据待核验":
+      - cell "股本账面金额"
+      - cell "—"
+      - cell "—"
+      - cell "接口来源，字段证据待核验"
+    - row "资本支出 1,128.75亿 CNY 112875000000 接口来源，字段证据待核验":
+      - cell "资本支出"
+      - cell "1,128.75亿 CNY"
+      - cell "112875000000"
+      - cell "接口来源，字段证据待核验"
+    - row "有息负债 — — 接口来源，字段证据待核验":
+      - cell "有息负债"
+      - cell "—"
+      - cell "—"
+      - cell "接口来源，字段证据待核验"
+    - row "净债务 2,653.58亿 CNY 265358000000 接口来源，字段证据待核验":
+      - cell "净债务"
+      - cell "2,653.58亿 CNY"
+      - cell "265358000000"
+      - cell "接口来源，字段证据待核验"
+    - row "总资产 2.04万亿 CNY 2038986000000 接口来源，字段证据待核验":
+      - cell "总资产"
+      - cell "2.04万亿 CNY"
+      - cell "2038986000000"
+      - cell "接口来源，字段证据待核验"
+    - row "归母净利润 2,248.42亿 CNY 224842000000 接口来源，字段证据待核验":
+      - cell "归母净利润"
+      - cell "2,248.42亿 CNY"
+      - cell "224842000000"
+      - cell "接口来源，字段证据待核验"
+    - row "归母净资产 1.15万亿 CNY 1154152000000 接口来源，字段证据待核验":
+      - cell "归母净资产"
+      - cell "1.15万亿 CNY"
+      - cell "1154152000000"
+      - cell "接口来源，字段证据待核验"
+    - row "营业收入 7,517.66亿 CNY 751766000000 接口来源，字段证据待核验":
+      - cell "营业收入"
+      - cell "7,517.66亿 CNY"
+      - cell "751766000000"
+      - cell "接口来源，字段证据待核验"
+    - row "经营现金流 3,030.52亿 CNY 303052000000 接口来源，字段证据待核验":
+      - cell "经营现金流"
+      - cell "3,030.52亿 CNY"
+      - cell "303052000000"
+      - cell "接口来源，字段证据待核验"
+    - row "经营现金流减资本支出 1,901.77亿 CNY 190177000000 接口来源，字段证据待核验":
+      - cell "经营现金流减资本支出"
+      - cell "1,901.77亿 CNY"
+      - cell "190177000000"
+      - cell "接口来源，字段证据待核验"
+    - row "每股收益 24.73 CNY/股 24.7279 接口来源，字段证据待核验":
+      - cell "每股收益"
+      - cell "24.73 CNY/股"
+      - cell "24.7279"
+      - cell "接口来源，字段证据待核验"
+    - row "每股股息 5.31 HKD/股 5.31477437 东方财富港股指标：每股股息TTM(港元)":
+      - cell "每股股息"
+      - cell "5.31 HKD/股"
+      - cell "5.31477437"
+      - cell "东方财富港股指标：每股股息TTM(港元)"
+    - row "净资产收益率 ROE 9.97% 9.966354 东方财富港股指标：股东权益回报率(%)":
+      - cell "净资产收益率 ROE"
+      - cell "9.97%"
+      - cell "9.966354"
+      - cell "东方财富港股指标：股东权益回报率(%)"
+    - row "每股现金流 20.92 CNY/股 20.9155 接口来源，字段证据待核验":
+      - cell "每股现金流"
+      - cell "20.92 CNY/股"
+      - cell "20.9155"
+      - cell "接口来源，字段证据待核验"
+- paragraph: 单位：财报金额：CNY；股价：HKD；股数单位：股。币种不同不能直接比较。
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 利润表":
+    - /url: /api/research/raw/8708734442d8d76227179ce6b184b54ca683b588ce69c9889bd5ab67268ee9a0
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 现金流量表":
+    - /url: /api/research/raw/a8a602a2d72ae685d713e1aa0e2a28b1f4bdc5d0eefdbf7a3b66dcd675812904
+- paragraph:
+  - link "AKShare / 东方财富港股年度财报 · 资产负债表":
+    - /url: /api/research/raw/6ca9928683d0511d654dedca29a95f09c541af682aef11079ebc049f6221908f
+- paragraph:
+  - link "东方财富同报告期币种元数据 · 报告列表":
+    - /url: /api/research/raw/372ea5297ed3b172d11af8956a1a4266bf4bd7ca3390091e5bb0c37ccb3df09f
+- generic "🔍 交叉验算日志（3 项）"
+- generic "财务质量、现金转化与折现率敏感性"
+- text: ② 估值与蒙特卡洛分布
+- generic: 模型参数透明 · 可即时纠偏
+- generic: PE · 确定性基准 582 HKD/股。固定种子；增长/ROE标准差2个百分点，折现率1个百分点，倍数相对标准差10%；独立正态参数扰动，未经校准。未假装为肥尾分布。
+- heading "调整当前估值假设 当前快照 · 本地重算" [level=3]:
+  - text: 调整当前估值假设
+  - generic: 当前快照 · 本地重算
+- heading "估值假设 · PE" [level=3]
+- paragraph: 比例按百分比填写，例如 9 表示 9%。修改仅在点击重算后生效。 当前数值是研究假设，不能视为财报预测。新建默认增长为 8%，不从 ROE×留存率自动推导；恢复默认会改变旧假设，已有保存报告保持原版本。
+- text: 分布模型
+- combobox "分布模型":
+  - option "自动选择适用模型"
+  - option "PE" [selected]
+  - option "PS"
+  - option "DCF"
+  - option "DDM"
+  - option "PEG"
+  - option "PB"
+  - option "EV/EBITDA"
+- text: 参考 PE（倍）
+- spinbutton "参考 PE（倍）": "20"
+- button "按当前假设重算"
+- button "恢复默认并重算"
+- status: 当前假设已应用；修改后可按同一份数据重算。
+- generic "数据缺口与来源（10项可补）"
+- generic: 查看字段出处和模型缺口；补充会建立新快照，不会改写已有报告或原始数据。
+- button "查看数据来源"
+- button "查看可用模型"
+- paragraph:
+  - strong: 报价：
+  - text: live；期间 2026/10/29 10:19:14
+- paragraph:
+  - strong: 普通股股数：
+  - text: live；期间 待核验
+- paragraph:
+  - strong: 营业收入：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 归母净利润：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 归母净资产：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 少数股东权益：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 其他权益扣减：
+  - text: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=133；期间 2025-12-31
+- paragraph:
+  - strong: 经营现金流：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 资本支出：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 经营现金流减资本支出：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 净债务：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: ROE：
+  - text: 东方财富港股指标：股东权益回报率(%)；期间 接口指标，期间未单列
+- paragraph:
+  - strong: 每股股息：
+  - text: 东方财富港股指标：每股股息TTM(港元)；期间 TTM
+- paragraph:
+  - strong: EBITDA：
+  - text: 财报明细推导（见计算与核验）；期间 2025-12-31
+- paragraph:
+  - strong: 经营 EBIT：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 折旧摊销：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 使用权资产新增：
+  - text: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=218；期间 2025-12-31
+- paragraph:
+  - strong: 税前利润：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 所得税费用：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 财报币种：
+  - text: live；期间 2025-12-31
+- paragraph:
+  - strong: 报价币种：
+  - text: live；期间 2026/10/29 10:19:14
+- text: 选择缺失字段
+- combobox "要补充的缺失字段":
+  - option "其他权益工具合计" [selected]
+  - option "优先股股息及永续债利息"
+  - option "附注核对的抵扣现金"
+  - option "规范 FCFF"
+  - option "普通股每股净资产"
+  - option "规范税率（%）"
+  - option "经营营运资本增加"
+  - option "当期费用化利息（非未来利息或净额）"
+  - option "当期新增融资租赁资产（非全部租赁或期末余额）"
+  - option "股权激励费用"
+- generic: 字段值（原始单位）
+- spinbutton "字段值（原始单位）"
+- generic: 来源、文档名称及页码
+- textbox "来源、文档名称及页码"
+- generic: 数据期间 / 财报期末
+- textbox "数据期间 / 财报期末": 2025-12-31
+- generic: 金额币种（如 CNY）
+- textbox "金额币种（如 CNY）": CNY
+- checkbox "标记为用户提供、未经独立核验的数据"
+- generic: 标记为用户提供、未经独立核验的数据
+- paragraph: 草稿自动保存在本机浏览器，按公司、财报期间及币种隔离；未经核验，未提交不参与计算。
+- paragraph: 金额填写原币金额，股数填写股，不自动换算“亿 / 万”。仅补缺失项，已有数值不会被覆盖。
+- button "保存补充为新快照并重算"
+- button "清除当前字段草稿"
+- heading "模拟分位数与确定性基准" [level=3]
+- table:
+  - row "结果 每股值（HKD）":
+    - columnheader "结果"
+    - columnheader "每股值（HKD）"
+  - row "确定性基准 582":
+    - cell "确定性基准"
+    - cell "582"
+  - row "模拟P5 485.37":
+    - cell "模拟P5"
+    - cell "485.37"
+  - row "模拟P10 508.49":
+    - cell "模拟P10"
+    - cell "508.49"
+  - row "模拟P50 582.73":
+    - cell "模拟P50"
+    - cell "582.73"
+  - row "模拟P90 659":
+    - cell "模拟P90"
+    - cell "659"
+  - row "模拟P95 679.35":
+    - cell "模拟P95"
+    - cell "679.35"
+- heading "蒙特卡洛估值分布（矢量 · 可缩放）" [level=3]
+- paragraph: 蓝色柱表示该估值区间的模拟次数。分位数见上表；参数模拟尚未校准，不代表投资胜率。报价与估值币种不同时不比较高低。
+- generic: 四种参数情景见行业模型；模拟分位数与情景是不同实验。有效样本 1000/1000。
+- heading "模型适用性与数据缺口 · 科技" [level=3]
+- paragraph: 7 / 7 项模型可计算。展开某一项查看理由；不同模型不作简单平均。
+- heading "财报更新状态 · 待完整核验" [level=4]
+- paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29
+- paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+- text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+- generic "盈利质量 · 报表利润不等于可持续利润"
+- heading "模型分层 · 条件估值" [level=3]
+- paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+- heading "主要方法候选" [level=4]
+- generic: PE
+- strong: "582"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: PS
+- strong: "291.89"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- generic: DCF
+- strong: "350.62"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "条件性参考" [level=4]
+- generic: DDM
+- strong: "86.98"
+- generic: HKD / 股
+- paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+- heading "辅助比较" [level=4]
+- generic: PEG
+- strong: "436.5"
+- generic: HKD / 股
+- paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+- generic: PB
+- strong: "149.37"
+- generic: HKD / 股
+- paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+- generic: EV/EBITDA
+- strong: "352.5"
+- generic: HKD / 股
+- paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+- heading "敏感性 · 假设改变，结论如何变化" [level=3]
+- paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+- table:
+  - rowgroup:
+    - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+      - columnheader "模型 / 假设"
+      - columnheader "较低参数情景"
+      - columnheader "当前假设"
+      - columnheader "较高参数情景"
+      - columnheader "本次报价"
+  - rowgroup:
+    - row "PE · 参考市盈率 15倍 → 436.5 HKD/股 20倍 → 582 HKD/股 25倍 → 727.5 HKD/股 381 HKD/股":
+      - cell "PE · 参考市盈率"
+      - cell "15倍 → 436.5 HKD/股"
+      - cell "20倍 → 582 HKD/股"
+      - cell "25倍 → 727.5 HKD/股"
+      - cell "381 HKD/股"
+    - row "PS · 参考市销率 2.25倍 → 218.92 HKD/股 3倍 → 291.89 HKD/股 3.75倍 → 364.86 HKD/股 381 HKD/股":
+      - cell "PS · 参考市销率"
+      - cell "2.25倍 → 218.92 HKD/股"
+      - cell "3倍 → 291.89 HKD/股"
+      - cell "3.75倍 → 364.86 HKD/股"
+      - cell "381 HKD/股"
+    - row "DCF · 加权资本成本 8% → 418.58 HKD/股 9% → 350.62 HKD/股 10% → 299.71 HKD/股 381 HKD/股":
+      - cell "DCF · 加权资本成本"
+      - cell "8% → 418.58 HKD/股"
+      - cell "9% → 350.62 HKD/股"
+      - cell "10% → 299.71 HKD/股"
+      - cell "381 HKD/股"
+    - row "DDM · 股权资本成本 9% → 99.81 HKD/股 10% → 86.98 HKD/股 11% → 77.02 HKD/股 381 HKD/股":
+      - cell "DDM · 股权资本成本"
+      - cell "9% → 99.81 HKD/股"
+      - cell "10% → 86.98 HKD/股"
+      - cell "11% → 77.02 HKD/股"
+      - cell "381 HKD/股"
+    - row "PEG · 参考 PEG 0.75倍 → 327.37 HKD/股 1倍 → 436.5 HKD/股 1.25倍 → 545.62 HKD/股 381 HKD/股":
+      - cell "PEG · 参考 PEG"
+      - cell "0.75倍 → 327.37 HKD/股"
+      - cell "1倍 → 436.5 HKD/股"
+      - cell "1.25倍 → 545.62 HKD/股"
+      - cell "381 HKD/股"
+    - row "PB · 参考市净率 0.75倍 → 112.03 HKD/股 1倍 → 149.37 HKD/股 1.25倍 → 186.72 HKD/股 381 HKD/股":
+      - cell "PB · 参考市净率"
+      - cell "0.75倍 → 112.03 HKD/股"
+      - cell "1倍 → 149.37 HKD/股"
+      - cell "1.25倍 → 186.72 HKD/股"
+      - cell "381 HKD/股"
+    - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 252.98 HKD/股 10倍 → 352.5 HKD/股 12.5倍 → 452.03 HKD/股 381 HKD/股":
+      - cell "EV/EBITDA · 参考 EV/EBITDA"
+      - cell "7.5倍 → 252.98 HKD/股"
+      - cell "10倍 → 352.5 HKD/股"
+      - cell "12.5倍 → 452.03 HKD/股"
+      - cell "381 HKD/股"
+- generic "PE582 HKD/股"
+- generic "PS291.89 HKD/股"
+- generic "DCF350.62 HKD/股"
+- generic "DDM86.98 HKD/股"
+- generic "PEG436.5 HKD/股"
+- generic "PB149.37 HKD/股"
+- generic "EV/EBITDA352.5 HKD/股"
+- generic "情景、参数依据与模型推导"
+- heading "📈 历史经营、估值重建与策略回测 三类结果分别验证" [level=3]:
+  - text: 📈 历史经营、估值重建与策略回测
+  - generic: 三类结果分别验证
+- text: 历史研究模型
+- combobox "历史研究模型":
+  - option "默认（港股 DDM／美股 DCF）" [selected]
+  - option "DCF · 企业现金流"
+  - option "DDM · 普通股股息"
+- button "运行历史回测"
+- text: 仅使用披露日期、当年财务、股数及复权口径可核验的记录；资料不足的年份列出缺项，暂停收益回测。
+- text: ③ 压力测试 & 生存时间线
+- generic: 反向推演失败路径
+- heading "假设可调沙盘" [level=3]
+- paragraph: 百分比默认沿用基准；勾选“覆盖”后使用输入值（包括 0%），拖动滑块会自动勾选。折损倍数为 1 表示不调整。仅可调整当前估值模型实际使用的参数。
+- text: 参考倍数冲击 (×)
+- slider "参考倍数冲击 (×) 1.0": "1"
+- generic: "1.0"
+- button "运行压力重算"
+- button "复位"
+- generic: 当前快照尚未运行压力测试。
+- heading "外部事件教学实验" [level=3]
+- paragraph: 固定教学权重，未按公司敞口校准；结果不是估值预测或对冲指令。
+- text: 军事 / 地缘 (0-10)
+- slider "军事 / 地缘 (0-10) 0": "0"
+- generic: "0"
+- text: 气候 / 资源 (0-10)
+- slider "气候 / 资源 (0-10) 0": "0"
+- generic: "0"
+- text: 经济 / 债务 (0-10)
+- slider "经济 / 债务 (0-10) 0": "0"
+- generic: "0"
+- button "运行三维冲击推演"
+- button "复位"
+- generic: 当前快照尚未运行冲击推演。
+- generic: 🎯 决策触发地图
+- generic: 低于模拟 P10 | 当前估值假设下价格较低；不能据此推导真实胜率或仓位
+- generic: 模拟 P10
+- generic: "508.49"
+- generic: HKD · 非独立情景预测
+- generic: 当前价
+- generic: "381"
+- generic: HKD
+- generic: 模拟 P90
+- generic: "659"
+- generic: HKD · 非独立情景预测
+- paragraph: 仓位：待填写下方凯利假设 再平衡：达到自设上限后提示人工复核；系统不会自动交易。
+- heading "凯利仓位推导 单标的 · 未校准情景" [level=3]:
+  - text: 凯利仓位推导
+  - generic: 单标的 · 未校准情景
+- paragraph: 先给出同一持有期的胜率与净盈亏幅度，再谈仓位。这里不读取估值“胜率”或专家投票。输入缺失时不报仓位。
+- text: 盈利概率 p (%)
+- spinbutton "盈利概率 p (%)"
+- text: 盈利情景净收益 u (%)
+- spinbutton "盈利情景净收益 u (%)"
+- text: 亏损情景损失 l (%)
+- spinbutton "亏损情景损失 l (%)"
+- text: 共同持有期（月）
+- spinbutton "共同持有期（月）"
+- text: 凯利系数 λ（风控假设）
+- combobox "凯利系数 λ（风控假设）":
+  - option "¼ 凯利" [selected]
+  - option "½ 凯利"
+  - option "完整凯利"
+- text: 单标的仓位上限 (%)
+- spinbutton "单标的仓位上限 (%)": "10"
+- text: 组合损失预算 (%)
+- spinbutton "组合损失预算 (%)": "2"
+- text: 输入依据
+- textbox "输入依据":
+  - /placeholder: 例如：某策略、某样本期、样本数、持有期、含费用的盈亏定义；主观判断请明确注明。
+- paragraph: ¼ 凯利、10% 上限和 2% 损失预算只是可修改的初始风控假设，不是对你的仓位建议。
+- button "按假设推导仓位"
+- button "填入教学示例"
+- paragraph: 尚未计算。请提供假设与依据。
+- generic: ⏳ 教学压力路径（非公司预测）
+- paragraph: 教学压力路径：下表事件及累计下修 7% / 17% / 35% / 50% 是预设示例，没有按本公司经营数据推导，不是事件预测或模型重算。实际参数冲击请使用上方沙盘；防跌闸仅供制定个人复核规则。 基线估值 582.73 HKD
+- table:
+  - rowgroup:
+    - row "时间 触发 连锁反应 估值影响 累计下修 / 测算价":
+      - columnheader "时间"
+      - columnheader "触发"
+      - columnheader "连锁反应"
+      - columnheader "估值影响"
+      - columnheader "累计下修 / 测算价"
+  - rowgroup:
+    - row "第 1 月 毛利率下降 2pct 毛利压缩直接侵蚀净利率与自由现金流（FCF）。 估值中枢下修约 -5%~-8% 7% / 541.94":
+      - cell "第 1 月"
+      - cell "毛利率下降 2pct"
+      - cell "毛利压缩直接侵蚀净利率与自由现金流（FCF）。"
+      - cell "估值中枢下修约 -5%~-8%"
+      - cell "7% / 541.94"
+    - row "第 3 月 FCF 转弱，研发投入被迫削减 现金流紧张 → 砍研发/资本开支，中长期竞争力受损。 成长假设下修，估值再下修约 -8%~-12% 17% / 483.66":
+      - cell "第 3 月"
+      - cell "FCF 转弱，研发投入被迫削减"
+      - cell "现金流紧张 → 砍研发/资本开支，中长期竞争力受损。"
+      - cell "成长假设下修，估值再下修约 -8%~-12%"
+      - cell "17% / 483.66"
+    - row "第 6 月 核心产品 / 产能延期 交付不及预期，市场预期恶化，戴维斯双杀启动。 估值下修约 -15%~-25% 35% / 378.77":
+      - cell "第 6 月"
+      - cell "核心产品 / 产能延期"
+      - cell "交付不及预期，市场预期恶化，戴维斯双杀启动。"
+      - cell "估值下修约 -15%~-25%"
+      - cell "35% / 378.77"
+    - row "第 12 月 盈利证伪 / 股价腰斩 逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。 累计下修可达 -40%~-55% 50% / 291.36":
+      - cell "第 12 月"
+      - cell "盈利证伪 / 股价腰斩"
+      - cell "逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。"
+      - cell "累计下修可达 -40%~-55%"
+      - cell "50% / 291.36"
+- paragraph: 研究复核条件：
+- list:
+  - listitem: 价格低于模拟 P10 时重新核验模型假设和基本面；分位数不是止损价或交易指令。
+  - listitem: 建议设置财报更新及重大事件复核节点，观察期限由研究计划决定。
+- text: ④ 行业认知体系 + 认知护照
+- generic: 能力圈映射
+- heading "行业锚：互联网 / 平台 互联网/平台" [level=3]:
+  - text: 行业锚：互联网 / 平台
+  - generic: 互联网/平台
+- generic: PE 框架假设带（非行业统计）
+- generic: 15 ~ 35
+- generic: 当前 PE —
+- generic: PB 框架假设带（非行业统计）
+- generic: 2 ~ 8
+- generic: PS 2 ~ 10
+- generic: 估值带定位
+- generic: 估值为 CNY、报价为 HKD；未经核验换汇，不计算相对现价指标。
+- generic: 关键驱动
+- generic: 用户时长/MAU广告与电商变现云与 AI 资本开支监管
+- generic: 周期先行指标
+- generic: 宏观消费监管态度资本开支强度海外扩张
+- generic: 🚩 红旗扫描
+- list:
+  - listitem: 用户见顶
+  - listitem: 变现不及预期
+  - listitem: 监管重锤
+  - listitem: 烧钱无尽头
+- paragraph: ⚠️ 分类修正：接口分类为'软件服务'；研究框架按主要业务采用'互联网/平台'，不代表全部业务同质。（原 GICS 分类：软件服务）
+- paragraph:
+  - text: 代表标的：腾讯控股、阿里巴巴、美团
+  - button "📝 行业认知护照测试"
+- text: ⑤ 多角度研究讨论
+- generic: 观点与反证
+- paragraph: 尚未运行专家讨论。快速分析只计算估值；浏览本页不会调用 AI。
+- button "前往独立专家研究"
+- paragraph: 需要本页完整讨论时，可在顶部选择“完整（估值+报告+辩论）”并开始分析。
+- text: ⑥ 研究记录与复盘
+- generic: 快照对比 · 待核验策略 · 规则周期
+- generic: 宏观 Regime
+- generic: 中性（默认）
+- generic: Regime 风险备注
+- generic: 无 Regime 偏置，按个股基本面独立判断。
+- paragraph
+- generic: 当前 Regime 推荐策略
+- generic: 全天候风险平价
+- generic: 人工反馈命中 未结算 · 结算 0 · 展示 985 次
+- paragraph
+- generic: 🚨 预警阈值监控
+- list:
+  - listitem: 预警监控：当前未触发核心预警阈值。
+- generic: 📚 策略库（按 Regime 排序）
+- table:
+  - rowgroup:
+    - row "策略 适用 人工反馈命中（非投资胜率） 展示次数":
+      - columnheader "策略"
+      - columnheader "适用"
+      - columnheader "人工反馈命中（非投资胜率）"
+      - columnheader "展示次数"
+  - rowgroup:
+    - row "全天候风险平价 any 未结算 986":
+      - cell "全天候风险平价"
+      - cell "any"
+      - cell "未结算"
+      - cell "986"
+- generic: 季度重算对比
+- generic: 首次分析，暂无历史快照可对比。
+- generic: 决策反馈统计
+- generic: 样本 0 · 标签一致率 — · 均收益 —
+- paragraph: 本次快照对比；未建立季度自动重算任务。模拟中位数下修或毛利率下降是复核线索，不是交易指令。
+- text: ⑦ IDOS 公司研究报告
+- generic: 本次摘要 · 尚未保存
+- heading "腾讯控股（00700）" [level=2]
+- paragraph: 快速财务摘要 · 尚未保存为报告版本
+- paragraph: 财务期间 2025-12-31 · 行情 HKD / 估值 HKD
+- paragraph: 本次只完成快速计算，没有生成并保存完整公司研究。可查看已有报告，或运行完整分析继续研究。
+- button "查看该公司的已保存报告（不调用 AI）"
+- link "前往完整分析":
+  - /url: /analysis?code=00700&mode=full#analyze
+- paragraph: 已有报告仍保留其原日期、资料和假设；完整研究需要在顶部明确选择完整分析后运行。
+- generic "查看本次快速摘要与计算依据"
+- text: ⑧ 独立专家研究与投资方法
+- generic: 共享证据 · 反对论点 · 待核验结论
+- button "🧠 重新运行专家研究"
+- text: 按职责选取产品、竞争、管理层与财务专项原文，反方针对已有论点质询。保存结果可复用，引用定位后仍须核验推论；材料不足时明确列出缺口。
+- status: 专项研究已返回；推论仍须核验 · 耗时 73968 ms
+- button "补充公开原文资料（不调用 AI）"
+- generic "👥 投资方法参考 投资方法 9 位 · 知识条目 45 条"
+- heading "💭 单大师独立咨询" [level=3]
+- status: 选择一位投资方法研究者即可独立咨询；执行时会尝试调用 AI。
+- button "🧓 沃伦·巴菲特"
+- button "🧠 查理·芒格"
+- button "📚 本杰明·格雷厄姆"
+- button "🏃 彼得·林奇"
+- button "📈 霍华德·马克斯"
+- button "📊 阿斯沃斯·达莫达兰"
+- button "🌊 瑞·达利欧"
+- button "🏰 史蒂芬·苏世民"
+- button "🌀 乔治·索罗斯"
+- heading "阿斯沃斯·达莫达兰 专项证据未完成" [level=4]
+- paragraph: 此处使用公开投资方法作分析框架，不代表该人物本人意见。
+- paragraph: 研究状态：待补证据；已定位论证 0 条。
+- paragraph: 暂无可支持的新判断。待研究：缺少2026年中期报告完整现金流量表与资本开支明细，无法核验自由现金流口径及AI预付款规模，下一步应取得完整PDF并核对现金流量表。；缺少分部毛利率与经营利润数据，无法验证收入结构变化对利润率的因果链，下一步应提取分部业绩附注。；缺少2026年下半年及全年数据，无法判断资本开支与自由现金流是否为阶段性，下一步应跟踪三季报或全年业绩公告。；缺少资本开支的构成（算力、服务器、数据中心）与对应收入贡献，无法评估再投资回报率，下一步应查找管理层讨论中的AI投入产出披露。；缺少应收账款分客户类别的2026年中期数据，无法判断账龄上升的来源，下一步应核对中期报告附注23的完整分类。
+- paragraph: 当前视角没有可定位的论证。查看资料缺口后再研究。
+- paragraph: 资料缺口：缺少2026年中期报告完整现金流量表与资本开支明细，无法核验自由现金流口径及AI预付款规模，下一步应取得完整PDF并核对现金流量表。；缺少分部毛利率与经营利润数据，无法验证收入结构变化对利润率的因果链，下一步应提取分部业绩附注。；缺少2026年下半年及全年数据，无法判断资本开支与自由现金流是否为阶段性，下一步应跟踪三季报或全年业绩公告。；缺少资本开支的构成（算力、服务器、数据中心）与对应收入贡献，无法评估再投资回报率，下一步应查找管理层讨论中的AI投入产出披露。；缺少应收账款分客户类别的2026年中期数据，无法判断账龄上升的来源，下一步应核对中期报告附注23的完整分类。
+- paragraph: 待补专项证据
+- generic: 🎙 多维研究、反对证据与决策约束
+- heading "五个研究职责 · 分工论证与交叉质询" [level=3]
+- paragraph: 行业：按主营业务进一步细分 · 本次 AI 步骤 5（最多5步，单步可能重试）。四个专项研究职责后由反方交叉质询；可能使用同一模型，引用定位不等于独立语义核验。 研究框架标签不代表任何真实人物本人意见。
+- heading "产品与客户研究" [level=4]
+- paragraph: 研究状态：待核验 · 已定位论证 2
+- paragraph: 关键资料缺口：需要能直接反映客户复购率、留存率或续约率的运营数据（如云客户续约率、广告主复投率、付费会员留存曲线），现有材料仅有会计确认与账期信息，无法直接检验粘性。；需要按业务线拆分的收入与客户数、客单价数据，以判断增长来自客户数量扩张还是单客户价值提升。；需要营销服务、金融科技与云业务的应收账款逾期与坏账核销明细，以区分账龄右移是规模效应还是信用恶化。；需要递延收入与合同负债的余额及变动明细，以检验订阅制业务的客户留存假设是否被实际续约支持。；需要公司披露的产品定价调整、促销或补贴记录，以判断客户购买动机中价格因素与质量、品牌因素的相对权重。；需要第三方或行业层面的客户迁移、竞品替代数据，以检验迁移成本的实际水平，公司自身材料不足以单独证明。
+- paragraph: 腾讯对云服务按订阅期分期确认收入、对按量消费按客户实际使用量确认收入，说明云业务的客户购买行为以持续订阅和使用为基础，收入确认机制本身内含客户留存假设。
+- paragraph: 机制：订阅制下收入随服务期分摊，按量制下收入随使用量波动；两种模式都使收入与客户持续使用直接挂钩，但会计确认方式不能证明客户实际续约率。
+- paragraph: 替代解释：收入确认规则是会计准则要求，与客户是否续约无关；按量消费模式下客户可随时减少用量，收入确认方式不构成粘性证据。
+- paragraph: 验证：若披露的递延收入或合同负债增速持续低于云收入增速，说明订阅留存假设未获实际续约支持。
+- paragraph: 腾讯在收入确认中区分主要责任人与代理人，并以是否控制商品或服务、是否有定价自主权、是否主导供应商选择等作为判断标准，说明其部分业务以净额法确认收入，客户购买金额与实际计入收入的金额之间存在差额。
+- paragraph: 机制：主要责任人判断影响收入总额与净额，进而影响以收入为分母的客单价、抽成率等指标的可比性；净额法业务中客户交易规模不等于公司收入。
+- paragraph: 替代解释：主要责任人与代理人判断属于会计政策选择，不反映客户购买动机或粘性，对本研究问题的解释力有限。
+- paragraph: 验证：若公司披露各业务线总额与净额口径的拆分，且净额法业务占比很小，则该判断对客户行为分析的影响可忽略。
+- paragraph: 模型：—
+- paragraph: 引用及逻辑仍需人工核验
+- generic "展开论证与原文（2 条）"
+- heading "竞争与产业链研究" [level=4]
+- paragraph: 研究状态：待核验 · 已定位论证 4
+- paragraph: 关键资料缺口：同业对照缺失：需取得可比公司（如字节跳动广告加载率、阿里云与百度智能云收入及盈利口径、爱奇艺/芒果TV订阅用户与ARPU）同期同口径数据，才能检验“低加载率+高于行业增长”是否成立。；“above-industry revenue growth”与“much lower level than peers”未给出同业名单、统计期间与加载率定义，需公司或第三方披露具体口径。；云业务“profit at scale”缺少分部收入、毛利率与经营利润金额，需分部报告拆分以验证PaaS/SaaS占比与供应链优化的贡献权重。；算力采购预付款的绝对金额与账龄未披露，需现金流量表与附注中的预付款明细，以判断376亿元调整后自由现金流的可比性。；长视频与音乐“leading position”缺少份额百分比与付费用户数绝对值，需第三方（如QuestMobile、Sensor Tower）同期数据交叉验证。；供应商与授权方议价力：需披露内容版权采购成本、算力芯片供应集中度与采购承诺，以评估上游议价结构。；替代品与新进入者：需跟踪AI原生应用对用户时长的分流数据，以及小程序电商与短视频电商的GMV份额变化。
+- paragraph: 腾讯自述其营销服务广告加载率显著低于同业，同时该业务收入增速高于行业，说明其变现密度尚未用尽，份额扩张可能来自单位流量变现提升而非加载率提升。
+- paragraph: 机制：在广告库存（加载率）低于同业的前提下实现高于行业的收入增长，意味着增长来自eCPM、定向能力或库存质量，而非单纯增加广告位；若加载率维持低位，则未来变现空间构成潜在份额来源，但该机制依赖广告主预算与转化率。
+- paragraph: 替代解释：“above-industry”与“much lower than peers”均为公司自述且未给出同业名单、期间与口径，可能选取了加载率天然更高的短视频或电商平台作对照，不构成同口径竞争优势证据。
+- paragraph: 验证：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”的组合不再成立。
+- paragraph: 腾讯在长视频与音乐流媒体均自述维持中国市场领先地位且订阅用户同比增长，说明其内容订阅业务在用户端仍处扩张而非收缩阶段。
+- paragraph: 机制：订阅用户与ARPU同时增长意味着量价齐升，通常对应内容供给或定价权改善；但领先地位表述缺少份额数字，无法判断是绝对扩张还是相对位次不变。
+- paragraph: 替代解释：“leading position”为公司定性表述，未披露份额百分比与统计口径；用户增长也可能来自低价套餐或捆绑销售，ARPU与用户同时增长不排除促销结构变化。
+- paragraph: 验证：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+- paragraph: 腾讯云自述因AI工作负载需求上升、PaaS/SaaS贡献提高及供应链优化而实现规模化盈利，说明云业务的利润改善同时来自需求结构与成本端，而非单一提价。
+- paragraph: 机制：PaaS/SaaS占比提升改变收入结构，叠加供应链优化压低单位算力成本，二者共同推动云业务由亏损转向规模化盈利；该机制依赖AI需求持续与自研产品替代外采。
+- paragraph: 替代解释：“profit at scale”未给出金额与口径，且AI算力需求上升同时会推高折旧与采购支出，利润改善可能主要来自会计口径或一次性供应链议价，而非结构性。
+- paragraph: 验证：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+- paragraph: 腾讯在年报风险段落中自述行业竞争显著加剧、传统与跨界竞争者涌入，现有核心业务面临份额被侵蚀风险，说明公司自身将份额流失列为主要竞争风险之一。
+- paragraph: 机制：跨界竞争者进入会从流量、广告预算与人才三个环节分流，抬升获客与研发成本；风险披露属前瞻性表述，不证明侵蚀已发生。
+- paragraph: 替代解释：风险披露为治理报告的标准模板语言，可能为合规性表述而非对具体业务的实际判断，不能作为份额已被侵蚀的证据。
+- paragraph: 验证：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+- paragraph: 模型：—
+- paragraph: 引用及逻辑仍需人工核验
+- generic "展开论证与原文（4 条）"
+- heading "管理层与资本配置研究" [level=4]
+- paragraph: 研究状态：待核验 · 已定位论证 3
+- paragraph: 关键资料缺口：需要2025年报中董事酬金明细表（含奖金、股份支付）原文，以检验薪酬与业绩/每股指标的挂钩机制，当前材料仅有马化腾基本薪金一项。；需要回购公告与库存股变动数据（数量、金额、均价、注销与否），以判断回购是否增厚每股价值；当前两份材料均未提供回购条款原文。；需要关联交易章节原文（与Naspers/Prosus相关交易、定价政策、董事回避记录），以检验无报酬股东代表董事在关联决策中的实际作用。；需要资本开支与投资组合明细（分部资本开支、联营/合营投资增减、处置收益），以区分再投资回报与行业红利。；需要提名委员会2/4出席的具体原因披露或会议记录摘要，以判断是日程冲突还是治理投入不足。；需要管理层激励考核指标（奖金池与收入/利润/资本回报的挂钩规则）原文，当前仅有“依据保持不变”的表述，无法评估激励强度。
+- paragraph: 马化腾2026年年度基本薪金为人民币9,323,900元，且服务合约中确定薪酬（基本薪金与奖金）的依据保持不变，说明创始人薪酬结构在年度间缺乏可观察的调整。
+- paragraph: 机制：固定基本薪金加奖金的合约结构若长期不变，薪酬与每股价值或资本回报的挂钩程度无法从披露中判断；创始人持股本身构成激励，但现金薪酬条款不变意味着该维度不提供增量信号。
+- paragraph: 替代解释：创始人主要激励来自股权而非薪金，基本薪金不变不代表整体激励未变；奖金部分未披露具体金额与考核指标，不能推断激励弱化。
+- paragraph: 验证：若后续披露奖金与明确业绩指标挂钩或薪酬依据发生调整，则“缺乏可观察调整”的判断被推翻。
+- paragraph: 两名非执行董事Bekker与Searle均不领取董事袍金或酬金，且Searle同时担任Naspers Internet Listed Assets首席执行官并在多家Naspers关联公司任职，说明董事会中存在与大股东关联且无现金报酬的席位。
+- paragraph: 机制：无报酬的股东代表董事其激励来自委任方而非全体股东，关联交易与资本配置决策中可能存在利益取向差异；该机制在关联方交易或回购定价等事项上才具实际影响。
+- paragraph: 替代解释：非执行董事无报酬在南非/欧洲治理实践中常见，且年报称董事会成员之间不存在财务、业务、家族或其他重大关系，不能仅凭任职关系推断利益冲突。
+- paragraph: 验证：若关联交易审议中该等董事回避表决的记录显示其不参与相关决策，则利益取向差异的实际影响有限。
+- paragraph: 2025年内及至年报日董事会组成未发生任何变动，且独立非执行董事人数符合上市规则至少三分之一的要求，说明报告期内董事会结构稳定但未见新成员更替。
+- paragraph: 机制：董事会零变动降低过渡期治理摩擦，但也意味着继任梯队与视角更新在报告期内未通过董事会层面体现；该机制对长期资本配置判断的影响需结合董事任期年限评估。
+- paragraph: 替代解释：组成不变不等于未做继任准备，且独立董事任期与独立性已由提名委员会年度复核，稳定性本身可视为治理连续性的正面信号。
+- paragraph: 验证：若后续出现多名长期任职独立董事同时离任且无过渡安排，则稳定性判断转为继任风险证据。
+- paragraph: 模型：—
+- paragraph: 引用及逻辑仍需人工核验
+- generic "展开论证与原文（3 条）"
+- heading "财务与估值研究" [level=4]
+- paragraph: 研究状态：待补证据 · 已定位论证 0
+- paragraph: 关键资料缺口：2026年上半年经营活动现金生成总额及净利润到经营现金的完整调节表未在摘录中披露，无法计算净利润现金转换率。；2026年上半年资本开支付款中AI算力预付款的具体金额未披露，无法区分一次性预付与经常性资本开支。；公司未披露资本开支的分部投向（算力、数据中心、办公等），无法判断再投资对应的收入增量。；2026年上半年自由现金流全口径（含媒体内容与租赁付款）未在摘录中给出，仅有二季度单季数据。；缺少股本总数、回购与稀释数据，无法将自由现金流或利润折算为每股价值。；缺少加权平均资本成本、永续增长率等估值输入，无法进行DCF估值。；缺少2026年上半年借款与票据的到期结构与利率，无法评估净现金下降对财务成本的后续影响。；缺少营销服务、金融科技及企业服务分部的毛利率与资本占用数据，无法判断各业务再投资回报差异。
+- paragraph: 暂无可支持的新判断。待研究：2026年上半年经营活动现金生成总额及净利润到经营现金的完整调节表未在摘录中披露，无法计算净利润现金转换率。；2026年上半年资本开支付款中AI算力预付款的具体金额未披露，无法区分一次性预付与经常性资本开支。；公司未披露资本开支的分部投向（算力、数据中心、办公等），无法判断再投资对应的收入增量。；2026年上半年自由现金流全口径（含媒体内容与租赁付款）未在摘录中给出，仅有二季度单季数据。；缺少股本总数、回购与稀释数据，无法将自由现金流或利润折算为每股价值。；缺少加权平均资本成本、永续增长率等估值输入，无法进行DCF估值。；缺少2026年上半年借款与票据的到期结构与利率，无法评估净现金下降对财务成本的后续影响。；缺少营销服务、金融科技及企业服务分部的毛利率与资本占用数据，无法判断各业务再投资回报差异。
+- paragraph: 模型：—
+- paragraph: 引用及逻辑仍需人工核验
+- paragraph: 当前视角没有可定位的论证。查看资料缺口后再研究。
+- heading "反方交叉质询" [level=4]
+- paragraph: 研究状态：待核验 · 已定位论证 6
+- paragraph: 关键资料缺口：云业务合同负债/递延收入余额及同比变动、订阅与按量计费收入占比：用于检验“确认规则内含留存”是否被续约数据支持。；营销服务“above-industry”的同业名单、期间与加载率口径，以及eCPM或转化率数据：用于区分单位变现提升与库存结构性放量。；视频与音乐订阅用户绝对数、ARPU数值及套餐/捆绑结构：用于区分量价齐升与促销性增长。；云业务分部利润金额、毛利率与资本开支明细：用于区分结构性改善与一次性供应链议价或会计口径影响。；董事任期年限、提名委员会继任安排，以及关联交易中相关董事的回避表决记录：用于检验“零变动=稳定”与“无报酬关联席位=利益冲突”两种推论。
+- paragraph: 前序论点把云收入确认规则（订阅期分摊、按量计费）当作“内含客户留存假设”的证据，但同一摘录只描述确认时点与计量基础，未给出任何续约率、合同期限或客户流失数据，属事实到推论的跳跃。
+- paragraph: 机制：会计确认规则由准则与合同条款决定，收入随服务期或用量确认只说明计量方式；客户留存需由续约率、合同负债变动等独立数据检验，确认规则本身不构成粘性机制。
+- paragraph: 替代解释：待检验替代解释：按量计费部分收入随客户用量即时波动，若客户以按量为主，则收入确认方式反映的是用量弹性而非留存，前序“内含留存假设”可能把计量规则误读为商业粘性。
+- paragraph: 验证：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+- paragraph: 前序论点称净额法使“客户购买金额与实际计入收入之间存在差额”，但所引摘录只给出主要责任人判断标准，未披露任何业务线的总额/净额拆分或差额规模，差额存在性可接受，规模与对客单价指标的影响不可由该摘录推出。
+- paragraph: 机制：主要责任人判断决定总额或净额列报，从而影响收入分母；但影响幅度取决于净额法业务占比，该占比未在摘录中给出。
+- paragraph: 替代解释：待检验替代解释：净额法业务占比可能很小，则对客单价与抽成率可比性的影响可忽略，前序论点虽方向正确但解释力被高估。
+- paragraph: 验证：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+- paragraph: 前序论点由“广告加载率显著低于同业+收入增速高于行业”推出份额扩张来自单位流量变现提升，但摘录未给出同业名单、期间与口径，也未给出eCPM或转化率数据，因果链条中“变现密度未用尽”属未检验推论。
+- paragraph: 机制：低加载率下高增长可来自eCPM提升、库存质量或统计口径差异；若对照同业为加载率天然更高的平台，则“低加载率”不构成同口径优势。
+- paragraph: 替代解释：待检验替代解释：增长可能来自视频号等新库存的结构性放量或口径调整，而非既有流量的单位变现提升；公司自述未提供可验证的同业基准。
+- paragraph: 验证：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+- paragraph: 前序论点将“维持领先地位+订阅用户同比增长”读作内容订阅业务处于扩张阶段，但摘录无份额百分比、无用户绝对数、无ARPU数值，且“leading position”为定性自述，无法区分绝对扩张与相对位次不变。
+- paragraph: 机制：订阅用户增长可来自低价套餐、捆绑销售或促销结构变化；在位次不变的条件下，用户增长与ARPU变动方向可能相互抵消，不能单独证明内容供给或定价权改善。
+- paragraph: 替代解释：待检验替代解释：增长来自促销性定价或与运营商/生态捆绑，用户数上升而单位用户收入质量下降，则“扩张”判断需修正。
+- paragraph: 验证：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+- paragraph: 前序论点把云业务“profit at scale”归因于需求结构与供应链优化的结构性改善，但摘录未给出利润金额、毛利率或资本开支数据，且AI算力需求上升本身会推高折旧与采购支出，结构性归因尚未排除一次性因素。
+- paragraph: 机制：PaaS/SaaS占比提升改变收入结构，供应链优化压低单位成本，二者可推动盈利；但同一AI需求也抬升算力资本开支，净效应需资本开支与云收入增速对比检验。
+- paragraph: 替代解释：待检验替代解释：利润改善可能主要来自会计口径变化或一次性供应链议价，而非结构性；摘录未提供金额与口径，无法区分。
+- paragraph: 验证：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+- paragraph: 前序论点以风险段落中“份额可能被侵蚀”的表述作为公司自认竞争风险的主要证据，但该段为“may face the risks of”的前瞻性治理披露，不构成侵蚀已发生的观察，前序已自认此点，质询点在于其仍将该表述列为竞争链核心证据。
+- paragraph: 机制：风险披露为治理报告标准语言，其功能是提示不确定性而非记录已发生事实；将其作为竞争链证据需与实际份额、时长或费用率数据配对。
+- paragraph: 替代解释：待检验替代解释：该段可能为合规模板语言，与具体业务判断无关；亦可能确实反映管理层前瞻担忧，需用后续实际数据区分。
+- paragraph: 验证：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+- paragraph: 模型：—
+- paragraph: 引用及逻辑仍需人工核验
+- generic "展开论证与原文（6 条）"
+- generic "专项资料与执行状态"
+- heading "论点 1 · 腾讯对云服务按订阅期分期确认收入、对按量消费按客户实际使用量确认收入，说明云业务的客户购买行为以持续订阅和使用为基础，收入确认机制本身内含客户留存假设。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯对云服务按订阅期分期确认收入、对按量消费按客户实际使用量确认收入，说明云业务的客户购买行为以持续订阅和使用为基础，收入确认机制本身内含客户留存假设。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：订阅制下收入随服务期分摊，按量制下收入随使用量波动；两种模式都使收入与客户持续使用直接挂钩，但会计确认方式不能证明客户实际续约率。
+  - paragraph: 影响变量：云服务收入、递延收入、客户留存
+  - paragraph: 反对解释：收入确认规则是会计准则要求，与客户是否续约无关；按量消费模式下客户可随时减少用量，收入确认方式不构成粘性证据。
+  - paragraph: 观察指标：递延收入与合同负债余额变动及云收入增速对比，2026年报时检查
+  - paragraph: 推翻条件：若披露的递延收入或合同负债增速持续低于云收入增速，说明订阅留存假设未获实际续约支持。
+  - generic "论证定位与质询对应关系"
+  - blockquote: For cloud service contracts based on subscription for a specified service period, revenue is recognised ratably over the subscribed period as the services are delivered to customers. For cloud service provided on a consumption basis, revenue is recognised based on the customer utilisation of the cloud resources.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 167
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点把云收入确认规则（订阅期分摊、按量计费）当作“内含客户留存假设”的证据，但同一摘录只描述确认时点与计量基础，未给出任何续约率、合同期限或客户流失数据，属事实到推论的跳跃。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：会计确认规则由准则与合同条款决定，收入随服务期或用量确认只说明计量方式；客户留存需由续约率、合同负债变动等独立数据检验，确认规则本身不构成粘性机制。
+  - paragraph: 影响变量：云服务收入、合同负债/递延收入、客户续约率
+  - paragraph: 反对解释：待检验替代解释：按量计费部分收入随客户用量即时波动，若客户以按量为主，则收入确认方式反映的是用量弹性而非留存，前序“内含留存假设”可能把计量规则误读为商业粘性。
+  - paragraph: 观察指标：2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查
+  - paragraph: 推翻条件：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+  - generic "论证定位与质询对应关系"
+  - blockquote: For cloud service contracts based on subscription for a specified service period, revenue is recognised ratably over the subscribed period as the services are delivered to customers. For cloud service provided on a consumption basis, revenue is recognised based on the customer utilisation of the cloud resources.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 167
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 2 · 腾讯在收入确认中区分主要责任人与代理人，并以是否控制商品或服务、是否有定价自主权、是否主导供应商选择等作为判断标准，说明其部分业务以净额法确认收入，客户购买金额与实际计入收入的金额之间存在差额。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯在收入确认中区分主要责任人与代理人，并以是否控制商品或服务、是否有定价自主权、是否主导供应商选择等作为判断标准，说明其部分业务以净额法确认收入，客户购买金额与实际计入收入的金额之间存在差额。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：主要责任人判断影响收入总额与净额，进而影响以收入为分母的客单价、抽成率等指标的可比性；净额法业务中客户交易规模不等于公司收入。
+  - paragraph: 影响变量：收入口径、毛利率、平台交易规模
+  - paragraph: 反对解释：主要责任人与代理人判断属于会计政策选择，不反映客户购买动机或粘性，对本研究问题的解释力有限。
+  - paragraph: 观察指标：分部报告中总额法与净额法收入的拆分披露，2026年报时检查
+  - paragraph: 推翻条件：若公司披露各业务线总额与净额口径的拆分，且净额法业务占比很小，则该判断对客户行为分析的影响可忽略。
+  - generic "论证定位与质询对应关系"
+  - blockquote: The Group is a principal if it controls the specified product or service before that product or service is transferred to a customer or it has a right to direct others to provide the product or service to the customer on the Group ’s behalf.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 167
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点称净额法使“客户购买金额与实际计入收入之间存在差额”，但所引摘录只给出主要责任人判断标准，未披露任何业务线的总额/净额拆分或差额规模，差额存在性可接受，规模与对客单价指标的影响不可由该摘录推出。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：主要责任人判断决定总额或净额列报，从而影响收入分母；但影响幅度取决于净额法业务占比，该占比未在摘录中给出。
+  - paragraph: 影响变量：收入口径、毛利率、平台交易规模
+  - paragraph: 反对解释：待检验替代解释：净额法业务占比可能很小，则对客单价与抽成率可比性的影响可忽略，前序论点虽方向正确但解释力被高估。
+  - paragraph: 观察指标：2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查
+  - paragraph: 推翻条件：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+  - generic "论证定位与质询对应关系"
+  - blockquote: The Group is a principal if it controls the specified product or service before that product or service is transferred to a customer or it has a right to direct others to provide the product or service to the customer on the Group ’s behalf.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 167
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 3 · 腾讯自述其营销服务广告加载率显著低于同业，同时该业务收入增速高于行业，说明其变现密度尚未用尽，份额扩张可能来自单位流量变现提升而非加载率提升。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯自述其营销服务广告加载率显著低于同业，同时该业务收入增速高于行业，说明其变现密度尚未用尽，份额扩张可能来自单位流量变现提升而非加载率提升。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：在广告库存（加载率）低于同业的前提下实现高于行业的收入增长，意味着增长来自eCPM、定向能力或库存质量，而非单纯增加广告位；若加载率维持低位，则未来变现空间构成潜在份额来源，但该机制依赖广告主预算与转化率。
+  - paragraph: 影响变量：营销服务收入增速、广告加载率、eCPM
+  - paragraph: 反对解释：“above-industry”与“much lower than peers”均为公司自述且未给出同业名单、期间与口径，可能选取了加载率天然更高的短视频或电商平台作对照，不构成同口径竞争优势证据。
+  - paragraph: 观察指标：下一次年报中营销服务收入增速与广告加载率表述，以及是否首次披露可比同业口径，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”的组合不再成立。
+  - generic "论证定位与质询对应关系"
+  - blockquote: gn solution AIM+, delivering above-industry revenue growth in Marketing Services, while our ad load remained at a much lower level than peers’.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点由“广告加载率显著低于同业+收入增速高于行业”推出份额扩张来自单位流量变现提升，但摘录未给出同业名单、期间与口径，也未给出eCPM或转化率数据，因果链条中“变现密度未用尽”属未检验推论。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：低加载率下高增长可来自eCPM提升、库存质量或统计口径差异；若对照同业为加载率天然更高的平台，则“低加载率”不构成同口径优势。
+  - paragraph: 影响变量：营销服务收入增速、广告加载率、eCPM
+  - paragraph: 反对解释：待检验替代解释：增长可能来自视频号等新库存的结构性放量或口径调整，而非既有流量的单位变现提升；公司自述未提供可验证的同业基准。
+  - paragraph: 观察指标：下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+  - generic "论证定位与质询对应关系"
+  - blockquote: gn solution AIM+, delivering above-industry revenue growth in Marketing Services, while our ad load remained at a much lower level than peers’.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 4 · 腾讯在长视频与音乐流媒体均自述维持中国市场领先地位且订阅用户同比增长，说明其内容订阅业务在用户端仍处扩张而非收缩阶段。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯在长视频与音乐流媒体均自述维持中国市场领先地位且订阅用户同比增长，说明其内容订阅业务在用户端仍处扩张而非收缩阶段。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：订阅用户与ARPU同时增长意味着量价齐升，通常对应内容供给或定价权改善；但领先地位表述缺少份额数字，无法判断是绝对扩张还是相对位次不变。
+  - paragraph: 影响变量：视频与音乐订阅用户数、ARPU、内容成本
+  - paragraph: 反对解释：“leading position”为公司定性表述，未披露份额百分比与统计口径；用户增长也可能来自低价套餐或捆绑销售，ARPU与用户同时增长不排除促销结构变化。
+  - paragraph: 观察指标：下一次年报的订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Video maintained its leading position in China ’s long-form video market with year-on-year growth in video subscribers. Tencent Music extended its leading position in China ’s music streaming market with year-on-year growth in ARPU and subscribers.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点将“维持领先地位+订阅用户同比增长”读作内容订阅业务处于扩张阶段，但摘录无份额百分比、无用户绝对数、无ARPU数值，且“leading position”为定性自述，无法区分绝对扩张与相对位次不变。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：订阅用户增长可来自低价套餐、捆绑销售或促销结构变化；在位次不变的条件下，用户增长与ARPU变动方向可能相互抵消，不能单独证明内容供给或定价权改善。
+  - paragraph: 影响变量：视频与音乐订阅用户数、ARPU、内容成本
+  - paragraph: 反对解释：待检验替代解释：增长来自促销性定价或与运营商/生态捆绑，用户数上升而单位用户收入质量下降，则“扩张”判断需修正。
+  - paragraph: 观察指标：下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Video maintained its leading position in China ’s long-form video market with year-on-year growth in video subscribers. Tencent Music extended its leading position in China ’s music streaming market with year-on-year growth in ARPU and subscribers.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 5 · 腾讯云自述因AI工作负载需求上升、PaaS/SaaS贡献提高及供应链优化而实现规模化盈利，说明云业务的利润改善同时来自需求结构与成本端，而非单一提价。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯云自述因AI工作负载需求上升、PaaS/SaaS贡献提高及供应链优化而实现规模化盈利，说明云业务的利润改善同时来自需求结构与成本端，而非单一提价。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：PaaS/SaaS占比提升改变收入结构，叠加供应链优化压低单位算力成本，二者共同推动云业务由亏损转向规模化盈利；该机制依赖AI需求持续与自研产品替代外采。
+  - paragraph: 影响变量：云业务毛利率、PaaS/SaaS收入占比、算力采购成本
+  - paragraph: 反对解释：“profit at scale”未给出金额与口径，且AI算力需求上升同时会推高折旧与采购支出，利润改善可能主要来自会计口径或一次性供应链议价，而非结构性。
+  - paragraph: 观察指标：下一次中报/年报的资本开支与云业务相关收入增速对比，2026年8月后检查
+  - paragraph: 推翻条件：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Cloud achieved profit at scale due to increased enterprise demand for AI workloads, higher contributions from market-leading PaaS and SaaS products, and optimised supply chain.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点把云业务“profit at scale”归因于需求结构与供应链优化的结构性改善，但摘录未给出利润金额、毛利率或资本开支数据，且AI算力需求上升本身会推高折旧与采购支出，结构性归因尚未排除一次性因素。" [level=4]
+  - paragraph: 性质：分析推论 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：PaaS/SaaS占比提升改变收入结构，供应链优化压低单位成本，二者可推动盈利；但同一AI需求也抬升算力资本开支，净效应需资本开支与云收入增速对比检验。
+  - paragraph: 影响变量：云业务毛利率、PaaS/SaaS收入占比、资本开支
+  - paragraph: 反对解释：待检验替代解释：利润改善可能主要来自会计口径变化或一次性供应链议价，而非结构性；摘录未提供金额与口径，无法区分。
+  - paragraph: 观察指标：2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查
+  - paragraph: 推翻条件：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Tencent Cloud achieved profit at scale due to increased enterprise demand for AI workloads, higher contributions from market-leading PaaS and SaaS products, and optimised supply chain.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 6
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 6 · 腾讯在年报风险段落中自述行业竞争显著加剧、传统与跨界竞争者涌入，现有核心业务面临份额被侵蚀风险，说明公司自身将份额流失列为主要竞争风险之一。" [level=3]
+- paragraph: 有 1 条针对性质询；分歧仍须核验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "腾讯在年报风险段落中自述行业竞争显著加剧、传统与跨界竞争者涌入，现有核心业务面临份额被侵蚀风险，说明公司自身将份额流失列为主要竞争风险之一。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：跨界竞争者进入会从流量、广告预算与人才三个环节分流，抬升获客与研发成本；风险披露属前瞻性表述，不证明侵蚀已发生。
+  - paragraph: 影响变量：市场份额、销售及研发费用率、用户时长
+  - paragraph: 反对解释：风险披露为治理报告的标准模板语言，可能为合规性表述而非对具体业务的实际判断，不能作为份额已被侵蚀的证据。
+  - paragraph: 观察指标：下一次年报的用户时长增速与营销服务份额相关表述，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+  - generic "论证定位与质询对应关系"
+  - blockquote: he industry has become significantly more challenging. On the other hand, the transformation of business models driven by technological advancements has attracted the influx of traditional and cross-border competitors. The existing core business may face the risks of erosion in market share and rapid development of industry may lead to the risk of being unable to keep up with the market layout of emerging fields
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 106
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "前序论点以风险段落中“份额可能被侵蚀”的表述作为公司自认竞争风险的主要证据，但该段为“may face the risks of”的前瞻性治理披露，不构成侵蚀已发生的观察，前序已自认此点，质询点在于其仍将该表述列为竞争链核心证据。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：风险披露为治理报告标准语言，其功能是提示不确定性而非记录已发生事实；将其作为竞争链证据需与实际份额、时长或费用率数据配对。
+  - paragraph: 影响变量：市场份额、用户时长、销售及研发费用率
+  - paragraph: 反对解释：待检验替代解释：该段可能为合规模板语言，与具体业务判断无关；亦可能确实反映管理层前瞻担忧，需用后续实际数据区分。
+  - paragraph: 观察指标：下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+  - generic "论证定位与质询对应关系"
+  - blockquote: he industry has become significantly more challenging. On the other hand, the transformation of business models driven by technological advancements has attracted the influx of traditional and cross-border competitors. The existing core business may face the risks of erosion in market share and rapid development of industry may lead to the risk of being unable to keep up with the market layout of emerging fields
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 106
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "论点 7 · 马化腾2026年年度基本薪金为人民币9,323,900元，且服务合约中确定薪酬（基本薪金与奖金）的依据保持不变，说明创始人薪酬结构在年度间缺乏可观察的调整。" [level=3]
+- paragraph: 尚无针对性质询，不能视为已经通过反方检验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "马化腾2026年年度基本薪金为人民币9,323,900元，且服务合约中确定薪酬（基本薪金与奖金）的依据保持不变，说明创始人薪酬结构在年度间缺乏可观察的调整。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：未提供
+  - paragraph: 推导：固定基本薪金加奖金的合约结构若长期不变，薪酬与每股价值或资本回报的挂钩程度无法从披露中判断；创始人持股本身构成激励，但现金薪酬条款不变意味着该维度不提供增量信号。
+  - paragraph: 影响变量：管理层激励、代理成本、每股价值增厚
+  - paragraph: 反对解释：创始人主要激励来自股权而非薪金，基本薪金不变不代表整体激励未变；奖金部分未披露具体金额与考核指标，不能推断激励弱化。
+  - paragraph: 观察指标：2026年报薪酬报告中的董事酬金明细与奖金考核依据，2027年4月前后检查
+  - paragraph: 推翻条件：若后续披露奖金与明确业绩指标挂钩或薪酬依据发生调整，则“缺乏可观察调整”的判断被推翻。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Mr Ma is entitled to an annual base salary of RMB9,323,900 for the year 2026 which was covered by the current service contract with the Company and the basis of determining his emoluments including the base salary and bonus as set out in the service contract remained the same.
+  - paragraph:
+    - text: 出处：
+    - link "https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf ↗":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · PDF 页 112
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- paragraph: 需要反方核对原始材料、替代解释与失效条件。
+- heading "论点 8 · 两名非执行董事Bekker与Searle均不领取董事袍金或酬金，且Searle同时担任Naspers Internet Listed Assets首席执行官并在多家Naspers关联公司任职，说明董事会中存在与大股东关联且无现金报酬的席位。" [level=3]
+- paragraph: 尚无针对性质询，不能视为已经通过反方检验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "两名非执行董事Bekker与Searle均不领取董事袍金或酬金，且Searle同时担任Naspers Internet Listed Assets首席执行官并在多家Naspers关联公司任职，说明董事会中存在与大股东关联且无现金报酬的席位。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：未提供
+  - paragraph: 推导：无报酬的股东代表董事其激励来自委任方而非全体股东，关联交易与资本配置决策中可能存在利益取向差异；该机制在关联方交易或回购定价等事项上才具实际影响。
+  - paragraph: 影响变量：关联交易治理、大股东与少数股东利益一致性
+  - paragraph: 反对解释：非执行董事无报酬在南非/欧洲治理实践中常见，且年报称董事会成员之间不存在财务、业务、家族或其他重大关系，不能仅凭任职关系推断利益冲突。
+  - blockquote: 相反证据原文：There is no relationship (including financial, business, family or other material/relevant relationship(s)) among members of the Board.
+  - paragraph:
+    - link "相反证据来源 ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+  - paragraph: 观察指标：2026年报关联交易章节的董事回避与独立财务顾问意见，2027年4月前后检查
+  - paragraph: 推翻条件：若关联交易审议中该等董事回避表决的记录显示其不参与相关决策，则利益取向差异的实际影响有限。
+  - generic "论证定位与质询对应关系"
+  - blockquote: Mr Searle as a non-executive director is not entitled to any director ’s fee or emoluments.
+  - paragraph:
+    - text: 出处：
+    - link "https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf ↗":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · PDF 页 112
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- paragraph: 需要反方核对原始材料、替代解释与失效条件。
+- heading "论点 9 · 2025年内及至年报日董事会组成未发生任何变动，且独立非执行董事人数符合上市规则至少三分之一的要求，说明报告期内董事会结构稳定但未见新成员更替。" [level=3]
+- paragraph: 尚无针对性质询，不能视为已经通过反方检验
+- heading "支持依据与成立条件" [level=4]
+- generic "展开论证与原文（1 条）"
+- article:
+  - heading "2025年内及至年报日董事会组成未发生任何变动，且独立非执行董事人数符合上市规则至少三分之一的要求，说明报告期内董事会结构稳定但未见新成员更替。" [level=4]
+  - paragraph: 性质：原文观察 · 财务或来源日期：2026-04-09
+  - paragraph: 推导：董事会零变动降低过渡期治理摩擦，但也意味着继任梯队与视角更新在报告期内未通过董事会层面体现；该机制对长期资本配置判断的影响需结合董事任期年限评估。
+  - paragraph: 影响变量：继任风险、董事会独立性、治理连续性
+  - paragraph: 反对解释：组成不变不等于未做继任准备，且独立董事任期与独立性已由提名委员会年度复核，稳定性本身可视为治理连续性的正面信号。
+  - paragraph: 观察指标：2026年报董事名单变动与提名委员会对独立董事任期的复核结论，2027年4月前后检查
+  - paragraph: 推翻条件：若后续出现多名长期任职独立董事同时离任且无过渡安排，则稳定性判断转为继任风险证据。
+  - generic "论证定位与质询对应关系"
+  - blockquote: During the year ended 31 December 2025 and up to the date of this annual report, there have been no changes to the composition of the Board.
+  - paragraph:
+    - text: 出处：
+    - link "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf ↗":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · PDF 页 90
+  - paragraph: 原文连续摘录已定位；因果推论待核验
+- heading "针对这条论点的反方质询" [level=4]
+- paragraph: 需要反方核对原始材料、替代解释与失效条件。
+- heading "下一步验证任务" [level=3]
+- paragraph: 行动：逐项开展实践检验 · 仓位 请在仓位模块单独设置风险预算
+- paragraph: 观察：2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查
+- paragraph: 推翻条件：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查
+- paragraph: 推翻条件：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查
+- paragraph: 推翻条件：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查
+- paragraph: 推翻条件：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查
+- paragraph: 推翻条件：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查
+- paragraph: 推翻条件：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：递延收入与合同负债余额变动及云收入增速对比，2026年报时检查
+- paragraph: 推翻条件：若披露的递延收入或合同负债增速持续低于云收入增速，说明订阅留存假设未获实际续约支持。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 观察：分部报告中总额法与净额法收入的拆分披露，2026年报时检查
+- paragraph: 推翻条件：若公司披露各业务线总额与净额口径的拆分，且净额法业务占比很小，则该判断对客户行为分析的影响可忽略。
+- paragraph: 依据：https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+- paragraph: 当前视角没有可定位的论证。查看资料缺口后再研究。
+- paragraph: ⛔ 止损 未推导 · 🎯 止盈 未推导
+- heading "分歧与资料缺口" [level=3]
+- generic: —
+- text: "? ·"
+- heading "尚未解决的关键分歧" [level=2]
+- paragraph: 论点：腾讯对云服务按订阅期分期确认收入、对按量消费按客户实际使用量确认收入，说明云业务的客户购买行为以持续订阅和使用为基础，收入确认机制本身内含客户留存假设。
+- paragraph: 质询：前序论点把云收入确认规则（订阅期分摊、按量计费）当作“内含客户留存假设”的证据，但同一摘录只描述确认时点与计量基础，未给出任何续约率、合同期限或客户流失数据，属事实到推论的跳跃。
+- paragraph: 检验：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+- paragraph: 观察：2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查
+- paragraph: 论点：腾讯在收入确认中区分主要责任人与代理人，并以是否控制商品或服务、是否有定价自主权、是否主导供应商选择等作为判断标准，说明其部分业务以净额法确认收入，客户购买金额与实际计入收入的金额之间存在差额。
+- paragraph: 质询：前序论点称净额法使“客户购买金额与实际计入收入之间存在差额”，但所引摘录只给出主要责任人判断标准，未披露任何业务线的总额/净额拆分或差额规模，差额存在性可接受，规模与对客单价指标的影响不可由该摘录推出。
+- paragraph: 检验：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+- paragraph: 观察：2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查
+- paragraph: 论点：腾讯自述其营销服务广告加载率显著低于同业，同时该业务收入增速高于行业，说明其变现密度尚未用尽，份额扩张可能来自单位流量变现提升而非加载率提升。
+- paragraph: 质询：前序论点由“广告加载率显著低于同业+收入增速高于行业”推出份额扩张来自单位流量变现提升，但摘录未给出同业名单、期间与口径，也未给出eCPM或转化率数据，因果链条中“变现密度未用尽”属未检验推论。
+- paragraph: 检验：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+- paragraph: 观察：下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查
+- paragraph: 论点：腾讯在长视频与音乐流媒体均自述维持中国市场领先地位且订阅用户同比增长，说明其内容订阅业务在用户端仍处扩张而非收缩阶段。
+- paragraph: 质询：前序论点将“维持领先地位+订阅用户同比增长”读作内容订阅业务处于扩张阶段，但摘录无份额百分比、无用户绝对数、无ARPU数值，且“leading position”为定性自述，无法区分绝对扩张与相对位次不变。
+- paragraph: 检验：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+- paragraph: 观察：下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查
+- paragraph: 论点：腾讯云自述因AI工作负载需求上升、PaaS/SaaS贡献提高及供应链优化而实现规模化盈利，说明云业务的利润改善同时来自需求结构与成本端，而非单一提价。
+- paragraph: 质询：前序论点把云业务“profit at scale”归因于需求结构与供应链优化的结构性改善，但摘录未给出利润金额、毛利率或资本开支数据，且AI算力需求上升本身会推高折旧与采购支出，结构性归因尚未排除一次性因素。
+- paragraph: 检验：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+- paragraph: 观察：2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查
+- paragraph: 论点：腾讯在年报风险段落中自述行业竞争显著加剧、传统与跨界竞争者涌入，现有核心业务面临份额被侵蚀风险，说明公司自身将份额流失列为主要竞争风险之一。
+- paragraph: 质询：前序论点以风险段落中“份额可能被侵蚀”的表述作为公司自认竞争风险的主要证据，但该段为“may face the risks of”的前瞻性治理披露，不构成侵蚀已发生的观察，前序已自认此点，质询点在于其仍将该表述列为竞争链核心证据。
+- paragraph: 检验：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+- paragraph: 观察：下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查
+- heading "下一步实践检验" [level=2]
+- list:
+  - listitem: 2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查；推翻条件：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+  - listitem: 2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查；推翻条件：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+  - listitem: 下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查；推翻条件：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+  - listitem: 下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查；推翻条件：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+  - listitem: 2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查；推翻条件：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+  - listitem: 下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查；推翻条件：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+  - listitem: 递延收入与合同负债余额变动及云收入增速对比，2026年报时检查；推翻条件：若披露的递延收入或合同负债增速持续低于云收入增速，说明订阅留存假设未获实际续约支持。
+  - listitem: 分部报告中总额法与净额法收入的拆分披露，2026年报时检查；推翻条件：若公司披露各业务线总额与净额口径的拆分，且净额法业务占比很小，则该判断对客户行为分析的影响可忽略。
+- paragraph: 证据缺口：
+- list:
+  - listitem: 产品与客户研究：需要能直接反映客户复购率、留存率或续约率的运营数据（如云客户续约率、广告主复投率、付费会员留存曲线），现有材料仅有会计确认与账期信息，无法直接检验粘性。
+  - listitem: 产品与客户研究：需要按业务线拆分的收入与客户数、客单价数据，以判断增长来自客户数量扩张还是单客户价值提升。
+  - listitem: 产品与客户研究：需要营销服务、金融科技与云业务的应收账款逾期与坏账核销明细，以区分账龄右移是规模效应还是信用恶化。
+  - listitem: 产品与客户研究：需要递延收入与合同负债的余额及变动明细，以检验订阅制业务的客户留存假设是否被实际续约支持。
+  - listitem: 产品与客户研究：需要公司披露的产品定价调整、促销或补贴记录，以判断客户购买动机中价格因素与质量、品牌因素的相对权重。
+  - listitem: 产品与客户研究：需要第三方或行业层面的客户迁移、竞品替代数据，以检验迁移成本的实际水平，公司自身材料不足以单独证明。
+  - listitem: 竞争与产业链研究：同业对照缺失：需取得可比公司（如字节跳动广告加载率、阿里云与百度智能云收入及盈利口径、爱奇艺/芒果TV订阅用户与ARPU）同期同口径数据，才能检验“低加载率+高于行业增长”是否成立。
+  - listitem: 竞争与产业链研究：“above-industry revenue growth”与“much lower level than peers”未给出同业名单、统计期间与加载率定义，需公司或第三方披露具体口径。
+  - listitem: 竞争与产业链研究：云业务“profit at scale”缺少分部收入、毛利率与经营利润金额，需分部报告拆分以验证PaaS/SaaS占比与供应链优化的贡献权重。
+  - listitem: 竞争与产业链研究：算力采购预付款的绝对金额与账龄未披露，需现金流量表与附注中的预付款明细，以判断376亿元调整后自由现金流的可比性。
+  - listitem: 竞争与产业链研究：长视频与音乐“leading position”缺少份额百分比与付费用户数绝对值，需第三方（如QuestMobile、Sensor Tower）同期数据交叉验证。
+  - listitem: 竞争与产业链研究：供应商与授权方议价力：需披露内容版权采购成本、算力芯片供应集中度与采购承诺，以评估上游议价结构。
+  - listitem: 竞争与产业链研究：替代品与新进入者：需跟踪AI原生应用对用户时长的分流数据，以及小程序电商与短视频电商的GMV份额变化。
+  - listitem: 管理层与资本配置研究：需要2025年报中董事酬金明细表（含奖金、股份支付）原文，以检验薪酬与业绩/每股指标的挂钩机制，当前材料仅有马化腾基本薪金一项。
+  - listitem: 管理层与资本配置研究：需要回购公告与库存股变动数据（数量、金额、均价、注销与否），以判断回购是否增厚每股价值；当前两份材料均未提供回购条款原文。
+  - listitem: 管理层与资本配置研究：需要关联交易章节原文（与Naspers/Prosus相关交易、定价政策、董事回避记录），以检验无报酬股东代表董事在关联决策中的实际作用。
+  - listitem: 管理层与资本配置研究：需要资本开支与投资组合明细（分部资本开支、联营/合营投资增减、处置收益），以区分再投资回报与行业红利。
+  - listitem: 管理层与资本配置研究：需要提名委员会2/4出席的具体原因披露或会议记录摘要，以判断是日程冲突还是治理投入不足。
+  - listitem: 管理层与资本配置研究：需要管理层激励考核指标（奖金池与收入/利润/资本回报的挂钩规则）原文，当前仅有“依据保持不变”的表述，无法评估激励强度。
+  - listitem: 财务与估值研究：2026年上半年经营活动现金生成总额及净利润到经营现金的完整调节表未在摘录中披露，无法计算净利润现金转换率。
+  - listitem: 财务与估值研究：2026年上半年资本开支付款中AI算力预付款的具体金额未披露，无法区分一次性预付与经常性资本开支。
+  - listitem: 财务与估值研究：公司未披露资本开支的分部投向（算力、数据中心、办公等），无法判断再投资对应的收入增量。
+  - listitem: 财务与估值研究：2026年上半年自由现金流全口径（含媒体内容与租赁付款）未在摘录中给出，仅有二季度单季数据。
+  - listitem: 财务与估值研究：缺少股本总数、回购与稀释数据，无法将自由现金流或利润折算为每股价值。
+  - listitem: 财务与估值研究：缺少加权平均资本成本、永续增长率等估值输入，无法进行DCF估值。
+  - listitem: 财务与估值研究：缺少2026年上半年借款与票据的到期结构与利率，无法评估净现金下降对财务成本的后续影响。
+  - listitem: 财务与估值研究：缺少营销服务、金融科技及企业服务分部的毛利率与资本占用数据，无法判断各业务再投资回报差异。
+  - listitem: 反方交叉质询：云业务合同负债/递延收入余额及同比变动、订阅与按量计费收入占比：用于检验“确认规则内含留存”是否被续约数据支持。
+  - listitem: 反方交叉质询：营销服务“above-industry”的同业名单、期间与加载率口径，以及eCPM或转化率数据：用于区分单位变现提升与库存结构性放量。
+  - listitem: 反方交叉质询：视频与音乐订阅用户绝对数、ARPU数值及套餐/捆绑结构：用于区分量价齐升与促销性增长。
+  - listitem: 反方交叉质询：云业务分部利润金额、毛利率与资本开支明细：用于区分结构性改善与一次性供应链议价或会计口径影响。
+  - listitem: 反方交叉质询：董事任期年限、提名委员会继任安排，以及关联交易中相关董事的回避表决记录：用于检验“零变动=稳定”与“无报酬关联席位=利益冲突”两种推论。
+- paragraph: 当前视角没有可定位的论证。查看资料缺口后再研究。
+- generic: —
+- heading "研究决策卡 · 依据、反证与下一步" [level=3]
+- heading "待核验研究观点" [level=2]
+- paragraph: 预测概率：尚不可评估 · 仓位：由组合风险预算单独计算
+- heading "尚未解决的关键分歧" [level=2]
+- paragraph: 论点：腾讯对云服务按订阅期分期确认收入、对按量消费按客户实际使用量确认收入，说明云业务的客户购买行为以持续订阅和使用为基础，收入确认机制本身内含客户留存假设。
+- paragraph: 质询：前序论点把云收入确认规则（订阅期分摊、按量计费）当作“内含客户留存假设”的证据，但同一摘录只描述确认时点与计量基础，未给出任何续约率、合同期限或客户流失数据，属事实到推论的跳跃。
+- paragraph: 检验：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+- paragraph: 观察：2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查
+- paragraph: 论点：腾讯在收入确认中区分主要责任人与代理人，并以是否控制商品或服务、是否有定价自主权、是否主导供应商选择等作为判断标准，说明其部分业务以净额法确认收入，客户购买金额与实际计入收入的金额之间存在差额。
+- paragraph: 质询：前序论点称净额法使“客户购买金额与实际计入收入之间存在差额”，但所引摘录只给出主要责任人判断标准，未披露任何业务线的总额/净额拆分或差额规模，差额存在性可接受，规模与对客单价指标的影响不可由该摘录推出。
+- paragraph: 检验：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+- paragraph: 观察：2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查
+- paragraph: 论点：腾讯自述其营销服务广告加载率显著低于同业，同时该业务收入增速高于行业，说明其变现密度尚未用尽，份额扩张可能来自单位流量变现提升而非加载率提升。
+- paragraph: 质询：前序论点由“广告加载率显著低于同业+收入增速高于行业”推出份额扩张来自单位流量变现提升，但摘录未给出同业名单、期间与口径，也未给出eCPM或转化率数据，因果链条中“变现密度未用尽”属未检验推论。
+- paragraph: 检验：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+- paragraph: 观察：下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查
+- paragraph: 论点：腾讯在长视频与音乐流媒体均自述维持中国市场领先地位且订阅用户同比增长，说明其内容订阅业务在用户端仍处扩张而非收缩阶段。
+- paragraph: 质询：前序论点将“维持领先地位+订阅用户同比增长”读作内容订阅业务处于扩张阶段，但摘录无份额百分比、无用户绝对数、无ARPU数值，且“leading position”为定性自述，无法区分绝对扩张与相对位次不变。
+- paragraph: 检验：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+- paragraph: 观察：下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查
+- paragraph: 论点：腾讯云自述因AI工作负载需求上升、PaaS/SaaS贡献提高及供应链优化而实现规模化盈利，说明云业务的利润改善同时来自需求结构与成本端，而非单一提价。
+- paragraph: 质询：前序论点把云业务“profit at scale”归因于需求结构与供应链优化的结构性改善，但摘录未给出利润金额、毛利率或资本开支数据，且AI算力需求上升本身会推高折旧与采购支出，结构性归因尚未排除一次性因素。
+- paragraph: 检验：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+- paragraph: 观察：2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查
+- paragraph: 论点：腾讯在年报风险段落中自述行业竞争显著加剧、传统与跨界竞争者涌入，现有核心业务面临份额被侵蚀风险，说明公司自身将份额流失列为主要竞争风险之一。
+- paragraph: 质询：前序论点以风险段落中“份额可能被侵蚀”的表述作为公司自认竞争风险的主要证据，但该段为“may face the risks of”的前瞻性治理披露，不构成侵蚀已发生的观察，前序已自认此点，质询点在于其仍将该表述列为竞争链核心证据。
+- paragraph: 检验：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+- paragraph: 观察：下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查
+- heading "下一步实践检验" [level=2]
+- list:
+  - listitem: 2026年报中合同负债与递延收入余额变动对比云收入增速，2027年4月前后检查；推翻条件：若年报或中报披露合同负债/递延收入增速持续低于云收入增速，或披露续约率下降，则“确认规则内含留存”的推论不成立。
+  - listitem: 2026年报分部报告是否披露总额/净额拆分，2027年4月前后检查；推翻条件：若分部报告披露净额法收入占比极低，则该判断对客户行为分析的解释力应下调。
+  - listitem: 下一次年报营销服务收入增速与加载率表述，及是否首次披露可比同业口径，2027年4月前后检查；推翻条件：若后续披露显示同业加载率同期下降或腾讯加载率已接近可比平台，则“低加载率+高增长”组合不再成立。
+  - listitem: 下一次年报订阅用户数与ARPU具体数值及内容成本占收入比，2027年4月前后检查；推翻条件：若后续披露订阅用户增长停滞或ARPU下滑，或第三方份额数据显示位次变化，则该判断被削弱。
+  - listitem: 2026年报资本开支与云业务相关收入增速对比，2027年4月前后检查；推翻条件：若后续分部披露显示云业务毛利率回落或资本开支增速持续高于云收入增速，则结构性改善判断不成立。
+  - listitem: 下一次年报用户时长增速与营销服务份额相关表述，2027年4月前后检查；推翻条件：若后续披露的用户时长、广告份额或游戏流水数据显示稳定或上升，则该风险表述未兑现。
+  - listitem: 递延收入与合同负债余额变动及云收入增速对比，2026年报时检查；推翻条件：若披露的递延收入或合同负债增速持续低于云收入增速，说明订阅留存假设未获实际续约支持。
+  - listitem: 分部报告中总额法与净额法收入的拆分披露，2026年报时检查；推翻条件：若公司披露各业务线总额与净额口径的拆分，且净额法业务占比很小，则该判断对客户行为分析的影响可忽略。
+- paragraph: 研究意见不等于独立证据；未进行样本外概率校准，不显示投资胜率。
+- generic: ⑨ 公司与宏观关联
+- paragraph: 完整宏观观察、未来年度预测、情景传导和历史检验已合并到研究工作台的经济预测栏目。
+- link "进入经济预测 →":
+  - /url: /economy
+- text: ⑩ 数据记录中心
+- generic: 采集 → 归档 → 佐证 → 闭环
+- button "📥 采集新闻/研报"
+- text: 自动抓取东方财富个股新闻（A股/港股/美股）与券商研报（A股），按标题+日期去重入库
+- paragraph: 为什么需要它：财报只告诉你上个季度发生了什么；新闻、门店动销、价格与库存告诉你现在正在发生什么。 判断「核心产品 / 竞品还卖不卖得动」，靠的正是这些财报之外的证据。每条记录都保留原文链接，可自行点开核对。 不同行业关注指标不同：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。
+- heading "📚 证据库" [level=3]: 📚 证据库
+- combobox:
+  - option "全部类型" [selected]
+  - option "新闻"
+  - option "券商研报"
+  - option "一手观察"
+- combobox:
+  - option "近 90 天"
+  - option "近 180 天" [selected]
+  - option "近 1 年"
+- heading "✍️ 录入一手观察" [level=3]
+- text: 标题
+- textbox "标题":
+  - /placeholder: 例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研
+- text: 内容
+- textbox "内容":
+  - /placeholder: 例：核心产品缺货，店员称补货周期2周；竞品专区人流相对较弱。请替换为你在跟踪的具体行业/公司现象。
+- textbox
+- textbox "来源（本人到店/朋友转述…）"
+- text: 原文链接（可选）
+- textbox "原文链接（可选）":
+  - /placeholder: https://...
+- button "＋ 存入证据库"
+- paragraph: 系统会自动标注情绪与可信度；用户录入的证据权重低于财报与研报，用于提示而非定论。
+- heading "📈 录入结构化指标" [level=3]
+- textbox "指标名，例：产品二手溢价率 / 渠道库存天数 / 客户集中度"
+- spinbutton
+- textbox "单位 %/家/万件"
+- textbox
+- button "＋ 记录"
+- paragraph: 单点数字没有意义，趋势才有。同一个指标累计 4 个以上观测点后，专家流水线会自动把它作为「放量期/退潮期」证据引入。提示：消费看动销/库存/溢价，科技看产能/订单/客户集中度，资源看价格/运费/库存。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

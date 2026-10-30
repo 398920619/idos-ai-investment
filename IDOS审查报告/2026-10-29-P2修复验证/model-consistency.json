@@ -1,0 +1,10 @@
+{
+  "same_stock": true,
+  "same_valuation": true,
+  "same_industry_model_outputs": true,
+  "p50_before": 582.72815,
+  "p50_after": 582.72815,
+  "industry_pe_before": null,
+  "industry_pe_after": 13.1,
+  "industry_note_after": "当前 PE≈13.1 低于预设框架带 [15, 35]；该带不是行业统计，不能据此判断低估。 财报保留 CNY 原币，估值展示 HKD；EPS按同一快照参考汇率换算后比较：1 CNY = 1.176806 HKD，欧洲央行 ECB，日期 2026-10-28。参考汇率非可成交汇率。"
+}

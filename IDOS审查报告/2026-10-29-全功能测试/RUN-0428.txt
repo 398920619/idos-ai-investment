@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dhKind",
+    "label": "",
+    "placeholder": "",
+    "type": "select-one"
+  },
+  {
+    "id": "dhDays",
+    "label": "",
+    "placeholder": "",
+    "type": "select-one"
+  },
+  {
+    "id": "dhTitle",
+    "label": "标题",
+    "placeholder": "例：华东某门店周末排队约40分钟 / 行业展会客流 / 供应商调研",
+    "type": "text"
+  },
+  {
+    "id": "dhContent",
+    "label": "内容",
+    "placeholder": "例：核心产品缺货，店员称补货周期2周；竞品专区人流相对较弱。请替换为你观察到的具体行业/公司现象。",
+    "type": "textarea"
+  },
+  {
+    "id": "dhDate",
+    "label": "",
+    "placeholder": "",
+    "type": "date"
+  },
+  {
+    "id": "dhSource",
+    "label": "",
+    "placeholder": "来源（本人到店/朋友转述…）",
+    "type": "text"
+  },
+  {
+    "id": "dhUrl",
+    "label": "原文链接（可选）",
+    "placeholder": "https://...",
+    "type": "text"
+  },
+  {
+    "id": "dhMetric",
+    "label": "",
+    "placeholder": "例：产品二手溢价率 / 渠道库存天数 / 客户集中度 / 产能利用率",
+    "type": "text"
+  },
+  {
+    "id": "dhValue",
+    "label": "",
+    "placeholder": "数值",
+    "type": "number"
+  },
+  {
+    "id": "dhUnit",
+    "label": "",
+    "placeholder": "单位 %/家/万件",
+    "type": "text"
+  },
+  {
+    "id": "dhMDate",
+    "label": "",
+    "placeholder": "",
+    "type": "date"
+  }
+]

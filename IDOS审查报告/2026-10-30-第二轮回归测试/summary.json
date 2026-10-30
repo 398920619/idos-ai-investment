@@ -1,0 +1,28 @@
+{
+  "inventory": 42,
+  "browser_executed": 41,
+  "passed": 28,
+  "failed": 13,
+  "blocked": 1,
+  "not_tested": 0,
+  "not_applicable": 0,
+  "prior_fix_cases": 16,
+  "prior_fix_cases_passed": 16,
+  "previous_issue_groups_reproduced": 7,
+  "previous_issue_failed_cases": 12,
+  "new_issue_groups": 1,
+  "total_issue_groups": 8,
+  "severity": {
+    "P1": 2,
+    "P2": 5,
+    "P3": 1
+  },
+  "automated": {
+    "frontend": 355,
+    "backend": 800,
+    "upgrade": 28,
+    "total": 1183
+  },
+  "scope_note": "41 browser checks include one health-page check and one standalone component scenario; not exhaustive whole-product certification.",
+  "source_files_modified": []
+}

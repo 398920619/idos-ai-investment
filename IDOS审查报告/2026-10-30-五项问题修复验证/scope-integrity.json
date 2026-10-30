@@ -1,0 +1,26 @@
+{
+  "modified_existing_files": [
+    "idos_app/backend/local_store.py",
+    "idos_app/backend/research_ops.py",
+    "idos_app/static/risk-form.js",
+    "idos_app/static/studio.js",
+    "idos_app/static/studio.html",
+    "idos_app/backend/tests/test_review_fixes.py",
+    "idos_app/static/tests/p1-input-state.test.cjs"
+  ],
+  "financial_calculation_modules_unchanged": [
+    "idos_app/backend/valuation.py",
+    "idos_app/backend/unified_valuation.py",
+    "idos_app/backend/valuation_currency.py",
+    "idos_app/backend/hk_fx.py",
+    "idos_app/upgrade/engine.py",
+    "idos_app/upgrade/data_bridge.py",
+    "idos_app/backend/portfolio_risk.py",
+    "idos_app/backend/research_report.py"
+  ],
+  "new_files": [
+    "idos_app/static/tests/studio-races.test.cjs",
+    "idos_app/backend/tests/test_forecast_idempotency.py"
+  ],
+  "preexisting_user_changes_preserved": true
+}

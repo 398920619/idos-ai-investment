@@ -1,0 +1,23 @@
+{
+  "name": "清空全部字段后刷新不复活草稿",
+  "fields": {
+    "fDue": "",
+    "fEvaluation": "",
+    "fMetric": "",
+    "fPeriod": "",
+    "fPrediction": "",
+    "fSnapshot": "",
+    "fSource": "",
+    "fThesis": "",
+    "fTolerance": "",
+    "fVersion": ""
+  },
+  "notice": "",
+  "records": "QA-2099 · QA隔离复盘流程：不是投资预测\n\n已冻结，复核时间 2099-12-01T23:59:59+08:00\n\n不可覆盖的原始预测及结算记录\n到期登记实际结果",
+  "status": "未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。",
+  "risk": [
+    "DEMO-B",
+    "DEMO-A",
+    "QA-RISK-ISOLATED"
+  ]
+}

@@ -1,5 +1,6 @@
 """Local-only durable research records. No credentials or external telemetry."""
 import json
+import hashlib
 import os
 import sqlite3
 import uuid
@@ -24,6 +25,7 @@ def connection():
     CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT,updated_at TEXT);
     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,action TEXT,target TEXT,payload TEXT,created_at TEXT);
     CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,payload TEXT);
+    CREATE TABLE IF NOT EXISTS forecast_requests(request_key TEXT PRIMARY KEY,request_hash TEXT NOT NULL,forecast_id TEXT NOT NULL,created_at TEXT);
     ''')
     try:
         yield c
@@ -79,6 +81,42 @@ def add_record(kind,payload,rid=None):
     rid=rid or uuid.uuid4().hex
     with connection() as c:
         c.execute('INSERT INTO records VALUES(?,?,?,?,?)',(rid,kind,json.dumps(payload,ensure_ascii=False,allow_nan=False),now(),now()))
+    return rid
+
+def _forecast_request(c,request_key,request_hash):
+    row=c.execute('SELECT request_hash,forecast_id FROM forecast_requests WHERE request_key=?',(request_key,)).fetchone()
+    if not row:
+        if request_key.startswith('legacy:'):
+            # Old clients and pre-upgrade forecasts have no submission key.
+            # Match every original input exactly; never rewrite old snapshots,
+            # infer a new historical value or merge already duplicated records.
+            for old in c.execute("SELECT id,payload FROM records WHERE kind='forecast' ORDER BY created_at,id"):
+                try:
+                    payload=json.loads(old['payload'])
+                    if not isinstance(payload,dict) or not payload.get('frozen_at') or not payload.get('snapshot_hash'):continue
+                    original={k:v for k,v in payload.items() if k not in ('submission_id','outcome','frozen_at','snapshot_hash')}
+                    digest=hashlib.sha256(json.dumps(original,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+                    if digest==request_hash:return old['id']
+                except (ValueError,TypeError):continue
+        return None
+    if row['request_hash']!=request_hash:raise ValueError('同一提交标识对应的冻结输入已改变，请使用新的提交标识')
+    if not c.execute("SELECT 1 FROM records WHERE id=? AND kind='forecast'",(row['forecast_id'],)).fetchone():
+        raise ValueError('原冻结记录已缺失，请核对本机记录后再提交')
+    return row['forecast_id']
+
+def forecast_request(request_key,request_hash):
+    with connection() as c:return _forecast_request(c,request_key,request_hash)
+
+def add_forecast_once(payload,request_key,request_hash):
+    """One atomic record, retry identity and audit, also across worker processes."""
+    with connection() as c:
+        c.execute('BEGIN IMMEDIATE')
+        existing=_forecast_request(c,request_key,request_hash)
+        if existing:return existing
+        rid=uuid.uuid4().hex;stamp=now()
+        c.execute('INSERT INTO records VALUES(?,?,?,?,?)',(rid,'forecast',json.dumps(payload,ensure_ascii=False,allow_nan=False),stamp,stamp))
+        c.execute('INSERT INTO forecast_requests VALUES(?,?,?,?)',(request_key,request_hash,rid,stamp))
+        c.execute('INSERT INTO audit(action,target,payload,created_at) VALUES(?,?,?,?)',('freeze',rid,json.dumps({'snapshot_hash':payload['snapshot_hash']}),stamp))
     return rid
 
 def update_record(rid,payload):

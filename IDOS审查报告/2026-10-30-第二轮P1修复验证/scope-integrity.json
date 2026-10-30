@@ -1,0 +1,48 @@
+{
+  "modified_existing_files": [
+    "idos_app/static/app.js",
+    "idos_app/static/valuation-editor.js",
+    "idos_app/static/index.html",
+    "idos_app/upgrade/index.html"
+  ],
+  "new_regression_test": "idos_app/static/tests/data-entry-ownership.test.cjs",
+  "financial_modules": {
+    "idos_app/backend/valuation.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    },
+    "idos_app/backend/unified_valuation.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    },
+    "idos_app/backend/valuation_currency.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    },
+    "idos_app/backend/hk_fx.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    },
+    "idos_app/upgrade/engine.py": {
+      "unchanged": true,
+      "baseline": "git HEAD, file clean in task-start git status"
+    },
+    "idos_app/upgrade/data_bridge.py": {
+      "unchanged": true,
+      "baseline": "git HEAD, file clean in task-start git status"
+    },
+    "idos_app/backend/portfolio_risk.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    },
+    "idos_app/backend/research_report.py": {
+      "unchanged": true,
+      "baseline": "task-start SHA256"
+    }
+  },
+  "source_baseline_count": 141,
+  "modified_test_files": [
+    "idos_app/static/tests/valuation-editor.test.cjs"
+  ],
+  "new_regression_tests": 25
+}

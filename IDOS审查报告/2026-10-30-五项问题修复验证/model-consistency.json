@@ -1,0 +1,7 @@
+{
+  "same_all_model_objects": true,
+  "model_count": 6,
+  "same_company": true,
+  "source_mode": "sample",
+  "note": "Same exported snapshot and assumptions; deterministic model output exactly matches the exported report. Not independent market verification."
+}

@@ -1,0 +1,18 @@
+{
+  "fixed_issue_ids": [
+    "BUG-03",
+    "BUG-04",
+    "BUG-05",
+    "BUG-06",
+    "BUG-07",
+    "BUG-08"
+  ],
+  "frontend_tests": 306,
+  "backend_tests": 786,
+  "upgrade_tests": 28,
+  "new_tests": 17,
+  "total_automated_tests": 1120,
+  "browser_checks": 18,
+  "browser_checks_passed": 18,
+  "browser_observations": 19
+}

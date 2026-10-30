@@ -1,0 +1,596 @@
+{
+  "quiz": [
+    {
+      "group": "q0",
+      "id": "",
+      "label": "员工数",
+      "ordinal": 0,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q0",
+      "id": "",
+      "label": "MAU/时长与变现效率",
+      "ordinal": 1,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q0",
+      "id": "",
+      "label": "办公楼",
+      "ordinal": 2,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q0",
+      "id": "",
+      "label": "注册资本",
+      "ordinal": 3,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q1",
+      "id": "",
+      "label": "无",
+      "ordinal": 4,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q1",
+      "id": "",
+      "label": "可显著改变估值与边界",
+      "ordinal": 5,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q1",
+      "id": "",
+      "label": "必涨",
+      "ordinal": 6,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q1",
+      "id": "",
+      "label": "恒定",
+      "ordinal": 7,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q2",
+      "id": "",
+      "label": "无关",
+      "ordinal": 8,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q2",
+      "id": "",
+      "label": "短期压利润但构筑长期壁垒",
+      "ordinal": 9,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q2",
+      "id": "",
+      "label": "必涨",
+      "ordinal": 10,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q2",
+      "id": "",
+      "label": "纯利好",
+      "ordinal": 11,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q3",
+      "id": "",
+      "label": "随机",
+      "ordinal": 12,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q3",
+      "id": "",
+      "label": "宏观消费与商家预算",
+      "ordinal": 13,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q3",
+      "id": "",
+      "label": "员工情绪",
+      "ordinal": 14,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q3",
+      "id": "",
+      "label": "天气",
+      "ordinal": 15,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q4",
+      "id": "",
+      "label": "停滞",
+      "ordinal": 16,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q4",
+      "id": "",
+      "label": "ARPU/出海/新业务",
+      "ordinal": 17,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q4",
+      "id": "",
+      "label": "改名",
+      "ordinal": 18,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q4",
+      "id": "",
+      "label": "裁员",
+      "ordinal": 19,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q5",
+      "id": "",
+      "label": "低价",
+      "ordinal": 20,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q5",
+      "id": "",
+      "label": "网络效应+数据+生态",
+      "ordinal": 21,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q5",
+      "id": "",
+      "label": "广告",
+      "ordinal": 22,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q5",
+      "id": "",
+      "label": "装修",
+      "ordinal": 23,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q6",
+      "id": "",
+      "label": "无",
+      "ordinal": 24,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q6",
+      "id": "",
+      "label": "自由现金流长期为负威胁生存",
+      "ordinal": 25,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q6",
+      "id": "",
+      "label": "利好",
+      "ordinal": 26,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q6",
+      "id": "",
+      "label": "必然成功",
+      "ordinal": 27,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q7",
+      "id": "",
+      "label": "无",
+      "ordinal": 28,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q7",
+      "id": "",
+      "label": "地缘/本地化/合规",
+      "ordinal": 29,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q7",
+      "id": "",
+      "label": "容易",
+      "ordinal": 30,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q7",
+      "id": "",
+      "label": "免费",
+      "ordinal": 31,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q8",
+      "id": "",
+      "label": "仅 PE",
+      "ordinal": 32,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q8",
+      "id": "",
+      "label": "PE/PS 结合成长性",
+      "ordinal": 33,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q8",
+      "id": "",
+      "label": "仅 PB",
+      "ordinal": 34,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q8",
+      "id": "",
+      "label": "无",
+      "ordinal": 35,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    },
+    {
+      "group": "q9",
+      "id": "",
+      "label": "改名",
+      "ordinal": 36,
+      "tag": "input",
+      "type": "radio",
+      "value": "0"
+    },
+    {
+      "group": "q9",
+      "id": "",
+      "label": "用户流失+变现不及预期",
+      "ordinal": 37,
+      "tag": "input",
+      "type": "radio",
+      "value": "1"
+    },
+    {
+      "group": "q9",
+      "id": "",
+      "label": "员工离职",
+      "ordinal": 38,
+      "tag": "input",
+      "type": "radio",
+      "value": "2"
+    },
+    {
+      "group": "q9",
+      "id": "",
+      "label": "装修",
+      "ordinal": 39,
+      "tag": "input",
+      "type": "radio",
+      "value": "3"
+    }
+  ],
+  "risk": [
+    {
+      "data": {
+        "data-field": "capital"
+      },
+      "id": "",
+      "label": "资金基数",
+      "ordinal": 0,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "currency"
+      },
+      "id": "",
+      "label": "统一计价币种",
+      "ordinal": 1,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "horizon"
+      },
+      "id": "",
+      "label": "持有期",
+      "ordinal": 2,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "funding_code"
+      },
+      "id": "",
+      "label": "换出股票代码（留空为现金加仓）",
+      "ordinal": 3,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "basis"
+      },
+      "id": "",
+      "label": "压力假设依据",
+      "ordinal": 4,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "cash_weight"
+      },
+      "id": "",
+      "label": "现有现金（%）",
+      "ordinal": 5,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "cash_reserve"
+      },
+      "id": "",
+      "label": "需要保留现金（%）",
+      "ordinal": 6,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "loss_budget"
+      },
+      "id": "",
+      "label": "组合压力损失预算（%）",
+      "ordinal": 7,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "company_cap"
+      },
+      "id": "",
+      "label": "单公司上限（%）",
+      "ordinal": 8,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "sector_cap"
+      },
+      "id": "",
+      "label": "行业上限（%）",
+      "ordinal": 9,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "country_cap"
+      },
+      "id": "",
+      "label": "国家上限（%）",
+      "ordinal": 10,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "liquidity_cap"
+      },
+      "id": "",
+      "label": "按流动性允许新增（%）",
+      "ordinal": 11,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "code"
+      },
+      "id": "",
+      "label": "目标股票代码",
+      "ordinal": 12,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "sector"
+      },
+      "id": "",
+      "label": "目标行业",
+      "ordinal": 13,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "country"
+      },
+      "id": "",
+      "label": "目标国家",
+      "ordinal": 14,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "code"
+      },
+      "id": "",
+      "label": "代码",
+      "ordinal": 15,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "sector"
+      },
+      "id": "",
+      "label": "行业",
+      "ordinal": 16,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "country"
+      },
+      "id": "",
+      "label": "国家",
+      "ordinal": 17,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "weight"
+      },
+      "id": "",
+      "label": "现有权重（%）",
+      "ordinal": 18,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "name"
+      },
+      "id": "",
+      "label": "共同情景名称",
+      "ordinal": 19,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "source"
+      },
+      "id": "",
+      "label": "情景来源 / 依据",
+      "ordinal": 20,
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "data": {
+        "data-field": "target_loss"
+      },
+      "id": "",
+      "label": "目标股票压力损失（%）",
+      "ordinal": 21,
+      "tag": "input",
+      "type": "number"
+    },
+    {
+      "data": {
+        "data-field": "loss"
+      },
+      "id": "",
+      "label": "DEMO-A 压力损失（%）",
+      "ordinal": 22,
+      "tag": "input",
+      "type": "number"
+    }
+  ]
+}

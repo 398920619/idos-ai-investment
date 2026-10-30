@@ -1,0 +1,5 @@
+{
+  "name": "首页空查询回车同样拦截",
+  "calculateDisabled": false,
+  "message": "请输入公司名称或股票代码。"
+}

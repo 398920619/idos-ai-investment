@@ -1,0 +1,8 @@
+[
+  {
+    "level": "error",
+    "message": "SecurityError: QA isolated storage denied",
+    "timestamp": "2026-10-30T01:31:02.875Z",
+    "url": "http://127.0.0.1:8031/analysis?qa_storage=deny"
+  }
+]

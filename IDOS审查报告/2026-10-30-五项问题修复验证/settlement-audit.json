@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "thesis": "QA到期结算夹具（非真实预测）",
+      "target_period": "QA count",
+      "metric": "QA count",
+      "due_at": "2000-01-01T00:00:00+00:00",
+      "prediction": 5,
+      "source": "QA fixture",
+      "model_version": "QA",
+      "evaluation": "isolated test",
+      "data_snapshot": "QA only",
+      "outcome": {
+        "actual": 0,
+        "source": "QA隔离计数来源，不是真实财务",
+        "vintage": "QA-v1",
+        "attribution": "",
+        "settled_at": "2026-10-30T00:46:12.016145+00:00",
+        "abs_error": 5
+      }
+    }
+  ],
+  "settlement_audits": 1
+}

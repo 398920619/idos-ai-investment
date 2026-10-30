@@ -1,0 +1,178 @@
+URL http://127.0.0.1:8012/
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码": 建设银行
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值"
+  - button "查看建设银行"
+  - button "查看贵州茅台"
+  - button "检查数据更新"
+  - paragraph: 准备数据…
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - button "采集资料并生成研究报告"
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司"
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）"
+  - text: WACC（%）
+  - spinbutton "WACC（%）"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）"
+  - text: 可持续 ROE（%）
+  - spinbutton "可持续 ROE（%）"
+  - text: 期末 ROE（%）
+  - spinbutton "期末 ROE（%）"
+  - text: 参考 PE
+  - spinbutton "参考 PE"
+  - text: 参考 PS
+  - spinbutton "参考 PS"
+  - text: 参考 PB
+  - spinbutton "参考 PB"
+  - text: 目标 PEG
+  - spinbutton "目标 PEG"
+  - text: 盈利增长（%）
+  - spinbutton "盈利增长（%）"
+  - text: 参考 EV/EBITDA
+  - spinbutton "参考 EV/EBITDA"
+  - text: 规范 FCFF
+  - spinbutton "规范 FCFF"
+  - text: 前瞻归母净利润
+  - spinbutton "前瞻归母净利润"
+  - text: 前瞻年数
+  - spinbutton "前瞻年数"
+  - text: 参考 EV/Sales
+  - spinbutton "参考 EV/Sales"
+  - text: 终期市场规模
+  - spinbutton "终期市场规模"
+  - text: 终期市场份额（%）
+  - spinbutton "终期市场份额（%）"
+  - text: 终期净利率（%）
+  - spinbutton "终期净利率（%）"
+  - text: 终期摊薄股数
+  - spinbutton "终期摊薄股数"
+  - text: 控股折价（%）
+  - spinbutton "控股折价（%）"
+  - text: 总部成本现值
+  - spinbutton "总部成本现值"
+  - text: 可变现资产
+  - spinbutton "可变现资产"
+  - text: 优先索偿额
+  - spinbutton "优先索偿额"
+  - generic "检查 / 修改财务数据"
+  - text: 白酒分层
+  - combobox "白酒分层":
+    - option "高端" [selected]
+    - option "次高端"
+    - option "区域"
+  - generic "补充白酒渠道数据，查看校正前后差异"
+  - text: DCF 现金流口径
+  - combobox "DCF 现金流口径":
+    - option "财报推导 FCFF 研究起点（待规范化）" [selected]
+    - option "规范 FCFF（经营项和税率需核验）"
+    - option "旧版近似值，仅用于对照"
+  - generic "逐年现金流预测：允许先负后正"
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - generic "亏损 / 转型模型与情景设置"
+  - option "自动识别（亏损或PE>200触发）" [selected]
+  - option "SaaS"
+  - option "高折旧制造"
+  - option "生物科技"
+  - option "早期科技"
+  - option "转型"
+  - option "资产型"
+  - button "按当前假设重新计算"
+  - button "恢复本次接口数据"
+  - generic: 正在准备计算…
+  - button "导出本次核验 JSON" [disabled]
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 输入代码后扫描真实数据…
+  - generic "扫描范围与规则"
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

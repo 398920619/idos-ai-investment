@@ -1,0 +1,8 @@
+{
+  "qa_8031_stopped": true,
+  "fixture_8032_stopped": true,
+  "production_8012_health": "ok",
+  "browser_test_tabs_closed": true,
+  "temporary_viewport_restored": true,
+  "production_restarted": false
+}

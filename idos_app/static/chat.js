@@ -26,8 +26,17 @@
   async function fresh(){const row=await api('/sessions',{});await restore(row.id);}
   async function operate(fn){if(active||persisting)return;persisting=true;busy(true);try{await fn();}catch(e){saveState.textContent=e.message;}finally{persisting=false;busy(false);}}
   newChat.onclick=()=>operate(fresh);sessionSelect.onchange=()=>operate(()=>restore(sessionSelect.value));
-  renameChat.onclick=()=>operate(async()=>{const title=prompt('新的会话名称');if(title?.trim()){await api('/sessions/'+sessionId,{title:title.trim()});await refreshSessions();}});
-  deleteChat.onclick=()=>operate(async()=>{if(!confirm('删除这段本地会话及消息？可先导出备份。'))return;await api('/sessions/'+sessionId,{delete:true});await fresh();});
+  renameChat.onclick=async()=>{await operate(async()=>{
+   const selectedSession=sessionId;
+   if(!selectedSession)throw Error('请先选择本地会话');
+   await window.IDOSInputDialog.open({title:'重命名会话',fields:[{key:'title',label:'新的会话名称',value:sessionSelect.selectedOptions[0]?.textContent||'',maxLength:120}],
+    onSubmit:async values=>{await api('/sessions/'+selectedSession,{title:values.title});await refreshSessions();}});
+  });if(renameChat.isConnected&&!renameChat.disabled)renameChat.focus();};
+  deleteChat.onclick=async()=>{await operate(async()=>{
+   const selectedSession=sessionId;if(!selectedSession)throw Error('请先选择本地会话');
+   await window.IDOSInputDialog.open({title:'删除本地会话',description:'删除这段本地会话及消息？可先取消并导出备份。删除后无法恢复。',fields:[],submitText:'确认删除',
+    onSubmit:async()=>{await api('/sessions/'+selectedSession,{delete:true});await fresh();}});
+  });if(deleteChat.isConnected&&!deleteChat.disabled)deleteChat.focus();};
   exportChat.onclick=()=>operate(async()=>{const data=await api('/sessions/'+sessionId);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=make('a','');a.href=url;a.download='IDOS-chat-'+sessionId+'.json';a.click();URL.revokeObjectURL(url);});
   const ready=(async()=>{try{const rows=await refreshSessions(),saved=localStorage.getItem('idos-chat-session');if(rows.length)await restore(rows.some(r=>r.id===saved)?saved:rows[0].id);else await fresh();}catch(e){saveState.textContent='恢复失败：'+e.message;}})();
   const page=()=>share.checked?window.getChatPageContext?.()||null:null;
