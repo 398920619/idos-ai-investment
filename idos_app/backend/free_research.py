@@ -62,10 +62,14 @@ def coverage(collection):
     for d in sorted(docs,key=lambda d:not bool(d.get('content_hash'))):
         readable=bool(d.get('text','').strip()) and not d.get('metadata_only')
         status='已提取部分正文' if readable else '仅目录／正文未取得'
+        if readable and d.get('pdf_file_complete'):
+            status=('完整PDF已取得；逐页文字已提取' if d.get('text_extraction_complete') else '完整PDF已取得；部分页面仍需OCR或复核')+'；分析按需节选，不代表逐页人工审阅'
         if readable and '新闻' in str(d.get('kind')):status='新闻接口摘录，非研报正文'
         rows.append({'title':d.get('title'),'source':d.get('url'),'published_at':d.get('published_at'),
             'provider':d.get('provider'),'status':status,
-            'pages':d.get('selected_pages',[]),'cache_reused':bool(d.get('cache_reused'))})
+            'pages':d.get('selected_pages',[]),'pages_total':d.get('pages_total'),'pages_parsed':d.get('pages_parsed'),
+            'publication_note':d.get('publication_note'),'research_scope':d.get('research_scope'),
+            'rights_note':d.get('rights_note'),'cache_reused':bool(d.get('cache_reused'))})
     linked={r.get('source') for r in rows}
     for d in collection.get('research_directory',[]):
         url=d.get('报告PDF链接')
@@ -74,7 +78,9 @@ def coverage(collection):
             'published_at':str(d.get('日期') or d.get('published_at') or ''),'provider':d.get('机构') or d.get('provider'),
             'status':d.get('状态') or '已发现，未选入本次正文读取'})
     return {'items':rows,'failures':collection.get('failures',[]),
-        'note':'免费公开来源；本次不新增数据订阅。AI 解读仍可能产生模型费用。目录和新闻线索不能冒充研报全文。'}
+        'access_requirements':collection.get('access_requirements',[]),
+        'note':'免费公开来源；本次不新增数据订阅。AI 解读仍可能产生模型费用。目录和新闻线索不能冒充研报全文。'+
+               (' 新增泡泡玛特研报来自2026-10-30核验的固定公开全文目录，非全市场扫描，不保证最新。' if any(d.get('catalog_verified_at') for d in docs) else '')}
 
 def chapter_materials(documents,sections,budget=48000):
     """Select verbatim windows for the current questions, not the whole library."""

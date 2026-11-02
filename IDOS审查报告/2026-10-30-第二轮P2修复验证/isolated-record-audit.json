@@ -1,0 +1,163 @@
+{
+  "counts": {
+    "forecast": 3,
+    "feedback": 3,
+    "memory": 5
+  },
+  "all_test_records_explicitly_QA_P2": true,
+  "forecast_zero_settlement_preserved": true,
+  "edited_memory_only_once": true,
+  "records": [
+    {
+      "id": "738d6e9743e045298fc528ed728b6aea",
+      "kind": "feedback",
+      "payload": {
+        "category": "数据错误",
+        "text": "QA-P2反馈第一条：隔离操作测试，不是公司事实。"
+      },
+      "created_at": "2026-10-30T02:41:11.023564+00:00",
+      "updated_at": "2026-10-30T02:41:11.023572+00:00"
+    },
+    {
+      "id": "3fe4a62e696c4c03b49ef788b051ccc6",
+      "kind": "feedback",
+      "payload": {
+        "category": "参数错误",
+        "text": "QA-P2反馈第二条：等待期间的新输入，尚未提交。"
+      },
+      "created_at": "2026-10-30T02:41:18.481491+00:00",
+      "updated_at": "2026-10-30T02:41:18.481500+00:00"
+    },
+    {
+      "id": "2b736e123b6243f0b3484f543829384e",
+      "kind": "feedback",
+      "payload": {
+        "category": "参数错误",
+        "text": "QA-P2反馈失败重试：请求前故障，不是公司数据。"
+      },
+      "created_at": "2026-10-30T02:41:32.831756+00:00",
+      "updated_at": "2026-10-30T02:41:32.831764+00:00"
+    },
+    {
+      "id": "a5ffab8834b547838861dd9a96c3969e",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA-P2冻结A：虚构计数流程验证，不是经济预测",
+        "metric": "QA隔离计数",
+        "target_period": "QA-T0",
+        "due_at": "2030-01-01T23:59:59+08:00",
+        "prediction": 0,
+        "error_tolerance": 0,
+        "source": "QA隔离人为测试；非真实数据",
+        "model_version": "QA-P2-v1",
+        "evaluation": "只检查请求顺序、零值与不可覆盖记录",
+        "data_snapshot": "{\"qa_only\":true,\"not_financial_data\":true}",
+        "frozen_at": "2026-10-30T02:46:27.613884+00:00",
+        "snapshot_hash": "6fe27d63483931521217b3af50611b527211c30d9218b6f81370a9f3e27fa416"
+      },
+      "created_at": "2026-10-30T02:46:27.614069+00:00",
+      "updated_at": "2026-10-30T02:46:27.614069+00:00"
+    },
+    {
+      "id": "QA-P2-overdue-fixture",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA-P2已到期固定样例：仅结算流程验证",
+        "metric": "QA虚构计数",
+        "target_period": "QA-PAST",
+        "due_at": "2000-01-01T00:00:00+00:00",
+        "prediction": 0,
+        "error_tolerance": 0,
+        "source": "QA预置过期测试记录，非真实研究或公司事实",
+        "model_version": "QA-fixture-v1",
+        "evaluation": "仅验证到期结算与列表状态",
+        "data_snapshot": {
+          "qa_fixture": true
+        },
+        "frozen_at": "1999-01-01T00:00:00+00:00",
+        "snapshot_hash": "614c6043fbf80eaa54f122bb42458836d1beea09d6523c7135ef780faf0c05fa",
+        "outcome": {
+          "actual": 0,
+          "source": "QA固定样例的虚构计数；非真实经济数据",
+          "vintage": "QA-P2-fixture-v1",
+          "attribution": "仅核对流程与零值兼容",
+          "settled_at": "2026-10-30T02:47:59.656979+00:00",
+          "abs_error": 0
+        }
+      },
+      "created_at": "2026-10-30T02:47:39.240274+00:00",
+      "updated_at": "2026-10-30T02:47:59.657231+00:00"
+    },
+    {
+      "id": "2489f52033904a99beaf8c06fad165d2",
+      "kind": "forecast",
+      "payload": {
+        "thesis": "QA-P2冻结B：独立未来计数测试",
+        "metric": "QA隔离计数",
+        "target_period": "QA-T1",
+        "due_at": "2030-02-01T23:59:59+08:00",
+        "prediction": 0,
+        "error_tolerance": 0,
+        "source": "QA隔离人为测试；非真实研究",
+        "model_version": "QA-P2-v1",
+        "evaluation": "验证到期记录与未来记录并存",
+        "data_snapshot": "{\"qa_only\":true}",
+        "frozen_at": "2026-10-30T02:47:45.812594+00:00",
+        "snapshot_hash": "2aff3ad93ab5066f5fa2d1ecbab48c4cee7504b6887669fa8069b7499b098a01"
+      },
+      "created_at": "2026-10-30T02:47:45.812819+00:00",
+      "updated_at": "2026-10-30T02:47:45.812819+00:00"
+    },
+    {
+      "id": "ea44ac59e8954e509ed1c57ff0ec4272",
+      "kind": "memory",
+      "payload": {
+        "text": "QA-P2记忆第一条：仅隔离验证，非用户偏好。",
+        "confirmed": true
+      },
+      "created_at": "2026-10-30T02:41:33.789629+00:00",
+      "updated_at": "2026-10-30T02:41:33.789639+00:00"
+    },
+    {
+      "id": "d71b98293afb475c87950a6553699261",
+      "kind": "memory",
+      "payload": {
+        "text": "QA-P2记忆第二条：等待中的新草稿，不自动保存。",
+        "confirmed": true
+      },
+      "created_at": "2026-10-30T02:42:32.433682+00:00",
+      "updated_at": "2026-10-30T02:42:32.433694+00:00"
+    },
+    {
+      "id": "cb51582705834577baee118caf19fb57",
+      "kind": "memory",
+      "payload": {
+        "text": "QA-P2记忆第三条：检查取消确认时不清空文本。",
+        "confirmed": true
+      },
+      "created_at": "2026-10-30T02:42:41.826094+00:00",
+      "updated_at": "2026-10-30T02:42:41.826108+00:00"
+    },
+    {
+      "id": "0deeb31379f1473b9520bf48b90fdfa4",
+      "kind": "memory",
+      "payload": {
+        "text": "QA-P2记忆第四条：手工编辑后的版本，仅隔离验证。",
+        "confirmed": true
+      },
+      "created_at": "2026-10-30T02:43:02.685003+00:00",
+      "updated_at": "2026-10-30T02:53:34.516759+00:00"
+    },
+    {
+      "id": "7fff6efcf3f94c4680087719c196e6d4",
+      "kind": "memory",
+      "payload": {
+        "text": "QA-P2记忆第五条：列表晚到保护的独立记录。",
+        "confirmed": true
+      },
+      "created_at": "2026-10-30T02:53:27.369780+00:00",
+      "updated_at": "2026-10-30T02:53:27.369794+00:00"
+    }
+  ],
+  "financial_data_note": "All rows are fictitious workflow inputs in disposable QA databases, never company financial facts."
+}

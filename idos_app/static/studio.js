@@ -99,8 +99,11 @@ action('calculateRisk',async()=>{
 });
 $('reviewForm')?.addEventListener('submit',event=>event.preventDefault());
 action('freeze',async()=>{const draft=window.IDOSReviewDraft?.capture();for(const id of ['fPrediction','fTolerance'])if(!$(id).value.trim())throw Error('预测值与容忍误差必填');await api('/records/forecast',{thesis:$('fThesis').value,metric:$('fMetric').value,target_period:$('fPeriod').value,due_at:$('fDue').value+'T23:59:59+08:00',prediction:Number($('fPrediction').value),error_tolerance:Number($('fTolerance').value),source:$('fSource').value,model_version:$('fVersion').value,evaluation:$('fEvaluation').value,data_snapshot:$('fSnapshot').value});window.IDOSReviewDraft?.markSubmitted(draft);try{await forecasts();}catch(error){throw Error('研究判断已冻结，但列表刷新失败：'+error.message+'。请刷新查看已保存记录，勿重复冻结。');}});
+let forecastListRevision=0;
 async function forecasts(){
- const rows=await api('/records/forecast');$('forecasts').replaceChildren();
+ const version=++forecastListRevision;let rows;
+ try{rows=await api('/records/forecast');}catch(error){if(version!==forecastListRevision)return;throw error;}
+ if(version!==forecastListRevision)return;$('forecasts').replaceChildren();
  for(const r of rows){
   const p=r.payload,n=item(p.target_period+' · '+p.thesis,p.outcome?'已结算，绝对误差 '+p.outcome.abs_error:'已冻结，复核时间 '+p.due_at);
   details(n,'不可覆盖的原始预测及结算记录',p);
@@ -126,9 +129,31 @@ async function forecasts(){
   $('forecasts').append(n);
  }
 }
-action('saveFeedback',async()=>{await api('/records/feedback',{category:$('feedbackCategory').value,text:$('feedbackText').value});$('feedbackText').value='';});
-action('saveMemory',async()=>{await api('/records/memory',{text:$('memoryText').value,confirmed:$('memoryConfirm').checked});$('memoryText').value='';$('memoryConfirm').checked=false;await memories();});
-async function memories(){$('memories').replaceChildren();for(const r of await api('/records/memory')){const n=item('已确认 · '+r.updated_at,r.payload.text);for(const kind of ['编辑','删除']){const b=el('button',kind);b.onclick=()=>inputAction(b,kind==='删除'?{title:'删除长期记忆',description:'删除这条长期记忆？删除后无法恢复。',fields:[],submitText:'确认删除',onSubmit:async()=>{await api('/records/memory/'+r.id,{delete:true});await memories();}}:{title:'修改长期记忆',description:'仅在你确认保存后更新；不会自动发送给 AI。',fields:[{key:'text',label:'记忆内容',value:r.payload.text,multiline:true,maxLength:8000}],submitText:'确认保存',onSubmit:async({text})=>{await api('/records/memory/'+r.id,{text,confirmed:true});await memories();}});n.append(b);}$('memories').append(n);}}
+let feedbackInputRevision=0,memoryInputRevision=0;
+for(const id of ['feedbackCategory','feedbackText'])for(const type of ['input','change'])$(id).addEventListener(type,()=>feedbackInputRevision++);
+for(const id of ['memoryText','memoryConfirm'])for(const type of ['input','change'])$(id).addEventListener(type,()=>memoryInputRevision++);
+action('saveFeedback',async()=>{
+ const payload={category:$('feedbackCategory').value,text:$('feedbackText').value},version=feedbackInputRevision;
+ await api('/records/feedback',payload);
+ if(version===feedbackInputRevision&&payload.category===$('feedbackCategory').value&&payload.text===$('feedbackText').value){$('feedbackText').value='';return '本条反馈已保存。';}
+ return '本条反馈已保存；保存期间的新输入已保留，尚未提交。';
+});
+action('saveMemory',async()=>{
+ const payload={text:$('memoryText').value,confirmed:$('memoryConfirm').checked},version=memoryInputRevision;
+ await api('/records/memory',payload);
+ const unchanged=version===memoryInputRevision&&payload.text===$('memoryText').value&&payload.confirmed===$('memoryConfirm').checked;
+ if(unchanged){$('memoryText').value='';$('memoryConfirm').checked=false;}
+ const message=unchanged?'本条记忆已保存。':'本条记忆已保存；保存期间的新输入已保留，尚未提交。';
+ try{await memories();}catch(error){return message+' 列表刷新失败：'+error.message+'。请刷新查看已保存记录，勿重复保存本条。';}
+ return message;
+});
+let memoryListRevision=0;
+async function memories(){
+ const version=++memoryListRevision;let rows;
+ try{rows=await api('/records/memory');}catch(error){if(version!==memoryListRevision)return;throw error;}
+ if(version!==memoryListRevision)return;$('memories').replaceChildren();
+ for(const r of rows){const n=item('已确认 · '+r.updated_at,r.payload.text);for(const kind of ['编辑','删除']){const b=el('button',kind);b.onclick=()=>inputAction(b,kind==='删除'?{title:'删除长期记忆',description:'删除这条长期记忆？删除后无法恢复。',fields:[],submitText:'确认删除',onSubmit:async()=>{await api('/records/memory/'+r.id,{delete:true});await memories();}}:{title:'修改长期记忆',description:'仅在你确认保存后更新；不会自动发送给 AI。',fields:[{key:'text',label:'记忆内容',value:r.payload.text,multiline:true,maxLength:8000}],submitText:'确认保存',onSubmit:async({text})=>{await api('/records/memory/'+r.id,{text,confirmed:true});await memories();}});n.append(b);}$('memories').append(n);}
+}
 try{const handoff=JSON.parse(sessionStorage.getItem('idos-report-input')||'null');if(handoff){$('reportInput').value=JSON.stringify(handoff,null,2);$('reportSource').textContent='来自研究页面的发送时输入快照，请核对后生成。';sessionStorage.removeItem('idos-report-input');}}catch(_){}
 Promise.allSettled([upgrades(),forecasts(),memories(),reportHistory()]).then(rs=>{const bad=rs.find(r=>r.status==='rejected');if(bad)$('notice').textContent=bad.reason.message;});
 })();

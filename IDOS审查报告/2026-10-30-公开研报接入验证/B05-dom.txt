@@ -1,0 +1,1036 @@
+- complementary:
+  - strong: 公开研报验证 · 8035隔离记录 · 真实公开来源 · 单次报告最多8次模型请求
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "机会雷达":
+        - /url: "#radar"
+      - link "智能估值":
+        - /url: "#valuation"
+  - generic: 本地研究空间
+- main:
+  - generic: DISCOVER → UNDERSTAND → VERIFY
+  - heading "好决策， 从理解价值开始。" [level=1]:
+    - text: 好决策，
+    - text: 从理解价值开始。
+  - paragraph: 从公司发现到行业估值，再到完整分析。让每一步判断，都有清晰的依据。
+  - text: 公司名称或股票代码
+  - combobox "公司名称或股票代码": "09992"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "仅实时数据" [selected]
+    - option "离线样品 / 官方年报参考"
+  - button "获取数据并估值"
+  - button "查看建设银行"
+  - button "查看贵州茅台"
+  - button "检查数据更新"
+  - paragraph: 泡泡玛特：6 项模型可计算；其余模型的适用性和所缺条件见下方。
+  - generic: 模型价格取决于增长和折现率假设。实时行情、财报日期、官方补充数据和演示参数分别标注；不把渠道数据缺失等同于基础估值无法计算。
+  - generic: COMPANY / EVIDENCE
+  - heading "公司研究档案" [level=2]
+  - paragraph: 同一份数据用于估值、研究报告和跟踪。接口原始记录可查，未核验的字段不会变成“已验证事实”。
+  - paragraph: 快照 6a108505b200 · 核心字段 15/19；这不是可信度评分。
+  - generic "核对字段与原始财报"
+  - paragraph: 尚未完成同口径多来源核验，空列表不代表没有冲突
+  - generic "EBITDA · 已按接口明细推导，原文口径待核验"
+  - paragraph: 经营利润 + 折旧摊销（经营口径）
+  - paragraph: 金额保留原币：CNY
+  - paragraph: 经营EBIT：16890474000
+  - paragraph: 当期折旧摊销：1117965000
+  - paragraph: 计算值：18008439000；披露值：未取得；差额：无法对比
+  - paragraph: 算术推导不等于官方核验；财报口径、利息归类、租赁、少数股东权益仍需核对
+  - generic "FCFF · 计算待补数据"
+  - generic "FCFF 财报研究起点 · 已按接口明细推导，原文口径待核验"
+  - button "采集资料并生成研究报告"
+  - button "查看最近可复核版本"
+  - button "查看最新研究尝试"
+  - checkbox "使用已配置 AI 分析资料（耗用 API tokens）" [checked]
+  - text: 使用已配置 AI 分析资料（耗用 API tokens）
+  - paragraph: 报告将使用本次已计算的数据与参数。
+  - blockquote:
+    - paragraph: 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 W、SO、ST、WO、WT；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。
+  - heading "泡泡玛特 · 核心研究" [level=1]
+  - paragraph: 财务研究期：2025-12-31。事实、假设与研究观点分别核验；完整明细见附录。
+  - heading "一页结论" [level=2]
+  - list:
+    - paragraph:
+      - strong: 公司披露的收入与利润高速增长，主要来自毛绒品类放量与海外收入占比提升，而非既有品类同店提价；因此判断增长能否重复，关键看新IP与海外渠道能否持续承接，而非单期收入增速。
+      - text: 依据：
+      - link "来源":
+        - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+      - text: ；
+      - link "来源":
+        - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+      - text: · 2026-05-13；2026-05-13
+      - text: 分析与传导：毛绒放量与海外扩张共同推高收入，毛利改善部分来自集中采购。
+      - text: 另一种解释：渠道扩张与门店加密可能才是主因，品类结构只是结果。
+      - text: 对估值的影响：若增长依赖易衰减的单一品类热度，则当前高增长不宜线性外推，估值应打折。
+      - text: 改变判断的条件：其他品类与地区同幅承接增长
+    - paragraph:
+      - strong: 卖方对同一公司的评级出现分歧，一方维持买入并给出较高盈利预测，另一方下调至中性并提示IP集中与重资产扩张风险；这说明市场对增长可持续性的假设并不一致，而非事实层面的确定结论。
+      - text: 依据：
+      - link "来源":
+        - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+      - text: ；
+      - link "来源":
+        - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+      - text: · 2026-05-13；2026-05-13
+      - text: 分析与传导：乐观与谨慎两方对IP集中度和费用刚性给出不同权重。
+      - text: 另一种解释：分歧可能源于估值方法与基准差异，而非经营判断差异。
+      - text: 对估值的影响：分歧越大，隐含预期越不稳定，业绩偏离会放大股价波动。
+      - text: 改变判断的条件：业绩持续符合乐观预测
+  - heading "三个决定性问题" [level=2]
+  - paragraph:
+    - strong: 增长来自何处，能否持续？
+  - list:
+    - strong: 公司披露的一季度经营数据显示中国地区增速领先，线下与线上渠道均大幅增长，亚太、美洲与欧洲增速相对较低；这表明增长在地域与渠道间并不均衡，海外淡季出现弱化。
+    - text: 依据：
+    - link "来源":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 2026-05-13
+    - text: 分析与传导：国内线上与线下共同放量，海外分化。
+    - text: 另一种解释：单季基数与季节因素干扰。
+    - text: 对估值的影响：增长地域集中度影响可持续性判断。
+    - text: 改变判断的条件：海外增速反超国内
+  - paragraph: 检验条件：若海外增速回升并超过国内，则国内领先判断被削弱
+  - list:
+    - strong: 卖方称多数新品处于售罄状态，新兴IP系列全部售罄，并列举电影、家电与甜品等跨媒介拓展；这些是机构观察与前瞻性布局，材料未提供新品成功率的分母与成熟产品生命周期数据，不能据此证明增长可重复。
+    - text: 依据：
+    - link "来源":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 2026-05-13
+    - text: 分析与传导：限量投放制造稀缺，售罄不等于需求广度。
+    - text: 另一种解释：限量策略本身即可造成售罄。
+    - text: 对估值的影响：命中率不明使增长外推缺乏依据。
+    - text: 改变判断的条件：后续推新大量滞销
+  - paragraph: 检验条件：若后续推新大量滞销，则售罄信号被削弱
+  - paragraph:
+    - strong: 竞争优势能否维持？
+  - list:
+    - strong: 盲盒经营规范指引对抽取概率公示、价格合理性与未成年人销售设定了明确要求，并自发布之日起实施；这构成公司所处品类的合规边界，但材料未提供公司具体执行与成本影响，不能推断盈利后果。
+    - text: 依据：
+    - link "来源":
+      - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+    - text: · 2023-06-15
+    - text: 分析与传导：披露与概率公示要求改变营销与运营方式。
+    - text: 另一种解释：规范提高门槛反而利好头部。
+    - text: 对估值的影响：合规成本与营销受限影响利润率与增速。
+    - text: 改变判断的条件：合规成本可忽略且销售未受影响
+  - paragraph: 检验条件：若公司披露显示合规成本可忽略且销售未受影响，则监管影响判断被削弱
+  - list:
+    - strong: 泡泡玛特自述其新品多数售罄，但未披露同款成交价、品质或复购实测。
+    - text: 依据：
+    - link "来源":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 2026-05-13
+    - text: 分析与传导：IP与新品节奏驱动购买，售罄显示短期需求，但缺乏价格与复购数据。
+    - text: 另一种解释：限量供给制造稀缺感，而非真实需求强度。
+    - text: 对估值的影响：若热度不可持续，增长预期与估值溢价面临下修。
+    - text: 改变判断的条件：新品普遍未售罄或复购下滑
+  - paragraph: 检验条件：若后续新品普遍未售罄或复购下降，则热度不可持续。
+  - list:
+    - strong: 同行万代南梦宫披露其玩具业务连续多期创收入与利润新高，并通过多IP组合与海外本地化扩张；这提供了IP玩具行业可多元化的对照，但属同行事实，不能直接证明泡泡玛特的竞争地位。
+    - text: 依据：
+    - link "来源":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+    - text: · 日期未核验
+    - text: 分析与传导：多IP与本地化分散风险。
+    - text: 另一种解释：同行体量与历史不同，可比性有限。
+    - text: 对估值的影响：提供集中度风险的对照基准。
+    - text: 改变判断的条件：更少IP实现同等稳定性
+  - paragraph: 检验条件：若泡泡玛特以更少IP实现同等稳定性，则集中度担忧被削弱
+  - list:
+    - strong: 万代南梦宫玩具业务自述推出超过五百个IP，产品线更趋多元。
+    - text: 依据：
+    - link "来源":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+    - text: · 日期未核验
+    - text: 分析与传导：广IP与多品类覆盖扩大客户触点，形成替代竞争压力。
+    - text: 另一种解释：数量优势可能摊薄单IP投入，变现效率未必更高。
+    - text: 对估值的影响：同行IP广度构成泡泡玛特IP集中度的对照风险。
+    - text: 改变判断的条件：同行单IP变现效率显著低于泡泡玛特
+  - paragraph: 检验条件：若同行IP集中于少数主力，则多元化程度被高估。
+  - paragraph:
+    - strong: 什么会推翻当前判断？
+  - list:
+    - strong: 机构指出公司收入高度依赖少数头部IP，若不能持续孵化新爆款，核心IP热度下降将对收入形成下行压力，这是已披露的风险判断而非已发生结果。
+    - text: 依据：
+    - link "来源":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 2026-05-13
+    - text: 分析与传导：IP生命周期决定收入可重复性，新品孵化是分散集中度的路径。
+    - text: 另一种解释：集中度可能是行业常态，头部IP运营能力本身构成壁垒。
+    - text: 对估值的影响：若集中度无法下降，估值应给予更高风险折价。
+    - text: 改变判断的条件：头部IP热度下滑而新IP未补位
+  - paragraph: 检验条件：若新IP持续贡献增量且头部IP占比下降而总收入不降，则集中度风险被削弱
+  - list:
+    - strong: 机构认为门店、人力与物流同步扩张推高固定运营成本，若IP销售走弱，重资产结构使成本难以快速收缩，从而放大利润下行。
+    - text: 依据：
+    - link "来源":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 2026-05-13
+    - text: 分析与传导：门店与物流网络先行投入，收入兑现前费用已发生。
+    - text: 另一种解释：费用上升可能被规模效应部分抵消，管理费用增速已低于收入。
+    - text: 对估值的影响：经营杠杆放大周期波动，估值应反映利润下行风险。
+    - text: 改变判断的条件：收入放缓时费用率不升反降
+  - paragraph: 检验条件：若收入下滑时费用率同步下降，说明成本具备弹性
+  - heading "管理层与公司治理" [level=2]
+  - list:
+    - paragraph:
+      - strong: 本批材料未提供董事长、CEO、CFO的职责与任期、持股与激励、历史承诺兑现、关联交易或接班梯队的直接证据；因此无法评价关键人物决策是否创造持续回报，这是明确的研究缺口而非负面结论。
+      - text: 依据：
+      - link "来源":
+        - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+      - text: · 2026-04-21
+      - text: 分析与传导：治理信息缺失使归因无法进行。
+      - text: 另一种解释：材料仅摘录风险章节，未覆盖治理部分。
+      - text: 对估值的影响：治理折价或溢价无法评估。
+      - text: 改变判断的条件：取得相关章节
+    - paragraph:
+      - strong: 卖方预测显示公司账面现金充裕、负债率低且无短期借款，并预计派付股利；这反映资本配置偏向股东回报与低杠杆，但材料未提供项目投入回报与资本成本的可比依据，不能据此证明资本配置效率。
+      - text: 依据：
+      - link "来源":
+        - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+      - text: · 2026-05-13
+      - text: 分析与传导：现金充裕支持分红与扩张并行。
+      - text: 另一种解释：分红或反映再投资机会有限。
+      - text: 对估值的影响：资本配置效率影响长期复利。
+      - text: 改变判断的条件：项目回报低于资本成本
+  - heading "财务质量与资本配置" [level=2]
+  - list:
+    - paragraph:
+      - strong: 经营现金流减资本支出为 9,693,615,000.00 CNY。此值不自动等于FCFF。
+      - text: 依据：本次财报接口快照及原始表 · 2025-12-31
+      - text: 分析与传导：支出与经营现金流比较；需拆分维护性与扩张性资本支出
+      - text: 对估值的影响：资本支出、融资需求
+      - text: 改变判断的条件：期间、币种或支出归类不一致
+    - paragraph:
+      - strong: ROE · 期间待核验：22.226485%；接口 ROE 的期间及平均净资产口径需核验，不自动年化。
+      - text: 依据：东方财富港股指标：股东权益回报率(%) · 接口指标，期间未单列
+      - text: 分析与传导：指标期间与平均或期末净资产口径需分别核验
+      - text: 对估值的影响：roe
+      - text: 改变判断的条件：发现期间、净资产口径或利润归属不一致时重新核对
+  - heading "市场预期与研究分歧" [level=2]
+  - list:
+    - paragraph:
+      - strong: 券商对公司的评级与目标价出现分歧，一方维持买入并给出较高盈利预测，另一方下调至中性并以较低市盈率估值，说明市场对增长持续性的隐含要求并不一致。
+      - text: 依据：
+      - link "来源":
+        - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+      - text: ；
+      - link "来源":
+        - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+      - text: · 2026-05-13；2026-05-13
+      - text: 分析与传导：买入评级隐含新品持续放量与海外扩张兑现，中性评级隐含IP集中度折价。
+      - text: 另一种解释：分歧可能来自对同一季度经营数据的解读差异而非模型假设。
+      - text: 对估值的影响：若市场按乐观情形定价，任何新品不及预期都会触发估值下修。
+      - text: 改变判断的条件：实际增速持续高于乐观预测
+    - paragraph:
+      - strong: 有机构将公司高毛利率类比奢侈品并归因于热门IP与情感价值带来的定价能力，但该判断是机构推论，材料未提供同产品价格与复购的直接证据。
+      - text: 依据：
+      - link "来源":
+        - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+      - text: · 2026-05-13
+      - text: 分析与传导：情感价值支撑溢价，但替代品可通过价格或新IP分流需求。
+      - text: 另一种解释：高毛利可能主要来自供应链集中采购的短期成本优势。
+      - text: 对估值的影响：若定价权成立，毛利可维持；若为成本驱动，则成本回升将压缩利润。
+      - text: 改变判断的条件：售价与毛利同步下行
+  - heading "市场、政策与业务传导" [level=2]
+  - list:
+    - paragraph:
+      - strong: 盲盒经营规范指引由市场监管总局发布并自发布之日起实施，对抽取概率公示、记录留存与未成年人销售设定要求，构成公司境内盲盒业务需遵守的合规框架。
+      - text: 依据：
+      - link "来源":
+        - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+      - text: · 2023-06-15
+      - text: 分析与传导：合规要求改变营销与销售流程，进而影响获客成本与客群结构。
+      - text: 另一种解释：指引为试行且多为倡导性条款，实际约束可能弱于字面。
+      - text: 对估值的影响：若合规成本显著上升或客群受限，将压低境内增长假设。
+      - text: 改变判断的条件：境内销售与客群未受明显影响
+    - paragraph:
+      - strong: 指引明确不得向未满8周岁未成年人销售盲盒，向8周岁及以上未成年人销售须确认监护人同意，这直接限定公司境内盲盒产品的可销售客群边界。
+      - text: 依据：
+      - link "来源":
+        - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+      - text: · 2023-06-15
+      - text: 分析与传导：销售限制改变渠道流程与客群结构。
+      - text: 另一种解释：主力消费群体为成年人，限制条款影响有限。
+      - text: 对估值的影响：若低龄客群占比高，境内收入假设需下调。
+      - text: 改变判断的条件：客群结构显示未成年人占比可忽略
+  - heading "财务计算与研究缺口" [level=2]
+  - list:
+    - paragraph: 利润到现金：尚需解释的差额：-2,146,890,000.00 元。差额可能来自折旧、股权激励、营运资金、税费和其他调整；差额为正本身不能证明盈利质量优良。
+    - paragraph: 合并利润的现金实现率：0.84 倍。仅在合并净利润为正时展示；应结合连续年度以及预收、应付的暂时变动解释。
+    - paragraph: 经营现金能否覆盖现金资本支出：9,693,615,000.00 元。这是资本支出覆盖差额，不自动等于FCFF；负值可能来自扩张，也可能来自经营压力。
+    - paragraph: 产品组合与成本：计算毛利率：72.10 %。需要用价格、成本、产品及地区结构解释变动，不能由单期毛利率直接判定品牌壁垒。
+    - paragraph: 归母净利润占收入比重：34.42 %。该比率包含所得税、非经营损益及少数股东影响，不能替代经营利润率。
+  - heading "财报更新核对" [level=3]
+  - paragraph: 当前财务期末：2025-12-31；目录比对日期：2026-10-30
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - paragraph: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - heading "盈利质量" [level=3]
+  - paragraph: 可持续利润尚未测算。报表归母利润、普通股利润、非 GAAP 利润不能自动互换；PE 与 PEG 共用盈利基础。
+  - paragraph: 现金流受营运资本与投资周期影响；单期现金差额不能证明盈利好坏，也不是 FCFF。 金融机构不按此差额判断；其他公司需先补齐一致的期间、币种、单位与报表范围。
+  - heading "模型分层与敏感性" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - paragraph: "| 模型 / 参数 | 较低参数情景 | 当前假设 | 较高参数情景 |"
+  - paragraph: "| --- | --- | --- | --- |"
+  - paragraph: "| DCF / 加权资本成本 | 8.00% → 143.14 HKD/股 | 9.00% → 123.54 HKD/股 | 10.00% → 108.87 HKD/股 |"
+  - paragraph: "| DDM / 股权资本成本 | 9.00% → 52.68 HKD/股 | 10.00% → 45.91 HKD/股 | 11.00% → 40.65 HKD/股 |"
+  - paragraph: "| PE / 参考市盈率 | 15.00倍 → 169.48 HKD/股 | 20.00倍 → 225.98 HKD/股 | 25.00倍 → 282.47 HKD/股 |"
+  - paragraph: "| EV/EBITDA / 参考 EV/EBITDA | 7.50倍 → 128.77 HKD/股 | 10.00倍 → 168.58 HKD/股 | 12.50倍 → 208.40 HKD/股 |"
+  - paragraph: "| PEG / 参考 PEG | 0.75倍 → 127.11 HKD/股 | 1.00倍 → 169.48 HKD/股 | 1.25倍 → 211.86 HKD/股 |"
+  - paragraph: "| PB / 参考市净率 | 0.75倍 → 14.78 HKD/股 | 1.00倍 → 19.70 HKD/股 | 1.25倍 → 24.63 HKD/股 |"
+  - heading "估值成立的条件" [level=2]
+  - list:
+    - paragraph: DCF：123.5446 HKD/股；IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+    - paragraph: DDM：45.9113 HKD/股；需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+    - paragraph: PE：225.9798 HKD/股；IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+    - paragraph: EV/EBITDA：168.5848 HKD/股；IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+    - paragraph: PEG：169.4848 HKD/股；目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+    - paragraph: PB：19.7027 HKD/股；账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 模型参数、情景、币种桥接及无法计算的方法见附录；不将各模型简单平均。
+  - heading "跟踪与改变判断" [level=2]
+  - paragraph: 优先补齐上述决定性问题，再评估是否需要调整估值假设。
+  - paragraph: SWOT/TOWS：缺少 W、SO、ST、WO、WT；原因与已有内容可展开核对。
+  - heading "外部研究来源与分歧核对" [level=2]
+  - paragraph: 机构观点不等于事实；重点核对预测期间、增长与利润率假设、估值方法及反对证据。
+  - list:
+    - listitem: 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 信达证券 · 2026-05-13 · 已提取正文，观点待核验
+    - listitem: "POP MART: Concentration and operating cost concerns emerge · 辉立证券 / Phillip Securities (HK) · 2026-05-13 · 已提取正文，观点待核验"
+    - listitem: "China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 星展集团研究 / DBS Group Research · 2025-08-12 · 已提取正文，观点待核验"
+    - listitem: 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 民生证券 · 2024-08-01 · 已提取正文，观点待核验
+  - generic "免费研究资料：读取状态与缺口"
+  - paragraph: 免费公开来源；本次不新增数据订阅。AI 解读仍可能产生模型费用。目录和新闻线索不能冒充研报全文。 新增泡泡玛特研报来自2026-10-30核验的固定公开全文目录，非全市场扫描，不保证最新。
+  - paragraph:
+    - text: 市场监管总局 · 2023-06-15 · 盲盒经营行为规范指引（试行）：已提取部分正文（复用已校验本地文件）
+    - link "查看出处":
+      - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+  - paragraph:
+    - text: 万代南梦宫 · 日期未知 · 万代南梦宫2025玩具业务说明：已提取部分正文（复用已校验本地文件）
+    - link "查看出处":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+  - paragraph:
+    - text: 信达证券 · 2026-05-13 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进：完整PDF已取得；逐页文字已提取；分析按需节选，不代表逐页人工审阅（复用已校验本地文件） · PDF 4 页，文字提取 4 页 · 公司点评
+    - link "查看出处":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+  - paragraph:
+    - text: "辉立证券 / Phillip Securities (HK) · 2026-05-13 · POP MART: Concentration and operating cost concerns emerge：完整PDF已取得；逐页文字已提取；分析按需节选，不代表逐页人工审阅（复用已校验本地文件） · PDF 6 页，文字提取 6 页 · 公司研究 · 网页标注2026-05-14，PDF封面标注2026-05-13；采用PDF封面日期，保留差异。"
+    - link "查看出处":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+  - paragraph:
+    - text: "星展集团研究 / DBS Group Research · 2025-08-12 · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners：完整PDF已取得；逐页文字已提取；分析按需节选，不代表逐页人工审阅（复用已校验本地文件） · PDF 31 页，文字提取 31 页 · 行业研究，包含泡泡玛特；不可将同行事实归入本公司"
+    - link "查看出处":
+      - /url: https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf
+  - paragraph:
+    - text: 民生证券 · 2024-08-01 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示：完整PDF已取得；逐页文字已提取；分析按需节选，不代表逐页人工审阅（复用已校验本地文件） · PDF 44 页，文字提取 44 页 · 历史公司深度研究
+    - link "查看出处":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf
+  - paragraph:
+    - text: 香港交易所公司披露 · 2026-04-21 · 泡泡玛特2025年报：已提取部分正文（复用已校验本地文件） · PDF 370 页，文字提取 368 页
+    - link "查看出处":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+  - paragraph:
+    - text: 湾财ND · 2026-10-28 18:16:00 · 热搜！泡泡玛特回应业绩大跌：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610283912250929.html
+  - paragraph:
+    - text: 财联社 · 2026-10-29 17:31:45 · 泡泡玛特回购价值1.65亿港元的股票：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610293914332192.html
+  - paragraph:
+    - text: 国际金融报 · 2026-10-29 23:50:00 · 泡泡玛特三季度收入腰斩，王宁坦言全年目标大概率落空：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610293915037583.html
+  - paragraph:
+    - text: 每日经济新闻 · 2026-10-30 11:05:46 · 港股通消费ETF（159285）跟踪指数涨近3%，泡泡玛特持续回购：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610303916055574.html
+  - paragraph:
+    - text: 财联社 · 2026-10-27 18:14:31 · 泡泡玛特正推进下个乐园项目：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610273910099267.html
+  - paragraph:
+    - text: 第一财经 · 2026-10-28 17:41:55 · 南向资金丨泡泡玛特遭净卖出6.55亿港元：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610283912126427.html
+  - paragraph:
+    - text: 21世纪经济报道 · 2026-10-28 20:45:00 · 第三季度业绩腰斩，泡泡玛特难续高增长？：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610283912447771.html
+  - paragraph:
+    - text: 南方财经网 · 2026-10-29 17:30:00 · 泡泡玛特：10月29日斥资16535.47万港元回购128万股：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610293914349287.html
+  - paragraph:
+    - text: 21世纪经济报道 · 2026-10-27 18:09:00 · 泡泡玛特整体收益下滑超45%：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610273910107875.html
+  - paragraph:
+    - text: 上海证券报·中国证券网 · 2026-10-28 11:12:21 · 泡泡玛特司德：预计中国市场实现全年正增长：新闻接口摘录，非研报正文
+    - link "查看出处":
+      - /url: http://finance.eastmoney.com/a/202610283911576882.html
+  - paragraph: 来源机构待核对 · 2025-12-31 · 本次财务接口快照（未独立核验）：已提取部分正文
+  - paragraph: 来源机构待核对 · 2025-12-31 · 财务计算底稿：利润到现金：尚需解释的差额：已提取部分正文
+  - paragraph: 来源机构待核对 · 2025-12-31 · 财务计算底稿：合并利润的现金实现率：已提取部分正文
+  - paragraph: 来源机构待核对 · 2025-12-31 · 财务计算底稿：经营现金能否覆盖现金资本支出：已提取部分正文
+  - paragraph: 来源机构待核对 · 2025-12-31 · 财务计算底稿：产品组合与成本：计算毛利率：已提取部分正文
+  - paragraph: 来源机构待核对 · 2025-12-31 · 财务计算底稿：归母净利润占收入比重：已提取部分正文
+  - paragraph:
+    - text: 国海证券 · 2026-10-29 · 泡泡玛特 · 国海证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 华泰证券 · 2026-10-29 · 泡泡玛特 · 华泰证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 国金证券 · 2026-10-29 · 泡泡玛特 · 国金证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 中泰证券 · 2026-10-28 · 泡泡玛特 · 中泰证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 中金公司 · 2026-10-28 · 泡泡玛特 · 中金公司研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 中银国际 · 2026-10-28 · 泡泡玛特 · 中银国际研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 华源证券 · 2026-10-12 · 泡泡玛特 · 华源证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 中邮证券 · 2026-09-24 · 泡泡玛特 · 中邮证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 国信证券 · 2026-09-14 · 泡泡玛特 · 国信证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 国信证券 · 2026-09-07 · 泡泡玛特 · 国信证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 太平洋证券 · 2026-08-27 · 泡泡玛特 · 太平洋证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 长城证券 · 2026-08-26 · 泡泡玛特 · 长城证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 国盛证券 · 2026-08-26 · 泡泡玛特 · 国盛证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 浦银国际 · 2026-08-25 · 泡泡玛特 · 浦银国际研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 中泰证券 · 2026-08-24 · 泡泡玛特 · 中泰证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 广发证券 · 2026-08-24 · 泡泡玛特 · 广发证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 浙商证券 · 2026-08-24 · 泡泡玛特 · 浙商证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 华西证券 · 2026-08-23 · 泡泡玛特 · 华西证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 国海证券 · 2026-08-23 · 泡泡玛特 · 国海证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph:
+    - text: 招商证券 · 2026-08-23 · 泡泡玛特 · 招商证券研报目录记录：仅评级目录，未提供可用正文；评级不能当作经营证据
+    - link "查看出处":
+      - /url: https://money.finance.sina.com.cn/hk/view/rating.php?symbol=09992
+  - paragraph: 未完成：公开网页搜索 · 未配置搜索密钥；仍执行独立新闻供应器采集
+  - paragraph: 未完成：名创优品2025年20-F：TOP TOY业务与风险 · 公开来源返回 HTTP 403；本轮未取得正文
+  - generic "需要登录、付费或授权的渠道（未接入）"
+  - paragraph:
+    - text: 萝卜投研 / Datayes：接口需要账号Token及相应额度；未调用、未采购。普通阅读/下载权益不代表研报全文API权限，需核对具体接口返回。
+    - link "官方入口":
+      - /url: https://d.datayes.com/guide
+  - paragraph:
+    - text: 慧博投研：登录、下载权益和程序接入权限待核对；未接入。可见研报摘要不等于取得全文；未使用会员或客户端凭据。
+    - link "官方入口":
+      - /url: https://www.hibor.com.cn/
+  - paragraph:
+    - text: 高盛 / Goldman Sachs：完整个股研究需核对客户权限；未取得泡泡玛特全文。公开Insights不自动标为完整个股研报。
+    - link "官方入口":
+      - /url: https://www.goldmansachs.com/what-we-do/research.html
+  - paragraph:
+    - text: 摩根大通 / J.P. Morgan：研究及数据分发需客户申请授权；未接入。未申请账号或研究权限，未执行付费操作。
+    - link "官方入口":
+      - /url: https://markets.jpmorgan.com/cps/publicUnauthenticated/stp/Research
+  - paragraph:
+    - text: LSEG / S&P / FactSet 等研报数据库：订阅及券商授权范围待核对；未采购。数据库订阅不能保证覆盖指定机构或指定公司的全文。
+    - link "官方入口":
+      - /url: https://www.spglobal.com/market-intelligence/en/solutions/investment-research
+  - generic "展开原文证据卡（224 条）"
+  - paragraph: 摘录用于追溯来源，不等于已独立核验的事实。PDF 页码按文件页数；AI 判断仍需核对上下文。
+  - generic "湾财ND · 热搜！泡泡玛特回应业绩大跌 · 2026-10-28 18:16:00"
+  - generic "财联社 · 泡泡玛特回购价值1.65亿港元的股票 · 2026-10-29 17:31:45"
+  - generic "国际金融报 · 泡泡玛特三季度收入腰斩，王宁坦言全年目标大概率落空 · 2026-10-29 23:50:00"
+  - generic "每日经济新闻 · 港股通消费ETF（159285）跟踪指数涨近3%，泡泡玛特持续回购 · 2026-10-30 11:05:46"
+  - generic "财联社 · 泡泡玛特正推进下个乐园项目 · 2026-10-27 18:14:31"
+  - generic "第一财经 · 南向资金丨泡泡玛特遭净卖出6.55亿港元 · 2026-10-28 17:41:55"
+  - generic "21世纪经济报道 · 第三季度业绩腰斩，泡泡玛特难续高增长？ · 2026-10-28 20:45:00"
+  - generic "南方财经网 · 泡泡玛特：10月29日斥资16535.47万港元回购128万股 · 2026-10-29 17:30:00"
+  - generic "21世纪经济报道 · 泡泡玛特整体收益下滑超45% · 2026-10-27 18:09:00"
+  - generic "上海证券报·中国证券网 · 泡泡玛特司德：预计中国市场实现全年正增长 · 2026-10-28 11:12:21"
+  - generic "市场监管总局 · 盲盒经营行为规范指引（试行） · 2023-06-15"
+  - generic "市场监管总局 · 盲盒经营行为规范指引（试行） · 2023-06-15"
+  - generic "市场监管总局 · 盲盒经营行为规范指引（试行） · 2023-06-15"
+  - generic "市场监管总局 · 盲盒经营行为规范指引（试行） · 2023-06-15"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "万代南梦宫 · 万代南梦宫2025玩具业务说明 · 日期待核对"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 1 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 1 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 2 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 2 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 2 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 3 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 4 页"
+  - generic "信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进 · 2026-05-13 · PDF 第 4 页"
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 1 页"'
+  - paragraph: E-cb893abace134a7921b74290 · 原文摘录待核验，不等于已证实事实
+  - blockquote: EQUITY RESEARCH Page | 1 | PHILLIPCAPITAL HONGKONG RESEARCH POP MART (9992.HK) Concentration and operating cost concerns emerge China| New Consumption 13 May 2026 Overview POP MART is primarily engaged in the design and development of trendy toys. It operates a comprehensive platform covering the entire industry chain of intellectual property (IP) for trendy toys, with businesses including IP incubation and operation, trendy toys and retail, theme park and experiences, and digital entertainment. The company’s products include blind boxes, figurines, ball -jointed dolls (BJD), MEGA, plush toys, and derivatives, among others. Its self -developed products primarily feature artist -owned IPs such as THE MONSTERS, MOLLY, SKULLPANDA, and CRYBABY, as well as licensed IPs, which are sold in both domestic and international markets. High Margin Rivals Luxury Goods, but IP Concentration and Heavy-Asset Expansion Pose Risks In 2025, the company achieved operating revenue of RMB 37.12 billion with a substantial year-on-year increase of 185%. Overseas sales accounted for 44% of total revenue, indicating that international markets have become a core growth engine. By
+  - link "打开原文核对":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf#page=1
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 1 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 1 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 1 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 2 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 2 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 2 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 3 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 4 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 5 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 5 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 5 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 5 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 5 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 6 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 6 页"'
+  - 'generic "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge · 2026-05-13 · PDF 第 6 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 1 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 1 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 1 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 2 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 2 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 2 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 3 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 3 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 4 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 4 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 4 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 5 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 5 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 5 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 6 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 6 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 7 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 7 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 7 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 8 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 8 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 9 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 9 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 9 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 10 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 10 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 11 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 11 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 11 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 12 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 12 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 12 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 13 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 13 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 13 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 14 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 14 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 14 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 15 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 15 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 16 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 16 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 16 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 17 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 17 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 17 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 18 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 18 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 18 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 19 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 19 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 19 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 20 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 20 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 20 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 26 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 26 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 26 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 27 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 27 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 27 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 29 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 29 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 29 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 30 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 30 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 30 页"'
+  - 'generic "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners · 2025-08-12 · PDF 第 31 页"'
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 1 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 1 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 1 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 2 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 2 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 2 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 3 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 6 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 7 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 8 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 9 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 9 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 10 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 11 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 11 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 12 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 16 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 17 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 20 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 20 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 21 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 22 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 25 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 25 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 26 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 30 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 30 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 31 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 32 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 33 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 36 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 36 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 37 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 38 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 38 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 39 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 39 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 40 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 41 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 41 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 41 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 42 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 42 页"
+  - generic "民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示 · 2024-08-01 · PDF 第 42 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 2 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 11 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 11 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 11 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 23 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 23 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 23 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 29 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 29 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 34 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 34 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 47 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 47 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 49 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 49 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 49 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 52 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 52 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 70 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 70 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 101 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 101 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 101 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 111 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 111 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 115 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 115 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 137 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 137 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 137 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 162 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 162 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 222 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 222 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 223 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 226 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 226 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 261 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 261 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 264 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 264 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 282 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 282 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 285 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 285 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 287 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 287 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 291 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 291 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 291 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 293 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 293 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 299 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 300 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 301 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 301 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 334 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 334 页"
+  - generic "香港交易所公司披露 · 泡泡玛特2025年报 · 2026-04-21 · PDF 第 334 页"
+  - generic "本次财务接口快照（未独立核验） · 2025-12-31"
+  - generic "本次财务接口快照（未独立核验） · 2025-12-31"
+  - generic "本次财务接口快照（未独立核验） · 2025-12-31"
+  - generic "财务计算底稿：利润到现金：尚需解释的差额 · 2025-12-31"
+  - generic "财务计算底稿：合并利润的现金实现率 · 2025-12-31"
+  - generic "财务计算底稿：经营现金能否覆盖现金资本支出 · 2025-12-31"
+  - generic "财务计算底稿：产品组合与成本：计算毛利率 · 2025-12-31"
+  - generic "财务计算底稿：归母净利润占收入比重 · 2025-12-31"
+  - generic "展开 SWOT / TOWS 与策略验证"
+  - generic "展开来源、原文与计算核验附录"
+  - generic: 01 / MODEL WORKBENCH
+  - heading "智能估值工作台" [level=2]
+  - text: 研究公司
+  - combobox "研究公司":
+    - option "建设银行（A股） · 601939"
+    - option "贵州茅台 · 600519"
+    - option "五粮液 · 000858"
+    - option "宁德时代 · 300750"
+    - option "招商银行 · 600036"
+    - option "中国平安 · 601318"
+    - option "腾讯控股 · 00700"
+    - option "美团-W · 03690"
+    - option "建设银行（H股） · 00939"
+    - option "大秦铁路 · 601006"
+    - option "苹果公司 Apple · AAPL"
+    - option "微软 Microsoft · MSFT"
+    - option "特斯拉 Tesla · TSLA"
+    - option "泡泡玛特 · 09992" [selected]
+  - strong: 泡泡玛特 · 09992 · 原接口实时数据
+  - paragraph: 行情：133.9 HKD ｜ 行情时间：2026/10/30 11:35:02 ｜ 财报期末：2025-12-31
+  - paragraph: 财报及金额输入：CNY 原币；股价：HKD；每股股息：CNY。估值展示币种见下方模型。
+  - paragraph: 最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡
+  - paragraph: 预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。
+  - region "财报更新核对":
+    - heading "财报发现与更新确认" [level=3]
+    - paragraph: 当前模型财报期末：2025-12-31。发现新披露后仍需单独核对完整年度数据；不会把季度或半年报直接换入全年模型。
+    - button "重新检查披露"
+    - button "核对年度数据更新"
+    - paragraph: 本次有限目录检查未发现更晚期间，不能据此认定已是最新
+    - paragraph: 检查时间：2026/10/30 11:55:08 · 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 此港股尚未接入可核验的自动公告目录。
+    - paragraph: 此公司的自动披露发现暂未覆盖；可核对交易所或发行人官网，不能认定财报已是最新。
+  - heading "关键假设" [level=3]
+  - paragraph: 只展示当前模型所需的参数。比例输入采用百分比，例如 10% 填 10；高级 JSON 仍使用小数。
+  - text: 预测年数
+  - spinbutton "预测年数": "5"
+  - text: 预测期增长（%）
+  - spinbutton "预测期增长（%）": "8"
+  - text: 永续增长（%）
+  - spinbutton "永续增长（%）": "2"
+  - text: WACC（%）
+  - spinbutton "WACC（%）": "9"
+  - text: 权益成本（%）
+  - spinbutton "权益成本（%）": "10"
+  - text: 参考 PE
+  - spinbutton "参考 PE": "20"
+  - text: 参考 PB
+  - spinbutton "参考 PB": "1"
+  - text: 目标 PEG
+  - spinbutton "目标 PEG": "1"
+  - text: 盈利增长（%）
+  - spinbutton "盈利增长（%）": "15"
+  - text: 参考 EV/EBITDA
+  - spinbutton "参考 EV/EBITDA": "10"
+  - text: 规范 FCFF
+  - spinbutton "规范 FCFF"
+  - generic "检查 / 修改财务数据"
+  - text: DCF 现金流口径
+  - combobox "DCF 现金流口径":
+    - option "财报推导 FCFF 研究起点（待规范化）" [selected]
+    - option "规范 FCFF（经营项和税率需核验）"
+    - option "旧版近似值，仅用于对照"
+  - generic "逐年现金流预测：允许先负后正"
+  - text: 现金流冲击情景
+  - combobox "现金流冲击情景":
+    - option "基准 100%" [selected]
+    - option "现金流 / 股利下降 2%"
+    - option "现金流 / 股利下降 10%"
+  - generic "取值依据：核验可比公司倍数"
+  - generic "亏损 / 转型模型与情景设置"
+  - option "自动识别（亏损或PE>200触发）" [selected]
+  - option "SaaS"
+  - option "高折旧制造"
+  - option "生物科技"
+  - option "早期科技"
+  - option "转型"
+  - option "资产型"
+  - button "按当前假设重新计算"
+  - button "恢复本次接口数据"
+  - heading "泡泡玛特 · 一般企业" [level=3]
+  - paragraph: 每股模型情景值；增长、折现率与参考倍数是可调整假设，非 API 给出的公允价值。
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-30T03:55:08.844514+00:00
+  - paragraph: 有限目录检查未发现更晚期间，不能据此认定财报已是最新。 部分来源检查未完成。
+  - text: 公开目录的有限扫描；未覆盖的公告、更正及漏页不能据此排除。公告目录不等于已核验财务金额。 此港股尚未接入可核验的自动公告目录。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: DCF
+  - strong: "123.54"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PE
+  - strong: "225.98"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "45.91"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: EV/EBITDA
+  - strong: "168.58"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PEG
+  - strong: "169.48"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "19.7"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "DCF · 加权资本成本 8% → 143.14 HKD/股 9% → 123.54 HKD/股 10% → 108.87 HKD/股 133.9 HKD/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 143.14 HKD/股"
+        - cell "9% → 123.54 HKD/股"
+        - cell "10% → 108.87 HKD/股"
+        - cell "133.9 HKD/股"
+      - row "DDM · 股权资本成本 9% → 52.68 HKD/股 10% → 45.91 HKD/股 11% → 40.65 HKD/股 133.9 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 52.68 HKD/股"
+        - cell "10% → 45.91 HKD/股"
+        - cell "11% → 40.65 HKD/股"
+        - cell "133.9 HKD/股"
+      - row "PE · 参考市盈率 15倍 → 169.48 HKD/股 20倍 → 225.98 HKD/股 25倍 → 282.47 HKD/股 133.9 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 169.48 HKD/股"
+        - cell "20倍 → 225.98 HKD/股"
+        - cell "25倍 → 282.47 HKD/股"
+        - cell "133.9 HKD/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 128.77 HKD/股 10倍 → 168.58 HKD/股 12.5倍 → 208.4 HKD/股 133.9 HKD/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 128.77 HKD/股"
+        - cell "10倍 → 168.58 HKD/股"
+        - cell "12.5倍 → 208.4 HKD/股"
+        - cell "133.9 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 127.11 HKD/股 1倍 → 169.48 HKD/股 1.25倍 → 211.86 HKD/股 133.9 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 127.11 HKD/股"
+        - cell "1倍 → 169.48 HKD/股"
+        - cell "1.25倍 → 211.86 HKD/股"
+        - cell "133.9 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 14.78 HKD/股 1倍 → 19.7 HKD/股 1.25倍 → 24.63 HKD/股 133.9 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 14.78 HKD/股"
+        - cell "1倍 → 19.7 HKD/股"
+        - cell "1.25倍 → 24.63 HKD/股"
+        - cell "133.9 HKD/股"
+  - paragraph: 财报保留 CNY 原值；估值展示 HKD/股。1 CNY = 1.177843 HKD，汇率日期 2026-10-29，来源 欧洲央行 ECB。
+  - paragraph: 增长、折现率和参考倍数均为研究假设；默认增长不从 ROE×留存率推导，企业现金流增长须核对再投资及资本回报。
+  - paragraph: 银行借款原文为零；租赁负债 + 长期应付款552.5万元 − 现金。不加回短期存款，其他应付款性质待核验
+  - paragraph: 扣除少数股东权益账面值作为研究近似，尚非少数权益公允价值
+  - paragraph: 净债务采用已取得项目的条件性小计，尚未确认：其他应付款中是否有债务性质项目、短期存款的可用性（暂不加回）；缺项没有证明为零，企业价值转股权价值需进一步核验。
+  - paragraph: 估值不确定性极高：模型分歧超阈值，需核查增长、折现率和参考倍数；分歧本身不能证明渠道风险
+  - paragraph: 主要模型分歧 82.9%（最高值 / 最低值 − 1）
+  - heading "DCF · 主要方法候选" [level=3]
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - paragraph: 两阶段现金流折现减净债务及已提供的其他权益扣减，再除股数（现金流口径见下方）
+  - paragraph: 财报推导FCFF研究起点；税率、一次性项目与营运资本待规范化，不是已核验的未来现金流预测
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 采用的基础现金流 / 股利
+  - definition: 6,877,688,703.185877
+  - term: 生效预测增长
+  - definition: 8%
+  - term: 生效永续增长
+  - definition: 2%
+  - term: 折现率
+  - definition: 9%
+  - term: 预测年数
+  - definition: "5"
+  - term: 现金流比例
+  - definition: 100%
+  - term: 净债务
+  - definition: "-10,907,987,000"
+  - term: 其他权益扣减
+  - definition: 374,632,000
+  - term: 股数
+  - definition: 1,331,779,203
+  - paragraph: 终值占比 74.1%
+  - heading "DDM · 条件性参考" [level=3]
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - paragraph: 两阶段每股股利折现
+  - paragraph: 2025年报董事会建议末期股息2.3817人民币/股，作为DDM研究起点；不是已支付股息，决议及未来派息率需另核验
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 采用的基础现金流 / 股利
+  - definition: "2.3817"
+  - term: 生效预测增长
+  - definition: 8%
+  - term: 生效永续增长
+  - definition: 2%
+  - term: 折现率
+  - definition: 10%
+  - term: 预测年数
+  - definition: "5"
+  - term: 现金流比例
+  - definition: 100%
+  - paragraph: 终值占比 71.1%
+  - heading "PE · 主要方法候选" [level=3]
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - paragraph: 每股盈利 × 参考 PE
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "9.592948"
+  - term: 采用PE
+  - definition: "20"
+  - heading "EV/EBITDA · 辅助比较" [level=3]
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - paragraph: (EBITDA × 参考 EV/EBITDA − 净债务 − 已提供其他权益扣减) / 股数；未提供不代表已核实为零
+  - paragraph: 集团合并EBITDA；少数股东权益、租赁及非经营资产未完整桥接时，仅作研究情景，不是最终普通股公允价值
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: EBITDA
+  - definition: 18,008,439,000
+  - term: 采用EV/EBITDA
+  - definition: "10"
+  - term: 净债务
+  - definition: "-10,907,987,000"
+  - term: 股数
+  - definition: 1,331,779,203
+  - term: 其他权益扣减
+  - definition: 374,632,000
+  - heading "PEG · 辅助比较" [level=3]
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - paragraph: 每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股盈利
+  - definition: "9.592948"
+  - term: 采用PE
+  - definition: "15"
+  - heading "PB · 辅助比较" [level=3]
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - paragraph: 每股净资产 × 参考 PB
+  - paragraph: 归母净资产 / 总股数；其他权益工具是否存在尚待核验
+  - paragraph: 下列模型输入保持原币：CNY
+  - term: 每股净资产
+  - definition: "16.727799"
+  - term: 采用PB
+  - definition: "1"
+  - heading "情景与证据 · 每个数字都应可追问" [level=3]
+  - paragraph: 默认联合压力：悲观/乐观将正利润、收入、现金流和倍数各变动−/+20%，增长与ROE−/+2个百分点，折现率+/−1个百分点；极端下行取3倍冲击。净债务、股数及永续增长固定。不是统计置信区间；可在高级参数覆盖每个情景。
+  - paragraph: 未提供概率，不计算加权期望；三情景并不自动各占三分之一
+  - paragraph: 财报及模型输入保持原币；每股估值统一换算 HKD。1 CNY = 1.177843 HKD；汇率日期 2026-10-29，来源 欧洲央行 ECB。参考汇率非可成交汇率。
+  - link "查看官方汇率来源":
+    - /url: https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml
+  - generic "DCF · 情景 / 参数依据"
+  - generic "DDM · 情景 / 参数依据"
+  - generic "PE · 情景 / 参数依据"
+  - generic "EV/EBITDA · 情景 / 参数依据"
+  - generic "PEG · 情景 / 参数依据"
+  - generic "PB · 情景 / 参数依据"
+  - generic "EBITDA 计算链"
+  - generic "FCFF 计算链"
+  - generic "FCFF 财报研究起点 计算链"
+  - button "导出本次核验 JSON" [active]
+  - paragraph: 带入当前模型假设，继续查看原版估值、数据审计和研究报告。继续分析复用本次数据快照；修改的财务输入另行标记为用户假设。
+  - button "继续深度分析 →"
+  - paragraph
+  - generic: 02 / OPPORTUNITY RADAR
+  - heading "机会雷达" [level=2]
+  - button "扫描输入的自选池"
+  - button "从A股市场筛选候选"
+  - text: 自选池代码（逗号分隔，最多30只）
+  - textbox "自选池代码（逗号分隔，最多30只）": 600519.SH,300750.SZ,0700.HK,9988.HK,AAPL,NVDA
+  - text: 显示
+  - combobox "显示 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+  - text: 家显示数量仅为上限；市场筛选会从真实股票池寻找候选，自选监测只扫描输入代码。
+  - checkbox "仅看已关注"
+  - text: 仅看已关注
+  - paragraph: 尚未扫描真实自选池 · 成功 0 / 0 · 尚未运行
+  - paragraph: 尚无扫描结果。
+  - generic "扫描范围与规则"
+  - generic: 03 / NEXT STEPS
+  - heading "你的研究路径" [level=2]
+  - article:
+    - heading "接回原数据接口" [level=3]
+    - paragraph: 单股估值调用原 data_provider，显示行情和财报日期。建设银行使用官网已核验的普通股每股净资产补充银行字段。
+  - article:
+    - heading "计算链与核验" [level=3]
+    - paragraph: EBITDA 根据财报明细推导并对账；DCF 默认使用 FCFF，支持逐年先负后正路径。旧版近似值仅用于对照。
+  - article:
+    - heading "边界仍然明确" [level=3]
+    - paragraph: 雷达支持自选池监测与真实A股市场初筛；自动推送、产业链地图、主题研报尚未接入；rNPV/SOTP 已支持手动核验输入。已接入原版完整分析与报告。
+  - generic: IDOS · 发现价值，保持独立判断。研究情景不构成买卖指令。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

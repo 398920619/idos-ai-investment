@@ -1,0 +1,227 @@
+- complementary:
+  - strong: QA隔离验证 · 8034 · 测试记录与传输故障模拟，财务数据与公式不改
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- paragraph: 输入 A股、港股或美股代码，逐项检查 DCF、DDM、PE、PEG、PB 等估值方法，查看适用理由、财报推导、参数依据和情景结果。完整分析继续读取研究材料；情景与模拟结果不等于经校准的预测概率。
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "600519"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- status:
+  - paragraph: 已恢复上次使用的数据快照与假设；行情未刷新。保存报告仍保留各自原始版本。
+  - button "查看上次结果"
+- region "当前分析结果摘要":
+  - paragraph: 本次分析 · 2026/10/30 10:48:43
+  - heading "贵州茅台 600519" [level=2]:
+    - text: 贵州茅台
+    - generic: "600519"
+  - generic: 估值已完成
+  - paragraph: 财务期间 未取得 · 行情时点 未取得 · 离线样例
+  - text: 当前报价
+  - strong: 1,680 CNY/股
+  - text: 以报价时点为准
+  - text: PE · 确定性基准
+  - strong: 1,194.27 CNY/股
+  - text: 当前假设下的模型结果
+  - text: 模拟中位数 P50
+  - strong: 1,195.76 CNY/股
+  - text: 参数模拟，未经收益概率校准
+  - paragraph: 可计算模型：DDM、PE、PEG
+  - paragraph: 待补条件：DCF、PB、EV/EBITDA。可展开模型说明，按来源补充缺失字段。
+  - button "调整估值假设"
+  - button "核对数据与来源"
+  - button "阅读公司报告"
+- button "⬇ 下载 PDF 分析报告"
+- button "全部展开"
+- generic: 先看结果，按需调整假设、核对证据或阅读报告。
+- button "1 ① 概览审计":
+  - generic: "1"
+  - text: ① 概览审计
+- button "2 ② 估值分布":
+  - generic: "2"
+  - text: ② 估值分布
+- button "3 ③ 压力生存":
+  - generic: "3"
+  - text: ③ 压力生存
+- button "4 ④ 行业认知":
+  - generic: "4"
+  - text: ④ 行业认知
+- button "5 ⑤ 专家辩论":
+  - generic: "5"
+  - text: ⑤ 专家辩论
+- button "6 ⑥ 研究复盘":
+  - generic: "6"
+  - text: ⑥ 研究复盘
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- button "8 ⑧ 独立专家研究":
+  - generic: "8"
+  - text: ⑧ 独立专家研究
+- button "9 ⑨ 宏观关联":
+  - generic: "9"
+  - text: ⑨ 宏观关联
+- button "10 ⑩ 数据记录":
+  - generic: "10"
+  - text: ⑩ 数据记录
+- text: ③ 压力测试 & 生存时间线
+- generic: 反向推演失败路径
+- heading "假设可调沙盘" [level=3]
+- paragraph: 百分比默认沿用基准；勾选“覆盖”后使用输入值（包括 0%），拖动滑块会自动勾选。折损倍数为 1 表示不调整。仅可调整当前估值模型实际使用的参数。
+- text: 参考倍数冲击 (×)
+- slider "参考倍数冲击 (×) 0.6" [active]: "0.6"
+- generic: "0.6"
+- button "运行压力重算"
+- button "复位"
+- generic: 压力参数已改变，旧结果已清除，请重新运行压力重算。
+- heading "外部事件教学实验" [level=3]
+- paragraph: 固定教学权重，未按公司敞口校准；结果不是估值预测或对冲指令。
+- text: 军事 / 地缘 (0-10)
+- slider "军事 / 地缘 (0-10) 0": "0"
+- generic: "0"
+- text: 气候 / 资源 (0-10)
+- slider "气候 / 资源 (0-10) 0": "0"
+- generic: "0"
+- text: 经济 / 债务 (0-10)
+- slider "经济 / 债务 (0-10) 0": "0"
+- generic: "0"
+- button "运行三维冲击推演"
+- button "复位"
+- generic: 当前快照尚未运行冲击推演。
+- generic: 🎯 决策触发地图
+- generic: 高于模拟 P90 | 当前估值假设下价格较高；需核验增长和折现率
+- generic: 模拟 P10
+- generic: 1,043.43
+- generic: CNY · 非独立情景预测
+- generic: 当前价
+- generic: 1,680
+- generic: CNY
+- generic: 模拟 P90
+- generic: 1,352.26
+- generic: CNY · 非独立情景预测
+- paragraph: 仓位：待填写下方凯利假设 再平衡：达到自设上限后提示人工复核；系统不会自动交易。
+- heading "凯利仓位推导 单标的 · 未校准情景" [level=3]:
+  - text: 凯利仓位推导
+  - generic: 单标的 · 未校准情景
+- paragraph: 先给出同一持有期的胜率与净盈亏幅度，再谈仓位。这里不读取估值“胜率”或专家投票。输入缺失时不报仓位。
+- text: 盈利概率 p (%)
+- spinbutton "盈利概率 p (%)"
+- text: 盈利情景净收益 u (%)
+- spinbutton "盈利情景净收益 u (%)"
+- text: 亏损情景损失 l (%)
+- spinbutton "亏损情景损失 l (%)"
+- text: 共同持有期（月）
+- spinbutton "共同持有期（月）"
+- text: 凯利系数 λ（风控假设）
+- combobox "凯利系数 λ（风控假设）":
+  - option "¼ 凯利" [selected]
+  - option "½ 凯利"
+  - option "完整凯利"
+- text: 单标的仓位上限 (%)
+- spinbutton "单标的仓位上限 (%)": "10"
+- text: 组合损失预算 (%)
+- spinbutton "组合损失预算 (%)": "2"
+- text: 输入依据
+- textbox "输入依据":
+  - /placeholder: 例如：某策略、某样本期、样本数、持有期、含费用的盈亏定义；主观判断请明确注明。
+- paragraph: ¼ 凯利、10% 上限和 2% 损失预算只是可修改的初始风控假设，不是对你的仓位建议。
+- button "按假设推导仓位"
+- button "填入教学示例"
+- paragraph: 尚未计算。请提供假设与依据。
+- generic: ⏳ 教学压力路径（非公司预测）
+- paragraph: 教学压力路径：下表事件及累计下修 7% / 17% / 35% / 50% 是预设示例，没有按本公司经营数据推导，不是事件预测或模型重算。实际参数冲击请使用上方沙盘；防跌闸仅供制定个人复核规则。 基线估值 1,195.76 CNY
+- table:
+  - rowgroup:
+    - row "时间 触发 连锁反应 估值影响 累计下修 / 测算价":
+      - columnheader "时间"
+      - columnheader "触发"
+      - columnheader "连锁反应"
+      - columnheader "估值影响"
+      - columnheader "累计下修 / 测算价"
+  - rowgroup:
+    - row "第 1 月 毛利率下降 2pct 毛利压缩直接侵蚀净利率与自由现金流（FCF）。 估值中枢下修约 -5%~-8% 7% / 1,112.06":
+      - cell "第 1 月"
+      - cell "毛利率下降 2pct"
+      - cell "毛利压缩直接侵蚀净利率与自由现金流（FCF）。"
+      - cell "估值中枢下修约 -5%~-8%"
+      - cell "7% / 1,112.06"
+    - row "第 3 月 FCF 转弱，研发投入被迫削减 现金流紧张 → 砍研发/资本开支，中长期竞争力受损。 成长假设下修，估值再下修约 -8%~-12% 17% / 992.48":
+      - cell "第 3 月"
+      - cell "FCF 转弱，研发投入被迫削减"
+      - cell "现金流紧张 → 砍研发/资本开支，中长期竞争力受损。"
+      - cell "成长假设下修，估值再下修约 -8%~-12%"
+      - cell "17% / 992.48"
+    - row "第 6 月 核心产品 / 产能延期 交付不及预期，市场预期恶化，戴维斯双杀启动。 估值下修约 -15%~-25% 35% / 777.25":
+      - cell "第 6 月"
+      - cell "核心产品 / 产能延期"
+      - cell "交付不及预期，市场预期恶化，戴维斯双杀启动。"
+      - cell "估值下修约 -15%~-25%"
+      - cell "35% / 777.25"
+    - row "第 12 月 盈利证伪 / 股价腰斩 逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。 累计下修可达 -40%~-55% 50% / 597.88":
+      - cell "第 12 月"
+      - cell "盈利证伪 / 股价腰斩"
+      - cell "逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。"
+      - cell "累计下修可达 -40%~-55%"
+      - cell "50% / 597.88"
+- paragraph: 研究复核条件：
+- list:
+  - listitem: 价格低于模拟 P10 时重新核验模型假设和基本面；分位数不是止损价或交易指令。
+  - listitem: 建议设置财报更新及重大事件复核节点，观察期限由研究计划决定。
+- button "上一步"
+- generic: 反向推演失败路径与行动触发
+- button "下一步"
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

@@ -1,0 +1,124 @@
+{
+  "source_version": "48efa43a5ee2fa4c4df8ef4dfb7e95098e30225442faeefd11c9dc95a22e5127",
+  "new_version": "e9c3fbcfd2f3268bb0991bbe57a9fb6cd1d0166c5c678ab4d2d405c71d50ec5c",
+  "code": "09992",
+  "frozen_snapshot_unchanged": true,
+  "valuation_unchanged": true,
+  "financial_quality_unchanged": true,
+  "non_strategy_sections_unchanged": true,
+  "old_records_preserved": 4834,
+  "new_records": [
+    {
+      "id": "2c39449bc21c4810af2a6237acd2da48",
+      "kind": "research_run"
+    },
+    {
+      "id": "2ecca6c313f145ebabed1fc459c2b8c7",
+      "kind": "report_candidate"
+    }
+  ],
+  "ai_requests": 5,
+  "authorized_limit": 8,
+  "requested_models": [
+    "deepseek-chat"
+  ],
+  "returned_model_identifiers": [
+    "deepseek-flash"
+  ],
+  "tokens": {
+    "prompt": 43363,
+    "completion": 5679
+  },
+  "strategy_counts": {
+    "S": 5,
+    "W": 3,
+    "O": 3,
+    "T": 6,
+    "SO": 1,
+    "ST": 0,
+    "WO": 0,
+    "WT": 1
+  },
+  "remaining": [
+    "ST",
+    "WO"
+  ],
+  "diagnostics": {
+    "S": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 5
+    },
+    "W": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 3
+    },
+    "O": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 3
+    },
+    "T": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 6
+    },
+    "SO": {
+      "status": "available",
+      "reason": "有条件策略，执行与效果待核验",
+      "evidence_count": 1
+    },
+    "ST": {
+      "status": "semantic_rejected",
+      "reason": "S2原文支持泡泡玛特调整售后政策、更新缺陷识别标准、简化退换流程并扩大客服授权，提升客服处理效率与售后体验；T3原文支持盲盒经营者应依据生产经营成本和市场供求合理确定盲盒价格。但mechanism声称售后与退换数据可反馈缺陷与成本信息，从而为合理定价提供成本依据，这一桥接在原文中没有依据：S2只讲售后流程与体验，未讲售后数据用于定价成本核算；T3只讲定价应依据成本与供求，未讲售后规则与定价衔接。该策略把待验证的桥接前提写成可执行机制，且失败条件虽可观察，但核心传导环节缺失，不能仅靠“若经验证成立”补造。应reject并要求换前提或补充售后数据用于成本核算的原文依据。",
+      "evidence_count": 0
+    },
+    "WO": {
+      "status": "semantic_rejected",
+      "reason": "W1原文支持2025年分销及销售费用同比增长121%，费用端扩张明显；O3原文支持中国2025年零售市场预计在必选商品、韧性消费需求与以旧换新补贴支撑下保持温和增长。但O3的支撑明确集中于必选商品、韧性消费需求与以旧换新补贴，与潮玩等可选消费的关联有限，原文没有潮玩需求受此支撑的证据。mechanism将“温和增长的外部需求可为投放提供可触达人群”作为桥接，但未说明该外部需求与泡泡玛特潮玩投放人群之间的业务关联；同时“模板化内容与分渠道成本核算可降低单位获客成本”在原文中无依据，属于新增事实断言。W1费用增长也可能来自海外扩张与渠道建设，不能直接认定为效率恶化。该WO策略的外部机会与弱点之间传导不自洽，应reject。",
+      "evidence_count": 0
+    },
+    "WT": {
+      "status": "available",
+      "reason": "有条件策略，执行与效果待核验",
+      "evidence_count": 1
+    }
+  },
+  "W_quote_checks": [
+    {
+      "claim": "泡泡玛特2025年分销及销售费用同比增长121%，费用端扩张明显。",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "published_at": "2026-05-13",
+      "source": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "pdf_pages": [
+        1
+      ],
+      "characters": 113,
+      "exact_match": true
+    },
+    {
+      "claim": "券商研报指出泡泡玛特存在IP集中度与重资产扩张方面的风险关注。",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "published_at": "2026-05-13",
+      "source": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "pdf_pages": [
+        1
+      ],
+      "characters": 212,
+      "exact_match": true
+    },
+    {
+      "claim": "泡泡玛特2025年使用权资产较2024年明显上升，反映租赁相关资产投入增加。",
+      "provider": "香港交易所公司披露",
+      "published_at": "2026-04-21",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "pdf_pages": [
+        221
+      ],
+      "characters": 694,
+      "exact_match": true
+    }
+  ],
+  "note": "SO和WT为条件性策略，通过程序及模型复核仍不等于经济效果已独立证实。O主要为2025年宏观消费材料，存在相似观点，不能当作多个独立的潮玩需求证据。"
+}

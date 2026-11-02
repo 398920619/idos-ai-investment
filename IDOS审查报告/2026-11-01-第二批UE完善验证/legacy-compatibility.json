@@ -1,0 +1,32 @@
+{
+  "legacy_saved_models_exact": 1,
+  "legacy_summary_and_markdown_exact": true,
+  "protected_functions_unchanged": [
+    "_stage",
+    "_steps",
+    "_break_even",
+    "_market",
+    "_normalize_stage",
+    "_number",
+    "_source",
+    "default_input",
+    "reference_facts"
+  ],
+  "core_valuation_sources_unchanged": true,
+  "existing_source_files_checked": 303,
+  "changed_existing_source_files": [
+    "idos_app/backend/business_research.py",
+    "idos_app/static/index.html",
+    "idos_app/static/business-view.js",
+    "idos_app/static/business.css",
+    "idos_app/static/reports.html",
+    "idos_app/static/tests/business-busy.test.cjs"
+  ],
+  "new_code_files": [
+    "idos_app/backend/business_detail.py",
+    "idos_app/static/business-detail-view.js",
+    "idos_app/backend/tests/test_business_detail.py",
+    "idos_app/static/tests/business-detail.test.cjs"
+  ],
+  "unrelated_existing_sources_changed": false
+}

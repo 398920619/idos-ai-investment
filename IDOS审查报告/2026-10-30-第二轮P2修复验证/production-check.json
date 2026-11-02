@@ -1,0 +1,17 @@
+{
+  "health": "ok",
+  "served_frontend_matches_disk": {
+    "app.js": true,
+    "studio.js": true
+  },
+  "cache_tags_present": true,
+  "pre_browser_original_records_preserved": {
+    "forecast": true,
+    "feedback": true,
+    "memory": true,
+    "report": true
+  },
+  "qa_p2_records_in_normal_database": 0,
+  "normal_service_restarted": false,
+  "limits": "Fingerprint baseline captured before browser testing, not before all automated tests; hashes compare only forecast,feedback,memory,report records."
+}

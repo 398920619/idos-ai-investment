@@ -1,0 +1,210 @@
+[
+  {
+    "id": "01-save",
+    "status": "通过",
+    "note": "真实点击后保存新版本 adb97b8d，显示5议题、6资料/5机构、0 AI。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63",
+    "evidence": "browser/01-save.txt",
+    "screenshot": null
+  },
+  {
+    "id": "02-five-topics",
+    "status": "通过",
+    "note": "桌面五议题按事实、解释、反方、条件、跟踪顺序展开，来源编号可用。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/02-five-topics.txt",
+    "screenshot": "browser/02-five-topics.png"
+  },
+  {
+    "id": "03-web-anchor",
+    "status": "通过",
+    "note": "反方编号打开证据目录，显示DBS官网公开文章、8月21日、网页定位及短引，无虚构PDF页码。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/03-web-anchor.txt",
+    "screenshot": null
+  },
+  {
+    "id": "04-action-conditions",
+    "status": "通过",
+    "note": "实际展开SO/ST/WO/WT：区分公司措施、投资者研究动作、成本、证伪条件；WO/WT明确未计入可审阅策略。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/04-action-conditions.txt",
+    "screenshot": "browser/04-action-conditions.png"
+  },
+  {
+    "id": "05-export-controls",
+    "status": "通过",
+    "note": "展开下载区，核对正文与完整附录模式及HTML/PDF/Word导出入口。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/05-export-controls.txt",
+    "screenshot": null
+  },
+  {
+    "id": "06-html-download",
+    "status": "通过",
+    "note": "真实点击下载HTML，文件已生成；文件内容另做逐项核对。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/06-html-download.txt",
+    "screenshot": null
+  },
+  {
+    "id": "07-word-download",
+    "status": "通过",
+    "note": "真实点击下载Word，文件已生成；内容与版式另做独立渲染检查。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/07-word-download.txt",
+    "screenshot": null
+  },
+  {
+    "id": "08-pdf-download",
+    "status": "通过",
+    "note": "真实点击下载PDF，文件已生成；内容、页数与排版另做文件核验。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/08-pdf-download.txt",
+    "screenshot": null
+  },
+  {
+    "id": "09-full-export",
+    "status": "通过",
+    "note": "切换完整附录后实际下载，保留综合评判、全部策略及原始记录。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/09-full-export.txt",
+    "screenshot": null
+  },
+  {
+    "id": "10-idempotent-pending",
+    "status": "通过",
+    "note": "再次提交时显示等待状态，按钮禁用；最终版本及记录数量用数据库独立核验。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/10-idempotent-pending.txt",
+    "screenshot": null
+  },
+  {
+    "id": "12-version-comparison",
+    "status": "通过",
+    "note": "已等待比较完成：快照、币种、期间均标为未变化，SWOT/TOWS列出新增及移除的观点。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/12-version-comparison.txt",
+    "screenshot": "browser/12-version-comparison.png"
+  },
+  {
+    "id": "14-narrow",
+    "status": "通过",
+    "note": "800像素窄窗口：五议题单列，长标题、正文和来源自动换行，没有页面横向溢出。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/14-narrow.txt",
+    "screenshot": "browser/14-narrow.png"
+  },
+  {
+    "id": "15-keyboard-evidence",
+    "status": "通过",
+    "note": "在费用议题中用键盘Enter打开E-COST目录，定位公司PDF第29页及原文增幅。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63#strategy",
+    "evidence": "browser/15-keyboard-evidence.txt",
+    "screenshot": null
+  },
+  {
+    "id": "16-institution-original",
+    "status": "通过",
+    "note": "同一原文URL在内置浏览器实际加载出文章标题和正文（含35.2%）；没有登录、接受条款或购买。",
+    "url": "https://www.dbs.com.hk/treasures/aics/templatedata/article/recentdevelopment/data/en/DBSV/082026/9992_HK_08212026.xml",
+    "evidence": "browser/16-institution-original.txt",
+    "screenshot": "browser/16-institution-original.png"
+  },
+  {
+    "id": "17-tencent-compatibility",
+    "status": "通过",
+    "note": "通过公司选择器切换腾讯：原报告正常读取，不显示泡泡玛特资料包或综合评判。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=00700&version=30512288e859793657441f0cb4680ef65dca3f6cce04eaf3bba1c9d947782f0f",
+    "evidence": "browser/17-tencent-compatibility.txt",
+    "screenshot": null
+  },
+  {
+    "id": "18-ashare-compatibility",
+    "status": "通过",
+    "note": "从目录切换宁德时代，旧报告及CNY口径正常读取，未套用09992资料。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=300750&version=5b91161ac092fa777c4f764fe24310959020e9bbf22698af2c10b3e1866bc7a4",
+    "evidence": "browser/18-ashare-compatibility.txt",
+    "screenshot": null
+  },
+  {
+    "id": "19-bank-compatibility",
+    "status": "通过",
+    "note": "实际切换招商银行原报告，正常读取既有金融机构模型与适用性说明，没有追加泡泡玛特研究。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=600036&version=c9a10fd1ec1ae3805b0af71af396e926084b6e3188f6db3b56acf54f5b51f9d6",
+    "evidence": "browser/19-bank-compatibility.txt",
+    "screenshot": null
+  },
+  {
+    "id": "20-return-company",
+    "status": "通过",
+    "note": "从金融机构返回泡泡玛特，新版五议题及对应公司/版本恢复，没有串公司来源。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=adb97b8d138080b7bb6b4814d5772bef46a329ce4d6df6cdee5dbf4484507a63",
+    "evidence": "browser/20-return-company.txt",
+    "screenshot": null
+  },
+  {
+    "id": "21-normal-save",
+    "status": "通过",
+    "note": "在8012真实点击保存：出现五议题、6资料/5机构，旧版保留，未调用AI或重算估值。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/21-normal-save.txt",
+    "screenshot": null
+  },
+  {
+    "id": "22-normal-layout",
+    "status": "通过",
+    "note": "日常服务综合评判页面实际展示与隔离验证一致。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/22-normal-layout.txt",
+    "screenshot": "browser/22-normal-layout.png"
+  },
+  {
+    "id": "23-normal-refresh",
+    "status": "通过",
+    "note": "8012刷新后保留40330fee新版本及五议题；没有自动冻结财务草稿或重新计算。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/23-normal-refresh.txt",
+    "screenshot": null
+  },
+  {
+    "id": "24-normal-retry",
+    "status": "通过",
+    "note": "日常服务再次提交后仍返回40330fee同一保存版本；记录/审计幂等另核对。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/24-normal-retry.txt",
+    "screenshot": null
+  },
+  {
+    "id": "25-normal-downloads",
+    "status": "通过",
+    "note": "从8012当前40330fee版本实际下载HTML、Word、PDF，最终文件另存final.*供核验。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/25-normal-downloads.txt",
+    "screenshot": null
+  },
+  {
+    "id": "26-final-state",
+    "status": "通过",
+    "note": "日常服务最终页面无浏览器控制台错误；新版本可继续查看，旧财务输入和旧版仍可读。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/26-final-state.txt",
+    "screenshot": "browser/26-final-state.png"
+  },
+  {
+    "id": "13-old-version",
+    "status": "通过",
+    "note": "8012实际切回b539，原使用权资产和商标预付观察保留，未自动补写新综合评判。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=b539537398c291ba2253c358edde04caa592fa6fc6031598a30b9b9fab4dc40c",
+    "evidence": "browser/13-old-version.txt",
+    "screenshot": null
+  },
+  {
+    "id": "11-reload",
+    "status": "通过",
+    "note": "8012旧版本刷新加载完成后仍是b539原内容；没有被自动补写。新版刷新恢复另见23。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=b539537398c291ba2253c358edde04caa592fa6fc6031598a30b9b9fab4dc40c",
+    "evidence": "browser/11-reload.txt",
+    "screenshot": null
+  }
+]

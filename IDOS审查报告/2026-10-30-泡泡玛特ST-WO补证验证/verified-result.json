@@ -1,0 +1,131 @@
+{
+  "source_version": "e9c3fbcfd2f3268bb0991bbe57a9fb6cd1d0166c5c678ab4d2d405c71d50ec5c",
+  "new_version": "b46c1b4a2ab0f30219e22bdf072d23f34dcb16f6a1ddcd2e7455422345b61928",
+  "code": "09992",
+  "frozen_snapshot_unchanged": true,
+  "valuation_unchanged": true,
+  "financial_quality_unchanged": true,
+  "non_strategy_sections_unchanged": true,
+  "old_records_preserved": 4805,
+  "new_records": [
+    {
+      "id": "8e74ca68ce294b4da27b0b2d803f9c21",
+      "kind": "free_materials"
+    },
+    {
+      "id": "fbe5dac290f24c7087ba5e7ac3213c87",
+      "kind": "research_run"
+    },
+    {
+      "id": "3aedea5c7a4844f0a9df5cde6d1b061e",
+      "kind": "report_candidate"
+    },
+    {
+      "id": "17df057d60cb47f0891c55174b489815",
+      "kind": "report_candidate"
+    }
+  ],
+  "ai_requests": 5,
+  "authorized_limit": 8,
+  "requested_models": [
+    "deepseek-chat"
+  ],
+  "returned_model_identifiers": [
+    "deepseek-flash"
+  ],
+  "tokens": {
+    "prompt": 43706,
+    "completion": 3594
+  },
+  "strategy_counts": {
+    "S": 7,
+    "W": 3,
+    "O": 4,
+    "T": 8,
+    "SO": 1,
+    "ST": 1,
+    "WO": 0,
+    "WT": 1
+  },
+  "remaining": [
+    "WO"
+  ],
+  "diagnostics": {
+    "S": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 7
+    },
+    "W": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 3
+    },
+    "O": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 4
+    },
+    "T": {
+      "status": "available",
+      "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+      "evidence_count": 8
+    },
+    "SO": {
+      "status": "available",
+      "reason": "有条件策略，执行与效果待核验",
+      "evidence_count": 1
+    },
+    "ST": {
+      "status": "available",
+      "reason": "有条件策略，执行与效果待核验",
+      "evidence_count": 1
+    },
+    "WO": {
+      "status": "semantic_rejected",
+      "reason": "前提W3有原文支持（使用权资产由2024年约9.28亿元增至2025年约27.91亿元），O4也有原文支持（Circana称2025年美国玩具行业在消费需求回升与高价值购买转移推动下恢复增长）。但机制存在业务范围与传导缺口：O4为美国玩具行业整体数据，原文同时指出毛绒、玩偶等品类为降幅最大品类，而公司潮玩产品是否属于“高价值购买转移”受益品类、美国需求回升能否传导至公司产品均无原文支持；策略却直接假设“将新增门店与渠道资源优先配置到美国玩具行业需求回升与高价值化方向可提高单位租赁资产产出”，把行业整体回暖当作公司品类需求改善的桥接前提，且未在失败条件中对应检验“美国需求未传导至公司潮玩产品”这一关键条件。此外W3的使用权资产上升本身也可能对应渠道扩张的战略选择，不必然构成需由O4缓解的弱点，WO配对前提不充分。故该策略假设不能通过。",
+      "evidence_count": 0
+    },
+    "WT": {
+      "status": "available",
+      "reason": "有条件策略，执行与效果待核验",
+      "evidence_count": 1
+    }
+  },
+  "W_quote_checks": [
+    {
+      "claim": "泡泡玛特2025年分销及销售费用同比增长121%，费用端扩张明显。",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "published_at": "2026-05-13",
+      "source": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "pdf_pages": [
+        1
+      ],
+      "characters": 113,
+      "exact_match": true
+    },
+    {
+      "claim": "券商研报指出泡泡玛特存在IP集中度与重资产扩张方面的风险关注。",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "published_at": "2026-05-13",
+      "source": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "pdf_pages": [
+        1
+      ],
+      "characters": 212,
+      "exact_match": true
+    },
+    {
+      "claim": "泡泡玛特2025年使用权资产较2024年明显上升，反映租赁相关资产投入增加。",
+      "provider": "香港交易所公司披露",
+      "published_at": "2026-04-21",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "pdf_pages": [
+        221
+      ],
+      "characters": 694,
+      "exact_match": true
+    }
+  ],
+  "note": "ST与既有SO/WT为条件性策略，执行及效果仍待独立核验；WO未通过，不能将行业复苏直接视作公司对应品类受益。新原文反映2025观察期；未按2026发布时间替换财务期间。"
+}

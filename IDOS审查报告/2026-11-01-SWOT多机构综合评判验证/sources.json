@@ -1,0 +1,99 @@
+[
+  {
+    "key": "interim26",
+    "title": "泡泡玛特2026中期报告",
+    "provider": "泡泡玛特（港交所披露）",
+    "published_at": "2026-09-24",
+    "observation_period": "2026H1；存量指标2026-06-30与2025-12-31，周转天数半年与全年口径须分列",
+    "format": "pdf",
+    "kind": "公司正式中期报告；未经审计中期财务资料",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf",
+    "content_hash": "01b68f6b1c14e53d235bf8cb476d87db1345f00eeeabc10533c820ae00894d44",
+    "pages_total": 130,
+    "pages_parsed": 128,
+    "id": "SY-01b68f6b1c14e53d235bf8cb"
+  },
+  {
+    "key": "bocom26",
+    "title": "泡泡玛特：1季度中国市场增长亮眼，海外市场调整；下调目标价，维持买入",
+    "provider": "交银国际",
+    "published_at": "2026-05-13",
+    "observation_period": "2026Q1及报告时点的预测；历史机构观点，不是Q3后的结论",
+    "format": "pdf",
+    "kind": "券商公司研究全文；历史观点与预测",
+    "url": "https://tdt.bocomgroup.com/BOCOM_TD_TRACK/external/download?q=262edab58aee45b7c28b3dd58d5d945549280fd6cFsD9Z9HxCfG5XCkrPqG0p3Q_F7iSgnhy7bw4QmZJlUBAzIOivUae2lXVStvSGh8j1WCLsSh7hjz6Lk8EGTCziidnNHgfHQyWn2qB7TtixJedyLdxnDPVSzpxiNkbvr_O-C00SSUNy7aI0y4QSosGGp70Wxoy2X25XJjAnw6n9N5ysbWe5ktu_y4OAc1mt7rHyNAK72Blqt_KGlk9r5uWNg%2C%2C",
+    "content_hash": "3375e8772493755e07665ad260f9caf985e6f6a384c935c90b72f6d336143eee",
+    "pages_total": 6,
+    "pages_parsed": 6,
+    "id": "SY-3375e8772493755e07665ad2"
+  },
+  {
+    "key": "dbs26",
+    "title": "Pop Mart International Group Ltd - 1H26 below; fix first, grow later",
+    "provider": "DBS Bank (Hong Kong) / Mavis Hui",
+    "published_at": "2026-08-21",
+    "observation_period": "2026H1评论与2026/2027预测；早于Q3经营公告",
+    "format": "html",
+    "kind": "机构官网公开研究文章；不是已取得完整PDF个股研报",
+    "url": "https://www.dbs.com.hk/treasures/aics/templatedata/article/recentdevelopment/data/en/DBSV/082026/9992_HK_08212026.xml",
+    "content_hash": "68227c48b757c5a52e5147efa5bb8cd321ebd21b046fbe64e2e147072b4f5835",
+    "id": "SY-68227c48b757c5a52e5147ef"
+  },
+  {
+    "key": "circana26us",
+    "title": "US Toy Industry Sales Accelerate in 2026, Circana Reports",
+    "provider": "Circana",
+    "published_at": "2026-06-15",
+    "observation_period": "美国玩具零售追踪样本；2026年1—4月对比2025年同期；非公司订单",
+    "format": "html",
+    "kind": "统计机构官网公开说明；不是完整付费数据库",
+    "url": "https://www.circana.com/post/us-toy-industry-sales-accelerate-in-2026-circana-reports",
+    "content_hash": "58736f03ba79f2dfb3640a679103c9cfe4d634e23374d631a6531a4da28cee15",
+    "id": "SY-58736f03ba79f2dfb3640a67"
+  },
+  {
+    "key": "circana26global",
+    "title": "Circana Reveals Regional Toy Market Dynamics Across Europe, The Americas, and Asia-Pacific",
+    "provider": "Circana",
+    "published_at": "2026-08-10",
+    "observation_period": "2026H1及截至2026年6月的12个月；地区与样本范围按原说明，不是公司份额",
+    "format": "html",
+    "kind": "统计机构官网公开说明；同机构多文不构成多项独立验证",
+    "url": "https://www.circana.com/post/circana-reveals-regional-toy-market-dynamics-across-europe-the-americas-and-asia-pacific",
+    "content_hash": "ec50ea04d1882169aa8ca5ee1b862589d0ce37b10ce5c9879b787b2efe9be75e",
+    "id": "SY-ec50ea04d1882169aa8ca5ee"
+  },
+  {
+    "title": "英国OPSS：仿冒Pop Mart Labubu毛绒玩具召回通告2507-0062",
+    "provider": "英国 Office for Product Safety and Standards",
+    "published_at": "2025-08-18",
+    "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+    "key": "opss25",
+    "format": "html",
+    "content_hash": "b321e8ed09bdca918c8d5f7983b174d03b4475b6d8e8363541550ba04fd64e8a",
+    "observation_period": "2025年英国仿冒Labubu召回个案，不是正版召回或公司损失",
+    "kind": "监管机构原文；适用范围有限"
+  },
+  {
+    "title": "盲盒经营行为规范指引（试行）",
+    "provider": "市场监管总局",
+    "published_at": "2023-06-15",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html",
+    "key": "samr23",
+    "format": "html",
+    "content_hash": "9d0904351861f379f9de3d3ba29a39d2b46ed9f8e027adf7c1f17b9c4cfe3ba2",
+    "observation_period": "2023年发布的盲盒规范，适用SKU和后续执行需核对；不是2026新增政策",
+    "kind": "监管机构原文；适用范围有限"
+  },
+  {
+    "key": "interim_announcement26",
+    "title": "泡泡玛特2026中期业绩公告",
+    "provider": "泡泡玛特（港交所披露）",
+    "published_at": "2026-08-20",
+    "observation_period": "2026H1和2025H1，人民币千元，未经审计；与中报同源不算独立事实",
+    "format": "pdf",
+    "kind": "公司业绩公告",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000353.pdf",
+    "content_hash": "4d3a04bfaefb0173cd9e1639e8e8d6df3fdf789c261202e28c2cc0c29a01d65e"
+  }
+]

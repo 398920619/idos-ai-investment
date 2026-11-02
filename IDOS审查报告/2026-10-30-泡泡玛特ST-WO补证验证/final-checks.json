@@ -1,0 +1,24 @@
+{
+  "old_records_preserved": 4805,
+  "current_records": 4810,
+  "new_record_count": 5,
+  "health_http_status": 200,
+  "ai_requests_final": 5,
+  "browser_passed": 17,
+  "tests": {
+    "backend": 825,
+    "frontend": 419,
+    "upgrade": 28,
+    "total": 1272
+  },
+  "changed_existing_files": [
+    "idos_app/backend/research_dossier.py",
+    "idos_app/backend/strategy_research.py"
+  ],
+  "new_test_file": "idos_app/backend/tests/test_popmart_primary_evidence.py",
+  "financial_logic_and_defaults_unchanged": true,
+  "semantic_and_quote_validation_unchanged": true,
+  "ST": "一条有条件策略，执行效果未独立证实",
+  "WO": "未通过：公司对应品类需求与租赁投入效率传导仍缺依据",
+  "new_version": "b46c1b4a2ab0f30219e22bdf072d23f34dcb16f6a1ddcd2e7455422345b61928"
+}

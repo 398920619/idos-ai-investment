@@ -1,0 +1,10 @@
+{
+  "changed": [
+    "idos_app/backend/research_dossier.py",
+    "idos_app/backend/strategy_research.py"
+  ],
+  "unchanged": 287,
+  "new_tests": "idos_app/backend/tests/test_popmart_primary_evidence.py",
+  "financial_sources_and_defaults_unchanged": true,
+  "validators_and_semantic_review_policies_unchanged": true
+}

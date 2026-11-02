@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8012/api/health",
+  "http_status": 200,
+  "latency_ms": 9,
+  "ai_requests": 0
+}

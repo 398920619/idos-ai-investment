@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu",
+    "title": "Circana：2025年G12玩具与收藏玩具零售统计公开说明",
+    "provider": "Circana",
+    "published_at": "2026-01-27",
+    "observation_period": "2025-01-01/2025-12-31",
+    "kind": "统计机构公开说明原文；2025年G12玩具与收藏玩具，非付费数据库或个股研报全文",
+    "research_scope": "2025年G12零售样本；包含美国、不含中国；收藏玩具不等于全部盲盒或本公司产品，不能据此推算公司订单或份额。",
+    "source_notice": "美国统计与G12范围重叠，不可相加或作为两次独立验证；外部品类需求不等于泡泡玛特销售。",
+    "content_hash": "605d54f26beac5db78573f0005ae94fa254a103f09e0d41c6d128c2af9135740",
+    "raw_content_hash": "5465a6192dbe484b9b44350ef322e33a82eafebe7b0c66395a110b9f47f46c8f",
+    "truncated": false,
+    "retrieved_at_unix": 1793338131.470214,
+    "cache_reused": false
+  },
+  {
+    "url": "https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports",
+    "title": "Circana：2025年美国玩具零售、品类分化与收藏需求公开说明",
+    "provider": "Circana",
+    "published_at": "2026-02-03",
+    "observation_period": "2025-01-01/2025-12-31",
+    "kind": "统计机构公开说明原文；2025年美国玩具零售，非完整数据库报告",
+    "research_scope": "2025年美国零售跟踪样本；美国为G12子集，不能等同公司美洲收入；Plush与收藏品分类不完全对应公司搪胶毛绒。",
+    "source_notice": "必须保留品类分化反证；不能将总体增长或Plush下降直接写成本公司产品的需求增减。",
+    "content_hash": "acc9a8facaa16e5772687a71bd1380e576f2a2b0ac11f5b57426a15be3ad2caa",
+    "raw_content_hash": "a46d2950d86be62c27db360dc3faecd30109a274b278f00a1217a4d1feeb4c17",
+    "truncated": false,
+    "retrieved_at_unix": 1793338131.529995,
+    "cache_reused": false
+  },
+  {
+    "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+    "title": "英国OPSS：仿冒Pop Mart Labubu毛绒玩具召回通告2507-0062",
+    "provider": "英国 Office for Product Safety and Standards",
+    "published_at": "2025-08-18",
+    "observation_period": "2025-08-18",
+    "kind": "监管机构公开原文；2025年英国仿冒Labubu玩具个案，不是正版产品召回结论",
+    "research_scope": "2025年英国指定零售商售出的仿冒Labubu个案；不得归为正版产品违法或推断公司已发生损失。",
+    "source_notice": "对象为Counterfeit仿冒品；并非正版Pop Mart被召回，监管警示也不证明公司已发生收入或利润损失。",
+    "content_hash": "e611d003798b19b213aa9512519dda52cef32fb8fcc5cd2008dab84b0076b26d",
+    "raw_content_hash": "32b88009a2be1a12db24b6934b52d4a12bab81b6e78a0aaa0d9c8a805c602ccd",
+    "truncated": false,
+    "retrieved_at_unix": 1793338131.5372941,
+    "cache_reused": false
+  }
+]

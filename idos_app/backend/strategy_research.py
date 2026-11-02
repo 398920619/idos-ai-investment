@@ -171,9 +171,16 @@ def source_cards(documents, requested=SWOT):
     """Read archived full text; send only relevant, verbatim, bounded cards."""
     from document_library import full_text
     from research_claims import substantive_documents
+    from research_dossier import retrieval_terms
     all_cards = []
     for doc in substantive_documents(documents):
         text = full_text(doc)
+        hints=retrieval_terms(doc)
+        search_metadata={}
+        if doc.get('observation_period'):
+            search_metadata['observation_period']=doc['observation_period']
+        if hints:
+            search_metadata.update(retrieval_terms=hints, observation_period=doc.get('observation_period') or '原文未单列期间，须核对，不能按发布日期推定')
         page = None
         for part in re.split(r'(\[PDF页 \d+\])', text):
             found = re.fullmatch(r'\[PDF页 (\d+)\]', part)
@@ -183,26 +190,32 @@ def source_cards(documents, requested=SWOT):
             # tables are bounded verbatim blocks, never synthesized quotations.
             chunks = []
             for sentence in re.split(r'''(?<=[。！？!?；;])|(?<=[.!?])\s+(?=["“'A-Z])|\n(?=[h•]\s+[A-Z])|\n{2,}''', part):
-                while len(sentence) > 1100:
-                    cut=sentence.rfind(' ',0,1100)
-                    if cut<550:cut=1100
+                # validate_claims accepts at most 800 characters. Never offer a
+                # server-created card that its own citation checker must reject.
+                while len(sentence) > 700:
+                    cut=sentence.rfind(' ',0,700)
+                    if cut<350:cut=700
                     chunks.append(sentence[:cut]); sentence = sentence[cut:]
                 if sentence.strip():chunks.append(sentence)
             for n, chunk in enumerate(chunks):
                 quote = chunk.strip()
-                if len(quote) < 15: continue
+                if len(quote) < 15 or re.search(r'…|\.{3}',quote): continue
                 digest = hashlib.sha256((str(doc.get('content_hash') or doc.get('url') or doc['id'])+'|'+str(page)+'|'+quote).encode()).hexdigest()[:24]
                 all_cards.append({'id':'SC-'+digest,'document_id':doc['id'],'title':doc.get('title'),
                     'source':doc.get('url') or doc.get('title'),'as_of':doc.get('published_at'),
-                    'kind':doc.get('kind'),'page':page,'quote':quote,'retrieval_topics':[],
+                    'kind':doc.get('kind'),'provider':doc.get('provider'),'published_full_pdf':bool(doc.get('pdf_file_complete')),
+                    **search_metadata,
+                    'page':page,'quote':quote,'retrieval_topics':[],
                     'source_notice':str(doc.get('source_notice') or '')+' 原文披露，不等于独立证实；同行事实不能当本公司事实',
                     'statistics_basis':doc.get('statistics_basis')})
     selected = {}
     for quadrant in requested:
         terms = TERMS[quadrant] if quadrant!='O' else ('需求','市场规模','市場規模','渗透','滲透','growing popularity','growing demand','market growth','consumer demand','enterprise demand','AI demand','demand growth','demand for','AI adoption','adoption of AI','digitalisation','digitalization','adult','adults','collectible','dollar sales','sales growth','subsid')
         matches=term_matches
+        def focus(card):
+            return sum(matches(t,card['quote']) for t in card.get('retrieval_terms',{}).get(quadrant,()))
         def score(card):
-            value=sum(matches(t,card['quote']) for t in terms)
+            value=sum(matches(t,card['quote']) for t in terms)+4*focus(card)
             if quadrant=='O' and '统计' in str(card.get('kind')) and '%' in card['quote'] and re.search(r'adult|consumer|collectible|demand',card['quote'],re.I):value+=4
             # Boilerplate revenue recognition and audit procedures contain many
             # "product / cost / risk" hits but do not establish business strengths.
@@ -222,14 +235,22 @@ def source_cards(documents, requested=SWOT):
             if quadrant=='T' and re.search(r'erosion|competitors|intensifying|uncertaint|adversely|export controls|竞争|威胁',card['quote'],re.I):value+=3
             return value
         ranked = sorted(all_cards, key=lambda c:(-score(c),c['page'] or 0,c['id']))
-        relevant = [c for c in ranked if score(c)>0 and any(matches(t,c['quote']) for t in terms)]
+        relevant = [c for c in ranked if score(c)>0 and (any(matches(t,c['quote']) for t in terms) or focus(c))]
         # At least one relevant card from each distinct source avoids an annual
         # report's dense sales pages displacing official policy or peer evidence.
         per_source = {}
         for card in relevant:
             group=per_source.setdefault(card['document_id'],[])
             if len(group)<(3 if quadrant=='O' else 1):group.append(card)
-        balanced=[card for group in list(per_source.values())[:4] for card in group]
+        groups=list(per_source.values())
+        # Reserve two source slots for acquired public research, then retain
+        # other relevant disclosures. Round-robin keeps O's three cards from
+        # one source from using every slot before another source is considered.
+        focused=[g for g in groups if focus(g[0])][:2]
+        preferred=focused+sorted((g for g in groups if g not in focused and g[0].get('published_full_pdf')),
+                         key=lambda g:str(g[0].get('as_of') or ''),reverse=True)[:2-len(focused)]
+        ordered=(preferred+[g for g in groups if g not in preferred])[:4]
+        balanced=[group[i] for i in range(3 if quadrant=='O' else 1) for group in ordered if i<len(group)]
         # Cap each quadrant; do not let S consume the entire global
         # budget before W/O/T. Avoid repeating identical sentences across reports.
         quadrant_cards=[];quotes=set()
@@ -529,6 +550,16 @@ claim必须以“策略假设：”开头，写若…可考虑…；机制必须
         'note':'材料、引用、语义复核和策略前提分别诊断；逐条模型复核不等于独立核验。'}
 
 
+def refresh_material_index(report):
+    """Refresh derived source indexes only; leave claims and financials intact."""
+    from free_research import coverage
+    from research_quality import evidence_cards
+    collection=report.get('collection') or {}
+    report['source_coverage']=coverage(collection)
+    report['evidence_cards']=evidence_cards(collection.get('documents',[]))
+    return report
+
+
 def merge_saved_materials(code,collection):
     """Append only an already-collected, company-bound local material snapshot."""
     import local_store as store
@@ -643,6 +674,7 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
         report['strategy_diagnostics']['requested_quadrants']=list(requested)
         report['strategy_diagnostics']['material_update']=collection.get('strategy_material_update')
         report['collection']=collection
+        refresh_material_index(report)
         report['strategy_audit']=diag['audit'];report['strategy_source_cards']=diag['source_cards']
         report['ai']={**source.get('ai',{}),**run.metadata(),'strategy_version':'strategy/8',
                       'candidate_claims':diag['candidate_claims'],'reason':'专项修复SWOT/TOWS，其他章节及财务估值保留原报告快照'}

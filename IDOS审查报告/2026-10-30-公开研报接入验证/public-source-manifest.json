@@ -1,0 +1,59 @@
+[
+  {
+    "title": "泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进",
+    "provider": "信达证券",
+    "published_at": "2026-05-13",
+    "language": "zh",
+    "research_scope": "公司点评",
+    "url": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+    "discovery_source": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+    "expected_sha256": "0a8b341d547bfae6ab791ec51377a1e2739520c6f589020d552ec26d079a8883",
+    "pages": 4,
+    "full_file_verified": true,
+    "verified_at": "2026-10-30",
+    "cache_sha256": "0a8b341d547bfae6ab791ec51377a1e2739520c6f589020d552ec26d079a8883"
+  },
+  {
+    "title": "POP MART: Concentration and operating cost concerns emerge",
+    "provider": "辉立证券 / Phillip Securities (HK)",
+    "published_at": "2026-05-13",
+    "language": "en",
+    "research_scope": "公司研究",
+    "url": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+    "discovery_source": "https://www1.poems.com.hk/en-us/research-and-analysis/research-report/?codeval=9992&num=5312",
+    "publication_note": "网页标注2026-05-14，PDF封面标注2026-05-13；采用PDF封面日期，保留差异。",
+    "expected_sha256": "38c0720aa8843c04f0b5aef0e21da76a2d51ea9f97d16c1ce1e9dbc9d1860078",
+    "pages": 6,
+    "full_file_verified": true,
+    "verified_at": "2026-10-30",
+    "cache_sha256": "38c0720aa8843c04f0b5aef0e21da76a2d51ea9f97d16c1ce1e9dbc9d1860078"
+  },
+  {
+    "title": "China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners",
+    "provider": "星展集团研究 / DBS Group Research",
+    "published_at": "2025-08-12",
+    "language": "en",
+    "research_scope": "行业研究，包含泡泡玛特；不可将同行事实归入本公司",
+    "url": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf",
+    "discovery_source": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf",
+    "expected_sha256": "e12660fedac613e1f8f3b771e5c03c1f42280816f9beb635c1e411852e64eef3",
+    "pages": 31,
+    "full_file_verified": true,
+    "verified_at": "2026-10-30",
+    "cache_sha256": "e12660fedac613e1f8f3b771e5c03c1f42280816f9beb635c1e411852e64eef3"
+  },
+  {
+    "title": "泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示",
+    "provider": "民生证券",
+    "published_at": "2024-08-01",
+    "language": "zh",
+    "research_scope": "历史公司深度研究",
+    "url": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf",
+    "discovery_source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf",
+    "expected_sha256": "f99a2642a1c0f61779550b7a5ee67908d82cde2cb3d98d33fd6b6acf0fa73e81",
+    "pages": 44,
+    "full_file_verified": true,
+    "verified_at": "2026-10-30",
+    "cache_sha256": "f99a2642a1c0f61779550b7a5ee67908d82cde2cb3d98d33fd6b6acf0fa73e81"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "before_records": 4832,
+  "after_records": 4833,
+  "deleted_records": [],
+  "old_research_or_financial_records_changed": 0,
+  "refreshed_suggestions": 58,
+  "suggestion_payload_field_changes": {
+    "last_checked": 58,
+    "last_seen": 48
+  },
+  "added_records": [
+    "strategy-synthesis-40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221"
+  ],
+  "synthesis_audit_count": 1,
+  "snapshot_equal": true,
+  "valuation_equal": true,
+  "all_non_swot_sections_equal": true
+}

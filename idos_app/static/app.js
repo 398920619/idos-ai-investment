@@ -641,6 +641,11 @@ function renderSurvival(r){
 function curCode(){ return CURRENT? CURRENT.data.code : ""; }
 function syncVal(id, vid){ el(vid).textContent = el(id).value; const toggle=el(id+'Override');if(toggle)toggle.checked=true; }
 
+function invalidateStress(){
+  STRESS_REQUEST++;
+  el('stressResult').textContent='压力参数已改变，旧结果已清除，请重新运行压力重算。';
+}
+
 function syncStressControls(model){
   const support={sGrowth:['DCF','DDM'],sWacc:['DCF','DDM','路径DCF','PB-ROE','RIM'],sTerminal:['DCF','DDM','路径DCF','PB-ROE','RIM'],sFcf:['DCF','路径DCF'],sDps:['DDM'],sMultiple:['PE','PS','PB','PEG','EV/EBITDA']};
   for(const [id,models] of Object.entries(support)){
@@ -1656,6 +1661,10 @@ async function runSingleMaster(key){
 
 /* ---------------- 初始化 ---------------- */
 window.addEventListener("DOMContentLoaded",()=>{
+  for(const id of ['sGrowth','sWacc','sTerminal','sFcf','sDps','sMultiple','sGrowthOverride','sWaccOverride','sTerminalOverride']){
+    el(id)?.addEventListener('input',invalidateStress);
+    el(id)?.addEventListener('change',invalidateStress);
+  }
   for(const id of Object.values(DATA_ENTRY_FIELDS).flat()){
     el(id)?.addEventListener('input',rememberDataEntryDraft);
     el(id)?.addEventListener('change',rememberDataEntryDraft);

@@ -1,0 +1,56 @@
+[
+  {
+    "format": "HTML",
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.html",
+    "bytes": 151483,
+    "sha256": "563c64ab8e0de322d7ba3d232edd97cb7def48927ed3855d7a951ca8b16f9805",
+    "checks": {
+      "09992": true,
+      "泡泡玛特": true,
+      "b46c1b4a2a": true,
+      "ST": true,
+      "WO": true,
+      "Circana": true,
+      "2507-0062": true,
+      "173": true
+    },
+    "pdf_pages": null,
+    "html_internal_links_valid": true
+  },
+  {
+    "format": "Word",
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.docx",
+    "bytes": 83529,
+    "sha256": "88fbae3d95456fc2903af92f0ec78fa5da9373a2d8f9d2ccc0d3719c6852c9fb",
+    "checks": {
+      "09992": true,
+      "泡泡玛特": true,
+      "b46c1b4a2a": true,
+      "ST": true,
+      "WO": true,
+      "Circana": true,
+      "2507-0062": true,
+      "173": true
+    },
+    "pdf_pages": null,
+    "html_internal_links_valid": null
+  },
+  {
+    "format": "PDF",
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.pdf",
+    "bytes": 162426,
+    "sha256": "d2cc089a28943b59d476a49532964fb991e5251c9f03259c0801636b19b910c0",
+    "checks": {
+      "09992": true,
+      "泡泡玛特": true,
+      "b46c1b4a2a": true,
+      "ST": true,
+      "WO": true,
+      "Circana": true,
+      "2507-0062": true,
+      "173": true
+    },
+    "pdf_pages": 40,
+    "html_internal_links_valid": null
+  }
+]

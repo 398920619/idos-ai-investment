@@ -1,0 +1,24 @@
+{
+  "baseline_source_files": 312,
+  "changed_existing_files": [
+    "idos_app/backend/report_export.py",
+    "idos_app/backend/requirements.txt",
+    "idos_app/backend/report_center.py",
+    "idos_app/backend/pdf_report.py",
+    "idos_app/backend/business_api.py",
+    "idos_app/static/index.html",
+    "idos_app/static/business-view.js",
+    "idos_app/static/reports.html",
+    "idos_app/static/tests/business-busy.test.cjs"
+  ],
+  "unchanged_existing_source_files": 303,
+  "business_research_and_detail_engines_byte_identical": true,
+  "daily_records_before": 4825,
+  "daily_records_after": 4825,
+  "daily_research_payloads_and_saved_versions_unchanged": true,
+  "existing_diagnostic_suggestions_refreshed_on_service_restart": 58,
+  "qa_business_records": 4,
+  "explicit_new_qa_business_version": "80e19f51fa9a4921a68dae0b9d357f2b",
+  "ai_requests": 0,
+  "original_qa_business_records_unchanged": 3
+}

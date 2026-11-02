@@ -1,0 +1,172 @@
+[
+  {
+    "id": "B01",
+    "name": "保留基础版本并打开补证入口",
+    "status": "通过",
+    "actual": "基础版本e9c3fbcfd2仍缺ST/WO，补充资料入口说明不会修改原历史报告。",
+    "evidence": [
+      "B01-dom.txt",
+      "B01.png"
+    ]
+  },
+  {
+    "id": "B02",
+    "name": "先补齐同期间原文，未调用AI",
+    "status": "通过",
+    "actual": "实际展开采集状态，已保存Circana2025年G12及美国统计、2025年OPSS仿冒Labubu原文；本轮引用资料已逐项核对后才发起AI。",
+    "evidence": [
+      "B02-dom.txt",
+      "B02.png"
+    ]
+  },
+  {
+    "id": "B03",
+    "name": "本轮实际生成结果",
+    "status": "通过",
+    "actual": "实际5次AI请求后，新增ST有条件策略；WO仍被语义复核退回，原有SO与WT保留。",
+    "evidence": [
+      "B03-dom.txt",
+      "B03.png"
+    ]
+  },
+  {
+    "id": "B04",
+    "name": "补证后的资料覆盖索引同步",
+    "status": "通过",
+    "actual": "独立元数据版本b46c1b4a2a显示新增三份原文，原引文、模型复核结论与财务值未改。",
+    "evidence": [
+      "B04-dom.txt",
+      "B04.png"
+    ]
+  },
+  {
+    "id": "B05",
+    "name": "ST同业务同期前提与条件实际展开",
+    "status": "通过",
+    "actual": "公司2025年海外维权措施与2025年英国仿冒Labubu警示相连，声誉保护效果仍为待检验假设。",
+    "evidence": [
+      "B05-dom.txt",
+      "B05.png"
+    ]
+  },
+  {
+    "id": "B06",
+    "name": "WO继续保留缺口",
+    "status": "通过",
+    "actual": "页面完整保留退回原因：美国行业整体回暖未证明公司对应品类受益；租赁资产增加不直接证明效率恶化。",
+    "evidence": [
+      "B06-dom.txt",
+      "B06.png"
+    ]
+  },
+  {
+    "id": "B07",
+    "name": "ST引用前提S6跳转与原年报定位",
+    "status": "通过",
+    "actual": "点击ST的S6跳到海外知识产权保护论证，展开原文可定位公司2025年报PDF第173页。",
+    "evidence": [
+      "B07-dom.txt",
+      "B07.png"
+    ]
+  },
+  {
+    "id": "B08",
+    "name": "ST引用前提T7跳转与仿冒品范围",
+    "status": "通过",
+    "actual": "点击T7读取OPSS原文，保留2025-08-18及Counterfeit范围，没有将其当作正版产品召回。",
+    "evidence": [
+      "B08-dom.txt",
+      "B08.png"
+    ]
+  },
+  {
+    "id": "B09",
+    "name": "原版本保持原样",
+    "status": "通过",
+    "actual": "切回e9c3fbcfd2，仍显示原来的ST/WO缺口，没有混入新策略。",
+    "evidence": [
+      "B09-dom.txt",
+      "B09.png"
+    ]
+  },
+  {
+    "id": "B10",
+    "name": "刷新恢复补证后的新版本",
+    "status": "通过",
+    "actual": "切回新版本并刷新，保留ST1、WO退回及新的资料索引，未发起额外AI。",
+    "evidence": [
+      "B10-dom.txt",
+      "B10.png"
+    ]
+  },
+  {
+    "id": "B11",
+    "name": "日常服务读取新候选",
+    "status": "通过",
+    "actual": "8012实际读取b46c1b4a2a，ST1、WO0，与本轮冻结验证结果一致。",
+    "evidence": [
+      "B11-dom.txt",
+      "B11.png"
+    ]
+  },
+  {
+    "id": "B12",
+    "name": "日常服务来源范围与索引一致",
+    "status": "通过",
+    "actual": "新增来源的2025观察期、2026发布日期、G12/美国重叠范围及仿冒品边界在日常资料覆盖中保持可见。",
+    "evidence": [
+      "B12-dom.txt",
+      "B12.png"
+    ]
+  },
+  {
+    "id": "B13",
+    "name": "更新后的日常公开材料采集",
+    "status": "通过",
+    "actual": "真实点击8012补充公开研究资料，40项材料含两篇Circana及OPSS原文；保留原报告，ST1/WO0，未调用AI。",
+    "evidence": [
+      "B13-dom.txt",
+      "B13.png"
+    ]
+  },
+  {
+    "id": "B14",
+    "name": "实际点击HTML、Word、PDF完整报告导出",
+    "status": "通过",
+    "actual": "完整报告三种下载均实际生成；文件内容和版本由独立解析继续核对。",
+    "evidence": [
+      "B14-dom.txt",
+      "B14.png"
+    ]
+  },
+  {
+    "id": "B15",
+    "name": "港股既有腾讯报告回归",
+    "status": "通过",
+    "actual": "通过公司选择器切换至00700，读取既有保存报告并保留历史DCF缺口；未重新生成或刷新行情。",
+    "evidence": [
+      "B15-dom.txt",
+      "B15.png"
+    ]
+  },
+  {
+    "id": "B16",
+    "name": "A股金融机构既有报告回归",
+    "status": "通过",
+    "actual": "通过选择器读取建设银行601939既有保存报告，期间和金融机构适用性提示保留，无重新分析。",
+    "evidence": [
+      "B16-dom.txt",
+      "B16.png"
+    ]
+  },
+  {
+    "id": "B17",
+    "name": "日常ST策略可展开、前提可追溯",
+    "status": "通过",
+    "actual": "展开日常版本ST条件策略，S6/T7原始前提入口可见；WO保持退回原因，未新增AI调用。",
+    "evidence": [
+      "B17-dom.txt",
+      "B17.png"
+    ]
+  }
+]

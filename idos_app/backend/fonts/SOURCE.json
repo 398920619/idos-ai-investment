@@ -1,0 +1,8 @@
+{
+  "upstream": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+  "commit": "a85815a42757630ce188fdad368c2dfc444d4773",
+  "upstream_sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+  "modification": "Static weight 400 instance; renamed IDOS Research Sans SC; glyph repertoire retained",
+  "license": "SIL Open Font License 1.1; see OFL-NotoSansSC.txt",
+  "font_sha256": "b0f9e3b927878ddc61168a1c50643b4d5326f1d230c70d37f11fed5445ef2778"
+}

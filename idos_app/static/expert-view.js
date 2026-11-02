@@ -42,5 +42,9 @@
   const hasRows=Boolean(research.research_bull?.evidence_chain?.length||research.research_bear?.evidence_chain?.length);
   root.innerHTML=hasRows?window.renderExpertDebateHtml(research):'';
   for(const id of ['expBull','expBear']){const legacy=document.getElementById(id);if(legacy)legacy.closest('.card').hidden=hasRows;}
+  for(const table of document.querySelectorAll?.('.research-pipeline-layout table,.research-debate table')||[]){
+   table.tabIndex=0;
+   table.setAttribute('aria-label','论证表格（可横向滚动，聚焦后可用左右方向键）');
+  }
  };
 })();

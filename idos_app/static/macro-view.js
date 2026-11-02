@@ -56,6 +56,23 @@
     return `<figure class="macro-viz" data-chart="macro-errors"><h3>同期限误差 · 越短越好</h3><div class="macro-chart-legend"><span><i class="macro-chart-swatch"></i>统计模型</span><span><i class="macro-chart-swatch baseline"></i>上一期不变</span></div><div class="macro-error-bars">${rows.map(r=>`<div class="macro-error-row"><span class="macro-error-name">${r.horizon}${series.frequency==='quarterly'?'个季度':'个月'}</span><div class="macro-error-pair">${line(r.rmse_model,'统计模型','')}${line(r.rmse_naive,'上一期不变','naive')}</div></div>`).join('')}</div><figcaption class="macro-viz-caption">RMSE 单位：百分点。各期限使用各自配对样本；最新修订历史回看不等于当时真实可见数据的预测成绩。</figcaption></figure>`;
   }
 
+  function currentYearSummary(series,outlook={},year){
+    const quarterly=series.frequency==='quarterly',count=quarterly?4:12;
+    const periods=Array.from({length:count},(_,i)=>quarterly?`${year}Q${i+1}`:`${year}-${String(i+1).padStart(2,'0')}`);
+    const actuals=new Map((series.input_rows||[]).map(p=>[p.period,{...p,status:'observed'}]));
+    for(const p of series.current_year||[])if(p.status==='observed')actuals.set(p.period,p);
+    const estimates=new Map([...(series.path||[]),...(series.current_year||[]).filter(p=>p.status!=='observed')].map(p=>[p.period,p]));
+    const cards=periods.map(period=>{
+      const observed=actuals.has(period),p=actuals.get(period)||estimates.get(period)||{},valid=finite(p.value);
+      const state=!valid?'缺少数值':observed?'保存观察值 · 仍须核对来源':p.status==='observed'?'状态冲突，待核对':p.status?'统计条件预测 · 非主判断':'状态未记录，待核对';
+      return `<section class="macro-period-card"><h4>${escape(period)}</h4><strong>${valid?number(p.value)+'%':'—'}</strong><small>${escape(state)}</small></section>`;
+    }).join('');
+    const annual=(series.annual||[]).find(p=>p.year===year)||{};
+    const refs=(outlook.rows||[]).filter(p=>p.series_id===series.id&&p.target_year===year&&finite(p.value));
+    const annualState=annual.status==='observed'?'保存的完整年度观察值':annual.status?'保存的统计条件预测 · 非主判断':'状态未记录，待核对';
+    return `<section class="macro-current-year" aria-label="${year}年进度与全年预测"><h3>${year}年 · ${quarterly?'一至四季度':'一至十二月'}与全年</h3><p class="macro-version">仅读取现有保存结果，不补值、不重算。季度／月度口径：${escape(series.basis||'未记录，暂不能横向比较')}。统计输入截止 ${escape(series.last_observation||'未记录')} · 获取 ${escape(time(series.fetched_at))}。</p><div class="macro-period-grid">${cards}</div><div class="macro-year-total"><h4>${year}年全年</h4><p>本机统计对照：${finite(annual.value)?number(annual.value)+'% · '+escape(annualState):'无法计算／未保存，不以季度或月度均值补齐'} · ${escape(annual.basis||'年度口径未记录')}</p>${refs.length?refs.map(p=>`<p>机构参照：${escape(p.institution)} ${number(p.value)}% · ${escape(p.basis)} · 发布 ${escape(p.published_at||'日期未记录')} · ${link(p.source_url,'原始出版物')}</p>`).join(''):'<p>本版未收录该年可核对的机构预测，不沿用上年值。</p>'}</div><p class="macro-note">中国GDP累计同比不等于单季同比；美国季度环比折年率不能直接平均成全年同比；CPI全年平均涨幅与十二月同比分开。以上统计值与机构参照不是已验证的IDOS主预测，缺失不等于零。</p></section>`;
+  }
+
   function annualCards(series,outlook={},displayYear,includePrimary=true){
     const proposed=Number(displayYear||series.annual?.[0]?.year),year=Number.isInteger(proposed)&&proposed>=1900&&proposed<=2200?proposed:new Date().getFullYear();
     return `<div class="macro-annual">${[year,year+1,year+2].map(y=>{
@@ -102,7 +119,8 @@
     const controls=`<nav class="macro-tabs" aria-label="宏观研究视图"><button type="button" data-macro-tab="outlook" aria-pressed="true">未来年度展望</button><button type="button" data-macro-tab="periods" aria-pressed="false">季度与月份</button><button type="button" data-macro-tab="validation" aria-pressed="false">历史能力检验</button><button type="button" data-macro-tab="revisions" aria-pressed="false">预测修订与历史</button></nav>`;
     const checks=(selected?.validation||[]).filter(v=>[1,2,4,8,12,24,36].includes(v.horizon)&&v.points>=3),missed=checks.filter(v=>!v.beat_naive);
     const assessment=checks.length?`${checks.length}个受测期限中，${missed.length}个未优于上一期不变基线；年度能力尚未单独验证。`:'验证样本不足；年度能力尚未单独验证。';
-    return head+controls+(selected?`<h2 class="macro-selected-name">${escape(selected.name)}</h2><section data-macro-panel="outlook"><div class="macro-visual-summary">${annualChartHtml(selected,outlook,result.display_year)}${trendChartHtml(selected)}</div><p class="macro-primary">IDOS主判断：尚未建立经独立年度验证的主预测；统计路径仅作对照。</p><details class="macro-year-details"><summary>逐年数值、来源与统计对照</summary>${annualCards(selected,outlook,result.display_year,false)}</details></section><section data-macro-panel="periods" hidden>${periodHtml(selected)}</section><section data-macro-panel="validation" hidden>${validationHtml(selected)}</section><details class="macro-context"><summary>指标口径、统计截期与回测摘要</summary><p>${escape(selected.basis)}</p><p class="muted">统计输入截止 ${escape(selected.last_observation||'未取得')} · ${escape(dataState(selected.data_status))} · ${link(selected.source,'观察序列来源')}</p><p class="macro-note">${escape(assessment)} 本机统计结果降为对照，不据此自动形成投资方向。</p></details>`:'<p>本次没有可用指标。</p>')+`<section data-macro-panel="revisions" hidden>${historyHtml(result)}</section><details class="macro-runtime"><summary>来源版本、更新时间与运行状态</summary><p>统计快照：${escape(result.record_id||'预览未保存')} · 输入版本 ${escape(result.input_hash||'未记录')}</p><p>${escape(outlook.primary_note||'机构展望未加载')}</p><p>${escape(outlook.refresh_policy||'')}</p><p>${escape(outlook.missing_year_note||'')}</p><p>${escape(result.cost_note)}<br>${escape(result.update_policy)}</p><p>本地检查：${refresh.enabled?(refresh.running?'正在采集计算':'已启用'):'未启用'} · 上次成功 ${escape(time(refresh.last_success_at))} · 下次 ${escape(time(refresh.next_run_at))}${refresh.last_error?'<br>最近错误 '+escape(refresh.last_error):''}</p><p>${escape(result.validation_note)}</p></details>`;
+    const currentYear=Number(new Intl.DateTimeFormat('en',{timeZone:'Asia/Shanghai',year:'numeric'}).format(new Date()));
+    return head+(selected?currentYearSummary(selected,outlook,currentYear):'')+controls+(selected?`<h2 class="macro-selected-name">${escape(selected.name)}</h2><section data-macro-panel="outlook"><div class="macro-visual-summary">${annualChartHtml(selected,outlook,result.display_year)}${trendChartHtml(selected)}</div><p class="macro-primary">IDOS主判断：尚未建立经独立年度验证的主预测；统计路径仅作对照。</p><details class="macro-year-details"><summary>逐年数值、来源与统计对照</summary>${annualCards(selected,outlook,result.display_year,false)}</details></section><section data-macro-panel="periods" hidden>${periodHtml(selected)}</section><section data-macro-panel="validation" hidden>${validationHtml(selected)}</section><details class="macro-context"><summary>指标口径、统计截期与回测摘要</summary><p>${escape(selected.basis)}</p><p class="muted">统计输入截止 ${escape(selected.last_observation||'未取得')} · ${escape(dataState(selected.data_status))} · ${link(selected.source,'观察序列来源')}</p><p class="macro-note">${escape(assessment)} 本机统计结果降为对照，不据此自动形成投资方向。</p></details>`:'<p>本次没有可用指标。</p>')+`<section data-macro-panel="revisions" hidden>${historyHtml(result)}</section><details class="macro-runtime"><summary>来源版本、更新时间与运行状态</summary><p>统计快照：${escape(result.record_id||'预览未保存')} · 输入版本 ${escape(result.input_hash||'未记录')}</p><p>${escape(outlook.primary_note||'机构展望未加载')}</p><p>${escape(outlook.refresh_policy||'')}</p><p>${escape(outlook.missing_year_note||'')}</p><p>${escape(result.cost_note)}<br>${escape(result.update_policy)}</p><p>本地检查：${refresh.enabled?(refresh.running?'正在采集计算':'已启用'):'未启用'} · 上次成功 ${escape(time(refresh.last_success_at))} · 下次 ${escape(time(refresh.next_run_at))}${refresh.last_error?'<br>最近错误 '+escape(refresh.last_error):''}</p><p>${escape(result.validation_note)}</p></details>`;
   }
 
   function render(container,result,refresh,outlook={}){
@@ -122,6 +140,6 @@
       }));
     };paint();
   }
-  root.IDOSMacroView={render,renderSaved,renderSeries,annualCards,periodHtml,validationHtml,trendChartHtml,trendRows,annualChartHtml,errorChartHtml};
+  root.IDOSMacroView={render,renderSaved,renderSeries,annualCards,periodHtml,validationHtml,trendChartHtml,trendRows,annualChartHtml,errorChartHtml,currentYearSummary};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.IDOSMacroView;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,11 @@
+{
+  "parent_version": "efdb5d8e24f1c2f279b32a1f93adea085a3e233ddc55467513840179f0011ad8",
+  "new_version": "b46c1b4a2ab0f30219e22bdf072d23f34dcb16f6a1ddcd2e7455422345b61928",
+  "old_coverage_rows": 43,
+  "new_coverage_rows": 46,
+  "old_cards": 224,
+  "new_cards": 234,
+  "ai_calls_added": 0,
+  "claims_financials_and_gates_unchanged": true,
+  "note": "原付费验证候选未改写；新版本只同步补证后的资料覆盖和证据卡索引。"
+}

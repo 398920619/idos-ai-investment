@@ -1,0 +1,1 @@
+修复前的缺字诊断，仅用于记录问题。最终 Word 验证请查看 word-main-final 与 word-full-final。

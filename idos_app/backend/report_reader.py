@@ -144,19 +144,31 @@ RESEARCH_QUESTIONS = (
 )
 
 
-def _research_item(e):
+def _research_item(e, documents=None):
     argument = e.get('argument') or {}
     kind = str(e.get('kind') or '')
     if '确定性推导' in kind or '计算' in kind:
         classification = '计算'
     elif '假设' in kind or e.get('tows_type'):
         classification = '假设'
+    elif '机构观点' in kind:
+        classification = '机构观点／历史研究'
     elif '原文摘录' in kind and 'AI' not in kind:
         classification = '事实摘录待核验'
     elif '接口值' in kind:
         classification = '接口观察待核验'
     else:
         classification = '研究推论待核验'
+    details = []
+    for identity in e.get('evidence_ids') or []:
+        document = (documents or {}).get(identity)
+        if not document:
+            continue
+        details.append({k: document.get(k) for k in ('id', 'title', 'provider', 'published_at', 'url', 'content_hash', 'pages_total', 'pages_parsed', 'research_scope')})
+        details[-1]['pages'] = (e.get('page_anchors') or {}).get(identity, [])
+        details[-1]['printed_pages'] = (e.get('printed_page_anchors') or {}).get(identity, [])
+        details[-1]['observation_period'] = (e.get('citation_periods') or {}).get(identity) or e.get('observation_period') or document.get('observation_period')
+        details[-1]['measurement_scope'] = e.get('measurement_scope')
     return {
         'claim': str(e.get('claim') or ''), 'classification': classification,
         'kind': kind or '历史记录未标注性质',
@@ -172,6 +184,13 @@ def _research_item(e):
         'importance': argument.get('importance') or 'context',
         'swot_type': e.get('swot_type'), 'tows_type': e.get('tows_type'),
         'strategy_refs': e.get('strategy_refs') or [],
+        **({'evidence_refs': e['evidence_refs']} if e.get('evidence_refs') else {}),
+        'source_details': details, 'observation_period': e.get('observation_period'),
+        'counterargument_kind': e.get('counterargument_kind') or 'hypothesis',
+        'counter_quote': e.get('counter_quote'),
+        'additional_quotes': e.get('additional_quotes') or [],
+        'show_original': bool(e.get('curated_observation_id')),
+        'context_note': e.get('context_note'),
     }
 
 
@@ -216,12 +235,14 @@ def display_date(value):
 
 def frozen_view(report):
     sections = {s.get('title'): s for s in report.get('sections', [])}
+    documents = {d.get('id'): d for d in report.get('collection', {}).get('documents', [])}
     chapters = []
     for key, title, question, old_titles, standard_gaps in RESEARCH_QUESTIONS:
         candidates = [e for t in old_titles for e in sections.get(t, {}).get('evidence', [])
                       if e.get('claim') and not str(e.get('claim')).startswith('原文阅读线索：')]
-        candidates.sort(key=lambda e: {'decision_critical': 0, 'material': 1, 'context': 2}.get(
-            (e.get('argument') or {}).get('importance'), 2))
+        candidates.sort(key=lambda e: (not bool(e.get('curated_observation_id')),
+            {'decision_critical': 0, 'material': 1, 'context': 2}.get((e.get('argument') or {}).get('importance'), 2),
+            -int((re.sub(r'\D', '', str(e.get('as_of') or ''))[:8] or '0')) if e.get('curated_observation_id') else 0))
         # Avoid repeated claims within a chapter while retaining every source in
         # the frozen audit appendix. This is presentation, not claim verification.
         seen = set()
@@ -230,17 +251,17 @@ def frozen_view(report):
             if e['claim'] in seen:
                 continue
             seen.add(e['claim'])
-            items.append(_research_item(e))
+            items.append(_research_item(e, documents))
         gaps = list(dict.fromkeys(q for t in old_titles for q in sections.get(t, {}).get('questions', [])))
         gaps += [g for g in standard_gaps if g not in gaps]
-        chapters.append({'key': key, 'title': title, 'question': question, 'items': items[:4],
+        chapters.append({'key': key, 'title': title, 'question': question, 'items': items,
                          'available_count': len(items), 'gaps': gaps,
                          'status': '已有材料，论证待审阅' if items else '尚未形成有来源的判断'})
     matrix = {k: [] for k in ('S', 'W', 'O', 'T', 'SO', 'ST', 'WO', 'WT')}
     for e in sections.get('SWOT 与 TOWS', {}).get('evidence', []):
         for key in (e.get('swot_type'), e.get('tows_type')):
             if key in matrix:
-                matrix[key].append(_research_item(e))
+                matrix[key].append(_research_item(e, documents))
     company = report.get('company') or {}
     valuation = report.get('valuation') or {}
     stock = report.get('snapshot', {}).get('stock') or {}
@@ -270,7 +291,9 @@ def frozen_view(report):
                       for c in (report.get('financial_quality') or {}).get('cards', [])]},
         'quality_gate': report.get('quality_gate') or {},
         'sources': [{'id': d.get('id'), 'title': d.get('title'), 'url': d.get('url'),
-                     'published_at': d.get('published_at'), 'kind': d.get('kind'),
+                     'published_at': d.get('published_at'), 'kind': d.get('kind'), 'provider': d.get('provider'),
+                     'pdf_file_complete': bool(d.get('pdf_file_complete')), 'text_extraction_complete': bool(d.get('text_extraction_complete')),
+                     'publication_note':d.get('publication_note'),'research_scope':d.get('research_scope'),'rights_note':d.get('rights_note'),
                      'metadata_only': bool(d.get('metadata_only')),
                      'pages_total': d.get('pages_total'), 'pages_parsed': d.get('pages_parsed'),
                      'content_hash': d.get('content_hash')}
@@ -284,6 +307,13 @@ def frozen_view(report):
     }
     if report.get('business_research'):
         view['business_research'] = report['business_research']
+    if report.get('source_enrichment'):
+        view['source_enrichment'] = copy.deepcopy(report['source_enrichment'])
+    if report.get('strategy_synthesis'):
+        view['strategy_synthesis'] = copy.deepcopy(report['strategy_synthesis'])
+        from strategy_synthesis import basis_signature
+        if view['strategy_synthesis'].get('basis_signature') != basis_signature(sections.get('SWOT 与 TOWS', {}).get('evidence', [])):
+            view['strategy_synthesis']['superseded'] = True
     # Older frozen views retain exactly their original hash. New strategy work
     # preserves its diagnostics and per-claim review in the same frozen export.
     if report.get('strategy_diagnostics') is not None:
@@ -305,6 +335,10 @@ def frozen_markdown(view, include_appendix=True):
              '财务币种依据：'+context['financial_currency_basis'],
              view['notice'], view['method_note']]
     if context['currency_note']:lines.append('币种口径：'+context['currency_note'])
+    if view.get('source_enrichment'):
+        enrichment = view['source_enrichment']
+        lines.extend(['原文补充的基础报告版本：'+str(enrichment['base_version']),
+                      '原文核对日：'+str(enrichment['verified_at'])+'；新增可定位观察 '+str(enrichment['observations'])+' 条；本次原文补充不调用AI。', enrichment['note']])
     if not include_appendix:
         lines.append('本次导出主报告。SWOT、来源目录与原始核验记录可在报告中心展开，或选择完整报告导出。')
     if view.get('legacy_reader'):
@@ -325,6 +359,9 @@ def frozen_markdown(view, include_appendix=True):
             if chapter['available_count'] > len(chapter['items']):
                 lines.append('正文保留关键材料；本节其余 '+str(chapter['available_count']-len(chapter['items']))+' 条见原始核验附录。')
             lines += ['### 下一步研究问题'] + ['- '+q for q in chapter['gaps']]
+        if view.get('strategy_synthesis'):
+            from strategy_synthesis import synthesis_markdown
+            lines += synthesis_markdown(view['strategy_synthesis'])
         if include_appendix:
             lines += ['## 附录一 SWOT 与 TOWS', '以下为已有研究观点与经营策略假设，缺项不解释为不存在该因素。']
             for key, items in view['strategy'].items():
@@ -362,7 +399,8 @@ def frozen_markdown(view, include_appendix=True):
     for source in view['sources']:
         url = source.get('url') or ''
         label = '['+str(source.get('title') or source.get('id') or '来源')+']('+url+')' if re.match(r'^https?://', url) else str(source.get('title') or source.get('id') or '来源')
-        lines += ['- '+label+'；发布日期：'+str(source.get('published_at') or '未标注')+'；'+str(source.get('kind') or '性质未标注')+('；仅目录，未取得正文' if source.get('metadata_only') else '')]
+        lines += ['- '+label+'；机构：'+str(source.get('provider') or '未记录')+'；发布日期：'+str(source.get('published_at') or '未标注')+'；'+str(source.get('kind') or '性质未标注')+('；仅目录，未取得正文' if source.get('metadata_only') else '')]
+        if source.get('publication_note'):lines.append('  日期核对：'+source['publication_note'])
         if source.get('pages_total'):
             lines.append('  原文 '+str(source['pages_total'])+' 页，提取文字 '+str(source.get('pages_parsed', '未记录'))+' 页；提取不代表全部内容已研究。')
     if not view['sources']:
@@ -374,6 +412,8 @@ def frozen_markdown(view, include_appendix=True):
 
 def _item_markdown(item):
     lines = ['**'+item['classification']+'：'+item['claim']+'**']
+    if item.get('context_note'):
+        lines.append('本版补充说明：'+item['context_note'])
     for label, key in (('原文观察', 'observation'), ('分析与传导', 'mechanism'),
                        ('对经营或估值的影响', 'impact'), ('反对意见或替代解释', 'alternative'),
                        ('改变判断的条件', 'falsifier'), ('跟踪指标', 'indicator')):
@@ -381,6 +421,15 @@ def _item_markdown(item):
             lines.append(label+'：'+item[key])
     source = '；'.join('['+part['text']+']('+part['url']+')' if part.get('url') else part['text'] for part in item['source_parts'])
     lines.append('依据：'+(source or '未记录')+'；期间：'+str(item['period'] or '未记录'))
+    for detail in item.get('source_details') or []:
+        pages = '、'.join(str(page) for page in detail.get('pages') or []) or '未定位'
+        lines.append('出处：'+str(detail.get('provider') or '机构未记录')+' ｜ '+str(detail.get('title') or '标题未记录')+' ｜ 发布日 '+str(detail.get('published_at') or '未核验')+' ｜ PDF页 '+pages+' ｜ 数据/预测期间 '+str(detail.get('observation_period') or '未单独记录')+' ｜ 文件指纹 '+str(detail.get('content_hash') or '未记录'))
+        if detail.get('printed_pages'):
+            lines.append('印刷页码：'+'、'.join(str(page) for page in detail['printed_pages']))
+        if detail.get('measurement_scope'):
+            lines.append('原文口径：'+str(detail['measurement_scope']))
+    for quote in item.get('additional_quotes') or []:
+        lines.append('补充原文（PDF第'+str(quote['page'])+'页，单独连续摘录）：'+quote['quote'])
     if item['page_anchors']:
         lines.append('原页定位：'+json.dumps(item['page_anchors'], ensure_ascii=False))
     return lines

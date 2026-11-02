@@ -1,0 +1,1071 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- complementary: 8043 isolated strategy-synthesis QA; copied research only; AI allowance 0; normal records untouched
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "300750"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 5b91161ac0
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 11 个版本"
+    - option "宁德时代 · 300750 · 3 个版本" [selected]
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-30 11:04:21（北京时间） · 仍有缺口 · 5b91161ac0" [selected]
+    - option "2026-10-22 20:53:29（北京时间） · 仍有缺口 · 3044de41c1"
+    - option "2026-10-22 14:21:51（北京时间） · 仍有缺口 · d3df6ea5b3"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-30 11:04:21（北京时间） · 5b91161ac0
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "宁德时代（300750）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-30 11:04:21（北京时间） · 行情 CNY / 估值 CNY
+- paragraph: 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 W、WO、WT；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。
+- paragraph: 已有正文，待审阅 · 策略 5/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: SWOT / TOWS 尚缺 3 类论点，需核对材料与执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 CNY；每股估值 CNY/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-30 11:02:15。未记录汇率依据时，不自行换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- text: 对照报告版本
+- combobox "对照报告版本":
+  - option "2026-10-22 20:53:29（北京时间） · 3044de41c1" [selected]
+  - option "2026-10-22 14:21:51（北京时间） · d3df6ea5b3"
+- button "比较两个保存版本"
+- status: 只读比较保存文本，不更新数据，不调用 AI。
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 公司动力电池与储能电池收入增长的同时，两类产品毛利率均较上年同期下降，说明规模扩张伴随单位盈利摊薄，收入增长不能直接等同于价值增厚。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 公司援引第三方数据称其动力电池使用量全球市占率较上年同期提升，储能电池出货量位列全球第一，份额数据来自外部机构统计而非公司自身核算。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 公司自述面临国内外电池产能快速扩张带来的竞争加剧风险，并以价值竞争而非价格竞争作为应对，但该表述属风险披露而非已实现结果。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- option "新建经营研究（未保存）" [selected]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司披露的电池系统销量与产量均明显增长，但库存量增幅更大，说明当期增长伴随渠道或备货环节的库存累积，销量增长本身不足以证明终端需求已被完全消化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 销量增长由行业需求与份额共同驱动，库存累积使可重复性存疑。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 主动备货与海外交付周期拉长导致库存阶段性上升。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 库存量增速相对销量增速的偏离
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "26"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=26
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "按接口快照，经营现金流高于合并净利润，但该差额的构成尚未逐项核对，因此不能据此认定盈利质量优良。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 非现金费用回加与营运资金变动共同解释差额。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 营运资金一次性释放而非经营性现金创造能力提升。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表调节项中折旧摊销与营运资金各自占比
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：合并利润的现金实现率 · 资料日期（原记录）：20251231；20251231
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 财务计算底稿：合并利润的现金实现率
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司动力电池与储能电池收入增长的同时，两类产品毛利率均较上年同期下降，说明规模扩张伴随单位盈利摊薄，收入增长不能直接等同于价值增厚。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 规模扩张与价格让利并存，客户选择可能更多基于供应保障与成本。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 产品结构变化导致均价下行而非主动降价。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 收入增速与成本增速之差
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "16"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=16
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司境外收入占比接近三成且境外毛利率高于境内，海外市场既是增长来源也是盈利结构的重要支撑。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 海外扩张带来收入增量与更高单位毛利。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 境外溢价来自阶段性供需紧张。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分地区收入与毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "25"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=25
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司通过自建基地为主、合资建厂与技术授权扩充产能，并以长期协议和合资合作锁定上游材料与设备，价值链一体化是其成本与供应保障的主要安排。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 供应保障与成本竞争力来自纵向一体化。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 客户选择主要基于技术性能而非供应安排。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 自建与合资产能占比及少数股东损益
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "16"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=16
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司援引第三方数据称其动力电池使用量全球市占率较上年同期提升，储能电池出货量位列全球第一，份额数据来自外部机构统计而非公司自身核算。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 份额领先反映规模与技术认可，但不直接证明定价权。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 份额提升部分来自行业统计口径与对手产能调整。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 第三方统计的份额及同比变动
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 10、12
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=10
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "国内政策取消强制配储并要求新能源上网电量进入电力市场，储能需求的形成机制由行政配比转向项目经济性，公司储能业务的订单基础随之变化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 政策改变需求形成方式，进而影响储能订单节奏与价格。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 市场化机制反而提升储能项目收益确定性。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 市场化储能项目招标与峰谷价差
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "18"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=18
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司董事长兼总经理同时为实际控制人，决策权与经营权集中于同一人，治理有效性需结合具体资本配置结果而非职位本身判断。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 决策集中度影响资本配置质量与纠错速度。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 行业景气掩盖了决策质量差异。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 重大资本配置决策的回报与纠错记录
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "99"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=99
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司实施多期股权激励并持续以现金分红回报股东，同时存在回购专用账户库存股，激励与股东回报并存但稀释与激励成本的具体影响尚未在材料中量化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 股权激励通过稀释与费用影响每股价值。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 激励成本被业绩增长覆盖。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 股份支付费用与总股本变动
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10；2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "43"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=43
+  - generic "文件指纹与读取范围"
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 12 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "半年度报告显示归母净利润与扣非净利润同步增长，但经营现金流增幅明显小于利润增幅，利润与现金的同步性尚待调节表解释。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 利润增长快于经营现金流，可能意味着增长以营运资金占用为代价。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 季节性回款节奏或票据结算导致期间错配。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表补充资料中的营运资金与折旧摊销调节项
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "7"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=7
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "计算卡显示经营现金流高于合并净利润，但该差额本身不能证明盈利质量，需核对现金流量表调节项目后才能判断其可重复性。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 非现金费用与营运资金变动共同决定差额。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 差额主要来自一次性营运资金释放。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表补充资料各调节项
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：合并利润的现金实现率 · 资料日期（原记录）：20251231；20251231
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 财务计算底稿：合并利润的现金实现率
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露的现金分红方案以归母净利润的一定比例分配，并明确成长期重大资金支出背景下最低分红比例要求，资本配置在回报股东与再投资之间取舍。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 成长期保留利润用于扩产，分红比例受章程下限约束。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 保留利润用于高回报项目可能优于分红。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分红占归母净利润比例及资本承诺余额
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "31"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=31
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 9 条完整研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 20251231 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "3.6e+10"
+    - generic: "7.2e+10"
+    - generic: "1.1e+11"
+    - generic: "1.4e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 76,786,309,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 133,219,982,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 42,344,558,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司披露国内取消强制配储政策并推动新能源上网电量进入电力市场，储能需求的形成机制由行政配储转向市场收益驱动。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 配储由行政要求转为市场收益驱动，需求对电价信号更敏感。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 地方配套政策可能维持部分行政性需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 储能招标规模与项目经济性指标
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: · 资料日期（原记录）：2026-03-10
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "18"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=18
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露电池级碳酸锂等原材料价格明显上行，并通过价格联动机制传导成本，原材料周期对毛利率的影响取决于传导时滞。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 采购成本上升与价格联动传导之间的时滞压缩毛利。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 长协与套期保值可部分对冲价格波动。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 碳酸锂价格与分部毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 1 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "新闻转述称公司前三季度营收与归母净利润同比增长，但该数据来自媒体转述而非公司原文，不能直接作为已核验事实使用。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 收入增速高于利润增速可能反映价格竞争或成本上升。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 产品结构变化导致收入与利润增速分化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司正式季报披露数据
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610293912779097.html
+    - text: · 资料日期（原记录）：2026-10-29 04:19:17
+  - strong: 经济参考报 · 锂电业营收整体上行 宁德时代利润持续领先
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-29 04:19:17
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610293912779097.html
+  - generic "原文摘录与定位"
+  - heading "各模型情景 · CNY/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位CNY/股":
+    - generic: "0"
+    - generic: "166"
+    - generic: "332"
+    - generic: "499"
+    - generic: "665"
+    - generic: PEG
+    - generic "PEG · 悲观 149.79 CNY/股"
+    - generic "PEG · 基准 234.05 CNY/股"
+    - generic "PEG · 乐观 337.04 CNY/股"
+    - generic "PEG · 极端压力 37.45 CNY/股"
+    - generic: EV/EBITDA
+    - generic "EV/EBITDA · 悲观 196.49 CNY/股"
+    - generic "EV/EBITDA · 基准 289.23 CNY/股"
+    - generic "EV/EBITDA · 乐观 402.57 CNY/股"
+    - generic "EV/EBITDA · 极端压力 72.84 CNY/股"
+    - generic: DCF
+    - generic "DCF · 悲观 277 CNY/股"
+    - generic "DCF · 基准 413.71 CNY/股"
+    - generic "DCF · 乐观 615.6 CNY/股"
+    - generic "DCF · 极端压力 114.64 CNY/股"
+    - generic: DDM
+    - generic "DDM · 悲观 85.15 CNY/股"
+    - generic "DDM · 基准 130.34 CNY/股"
+    - generic "DDM · 乐观 194.88 CNY/股"
+    - generic "DDM · 极端压力 29.54 CNY/股"
+    - generic: PE
+    - generic "PE · 悲观 199.72 CNY/股"
+    - generic "PE · 基准 312.07 CNY/股"
+    - generic "PE · 乐观 449.38 CNY/股"
+    - generic "PE · 极端压力 49.93 CNY/股"
+    - generic: PB
+    - generic "PB · 悲观 58.28 CNY/股"
+    - generic "PB · 基准 72.85 CNY/股"
+    - generic "PB · 乐观 87.42 CNY/股"
+    - generic "PB · 极端压力 29.14 CNY/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 234.05 CNY/股
+    - paragraph:
+      - strong: EV/EBITDA
+      - generic: 基准 289.23 CNY/股
+    - paragraph:
+      - strong: DCF
+      - generic: 基准 413.71 CNY/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 130.34 CNY/股
+    - paragraph:
+      - strong: PE
+      - generic: 基准 312.07 CNY/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 72.85 CNY/股
+  - paragraph: 虚线为同币种现价 232.93 CNY/股。
+  - generic "查看逐情景数值"
+  - paragraph: 未绘制：SOTP（需要 1–20 个不重叠分部 segments，含 name、metric、amount、multiple、years、discount_rate、source）
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PEG · CNY" [selected]
+    - option "EV/EBITDA · CNY"
+    - option "DCF · CNY"
+    - option "DDM · CNY"
+    - option "PE · CNY"
+    - option "PB · CNY"
+  - heading "PEG · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（CNY）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化CNY":
+    - generic: "0"
+    - generic: "4"
+    - generic: "8"
+    - generic: "13"
+    - generic: "17"
+    - generic: 参考 PEG
+    - generic: +1%（相对变化）
+    - generic "参考 PEG +1%（相对变化）：每股差额 2.34 CNY"
+    - generic: "+2.34"
+    - generic: 盈利增长率
+    - generic: +1个百分点
+    - generic "盈利增长率 +1个百分点：每股差额 15.6 CNY"
+    - generic: "+15.6"
+  - generic "查看参数与重算数值"
+  - heading "DCF · 现金流与折现" [level=3]
+  - paragraph: 以下为固定假设下的预测年次，并非已发生经营数据。纵轴沿用模型金额 CNY，未转换为亿元。
+  - generic: ■ 预测现金流
+  - generic: ■ 折现值
+  - img "DCF逐年现金流及其折现值，模型金额CNY":
+    - generic: "0"
+    - generic: "4.6e+10"
+    - generic: "9.2e+10"
+    - generic: "1.4e+11"
+    - generic "预测第1年 · 现金流 101,677,814,777.17 CNY（模型金额）"
+    - generic "预测第1年 · 折现值 93,282,398,878.14 CNY（模型金额）"
+    - generic: 第1年
+    - generic "预测第2年 · 现金流 109,812,039,959.34 CNY（模型金额）"
+    - generic "预测第2年 · 折现值 92,426,597,053.57 CNY（模型金额）"
+    - generic: 第2年
+    - generic "预测第3年 · 现金流 118,597,003,156.09 CNY（模型金额）"
+    - generic "预测第3年 · 折现值 91,578,646,621.88 CNY（模型金额）"
+    - generic: 第3年
+    - generic "预测第4年 · 现金流 128,084,763,408.58 CNY（模型金额）"
+    - generic "预测第4年 · 折现值 90,738,475,551.96 CNY（模型金额）"
+    - generic: 第4年
+    - generic "预测第5年 · 现金流 138,331,544,481.27 CNY（模型金额）"
+    - generic "预测第5年 · 折现值 89,906,012,473.5 CNY（模型金额）"
+    - generic: 第5年
+  - img "终值占企业价值74.1%，预测期折现值占25.9%"
+  - paragraph:
+    - text: 终值占企业价值
+    - strong: 74.1%
+    - text: ；预测期折现值占 25.9%。终值占比高意味着结果更依赖长期假设。
+  - generic "查看逐年现金流"
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-30
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: EV/EBITDA
+  - strong: "289.23"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "130.34"
+  - generic: CNY / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "234.05"
+  - generic: CNY / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: DCF
+  - strong: "413.71"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PE
+  - strong: "312.07"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PB
+  - strong: "72.85"
+  - generic: CNY / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（1 项）"
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PEG · 参考 PEG 0.75倍 → 175.54 CNY/股 1倍 → 234.05 CNY/股 1.25倍 → 292.57 CNY/股 232.93 CNY/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 175.54 CNY/股"
+        - cell "1倍 → 234.05 CNY/股"
+        - cell "1.25倍 → 292.57 CNY/股"
+        - cell "232.93 CNY/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 224.83 CNY/股 10倍 → 289.23 CNY/股 12.5倍 → 353.63 CNY/股 232.93 CNY/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 224.83 CNY/股"
+        - cell "10倍 → 289.23 CNY/股"
+        - cell "12.5倍 → 353.63 CNY/股"
+        - cell "232.93 CNY/股"
+      - row "DCF · 加权资本成本 8% → 479.24 CNY/股 9% → 413.71 CNY/股 10% → 364.61 CNY/股 232.93 CNY/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 479.24 CNY/股"
+        - cell "9% → 413.71 CNY/股"
+        - cell "10% → 364.61 CNY/股"
+        - cell "232.93 CNY/股"
+      - row "DDM · 股权资本成本 9% → 149.56 CNY/股 10% → 130.34 CNY/股 11% → 115.41 CNY/股 232.93 CNY/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 149.56 CNY/股"
+        - cell "10% → 130.34 CNY/股"
+        - cell "11% → 115.41 CNY/股"
+        - cell "232.93 CNY/股"
+      - row "PE · 参考市盈率 15倍 → 234.05 CNY/股 20倍 → 312.07 CNY/股 25倍 → 390.09 CNY/股 232.93 CNY/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 234.05 CNY/股"
+        - cell "20倍 → 312.07 CNY/股"
+        - cell "25倍 → 390.09 CNY/股"
+        - cell "232.93 CNY/股"
+      - row "PB · 参考市净率 0.75倍 → 54.64 CNY/股 1倍 → 72.85 CNY/股 1.25倍 → 91.07 CNY/股 232.93 CNY/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 54.64 CNY/股"
+        - cell "1倍 → 72.85 CNY/股"
+        - cell "1.25倍 → 91.07 CNY/股"
+        - cell "232.93 CNY/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 3 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司自述面临国内外电池产能快速扩张带来的竞争加剧风险，并以价值竞争而非价格竞争作为应对，但该表述属风险披露而非已实现结果。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 产能扩张压缩价格空间，差异化可缓冲。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 需求增长可吸收新增产能。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 电池单价与分部毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "28"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=28
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露多项换电与补能合作及换电站建设进展，但合作签署与站点数量属经营动作，尚不能证明换电业务已形成可重复的单位经济。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 网络效应依赖利用率，前期资本投入大。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 电池租赁可带来持续服务收入。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 换电站数量、利用率与相关收入成本
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: http://finance.eastmoney.com/a/202610303915239598.html
+    - text: · 资料日期（原记录）：2026-03-10；2026-10-30 07:30:00
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2025年年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-03-10
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "3"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202603091820421719_1.pdf#page=3
+  - generic "文件指纹与读取范围"
+  - strong: 广州日报 · 换电从“独角戏”走向大厂合建，宁德时代、华为为何此时入局？
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-30 07:30:00
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610303915239598.html
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露处于实施状态的股权激励计划及本期股份支付费用，但激励费用对利润的影响与稀释程度需结合授予数量与行权条件进一步核对。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 股份支付费用减少会计利润，行权增加股本。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 激励可绑定核心人员，长期可能提升效率。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 股份支付费用与尚未行权数量
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf
+    - text: · 资料日期（原记录）：2026-07-25
+  - strong: 公司公告 / 东方财富公开镜像 · 宁德时代:2026年半年度报告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-07-25
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "172"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H2_AN202607241827324638_1.pdf#page=172
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 6条": S · 6条
+- button "W 论点与证据不符 0条": W · 0条
+- button "O 已有可审阅观点 3条": O · 3条
+- button "T 已有可审阅观点 1条": T · 1条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 尚未完成此项研究 0条": WO · 0条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 尚未完成此项研究 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 6 条
+- list:
+  - strong: S1
+  - text: 公司披露其具备高强度研发投入、研发人才团队及智能化开发平台，用于筛选材料体系与推进电池设计。
+  - strong: S2
+  - text: 公司披露海外基地建设运营逐渐成熟，并获得VW、BMW、Stellantis、Volvo、DMG等海外客户定点。
+- generic "查看 6 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: 未形成可保留的逐条复核观点
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: O1
+  - text: 公司援引Ember统计称，2026年1-5月全球风光发电量占比提升，新能源高比例并网带来调峰、调频及容量支撑需求持续释放。
+  - strong: O2
+  - text: 公司援引IEA《全球能源回顾2026》称，全球电力需求受工业、交通、建筑电气化及AI、数据中心等新兴领域推动而持续增长。
+- generic "查看 3 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- list:
+  - strong: T1
+  - text: 公司披露随着全球新能源市场快速发展，国内外企业电池产能快速扩张，存在市场竞争加剧的风险。
+- generic "查看 1 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若将公司已披露的智能化材料筛选与电池设计开发平台能力，用于面向高比例风光并网调峰场景的储能产品开发，可考虑以内部开发平台加速储能电芯与系统方案迭代；该假设成立需以平台产出可验证的储能产品设计成果为前提。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 缺少前提 W
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若在行业电池产能快速扩张、竞争加剧的背景下，将公司已披露的长期协议与合资合作供应商安排用于保障原材料和设备的技术先进性、可靠性及成本竞争力，可考虑以供应链成本与可靠性优势应对价格竞争；该假设成立需以合作安排实际降低单位采购成本或稳定供应为前提。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 缺少前提 W
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 f026aea31d5b40bc5bdaca25877c82ded84420ccfd8da35f581f16b238ed3f20；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

@@ -1,0 +1,30 @@
+[
+  {
+    "reference": "S6",
+    "exact_continuous_quote": true,
+    "characters": 268,
+    "sources": [
+      {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+        "publication": "2026-04-21",
+        "observation_period": null,
+        "pages": [
+          173
+        ]
+      }
+    ]
+  },
+  {
+    "reference": "T7",
+    "exact_continuous_quote": true,
+    "characters": 388,
+    "sources": [
+      {
+        "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+        "publication": "2025-08-18",
+        "observation_period": "2025-08-18",
+        "pages": []
+      }
+    ]
+  }
+]

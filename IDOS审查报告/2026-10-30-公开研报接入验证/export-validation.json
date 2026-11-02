@@ -1,0 +1,59 @@
+[
+  {
+    "format": "HTML",
+    "bytes": 129809,
+    "sha256": "be7df7fb4ad9dad0b1d366ccc3349f8fc7f02fd63251e14294023903ae67745e",
+    "pages": null,
+    "verified": {
+      "泡泡玛特": true,
+      "09992": true,
+      "48efa43a5ee2": true,
+      "信达证券": true,
+      "辉立证券": true,
+      "DBS Group Research": true,
+      "民生证券": true,
+      "2026-05-13": true,
+      "2024-08-01": true
+    },
+    "page_anchor_links": 3,
+    "status": "通过"
+  },
+  {
+    "format": "Word",
+    "bytes": 76266,
+    "sha256": "cb93b40e5b016750183b2ede7bbc87d45b816994d79572301fdf0535ac674590",
+    "pages": null,
+    "verified": {
+      "泡泡玛特": true,
+      "09992": true,
+      "48efa43a5ee2": true,
+      "信达证券": true,
+      "辉立证券": true,
+      "DBS Group Research": true,
+      "民生证券": true,
+      "2026-05-13": true,
+      "2024-08-01": true
+    },
+    "page_anchor_links": 2,
+    "status": "通过"
+  },
+  {
+    "format": "PDF",
+    "bytes": 135934,
+    "sha256": "d0986dcc793714e6533169e53bd2724244e03ccfc1d96f67a861fab5900b57db",
+    "pages": 34,
+    "verified": {
+      "泡泡玛特": true,
+      "09992": true,
+      "48efa43a5ee2": true,
+      "信达证券": true,
+      "辉立证券": true,
+      "DBS Group Research": true,
+      "民生证券": true,
+      "2026-05-13": true,
+      "2024-08-01": true
+    },
+    "page_anchor_links": 3,
+    "status": "通过"
+  }
+]

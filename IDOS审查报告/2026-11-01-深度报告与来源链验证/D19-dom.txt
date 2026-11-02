@@ -1,0 +1,1109 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- complementary: 8043 isolated source-depth QA; copied research only; AI allowance 0; normal records untouched
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "09988"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 948a595acc
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 11 个版本"
+    - option "宁德时代 · 300750 · 3 个版本"
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本" [selected]
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-28 19:46:11（北京时间） · 仍有缺口 · 948a595acc" [selected]
+    - option "2026-10-28 19:13:57（北京时间） · 仍有缺口 · 4a214ca6e8"
+    - option "2026-10-28 18:11:01（北京时间） · 达到审阅条件 · e376c4ed34"
+    - option "2026-10-28 18:01:27（北京时间） · 仍有缺口 · 95b42b9d20 · 可继续"
+    - option "2026-10-28 17:40:05（北京时间） · 仍有缺口 · bb0de4c8e1 · 可继续"
+    - option "2026-10-28 17:39:16（北京时间） · 仍有缺口 · cd4dd5a5db · 可继续"
+    - option "2026-10-28 17:27:40（北京时间） · 达到审阅条件 · dc59a99d96"
+    - option "2026-10-28 17:22:17（北京时间） · 仍有缺口 · a6508b0043 · 可继续"
+    - option "2026-10-28 16:58:16（北京时间） · 仍有缺口 · 1313ee57ad · 可继续"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-28 19:46:11（北京时间） · 948a595acc
+- button "最近可复核版本"
+- generic: 2026-10-28 18:11:01（北京时间） · e376c4ed34
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "阿里巴巴-W（09988）" [level=2]
+- paragraph: 财务期间 2026-03-31 · 生成 2026-10-28 19:46:11（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 WT；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。 本次复用 12 条同期间、同财务输入和同来源的已审阅策略材料；仅补充缺项，复用不等于独立事实核验。
+- paragraph: 已有正文，待审阅 · 策略 7/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: SWOT / TOWS 尚缺 1 类论点，需核对材料与执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 HKD；每股估值 HKD/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2026-03-31；数据时点 2026-10-28 16:08:28。财报币种来自同报告期元数据，财报金额保留原币；估值展示另按已核验的汇率换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- option "2026-10-28 19:13:57（北京时间） · 4a214ca6e8" [selected]
+- option "2026-10-28 18:11:01（北京时间） · e376c4ed34"
+- option "2026-10-28 18:01:27（北京时间） · 95b42b9d20"
+- option "2026-10-28 17:40:05（北京时间） · bb0de4c8e1"
+- option "2026-10-28 17:39:16（北京时间） · cd4dd5a5db"
+- option "2026-10-28 17:27:40（北京时间） · dc59a99d96"
+- option "2026-10-28 17:22:17（北京时间） · a6508b0043"
+- option "2026-10-28 16:58:16（北京时间） · 1313ee57ad"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 年报称市场、云及其他业务高度协同，形成消费者、商家、品牌、企业和服务商互联的生态，并通过客户管理、直销等方式变现，网络效应带来较低流量获取成本。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 年报列示竞争主要来自中国互联网公司及其关联方、全球和区域电商、云计算服务商、物流服务商及数字媒体娱乐提供商，并指出国际玩家若更易进入中国市场，部分业务将面临更大竞争。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 年报前瞻性陈述明确提示增长战略、AI投入、监管环境及芯片出口管制等因素可能导致实际结果与预期存在重大差异，构成对乐观预期的反向约束。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- option "新建经营研究（未保存）" [selected]
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期" [active]:
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报将云智能集团收入与经调整EBITA增长主要归因于公共云收入增长及AI相关产品采用增加，同时承认客户增长与技术创新投入部分抵消利润改善，说明该增长伴随持续投入而非纯自然放量。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 若AI相关产品采用带来云收入增量且经营效率改善，则云分部利润可随规模扩大而提升；但客户增长与技术创新投入会侵蚀部分增量。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 收入增长也可能部分来自定价或产品组合变化，原文未拆分，需分部数据验证
+  - paragraph:
+    - strong: 下一观察：
+    - text: 云分部收入增速与经调整EBITA增速的差额
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "78"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=78
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报披露“All others”分部收入下降主要因处置高鑫与银泰业务及菜鸟收入减少，而该分部经调整EBITA亏损扩大主要因技术业务投入增加，显示集团整体增长与利润受业务组合调整和投入节奏共同影响。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 处置业务降低收入基数，技术投入扩大亏损，二者共同改变集团收入与利润结构。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 原文未量化各因素贡献，不能据此计算处置与投入的净影响
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分部收入与经调整EBITA亏损变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "79"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=79
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报称市场、云及其他业务高度协同，形成消费者、商家、品牌、企业和服务商互联的生态，并通过客户管理、直销等方式变现，网络效应带来较低流量获取成本。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 生态内多方互动降低获客成本并创造交叉销售机会，从而支撑变现效率。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 协同表述为管理层定性描述，缺少单位经济数据验证
+  - paragraph:
+    - strong: 下一观察：
+    - text: 客户管理收入与流量获取成本的变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "59"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=59
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报将客户管理收入描述为向商家提供整合服务包以吸引、互动和留存消费者，收入主要来自中国零售商业的客户管理服务，说明变现依赖商家对平台流量与数据能力的付费意愿。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 商家付费意愿取决于平台带来的消费者触达与转化效果，若效果下降则客户管理收入承压。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 原文未披露客户管理收入的量价拆分，无法判断增长来自商家数还是单价
+  - paragraph:
+    - strong: 下一观察：
+    - text: 客户管理收入增速与商家数量变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "59"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=59
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报称公司将继续在平台与生态、AI加云、用户增长、价格竞争力产品、客户服务和会员计划上投入，并承认这些投入已经且可能继续压低利润率，但相信能带来长期增长。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 投入换取用户与能力积累，短期压低利润率，长期增长取决于投入转化效率。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 长期增长为管理层判断，非已实现结果，需后续期间验证
+  - paragraph:
+    - strong: 下一观察：
+    - text: 投入相关费用率与后续收入增速
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "61"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=61
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报列示竞争主要来自中国互联网公司及其关联方、全球和区域电商、云计算服务商、物流服务商及数字媒体娱乐提供商，并指出国际玩家若更易进入中国市场，部分业务将面临更大竞争。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 竞争者拥有流量、品牌、技术和资金资源，可能在消费者、商家和AI云客户上争夺份额，压缩定价与利润空间。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 竞争描述为风险披露，未提供份额或价格数据，不能直接推断竞争已造成损失
+  - paragraph:
+    - strong: 下一观察：
+    - text: 各业务分部收入增速与利润率变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "20"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=20
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报披露市场监管总局发布互联网平台反垄断合规指引，列举不合理定价、低于成本销售、拒绝交易和排他性合作等典型场景，并称相关措施可能要求公司调整业务实践。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 合规要求可能限制补贴、定价和排他安排，改变平台竞争手段与商家关系，进而影响变现方式。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 指引为合规要求，原文未说明具体执行与处罚，不能写成已发生的经营结果
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司业务实践调整与相关收入变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "33"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=33
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报披露董事会设有提名与公司治理委员会，且部分董事为阿里巴巴合伙提名人，董事空缺时提名方有权任命临时董事直至下届年度股东大会。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 合伙人提名机制影响董事会构成与接班安排，可能影响重大决策的连续性与股东制衡。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 原文仅描述提名安排，未提供决策结果，不能据此评价治理质量
+  - paragraph:
+    - strong: 下一观察：
+    - text: 董事构成与提名方变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "125"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=125
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报称公司已采纳适用于全体董事、高管和员工的道德准则，并公开于网站，董事会亦采纳涵盖多项事项的公司治理指引。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 准则与指引构成治理框架，但其实际执行与效果需通过具体决策和结果检验。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 制度存在不等于执行有效，原文未提供执行结果，不能证明治理能力
+  - paragraph:
+    - strong: 下一观察：
+    - text: 准则执行与关联交易披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "125"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=125
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 9 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "经营现金流同比大幅下降，年报将下降主要归因于对即时零售业务的投入以及云基础设施支出的增加，说明现金释放受到扩张性投入的挤压。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 即时零售与云基础设施投入占用现金，使经营现金流与利润之间出现需要解释的差额。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 经营现金流下降也可能来自营运资金时点变化，年报仅给出主要归因，未逐项量化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流同比变化及公司归因
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "94"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=94
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "投资活动现金净流出主要反映大额资本支出，部分被短期投资减少和投资收购活动现金流入抵消，显示资本开支是现金占用的核心来源。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 资本支出规模超过经营现金流，需依靠存量投资变现或外部资金补足。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 资本支出可能包含维护性与扩张性两类，年报未拆分，不能直接判定为纯扩张。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 资本支出与投资活动净现金流
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "95"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=95
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "融资活动现金净流出主要反映分红支付和收购非全资子公司额外权益，说明资本配置同时包含股东回报与股权整合支出。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 分红与收购少数权益共同消耗现金，影响可用于再投资的自由现金。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 摘录在收购表述处截断，收购金额与回报未完整呈现，需核对原文。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分红支付与少数权益收购支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "95"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=95
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 6 条完整研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2026-03-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "3.4e+10"
+    - generic: "6.9e+10"
+    - generic: "1.0e+11"
+    - generic: "1.4e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 102,127,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 76,213,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 126,937,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报列示跨境电商零售进口税收政策，规定跨境进口商品按品类征收关税、进口增值税或消费税，并由电商企业或平台等代扣代缴，构成跨境业务的税务传导环节。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 税负通过商品价格与平台代扣义务传导至跨境业务的成本与合规负担。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 摘录仅说明税制框架，未给出公司跨境业务规模与税负占比，盈利影响无法量化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 适用税种与代扣责任
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "25"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=25
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "数据安全法建立数据分类分级保护制度，对重要数据处理者提出人员、风险评估与报送要求，构成平台数据合规的直接义务来源。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 合规义务转化为人员配置、风险评估与报送成本，影响平台运营费用。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 摘录为法规条文描述，未提供公司实际合规支出或处罚记录，成本规模待验证。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分类分级与风险评估要求
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "38"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=38
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 假设
+  - heading "券商研报基于云收入与利润增长加速、即时零售减亏及传统电商企稳的假设上调盈利预测并维持买入评级，属于前瞻预期而非已实现结果。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 若云增长与即时零售减亏兑现，盈利预期上修可支撑估值；反之预期落空构成下行风险。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 研报预测属卖方观点，非公司指引，且摘录在Non-GAAP处截断，口径不完整。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 券商预测与评级
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610143895610377.html
+    - text: · 资料日期（原记录）：2026-10-14 19:02:51
+  - strong: 财联社 · 国海证券：维持阿里巴巴-W“买入”评级 目标价184港元
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-14 19:02:51
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610143895610377.html
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "南向资金在多个交易日对阿里巴巴-W呈净卖出，同时另有交易日出现净买入，显示资金流向存在方向分歧而非单边一致。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 资金流向反映短期交易情绪，可能放大股价波动但不直接改变经营价值。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 单日资金流向受组合调仓影响，不能代表对公司基本面的判断。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 单日净买卖金额
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610263908156663.html
+    - text: ·
+    - link "原始来源 2":
+      - /url: http://finance.eastmoney.com/a/202610143895576231.html
+    - text: · 资料日期（原记录）：2026-10-26 17:48:05；2026-10-14 18:01:00
+  - strong: 第一财经 · 南向资金丨阿里巴巴-W遭净卖出6.02亿港元
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-26 17:48:05
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610263908156663.html
+  - strong: 南方财经网 · 南向资金：阿里巴巴-W逆势获净买入11.90亿港元
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-14 18:01:00
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610143895576231.html
+  - generic "原文摘录与定位"
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "71"
+    - generic: "141"
+    - generic: "212"
+    - generic: "282"
+    - generic: PE
+    - generic "PE · 悲观 80.57 HKD/股"
+    - generic "PE · 基准 125.21 HKD/股"
+    - generic "PE · 乐观 179.65 HKD/股"
+    - generic "PE · 极端压力 20.69 HKD/股"
+    - generic: PS
+    - generic "PS · 悲观 116.19 HKD/股"
+    - generic "PS · 基准 181.55 HKD/股"
+    - generic "PS · 乐观 261.43 HKD/股"
+    - generic "PS · 极端压力 29.05 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 10.59 HKD/股"
+    - generic "DDM · 基准 16.22 HKD/股"
+    - generic "DDM · 乐观 24.25 HKD/股"
+    - generic "DDM · 极端压力 3.68 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 60.43 HKD/股"
+    - generic "PEG · 基准 93.91 HKD/股"
+    - generic "PEG · 乐观 134.74 HKD/股"
+    - generic "PEG · 极端压力 15.52 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 50.17 HKD/股"
+    - generic "PB · 基准 62.72 HKD/股"
+    - generic "PB · 乐观 75.26 HKD/股"
+    - generic "PB · 极端压力 25.09 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PE
+      - generic: 基准 125.21 HKD/股
+    - paragraph:
+      - strong: PS
+      - generic: 基准 181.55 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 16.22 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 93.91 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 62.72 HKD/股
+  - paragraph: 虚线为同币种现价 98.9 HKD/股。
+  - generic "查看逐情景数值"
+  - paragraph: 未绘制：DCF（阿里2026财年纯折旧及摊销已按年报拆分；美国会计准则经营租赁继续作为费用。DCF仍需核对营运资本中的版权投入、融资租赁再投资及普通股权益桥接；当期经营现金流减现金资本支出为负，不能硬改为正或套用稳定正增长。）；SOTP（已披露少数股东权益但未确定权益扣减口径，不能静默按零扣减）；EV/EBITDA（经营口径EBITDA已可计算；净债务、融资租赁、夹层权益和少数权益尚未完成一致口径桥接，暂不生成每股EV/EBITDA估值。总负债不能替代有息债务，缺项不能当零。）
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PE · HKD" [selected]
+    - option "PS · HKD"
+    - option "DDM · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+  - heading "PE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "0"
+    - generic: "0.34"
+    - generic: "0.68"
+    - generic: "1"
+    - generic: "1"
+    - generic: 参考 PE
+    - generic: +1%（相对变化）
+    - generic "参考 PE +1%（相对变化）：每股差额 1.25 HKD"
+    - generic: "+1.25"
+  - generic "查看参数与重算数值"
+  - heading "发现更新财报 · 当前模型尚未纳入" [level=4]
+  - paragraph: 模型财报期末 2026-03-31 · 本次目录比对 2026-10-28
+  - paragraph: 已发现晚于当前财务期间的官方披露，尚未纳入本次模型。季度数据不能直接替代全年数据；需完成期间、分部与股数口径核验。
+  - paragraph:
+    - text: 季度业绩期末 2026-06-30 · 公布 2026-08-20 · 来源核验 2026-10-28
+    - link "阿里巴巴 2026 年 6 月季度业绩":
+      - /url: https://data.alibabagroup.com/ecms-files/1532295521/fa5d65fc-9b3e-4e82-a8fc-4ce1c3e2c407/Alibaba%20Group%20Announces%20June%20Quarter%202026%20Results.pdf
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: PE
+  - strong: "125.21"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PS
+  - strong: "181.55"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "16.22"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "93.91"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "62.72"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（3 项）"
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PE · 参考市盈率 15倍 → 93.91 HKD/股 20倍 → 125.21 HKD/股 25倍 → 156.51 HKD/股 98.9 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 93.91 HKD/股"
+        - cell "20倍 → 125.21 HKD/股"
+        - cell "25倍 → 156.51 HKD/股"
+        - cell "98.9 HKD/股"
+      - row "PS · 参考市销率 2.25倍 → 136.16 HKD/股 3倍 → 181.55 HKD/股 3.75倍 → 226.93 HKD/股 98.9 HKD/股":
+        - cell "PS · 参考市销率"
+        - cell "2.25倍 → 136.16 HKD/股"
+        - cell "3倍 → 181.55 HKD/股"
+        - cell "3.75倍 → 226.93 HKD/股"
+        - cell "98.9 HKD/股"
+      - row "DDM · 股权资本成本 9% → 18.61 HKD/股 10% → 16.22 HKD/股 11% → 14.36 HKD/股 98.9 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 18.61 HKD/股"
+        - cell "10% → 16.22 HKD/股"
+        - cell "11% → 14.36 HKD/股"
+        - cell "98.9 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 70.43 HKD/股 1倍 → 93.91 HKD/股 1.25倍 → 117.39 HKD/股 98.9 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 70.43 HKD/股"
+        - cell "1倍 → 93.91 HKD/股"
+        - cell "1.25倍 → 117.39 HKD/股"
+        - cell "98.9 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 47.04 HKD/股 1倍 → 62.72 HKD/股 1.25倍 → 78.39 HKD/股 98.9 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 47.04 HKD/股"
+        - cell "1倍 → 62.72 HKD/股"
+        - cell "1.25倍 → 78.39 HKD/股"
+        - cell "98.9 HKD/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报前瞻性陈述明确提示增长战略、AI投入、监管环境及芯片出口管制等因素可能导致实际结果与预期存在重大差异，构成对乐观预期的反向约束。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 外部管制与监管不确定性可能限制投入回报与业务扩张节奏。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 风险提示为通用免责表述，不能单独证明风险已发生或概率高低。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 前瞻性陈述所列风险类别
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf
+    - text: · 资料日期（原记录）：2026-06-18
+  - strong: 香港交易所公司披露 · 阿里巴巴2026财年年报（截至2026-03-31）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-06-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "178"
+  - link "打开原文与所在页":
+    - /url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf#page=178
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 计算
+  - heading "待验证压力情景：若融资收紧且现金缺口持续，评估分期投资和非核心资产处置；融资收紧尚未被本快照证实。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 已知现金缺口×假设融资压力，减少外部融资依赖
+  - paragraph:
+    - strong: 下一观察：
+    - text: 债务到期结构、授信与项目回收
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 资料日期（原记录）：2026-03-31
+  - generic: 计算
+  - heading "需要检验：项目回报低于资本成本→现金缺口持续→债务或稀释增加。当前是待验证风险路径，不是已发生事实。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 投资回报与融资压力传导
+  - paragraph:
+    - strong: 下一观察：
+    - text: 项目投产进度、利用率、利息负担
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 资料日期（原记录）：2026-03-31
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 3条": W · 3条
+- button "O 已有可审阅观点 2条": O · 2条
+- button "T 已有可审阅观点 2条": T · 2条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 已有可审阅观点 1条": WO · 1条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 论点与证据不符 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 淘宝天猫向商家、品牌和零售商提供一站式品牌营销与推广产品，帮助其获取新用户、发布新品并提升转化。
+  - strong: S2
+  - text: 阿里云智能集团以IaaS、PaaS、MaaS三层架构向全球客户提供云服务。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: W1
+  - text: 2026财年非GAAP净利润较上年下降62%。
+  - strong: W2
+  - text: 阿里云智能集团经调整EBITA增长的同时，客户增长与技术创新投入增加对利润形成部分抵消，显示该业务盈利改善伴随持续投入压力。
+- generic "查看 3 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: O1
+  - text: 年报披露，受强劲AI需求推动，云智能集团2026财年第四季度外部收入增速加快至40%，其中AI相关产品占该收入30%。
+  - strong: O2
+  - text: 公司披露，受AI需求推动，阿里云智能集团外部收入在2026财年最后一季度加速增长，其中AI相关产品占该收入约三成。
+- generic "查看 2 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: T1
+  - text: 年报提示，中国政府政策可能变化，监管规则可能快速演进且少有提前通知，政府可能干预或影响公司运营。
+  - strong: T2
+  - text: 年报提示，尽管已实施网络安全管理程序与措施，公司仍面临系统与网络遭安全入侵和攻击、导致数据丢失与泄露的风险。
+- generic "查看 2 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若云智能集团以IaaS/PaaS/MaaS三层架构承接AI相关外部需求，可考虑在现有云客户中开展AI产品增购的小规模试点，观察AI相关产品占云外部收入比重能否在单季40%增速之后保持稳定。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若在阿里云智能集团现有客户增长与技术创新投入框架内，针对AI相关产品的外部客户开展小规模可计量的投入产出试点，可考虑将部分客户增长投入优先配置到AI产品渗透率较高的客户群，以测试能否在投入仍增加的情况下维持经调整EBITA的改善趋势。"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若以自研Apsara及灵骏智算集群的算力与网络能力为基础，可考虑在云智能集团内部选取部分智算集群开展安全加固与攻防演练试点，检验现有防护能否降低系统入侵与数据泄露风险。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: 前提核对：W2原文仅称云智能集团经调整EBITA增长被客户增长与技术创新投入部分抵消，属公司披露的投入压力，可作有限W；T1原文为在华经营监管规则可能快速演进、少有提前通知，可作T。但TOWS机制存在未验证桥接：策略声称把监管响应嵌入既有投入流程可“不额外大幅…
+- generic "查看完整缺口或退回原因"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 1b06ca1af8ab161b48bd800d2d6b4f1028411840d25a210bebcbcd197ce6e234；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

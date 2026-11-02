@@ -1,0 +1,23 @@
+[
+  {
+    "format": "HTML",
+    "same_frozen_text_as_before": true,
+    "html_bytes_identical": true,
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.html",
+    "sha256": "563c64ab8e0de322d7ba3d232edd97cb7def48927ed3855d7a951ca8b16f9805"
+  },
+  {
+    "format": "Word",
+    "same_frozen_text_as_before": true,
+    "html_bytes_identical": null,
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.docx",
+    "sha256": "bd130da034f1b73432132d188fd192570fa1ca30deeaac229e831499830a9022"
+  },
+  {
+    "format": "PDF",
+    "same_frozen_text_as_before": true,
+    "html_bytes_identical": null,
+    "file": "exports/IDOS_09992_b46c1b4a2ab0_full.pdf",
+    "sha256": "8ea1daf6d3fb11d17a981e6023b96852e949989c4397969e6d379c61b180de45"
+  }
+]

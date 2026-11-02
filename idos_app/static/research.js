@@ -6,16 +6,20 @@
     if(coverage){
       const status=make('details');status.append(make('summary','免费研究资料：读取状态与缺口'),make('p',coverage.note));
       for(const r of coverage.items||[]){const p=make('p',`${r.provider||'来源机构待核对'} · ${r.published_at||'日期未知'} · ${r.title||'材料'}：${r.status}${r.cache_reused?'（复用已校验本地文件）':''}`);
+        if(r.pages_total)p.append(make('span',` · PDF ${r.pages_total} 页，文字提取 ${r.pages_parsed??'未记录'} 页`));
+        if(r.research_scope)p.append(make('span',' · '+r.research_scope));
+        if(r.publication_note)p.append(make('span',' · '+r.publication_note));
         try{const u=new URL(r.source);if(['http:','https:'].includes(u.protocol)){const a=make('a',' 查看出处');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';p.append(a);}}catch{}status.append(p);}
       for(const f of coverage.failures||[])status.append(make('p',`未完成：${f.source} · ${f.reason}`));
+      if(coverage.access_requirements?.length){const restricted=make('details');restricted.append(make('summary','需要登录、付费或授权的渠道（未接入）'));for(const r of coverage.access_requirements){const p=make('p',`${r.provider}：${r.status}。${r.note||''}`);try{const u=new URL(r.source);if(u.protocol==='https:'){const a=make('a',' 官方入口');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';p.append(a);}}catch{}restricted.append(p);}status.append(restricted);}
       root.append(status);
     }
     const cards=report.evidence_cards||[];if(!cards.length)return;
     const group=make('details');group.append(make('summary',`展开原文证据卡（${cards.length} 条）`));
     group.append(make('p','摘录用于追溯来源，不等于已独立核验的事实。PDF 页码按文件页数；AI 判断仍需核对上下文。'));
     for(const c of cards){
-      const item=make('details');item.append(make('summary',`${c.title||'来源材料'} · ${c.published_at||'日期待核对'}${c.pdf_page?' · PDF 第 '+c.pdf_page+' 页':''}`));
-      item.append(make('p',`${c.id} · ${c.status||'待核验'}`),make('blockquote',c.excerpt||''));
+      const item=make('details');item.append(make('summary',`${c.provider?c.provider+' · ':''}${c.title||'来源材料'} · ${c.published_at||'日期待核对'}${c.pdf_page?' · PDF 第 '+c.pdf_page+' 页':''}`));
+      item.append(make('p',`${c.id||'编号未记录'} · ${c.status||'待核验'}`),make('blockquote',c.excerpt||''));
       try{const u=new URL(c.source);if(['https:','http:'].includes(u.protocol)){if(c.pdf_page)u.hash='page='+c.pdf_page;const a=make('a','打开原文核对');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';item.append(a);}}catch{}
       group.append(item);
     }

@@ -1,0 +1,16 @@
+{
+  "thesis": "QA-P2已到期固定样例：仅结算流程验证",
+  "metric": "QA虚构计数",
+  "target_period": "QA-PAST",
+  "due_at": "2000-01-01T00:00:00+00:00",
+  "prediction": 0,
+  "error_tolerance": 0,
+  "source": "QA预置过期测试记录，非真实研究或公司事实",
+  "model_version": "QA-fixture-v1",
+  "evaluation": "仅验证到期结算与列表状态",
+  "data_snapshot": {
+    "qa_fixture": true
+  },
+  "frozen_at": "1999-01-01T00:00:00+00:00",
+  "snapshot_hash": "614c6043fbf80eaa54f122bb42458836d1beea09d6523c7135ef780faf0c05fa"
+}

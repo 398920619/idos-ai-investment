@@ -1,0 +1,1110 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- complementary: 8043 isolated strategy-synthesis QA; copied research only; AI allowance 0; normal records untouched
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "00700"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 30512288e8
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 11 个版本"
+    - option "宁德时代 · 300750 · 3 个版本"
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本" [selected]
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-29 10:52:32（北京时间） · 达到审阅条件 · 30512288e8" [selected]
+    - option "2026-10-29 10:27:23（北京时间） · 仍有缺口 · d713646b2b"
+    - option "2026-10-28 23:32:59（北京时间） · 达到审阅条件 · 1dbc3449cc"
+    - option "2026-10-28 17:32:17（北京时间） · 达到审阅条件 · 1e2e01b293"
+    - option "2026-10-27 13:34:34（北京时间） · 达到审阅条件 · 693947b886"
+    - option "2026-10-27 13:29:43（北京时间） · 仍有缺口 · ed53b0f214 · 可继续"
+    - option "2026-10-27 13:12:50（北京时间） · 仍有缺口 · 420eaec77f"
+    - option "2026-10-26 19:05:08（北京时间） · 仍有缺口 · 63f5dc9e1d"
+    - option "2026-10-26 13:22:29（北京时间） · 达到审阅条件 · a36257c438"
+    - option "2026-10-26 13:20:28（北京时间） · 仍有缺口 · d2fd09be17 · 可继续"
+    - option "2026-10-26 13:16:03（北京时间） · 仍有缺口 · e9d0f95447 · 可继续"
+    - option "2026-10-26 12:55:45（北京时间） · 达到审阅条件 · 44d6dbb82c"
+    - option "2026-10-26 12:53:15（北京时间） · 仍有缺口 · 3172a765ea"
+    - option "2026-10-26 12:50:05（北京时间） · 达到审阅条件 · 4d3fb83f30"
+    - option "2026-10-26 12:35:39（北京时间） · 仍有缺口 · 41eb069210"
+    - option "2026-10-26 12:31:53（北京时间） · 仍有缺口 · e5f4aa84af"
+    - option "2026-10-26 11:25:04（北京时间） · 仍有缺口 · 038aa4b384"
+    - option "2026-10-26 11:22:13（北京时间） · 仍有缺口 · fc83c3011e"
+    - option "2026-10-26 11:19:05（北京时间） · 仍有缺口 · 71b87768c9 · 可继续"
+    - option "2026-10-26 11:05:53（北京时间） · 仍有缺口 · 247aedc2f5"
+    - option "2026-10-22 14:32:17（北京时间） · 仍有缺口 · 88e6436a41"
+    - option "2026-10-22 14:29:50（北京时间） · 仍有缺口 · 283b2cc65b"
+    - option "2026-10-22 13:59:53（北京时间） · 仍有缺口 · f1307c0de3"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-29 10:52:32（北京时间） · 30512288e8
+- button "最近可复核版本"
+- generic: 2026-10-29 10:52:32（北京时间） · 30512288e8
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "腾讯控股（00700）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-29 10:52:32（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 保存的历史研究快照，观点仍须审阅。 本次复用 13 条同期间、同财务输入和同来源的已审阅策略材料；仅补充缺项，复用不等于独立事实核验。
+- paragraph: 已有正文，待审阅 · 策略 8/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 HKD；每股估值 HKD/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-29 10:36:09。财报币种来自同报告期元数据，财报金额保留原币；估值展示另按已核验的汇率换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- text: 对照报告版本
+- combobox "对照报告版本":
+  - option "2026-10-29 10:27:23（北京时间） · d713646b2b" [selected]
+  - option "2026-10-28 23:32:59（北京时间） · 1dbc3449cc"
+  - option "2026-10-28 17:32:17（北京时间） · 1e2e01b293"
+  - option "2026-10-27 13:34:34（北京时间） · 693947b886"
+  - option "2026-10-27 13:29:43（北京时间） · ed53b0f214"
+  - option "2026-10-27 13:12:50（北京时间） · 420eaec77f"
+  - option "2026-10-26 19:05:08（北京时间） · 63f5dc9e1d"
+  - option "2026-10-26 13:22:29（北京时间） · a36257c438"
+  - option "2026-10-26 13:20:28（北京时间） · d2fd09be17"
+  - option "2026-10-26 13:16:03（北京时间） · e9d0f95447"
+  - option "2026-10-26 12:55:45（北京时间） · 44d6dbb82c"
+  - option "2026-10-26 12:53:15（北京时间） · 3172a765ea"
+  - option "2026-10-26 12:50:05（北京时间） · 4d3fb83f30"
+  - option "2026-10-26 12:35:39（北京时间） · 41eb069210"
+  - option "2026-10-26 12:31:53（北京时间） · e5f4aa84af"
+  - option "2026-10-26 11:25:04（北京时间） · 038aa4b384"
+  - option "2026-10-26 11:22:13（北京时间） · fc83c3011e"
+  - option "2026-10-26 11:19:05（北京时间） · 71b87768c9"
+  - option "2026-10-26 11:05:53（北京时间） · 247aedc2f5"
+  - option "2026-10-22 14:32:17（北京时间） · 88e6436a41"
+  - option "2026-10-22 14:29:50（北京时间） · 283b2cc65b"
+  - option "2026-10-22 13:59:53（北京时间） · f1307c0de3"
+- button "比较两个保存版本"
+- status: 只读比较保存文本，不更新数据，不调用 AI。
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 公司收入按增值服务、营销服务、金融科技及企业服务、其他分部列示，各分部毛利率差异明显，说明其价值创造依赖多条产品线的组合而非单一业务。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 公司风险披露指出AI等技术突破加快产品生命周期迭代，传统与跨界竞争者涌入可能侵蚀现有核心业务市场份额，这构成对竞争壁垒的已披露风险，而非已发生的份额流失。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 年报披露第四季度自由现金流由经营现金流扣除资本支出、媒体内容付款和租赁负债付款得出，其中资本支出主要用于支持AI投入；这提供了可复算的现金口径，但未拆分维护性与扩张性支出。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- option "新建经营研究（未保存）" [selected]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司披露的年度收入增长伴随毛利率由五成三升至五成六，管理层将毛利增长主要归因于高毛利收入来源贡献增加及金融科技与云服务的成本效率提升，这构成对盈利结构改善的有限观察，但不能单独证明可持续定价权。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 高毛利自研游戏与广告收入占比提升带动整体毛利率上行
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 成本效率提升可能是一次性压缩，未必可重复
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分部毛利率与高毛利收入占比的连续变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "10"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=10
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "接口快照显示经营现金流高于合并净利润，但该差额尚未逐项核对现金流量表调节项目，因此不能据此认定盈利质量优良。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 非现金费用与营运资金释放推高经营现金流
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 营运资金暂时占用释放，不可持续
+  - paragraph:
+    - strong: 下一观察：
+    - text: 连续年度现金流调节表与营运资金变动
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：合并利润的现金实现率 · 资料日期（原记录）：2025-12-31；2025-12-31
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: 2025-12-31
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 财务计算底稿：合并利润的现金实现率
+  - paragraph:
+    - strong: 发布日：
+    - text: 2025-12-31
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司收入按增值服务、营销服务、金融科技及企业服务、其他分部列示，各分部毛利率差异明显，说明其价值创造依赖多条产品线的组合而非单一业务。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 高毛利分部占比决定集团盈利弹性
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 分部毛利率差异可能源于分摊口径而非真实经济差异
+  - paragraph:
+    - strong: 下一观察：
+    - text: 各分部收入占比与毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "10"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=10
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "中期报告显示营销服务收入增长被归因于AI驱动的广告推荐模型、自动化投放方案及微信生态闭环营销能力的整合，这提供了客户选择该平台的部分机制证据，但未给出同口径同行比较。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: AI推荐与闭环能力提升投放回报
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 增长可能来自广告位增加而非效率提升
+  - paragraph:
+    - strong: 下一观察：
+    - text: 广告主行业类别支出与投放工具采用
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2026 Interim Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "10"
+  - link "打开原文与所在页":
+    - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf#page=10
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "中期报告显示国内游戏收入增长由多数主要游戏贡献，国际游戏收入在固定汇率下增长但受外币变动拖累，说明增长来源存在地区与汇率差异，不能将集团游戏增长线性外推。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 主要游戏流水与新游贡献推动增长
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 增长依赖少数新游，成功率分母未知
+  - paragraph:
+    - strong: 下一观察：
+    - text: 国内与国际游戏收入及固定汇率增速
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2026 Interim Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "10"
+  - link "打开原文与所在页":
+    - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf#page=10
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司风险披露指出AI等技术突破加快产品生命周期迭代，传统与跨界竞争者涌入可能侵蚀现有核心业务市场份额，这构成对竞争壁垒的已披露风险，而非已发生的份额流失。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 技术迭代与跨界进入分流用户注意力
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 公司生态与网络效应可能抵御分流
+  - paragraph:
+    - strong: 下一观察：
+    - text: 核心产品用户时长与广告主预算份额
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "106"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=106
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露其通过HY基础模型等AI核心技术提升产品智能化并整合算力与技术基础设施，这是对竞争应对措施的描述，尚不能证明其已形成可持续的竞争壁垒。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 模型与算力提升产品体验
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 投入可被竞争者复制，壁垒有限
+  - paragraph:
+    - strong: 下一观察：
+    - text: AI相关服务需求与产品使用指标
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "107"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=107
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "公司披露董事长与首席执行官角色未分离构成对治理守则的偏离，董事会表示将持续检讨现行架构，这属于治理结构的已披露事实，尚不能据此判断决策质量。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 权力集中影响监督与资本配置制衡
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 集中决策可能提升执行效率
+  - paragraph:
+    - strong: 下一观察：
+    - text: 董事会独立性与角色分离安排
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2026 Interim Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "117"
+  - link "打开原文与所在页":
+    - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf#page=117
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司披露薪酬委员会全部由非执行董事组成并负责厘定高级管理层薪酬及参照同业规模公司基准检讨薪酬政策，这提供了激励治理的程序性事实，但未披露具体激励与业绩挂钩结果。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 独立委员会厘定薪酬并参照同业基准
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 程序合规但考核指标可能偏短期
+  - paragraph:
+    - strong: 下一观察：
+    - text: 薪酬委员会构成与考核指标披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "101"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=101
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 8 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报披露的净现金环比增加，管理层将其主要归因于自由现金流生成，部分被股份回购和其他公司投资净流出抵消；这只能说明现金来源结构，不能证明回购或投资的回报。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 经营现金流覆盖回购与投资后仍有剩余，才可能提升每股价值。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 净现金增加可能只是短期营运资金释放或融资安排，而非持续经营回报。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 自由现金流、回购支付、对外投资净流出
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "25"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=25
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "中期报告显示第二季度自由现金流为负，管理层解释为经营现金流被资本支出、媒体内容付款和租赁付款超过，并指出其中包含大额AI相关预付款；这提示现金转化在扩张期可能承压。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: AI基础设施预付款在当期减少现金，未来通过云与模型服务回收。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 预付款可能只是采购时点错配，剔除后自由现金流转正。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流减资本支出、内容与租赁付款
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2026 Interim Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "22"
+  - link "打开原文与所在页":
+    - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf#page=22
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 计算
+  - heading "经营现金流减资本支出为 190,177,000,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 资料日期（原记录）：2025-12-31
+  - generic "展开其余 5 条完整研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2025-12-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "8.2e+10"
+    - generic: "1.6e+11"
+    - generic: "2.5e+11"
+    - generic: "3.3e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 229,801,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 303,052,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 112,875,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报风险披露指出，公司部分业务与宏观环境和整体消费经济紧密相关，用户购买力、消费意愿及企业客户预算变化可能影响部分收入流；这是风险因素陈述，不是已实现的收入变动。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 广告与企业服务收入依赖客户预算，游戏与社交付费依赖用户可支配支出。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 收入结构向高韧性业务倾斜可降低宏观敏感度。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 用户付费意愿、企业客户预算
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "108"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=108
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "年报风险披露还指出，地缘政治紧张可能带来行业出口管制、投资限制和本地经营限制，进而影响公司运营及与业务伙伴的合作；该表述为前瞻风险，未说明具体已发生事件。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 算力获取、海外游戏发行与云服务合作可能受限制。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 境内业务占比高使实际暴露有限。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 出口管制、投资限制、本地经营限制
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "108"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=108
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "南向资金对腾讯的净买卖在相邻交易日出现方向相反的变化，同期股价也有涨跌；这只能说明资金流向短期波动，不能据此推断市场隐含预期或基本面变化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 资金流向是交易结果，不直接等于估值隐含预期。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 被动资金与套利交易可造成短期方向反复。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 港股通净买入/净卖出金额
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610253907143539.html
+    - text: ·
+    - link "原始来源 2":
+      - /url: http://finance.eastmoney.com/a/202610213902745117.html
+    - text: · 资料日期（原记录）：2026-10-25 08:00:00；2026-10-21 17:47:50
+  - strong: 人民财讯 · 本周港股通成交活跃股净买入排行出炉 腾讯控股获净买入超12亿港元
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-25 08:00:00
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610253907143539.html
+  - strong: 第一财经 · 南向资金丨腾讯控股遭净卖出17.06亿港元
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-21 17:47:50
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610213902745117.html
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "公司完成发行美元及人民币票据，属于融资行为；新闻线索未披露票息、期限与资金用途，因此不能据此判断融资成本或对股东价值的影响。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 债务增加利息支出，但可延长久期、优化币种结构。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 发行可能用于置换到期债务，净债务不变。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 票据发行规模与用途
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610223903206285.html
+    - text: · 资料日期（原记录）：2026-10-22 07:42:23
+  - strong: 第一财经 · 腾讯控股：完成发行18亿美元及人民币260亿元票据
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-22 07:42:23
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610223903206285.html
+  - generic "原文摘录与定位"
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "226"
+    - generic: "453"
+    - generic: "679"
+    - generic: "905"
+    - generic: PE
+    - generic "PE · 悲观 372.48 HKD/股"
+    - generic "PE · 基准 582 HKD/股"
+    - generic "PE · 乐观 838.08 HKD/股"
+    - generic "PE · 极端压力 93.12 HKD/股"
+    - generic: PS
+    - generic "PS · 悲观 186.81 HKD/股"
+    - generic "PS · 基准 291.89 HKD/股"
+    - generic "PS · 乐观 420.32 HKD/股"
+    - generic "PS · 极端压力 46.7 HKD/股"
+    - generic: DCF
+    - generic "DCF · 悲观 208.85 HKD/股"
+    - generic "DCF · 基准 350.62 HKD/股"
+    - generic "DCF · 乐观 559.98 HKD/股"
+    - generic "DCF · 极端压力 40.49 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 56.82 HKD/股"
+    - generic "DDM · 基准 86.98 HKD/股"
+    - generic "DDM · 乐观 130.05 HKD/股"
+    - generic "DDM · 极端压力 19.71 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 279.36 HKD/股"
+    - generic "PEG · 基准 436.5 HKD/股"
+    - generic "PEG · 乐观 628.56 HKD/股"
+    - generic "PEG · 极端压力 69.84 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 119.5 HKD/股"
+    - generic "PB · 基准 149.37 HKD/股"
+    - generic "PB · 乐观 179.25 HKD/股"
+    - generic "PB · 极端压力 59.75 HKD/股"
+    - generic: EV/EBITDA
+    - generic "EV/EBITDA · 悲观 209.19 HKD/股"
+    - generic "EV/EBITDA · 基准 352.5 HKD/股"
+    - generic "EV/EBITDA · 乐观 527.66 HKD/股"
+    - generic "EV/EBITDA · 极端压力 18.1 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PE
+      - generic: 基准 582 HKD/股
+    - paragraph:
+      - strong: PS
+      - generic: 基准 291.89 HKD/股
+    - paragraph:
+      - strong: DCF
+      - generic: 基准 350.62 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 86.98 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 436.5 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 149.37 HKD/股
+    - paragraph:
+      - strong: EV/EBITDA
+      - generic: 基准 352.5 HKD/股
+  - paragraph: 虚线为同币种现价 380.2 HKD/股。
+  - generic "查看逐情景数值"
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PE · HKD" [selected]
+    - option "PS · HKD"
+    - option "DCF · HKD"
+    - option "DDM · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+    - option "EV/EBITDA · HKD"
+  - heading "PE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "0"
+    - generic: "2"
+    - generic: "3"
+    - generic: "5"
+    - generic: "6"
+    - generic: 参考 PE
+    - generic: +1%（相对变化）
+    - generic "参考 PE +1%（相对变化）：每股差额 5.82 HKD"
+    - generic: "+5.82"
+  - generic "查看参数与重算数值"
+  - heading "DCF · 现金流与折现" [level=3]
+  - paragraph: 以下为固定假设下的预测年次，并非已发生经营数据。纵轴沿用模型金额 CNY，未转换为亿元。
+  - generic: ■ 预测现金流
+  - generic: ■ 折现值
+  - img "DCF逐年现金流及其折现值，模型金额CNY":
+    - generic: "0"
+    - generic: "8.0e+10"
+    - generic: "1.6e+11"
+    - generic: "2.4e+11"
+    - generic "预测第1年 · 现金流 176,060,976,281.68 CNY（模型金额）"
+    - generic "预测第1年 · 折现值 161,523,831,451.08 CNY（模型金额）"
+    - generic: 第1年
+    - generic "预测第2年 · 现金流 190,145,854,384.22 CNY（模型金额）"
+    - generic "预测第2年 · 折现值 160,041,961,437.77 CNY（模型金额）"
+    - generic: 第2年
+    - generic "预测第3年 · 现金流 205,357,522,734.95 CNY（模型金额）"
+    - generic "预测第3年 · 折现值 158,573,686,562.2 CNY（模型金额）"
+    - generic: 第3年
+    - generic "预测第4年 · 现金流 221,786,124,553.75 CNY（模型金额）"
+    - generic "预测第4年 · 折现值 157,118,882,098.32 CNY（模型金额）"
+    - generic: 第4年
+    - generic "预测第5年 · 现金流 239,529,014,518.05 CNY（模型金额）"
+    - generic "预测第5年 · 折现值 155,677,424,464.39 CNY（模型金额）"
+    - generic: 第5年
+  - img "终值占企业价值74.1%，预测期折现值占25.9%"
+  - paragraph:
+    - text: 终值占企业价值
+    - strong: 74.1%
+    - text: ；预测期折现值占 25.9%。终值占比高意味着结果更依赖长期假设。
+  - generic "查看逐年现金流"
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: PE
+  - strong: "582"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PS
+  - strong: "291.89"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: DCF
+  - strong: "350.62"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "86.98"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PEG
+  - strong: "436.5"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "149.37"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic: EV/EBITDA
+  - strong: "352.5"
+  - generic: HKD / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PE · 参考市盈率 15倍 → 436.5 HKD/股 20倍 → 582 HKD/股 25倍 → 727.5 HKD/股 380.2 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 436.5 HKD/股"
+        - cell "20倍 → 582 HKD/股"
+        - cell "25倍 → 727.5 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "PS · 参考市销率 2.25倍 → 218.92 HKD/股 3倍 → 291.89 HKD/股 3.75倍 → 364.86 HKD/股 380.2 HKD/股":
+        - cell "PS · 参考市销率"
+        - cell "2.25倍 → 218.92 HKD/股"
+        - cell "3倍 → 291.89 HKD/股"
+        - cell "3.75倍 → 364.86 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "DCF · 加权资本成本 8% → 418.58 HKD/股 9% → 350.62 HKD/股 10% → 299.71 HKD/股 380.2 HKD/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 418.58 HKD/股"
+        - cell "9% → 350.62 HKD/股"
+        - cell "10% → 299.71 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "DDM · 股权资本成本 9% → 99.81 HKD/股 10% → 86.98 HKD/股 11% → 77.02 HKD/股 380.2 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 99.81 HKD/股"
+        - cell "10% → 86.98 HKD/股"
+        - cell "11% → 77.02 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 327.37 HKD/股 1倍 → 436.5 HKD/股 1.25倍 → 545.62 HKD/股 380.2 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 327.37 HKD/股"
+        - cell "1倍 → 436.5 HKD/股"
+        - cell "1.25倍 → 545.62 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 112.03 HKD/股 1倍 → 149.37 HKD/股 1.25倍 → 186.72 HKD/股 380.2 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 112.03 HKD/股"
+        - cell "1倍 → 149.37 HKD/股"
+        - cell "1.25倍 → 186.72 HKD/股"
+        - cell "380.2 HKD/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 252.98 HKD/股 10倍 → 352.5 HKD/股 12.5倍 → 452.03 HKD/股 380.2 HKD/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 252.98 HKD/股"
+        - cell "10倍 → 352.5 HKD/股"
+        - cell "12.5倍 → 452.03 HKD/股"
+        - cell "380.2 HKD/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "年报披露第四季度自由现金流由经营现金流扣除资本支出、媒体内容付款和租赁负债付款得出，其中资本支出主要用于支持AI投入；这提供了可复算的现金口径，但未拆分维护性与扩张性支出。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 扣除必要再投资后的现金才可分配。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: AI资本支出属扩张，剔除后自由现金流更高。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流、资本支出、内容与租赁付款
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf
+    - text: · 资料日期（原记录）：2026-04-09
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2025 Annual Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-09
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "25"
+  - link "打开原文与所在页":
+    - /url: https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=25
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "接口计算卡显示经营现金流高于合并净利润，但该差额可能来自折旧、股权激励、营运资金、税费等多项调整，计算卡本身声明差额为正不能证明盈利质量优良；需逐项核对现金流量表调节项目。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 折旧与摊销等非现金项推高经营现金流。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 营运资金释放可能是一次性的。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表调节项目
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额 · 资料日期（原记录）：2025-12-31
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: 2025-12-31
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "中期报告披露，公司授出的购股权在报告期内均未设业绩目标；这提示激励与业绩挂钩程度有限，可能削弱激励对经营结果的约束。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 激励成本由股东承担，若无业绩约束则回报关联弱。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 留人本身对技术竞争有价值，难以量化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 是否设业绩目标
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 腾讯官方投资者关系网站 · 腾讯控股 2026 Interim Report
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 100、105、111
+  - link "打开原文与所在页":
+    - /url: https://www.tencent.com/wp-content/uploads/2026/08/E700_IR.pdf#page=100
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 1条": W · 1条
+- button "O 已有可审阅观点 2条": O · 2条
+- button "T 已有可审阅观点 3条": T · 3条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 已有可审阅观点 1条": WO · 1条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 已有可审阅观点 1条": WT · 1条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 腾讯在游戏业务中部署AI，用于加速内容生产、改善用户体验并提升营销效率。
+  - strong: S2
+  - text: 腾讯已建立系统性提升基础模型智能水平的流程，并将新AI能力部署到元宝与微信等服务中。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- list:
+  - strong: W1
+  - text: 腾讯在2025年新增“组织与人才管理风险”，并称该风险因技术变革与市场竞争对组织能力和人才体系的挑战而有所上升。
+- generic "查看 1 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: O1
+  - text: 腾讯披露企业与国内外市场对云服务（含AI相关服务）的需求上升，带动其业务服务收入增长。
+  - strong: O2
+  - text: 腾讯披露其云服务收入增长受益于AI相关服务需求上升、国际扩张以及更有利的定价环境。
+- generic "查看 2 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: T1
+  - text: 腾讯披露其现有核心业务面临市场份额被侵蚀的风险，且新兴领域布局跟不上行业发展可能削弱竞争力。
+  - strong: T2
+  - text: 腾讯披露技术驱动的商业模式转型正吸引传统与跨界竞争者进入。
+- generic "查看 3 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若企业AI负载需求上升（O1）可被腾讯云以现有PaaS/SaaS产品与供应链优化能力承接（S3），可考虑在现有云客户中开展AI负载迁移与PaaS/SaaS捆绑的小规模试点，检验需求增量能否转化为云业务盈利。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若组织与人才管理风险因技术变革与市场竞争上升（W1），而云与AI相关服务需求扩张（O1），可考虑在云与AI业务线内开展小范围组织与人才配置试点，检验组织调整能否跟上需求增长节奏。"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若核心业务面临份额侵蚀与新兴领域布局压力（T1），可考虑将游戏业务中已部署的AI内容生产与营销能力（S1）优先用于现有核心游戏产品的内容更新与营销投放试点，以投入效率应对竞争，而非另建新业务线。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若组织与人才管理风险上升（W1）且技术变革吸引传统与跨界竞争者进入（T2），可考虑在受跨界竞争影响最直接的一条现有业务线内，开展关键岗位保留与技能再培训的小规模试点，检验组织能力能否支撑竞争应对。"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 2799ddef0bd8f254095144513aa17eb0c5b4aa078fb871d765e1282acd691bf8；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

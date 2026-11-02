@@ -1,0 +1,20 @@
+[
+  {
+    "name": "empty-version",
+    "status": 400,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "name": "missing-version",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "health",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  }
+]

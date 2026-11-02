@@ -162,6 +162,9 @@ def _normalize(payload):
         if key == 'target_year' and value is not None and (value != int(value) or not 1900 <= value <= 2200):
             raise ValueError('目标年份须为1900–2200之间的整数')
         result['market'][key] = value
+    if payload.get('operating_detail') is not None:
+        from business_detail import normalize
+        result['operating_detail'] = normalize(payload['operating_detail'])
     # Immutable reference facts are reconstructed server-side by the API; callers
     # cannot promote arbitrary "reference_facts" into saved report facts.
     return result
@@ -446,6 +449,9 @@ def build(payload):
                          'unattributed_inputs': sum(i['severity'] == 'assumption' for i in issues)}
     result['status'] = ('not_applicable' if normalized['company']['template'] == 'financial'
                         else 'partial' if result['summary']['evidence_gaps'] else 'ready_for_review')
+    if 'operating_detail' in normalized:
+        from business_detail import analyse
+        result['operating_detail'] = analyse(normalized)
     result['content_hash'] = hashlib.sha256(json.dumps(normalized, ensure_ascii=False,
         sort_keys=True, allow_nan=False).encode()).hexdigest()
     return result
@@ -565,6 +571,12 @@ def render_summary(model):
     lines.append('数值来源：'+('；'.join(sources) if sources else '未提供可独立核验的数值出处，结果仅反映手工研究假设'))
     for issue in model.get('issues',[])[:6]:lines.append('- '+issue['message'])
     if len(model.get('issues',[]))>6:lines.append('其余缺口、全部输入、来源和算式见完整经营底稿。')
+    if model.get('operating_detail'):
+        detail=model['operating_detail']; cash=detail.get('cash_path', {})
+        lines += ['### 经营明细与动态现金路径摘要',
+                  detail.get('reason') or '三阶段成本/驱动明细独立核对，未自动替换UE；完整来源与逐月输入见完整底稿。',
+                  '现金路径状态：'+str(cash.get('status', '不适用'))+'；期末现金：'+_display(cash.get('summary', {}).get('ending_cash')),
+                  '融资不计入项目回本；缺月、缺数不插值。']
     return '\n\n'.join(lines)
 
 
@@ -635,4 +647,7 @@ def render_markdown(model):
                 '；摘录/假设说明：' + (source.get('quote') or source.get('note') or '未提供'))
     lines.append('### 未解决问题')
     lines.extend('- ' + item['path'] + '：' + item['message'] for item in model['issues'])
+    if model.get('operating_detail'):
+        from business_detail import markdown
+        lines.append(markdown(model))
     return '\n\n'.join(lines)

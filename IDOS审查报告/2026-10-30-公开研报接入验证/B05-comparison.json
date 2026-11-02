@@ -1,0 +1,39 @@
+{
+  "models_equal": true,
+  "assumptions_equal": true,
+  "financial_fields_equal": true,
+  "input_metadata_differences": [
+    {
+      "path": "stock.research_pack_id",
+      "before": "f74aeae00fe6e762772558e7b17c13d77f2e6270bbad8f553bad777b8be220ba",
+      "after": "6a108505b20059779adce0c27c0e6cd834d4fab5295affadb9db5c012bb9606e"
+    },
+    {
+      "path": "stock.disclosure_scan_id",
+      "before": "a58f493b70ee4183bc748ba342f83d79",
+      "after": "74459caf44f143a38e51d5dc9d237a07"
+    },
+    {
+      "path": "stock.cache_note",
+      "after": "最近 15 分钟内取得的原接口数据；部分缺失见数据可用性，行情时间见来源卡"
+    }
+  ],
+  "result_metadata_differences": [
+    {
+      "path": "snapshot_hash",
+      "before": "6fd53982e1012e1fecb07490156c77bd2dd7657e0f1fc22492cbef1268a4bf04",
+      "after": "0eb39a2ef09a18bec83dc8e0d17ebd8e8260fa47719beba810a0f9b2edd161fe"
+    },
+    {
+      "path": "research_review.freshness.compared_at",
+      "before": "2026-10-30T03:50:12.637380+00:00",
+      "after": "2026-10-30T03:55:08.844514+00:00"
+    },
+    {
+      "path": "research_pack_id",
+      "before": "4c24422378fca5e2dd521bf99db4cf74edfe6c5b255f5e4b7e08cc48f629f3b2",
+      "after": "44ddfcd0e03db10796004ee51d041ca7c5bf29865152acfb59e7d90a662daf89"
+    }
+  ],
+  "note": "初次加载与验证运行重新加载的快照ID、采集扫描ID、缓存说明、快照哈希与核查时间不同，未将两次加载称为同一个快照。"
+}

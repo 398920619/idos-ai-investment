@@ -1,0 +1,243 @@
+--- before/idos_app/static/app.js
++++ after/idos_app/static/app.js
+@@ -641,6 +641,11 @@
+ function curCode(){ return CURRENT? CURRENT.data.code : ""; }
+ function syncVal(id, vid){ el(vid).textContent = el(id).value; const toggle=el(id+'Override');if(toggle)toggle.checked=true; }
+ 
++function invalidateStress(){
++  STRESS_REQUEST++;
++  el('stressResult').textContent='压力参数已改变，旧结果已清除，请重新运行压力重算。';
++}
++
+ function syncStressControls(model){
+   const support={sGrowth:['DCF','DDM'],sWacc:['DCF','DDM','路径DCF','PB-ROE','RIM'],sTerminal:['DCF','DDM','路径DCF','PB-ROE','RIM'],sFcf:['DCF','路径DCF'],sDps:['DDM'],sMultiple:['PE','PS','PB','PEG','EV/EBITDA']};
+   for(const [id,models] of Object.entries(support)){
+@@ -1656,6 +1661,10 @@
+ 
+ /* ---------------- 初始化 ---------------- */
+ window.addEventListener("DOMContentLoaded",()=>{
++  for(const id of ['sGrowth','sWacc','sTerminal','sFcf','sDps','sMultiple','sGrowthOverride','sWaccOverride','sTerminalOverride']){
++    el(id)?.addEventListener('input',invalidateStress);
++    el(id)?.addEventListener('change',invalidateStress);
++  }
+   for(const id of Object.values(DATA_ENTRY_FIELDS).flat()){
+     el(id)?.addEventListener('input',rememberDataEntryDraft);
+     el(id)?.addEventListener('change',rememberDataEntryDraft);
+--- before/idos_app/static/studio.js
++++ after/idos_app/static/studio.js
+@@ -99,8 +99,11 @@
+ });
+ $('reviewForm')?.addEventListener('submit',event=>event.preventDefault());
+ action('freeze',async()=>{const draft=window.IDOSReviewDraft?.capture();for(const id of ['fPrediction','fTolerance'])if(!$(id).value.trim())throw Error('预测值与容忍误差必填');await api('/records/forecast',{thesis:$('fThesis').value,metric:$('fMetric').value,target_period:$('fPeriod').value,due_at:$('fDue').value+'T23:59:59+08:00',prediction:Number($('fPrediction').value),error_tolerance:Number($('fTolerance').value),source:$('fSource').value,model_version:$('fVersion').value,evaluation:$('fEvaluation').value,data_snapshot:$('fSnapshot').value});window.IDOSReviewDraft?.markSubmitted(draft);try{await forecasts();}catch(error){throw Error('研究判断已冻结，但列表刷新失败：'+error.message+'。请刷新查看已保存记录，勿重复冻结。');}});
++let forecastListRevision=0;
+ async function forecasts(){
+- const rows=await api('/records/forecast');$('forecasts').replaceChildren();
++ const version=++forecastListRevision;let rows;
++ try{rows=await api('/records/forecast');}catch(error){if(version!==forecastListRevision)return;throw error;}
++ if(version!==forecastListRevision)return;$('forecasts').replaceChildren();
+  for(const r of rows){
+   const p=r.payload,n=item(p.target_period+' · '+p.thesis,p.outcome?'已结算，绝对误差 '+p.outcome.abs_error:'已冻结，复核时间 '+p.due_at);
+   details(n,'不可覆盖的原始预测及结算记录',p);
+@@ -126,9 +129,31 @@
+   $('forecasts').append(n);
+  }
+ }
+-action('saveFeedback',async()=>{await api('/records/feedback',{category:$('feedbackCategory').value,text:$('feedbackText').value});$('feedbackText').value='';});
+-action('saveMemory',async()=>{await api('/records/memory',{text:$('memoryText').value,confirmed:$('memoryConfirm').checked});$('memoryText').value='';$('memoryConfirm').checked=false;await memories();});
+-async function memories(){$('memories').replaceChildren();for(const r of await api('/records/memory')){const n=item('已确认 · '+r.updated_at,r.payload.text);for(const kind of ['编辑','删除']){const b=el('button',kind);b.onclick=()=>inputAction(b,kind==='删除'?{title:'删除长期记忆',description:'删除这条长期记忆？删除后无法恢复。',fields:[],submitText:'确认删除',onSubmit:async()=>{await api('/records/memory/'+r.id,{delete:true});await memories();}}:{title:'修改长期记忆',description:'仅在你确认保存后更新；不会自动发送给 AI。',fields:[{key:'text',label:'记忆内容',value:r.payload.text,multiline:true,maxLength:8000}],submitText:'确认保存',onSubmit:async({text})=>{await api('/records/memory/'+r.id,{text,confirmed:true});await memories();}});n.append(b);}$('memories').append(n);}}
++let feedbackInputRevision=0,memoryInputRevision=0;
++for(const id of ['feedbackCategory','feedbackText'])for(const type of ['input','change'])$(id).addEventListener(type,()=>feedbackInputRevision++);
++for(const id of ['memoryText','memoryConfirm'])for(const type of ['input','change'])$(id).addEventListener(type,()=>memoryInputRevision++);
++action('saveFeedback',async()=>{
++ const payload={category:$('feedbackCategory').value,text:$('feedbackText').value},version=feedbackInputRevision;
++ await api('/records/feedback',payload);
++ if(version===feedbackInputRevision&&payload.category===$('feedbackCategory').value&&payload.text===$('feedbackText').value){$('feedbackText').value='';return '本条反馈已保存。';}
++ return '本条反馈已保存；保存期间的新输入已保留，尚未提交。';
++});
++action('saveMemory',async()=>{
++ const payload={text:$('memoryText').value,confirmed:$('memoryConfirm').checked},version=memoryInputRevision;
++ await api('/records/memory',payload);
++ const unchanged=version===memoryInputRevision&&payload.text===$('memoryText').value&&payload.confirmed===$('memoryConfirm').checked;
++ if(unchanged){$('memoryText').value='';$('memoryConfirm').checked=false;}
++ const message=unchanged?'本条记忆已保存。':'本条记忆已保存；保存期间的新输入已保留，尚未提交。';
++ try{await memories();}catch(error){return message+' 列表刷新失败：'+error.message+'。请刷新查看已保存记录，勿重复保存本条。';}
++ return message;
++});
++let memoryListRevision=0;
++async function memories(){
++ const version=++memoryListRevision;let rows;
++ try{rows=await api('/records/memory');}catch(error){if(version!==memoryListRevision)return;throw error;}
++ if(version!==memoryListRevision)return;$('memories').replaceChildren();
++ for(const r of rows){const n=item('已确认 · '+r.updated_at,r.payload.text);for(const kind of ['编辑','删除']){const b=el('button',kind);b.onclick=()=>inputAction(b,kind==='删除'?{title:'删除长期记忆',description:'删除这条长期记忆？删除后无法恢复。',fields:[],submitText:'确认删除',onSubmit:async()=>{await api('/records/memory/'+r.id,{delete:true});await memories();}}:{title:'修改长期记忆',description:'仅在你确认保存后更新；不会自动发送给 AI。',fields:[{key:'text',label:'记忆内容',value:r.payload.text,multiline:true,maxLength:8000}],submitText:'确认保存',onSubmit:async({text})=>{await api('/records/memory/'+r.id,{text,confirmed:true});await memories();}});n.append(b);}$('memories').append(n);}
++}
+ try{const handoff=JSON.parse(sessionStorage.getItem('idos-report-input')||'null');if(handoff){$('reportInput').value=JSON.stringify(handoff,null,2);$('reportSource').textContent='来自研究页面的发送时输入快照，请核对后生成。';sessionStorage.removeItem('idos-report-input');}}catch(_){}
+ Promise.allSettled([upgrades(),forecasts(),memories(),reportHistory()]).then(rs=>{const bad=rs.find(r=>r.status==='rejected');if(bad)$('notice').textContent=bad.reason.message;});
+ })();
+--- before/idos_app/static/index.html
++++ after/idos_app/static/index.html
+@@ -417,7 +417,7 @@
+ <script src="/static/report-charts.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/report-workspace.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/report-route.js?v=20261029-draft-flow-40"></script>
+-<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261029-draft-flow-40"></script><script src="/static/app.js?v=20261030-p1-data-lock-50"></script>
++<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261029-draft-flow-40"></script><script src="/static/app.js?v=20261030-p2-async-52"></script>
+ <script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261030-p1-data-lock-50"></script>
+ <script src="/static/integration.js?v=20261029-draft-flow-40"></script>
+ <script src="/static/position.js?v=20261029-draft-flow-40"></script>
+--- before/idos_app/static/studio.html
++++ after/idos_app/static/studio.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="zh-CN"><head><meta name="idos-build" content="20261029-draft-flow-40"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDOS · 研究与改进建议</title><link rel="stylesheet" href="/static/studio.css?v=20261029-draft-flow-40"><script defer src="/static/vendor/marked/marked.umd.js"></script><script defer src="/static/vendor/katex/katex.min.js"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script defer src="/static/chat-markdown.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/input-dialog.css?v=20261029-dialog-risk-44"><script defer src="/static/input-dialog.js?v=20261029-dialog-risk-44"></script><script defer src="/static/risk-form.js?v=20261030-five-fixes-48"></script><script defer src="/static/review-draft.js?v=20261029-review-draft-46"></script><script defer src="/static/studio.js?v=20261030-five-fixes-48"></script></head><body>
++<!doctype html><html lang="zh-CN"><head><meta name="idos-build" content="20261029-draft-flow-40"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDOS · 研究与改进建议</title><link rel="stylesheet" href="/static/studio.css?v=20261029-draft-flow-40"><script defer src="/static/vendor/marked/marked.umd.js"></script><script defer src="/static/vendor/katex/katex.min.js"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script defer src="/static/chat-markdown.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/input-dialog.css?v=20261029-dialog-risk-44"><script defer src="/static/input-dialog.js?v=20261029-dialog-risk-44"></script><script defer src="/static/risk-form.js?v=20261030-five-fixes-48"></script><script defer src="/static/review-draft.js?v=20261029-review-draft-46"></script><script defer src="/static/studio.js?v=20261030-p2-async-52"></script></head><body>
+ <header><a class="brand" href="/">IDOS 研究工作台</a><nav data-idos-nav></nav><span>仅本机保存 · 你决定正式升级</span></header>
+ <main><p class="eyebrow">EVIDENCE → REVIEW → IMPROVE</p><h1>让每一次研究，都能被检验。</h1><p class="muted">保存判断，核对证据，控制组合风险。系统发现问题，你验收改进。</p><nav class="studio-jumps" aria-label="本页研究工具"><a href="#upgrades">问题诊断</a><a href="#reports">证据报告</a><a href="#risk">组合风险预算</a><a href="#review">研究复盘</a><a href="#feedback">问题反馈</a><a href="#memory">长期记忆</a></nav><p id="notice" role="status"></p>
+ <section id="upgrades"><h2>问题诊断与升级建议</h2><p class="muted">先解决影响研究判断的问题。每条建议列明案例、已知与未知原因、最小方案和验证标准；你决定做、延后或不做。</p><p id="runtime">正在读取状态…</p><div class="row"><label><input id="inspectionEnabled" type="checkbox">启用本地规则巡检</label><label>间隔（分钟）<input id="inspectionMinutes" type="number" min="5" max="10080" value="60"></label><button id="saveInspection">保存设置</button><button id="inspect">立即诊断 · 不调用 AI</button></div><p id="inspectionLimits" class="muted">服务关闭或电脑关机后停止；仅检查已保存快照和已加载状态。</p><h3>当前优先处理的三项问题</h3><p class="muted">按影响研究判断的严重程度排序。P0：可能直接造成错误结果；P1：核心数据或研究受阻；P2：局部完整性与覆盖；P3：文字和工程整理。未知成本明确标注，不虚构收益。</p><div id="topSuggestions"></div><details><summary>其他建议、已决定事项与历史问题</summary><div id="suggestions"></div></details><details id="engineeringTools"><summary>工程工具 · 文字修补候选、验收与回滚</summary><p id="executorScope">正在读取工程工具范围…</p><p id="legacyCandidateSetting" class="muted"></p><div id="recipes"></div><p>只在你手动准备后生成固定文字修补候选。先打开差异与验证材料，再决定正式启用；这些修补不代表研究质量已有改善。</p><div id="engineeringAdvice"></div><div id="candidates"></div></details></section>
+--- before/idos_app/static/tests/p1-input-state.test.cjs
++++ after/idos_app/static/tests/p1-input-state.test.cjs
+@@ -93,7 +93,7 @@
+  vm.createContext(c);vm.runInContext(handler,c);await c.renameChat.onclick();assert.equal(focused,true);assert.equal(calls.length,0);assert.equal(options.fields[0].value,'old title');c.sessionId='different';await options.onSubmit({title:'new title'});assert.equal(calls[0][0],'/sessions/original');assert.equal(calls[0][1].title,'new title');assert.equal(calls.length,2);
+ });
+ test('settlement keeps future records disabled, submits zero with attribution and refreshes once',async()=>{
+- const text=source('studio.js'),fn=text.slice(text.indexOf('async function forecasts()'),text.indexOf("\naction('saveFeedback'"));const document=dom(),container=document.createElement('div'),calls=[];let options,reads=0;
++  const text=source('studio.js'),fn=text.slice(text.indexOf('let forecastListRevision=0;'),text.indexOf('\nlet feedbackInputRevision'));const document=dom(),container=document.createElement('div'),calls=[];let options,reads=0;
+  const rows=[{id:'due',payload:{target_period:'QA',thesis:'count',due_at:'2000-01-01T00:00:00Z',prediction:5}},{id:'future',payload:{target_period:'QA',thesis:'count',due_at:'2999-01-01T00:00:00Z'}}];
+  const c={$:id=>id==='notice'?document.createElement('p'):container,el:(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;},item:(title,text)=>{const n=document.createElement('article');n.textContent=title+text;return n;},details(){},api:async(url,p)=>{if(!p){reads++;return rows;}calls.push({url,p});rows[0].payload.outcome={abs_error:5};},window:{IDOSInputDialog:{open:async o=>{options=o;}}}};
+  vm.createContext(c);vm.runInContext(fn,c);await c.forecasts();const buttons=walk(container).filter(n=>n.tagName==='BUTTON');assert.equal(buttons[0].disabled,false);assert.equal(buttons[1].disabled,true);
+@@ -101,7 +101,7 @@
+  await options.onSubmit({actual:'0',source:'QA source',vintage:'QA date',attribution:'QA'});assert.equal(calls[0].p.actual,0);assert.equal(calls[0].p.attribution,'QA');assert.equal(reads,2);assert.match(container.textContent,/已结算，绝对误差 5/);
+ });
+ test('successful settlement followed by a list failure closes the save path and cannot be submitted twice',async()=>{
+- const text=source('studio.js'),fn=text.slice(text.indexOf('async function forecasts()'),text.indexOf("\naction('saveFeedback'"));
++  const text=source('studio.js'),fn=text.slice(text.indexOf('let forecastListRevision=0;'),text.indexOf('\nlet feedbackInputRevision'));
+  const document=dom(),container=document.createElement('div'),notice=document.createElement('p');document.body.append(container);let options,saves=0;
+  const rows=[{id:'QA',payload:{target_period:'QA',thesis:'isolated',due_at:'2000-01-01T00:00:00Z',prediction:5}}];
+  const c={$:id=>id==='notice'?notice:container,el:(tag,text)=>{const n=document.createElement(tag);n.textContent=text||'';return n;},item:(a,b)=>{const n=document.createElement('article');n.textContent=a+b;return n;},details(){},
+--- /dev/null
++++ after/idos_app/static/tests/p2-async-state.test.cjs
+@@ -0,0 +1,126 @@
++const {test}=require('node:test');
++const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
++const read=(name,override)=>fs.readFileSync(override||path.join(__dirname,'..',name),'utf8');
++const studioSource=read('studio.js',process.env.IDOS_STUDIO_SOURCE),appSource=read('app.js',process.env.IDOS_APP_SOURCE);
++const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
++const response=(value,ok=true)=>({ok,json:async()=>value});
++class Element{
++ constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.value='';this.checked=false;this.disabled=false;this.events={};this.style={};this.dataset={};this._text='';this.classList={add(){},remove(){},contains(){return false;}};}
++ set textContent(v){this._text=String(v??'');this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent).join(' ');}
++ set innerHTML(v){this.textContent=v;}get innerHTML(){return this.textContent;}
++ append(...items){this.children.push(...items);}replaceChildren(...items){this._text='';this.children=items;}
++ addEventListener(type,fn){(this.events[type]??=[]).push(fn);}emit(type){for(const fn of this.events[type]||[])fn({target:this,preventDefault(){}});}
++ querySelectorAll(){return [];}closest(){return null;}focus(){}get isConnected(){return true;}
++}
++function studio(handler){
++ const nodes={},calls=[],options=[],$=id=>nodes[id]??=new Element();
++ const document={getElementById:$,createElement:tag=>new Element(tag)};
++ const c={document,window:{IDOSInputDialog:{open:async o=>options.push(o)}},fetch:async(url,config)=>{const call={url,body:config?.body?JSON.parse(config.body):undefined};calls.push(call);return handler?handler(call):response([]);}};
++ vm.createContext(c);
++ vm.runInContext(studioSource.slice(studioSource.indexOf('const $='),studioSource.indexOf('const download='))+studioSource.slice(studioSource.indexOf('function item('),studioSource.indexOf('const localTime='))+studioSource.slice(studioSource.indexOf("$('reviewForm')"),studioSource.indexOf('try{const handoff=')),c);
++ const edit=(id,value,type='input')=>{const n=$(id);if(typeof value==='boolean')n.checked=value;else n.value=value;n.emit(type);};
++ return{c,$,calls,options,edit,click:id=>$(id).onclick(),list:()=>c.forecasts(),memories:()=>c.memories()};
++}
++const memoryRow=text=>({id:text,updated_at:'QA',payload:{text}});
++const forecastRow=(id,settled=false)=>({id,payload:{thesis:'QA '+id,target_period:'QA period',due_at:'2000-01-01T00:00:00Z',...(settled?{outcome:{abs_error:0}}:{})}});
++function fields(e){e.edit('feedbackText','QA first feedback');e.edit('feedbackCategory','问题','change');e.edit('memoryText','QA first memory');e.edit('memoryConfirm',true,'change');}
++test('unchanged feedback still saves the same payload and clears only its text',async()=>{
++ const e=studio(()=>response({ok:true}));fields(e);await e.click('saveFeedback');assert.deepEqual(e.calls[0].body,{category:'问题',text:'QA first feedback'});assert.equal(e.$('feedbackText').value,'');assert.equal(e.$('feedbackCategory').value,'问题');
++});
++test('feedback typed while saving survives the old success and is not automatically submitted',async()=>{
++ const wait=deferred(),e=studio(()=>wait.promise);fields(e);const pending=e.click('saveFeedback');e.edit('feedbackText','QA second feedback');wait.resolve(response({ok:true}));await pending;
++ assert.equal(e.$('feedbackText').value,'QA second feedback');assert.equal(e.calls.length,1);assert.match(e.$('notice').textContent,/新输入.*保留/);
++});
++test('changing feedback category preserves the draft belonging to the new category',async()=>{
++ const wait=deferred(),e=studio(()=>wait.promise);fields(e);const pending=e.click('saveFeedback');e.edit('feedbackCategory','建议','change');wait.resolve(response({ok:true}));await pending;assert.equal(e.$('feedbackText').value,'QA first feedback');assert.equal(e.$('feedbackCategory').value,'建议');
++});
++test('feedback edited and restored to the same text is still an unsubmitted edit',async()=>{
++ const wait=deferred(),e=studio(()=>wait.promise);fields(e);const pending=e.click('saveFeedback');e.edit('feedbackText','QA temporary');e.edit('feedbackText','QA first feedback');wait.resolve(response({ok:true}));await pending;assert.equal(e.$('feedbackText').value,'QA first feedback');
++});
++test('feedback save failure keeps input, releases the button and supports explicit retry',async()=>{
++ let fail=true;const e=studio(()=>fail?Promise.reject(Error('QA write failed')):response({ok:true}));fields(e);await e.click('saveFeedback');assert.equal(e.$('feedbackText').value,'QA first feedback');assert.equal(e.$('saveFeedback').disabled,false);assert.match(e.$('notice').textContent,/QA write failed/);
++ fail=false;await e.click('saveFeedback');assert.equal(e.calls.length,2);assert.equal(e.$('feedbackText').value,'');
++});
++test('repeated clicks while feedback is saving cannot duplicate a request',async()=>{
++ const wait=deferred(),e=studio(()=>wait.promise);fields(e);const pending=e.click('saveFeedback');await e.click('saveFeedback');assert.equal(e.calls.length,1);wait.resolve(response({ok:true}));await pending;assert.equal(e.$('saveFeedback').disabled,false);
++});
++test('unchanged memory saves explicit confirmation, clears its form and refreshes its list',async()=>{
++ const e=studio(call=>response(call.body?{ok:true}:[memoryRow('QA first memory')]));fields(e);await e.click('saveMemory');assert.deepEqual(e.calls[0].body,{text:'QA first memory',confirmed:true});assert.equal(e.$('memoryText').value,'');assert.equal(e.$('memoryConfirm').checked,false);assert.match(e.$('memories').textContent,/QA first memory/);
++});
++test('new memory input and its current confirmation survive an older save success',async()=>{
++ const wait=deferred(),e=studio(call=>call.body?wait.promise:response([memoryRow('QA first memory')]));fields(e);const pending=e.click('saveMemory');e.edit('memoryText','QA second memory');wait.resolve(response({ok:true}));await pending;
++ assert.equal(e.$('memoryText').value,'QA second memory');assert.equal(e.$('memoryConfirm').checked,true);assert.equal(e.calls.filter(x=>x.body).length,1);assert.match(e.$('notice').textContent,/新输入.*保留/);assert.doesNotMatch(e.$('memories').textContent,/QA second memory/);
++});
++test('unchecking memory confirmation while saving is retained without erasing text',async()=>{
++ const wait=deferred(),e=studio(call=>call.body?wait.promise:response([]));fields(e);const pending=e.click('saveMemory');e.edit('memoryConfirm',false,'change');wait.resolve(response({ok:true}));await pending;assert.equal(e.$('memoryText').value,'QA first memory');assert.equal(e.$('memoryConfirm').checked,false);
++});
++test('memory edited and changed back remains a draft rather than being cleared',async()=>{
++ const wait=deferred(),e=studio(call=>call.body?wait.promise:response([]));fields(e);const pending=e.click('saveMemory');e.edit('memoryText','QA temporary');e.edit('memoryText','QA first memory');wait.resolve(response({ok:true}));await pending;assert.equal(e.$('memoryText').value,'QA first memory');assert.equal(e.$('memoryConfirm').checked,true);
++});
++test('memory write failure retains the draft and confirmation and permits explicit retry',async()=>{
++ let fail=true;const e=studio(call=>call.body&&fail?Promise.reject(Error('QA write failed')):response(call.body?{ok:true}:[]));fields(e);await e.click('saveMemory');assert.equal(e.$('memoryText').value,'QA first memory');assert.equal(e.$('memoryConfirm').checked,true);assert.equal(e.$('saveMemory').disabled,false);fail=false;await e.click('saveMemory');assert.equal(e.calls.filter(x=>x.body).length,2);assert.equal(e.$('memoryText').value,'');
++});
++test('a memory list failure after a successful save is reported as saved without retrying the write',async()=>{
++ const e=studio(call=>call.body?response({ok:true}):Promise.reject(Error('QA list failed')));fields(e);await e.click('saveMemory');assert.match(e.$('notice').textContent,/已保存.*列表刷新失败.*勿重复/);assert.equal(e.calls.filter(x=>x.body).length,1);assert.equal(e.$('memoryText').value,'');assert.equal(e.$('saveMemory').disabled,false);
++});
++test('a memory list failure cannot erase edits made while the write was pending',async()=>{
++ const wait=deferred(),e=studio(call=>call.body?wait.promise:Promise.reject(Error('QA list failed')));fields(e);const pending=e.click('saveMemory');e.edit('memoryText','QA second memory');wait.resolve(response({ok:true}));await pending;assert.equal(e.$('memoryText').value,'QA second memory');assert.equal(e.$('memoryConfirm').checked,true);assert.match(e.$('notice').textContent,/已保存.*列表刷新失败/);
++});
++test('an older forecast response cannot replace the later forecast list',async()=>{
++ const old=deferred(),fresh=deferred();let n=0;const e=studio(()=>++n===1?old.promise:fresh.promise),a=e.list(),b=e.list();fresh.resolve(response([forecastRow('new')]));await b;old.resolve(response([]));await a;assert.match(e.$('forecasts').textContent,/QA new/);
++});
++test('a superseded forecast error does not override the newer successful state',async()=>{
++ const old=deferred();let n=0;const e=studio(()=>++n===1?old.promise:response([forecastRow('new')]));const a=e.list();await e.list();old.reject(Error('QA old error'));await a;assert.match(e.$('forecasts').textContent,/QA new/);
++});
++test('the latest forecast failure leaves the previous list visible and still reports the error',async()=>{
++ let fail=false;const e=studio(()=>fail?Promise.reject(Error('QA latest error')):response([forecastRow('existing')]));await e.list();fail=true;await assert.rejects(e.list(),/QA latest error/);assert.match(e.$('forecasts').textContent,/QA existing/);
++});
++test('a freeze refresh supersedes the pending initial forecast list without freezing twice',async()=>{
++ const old=deferred();let gets=0;const e=studio(call=>call.body?response({ok:true}):++gets===1?old.promise:response([forecastRow('frozen')]));
++ const initial=e.list();for(const id of ['fPrediction','fTolerance'])e.$(id).value='0';e.$('fDue').value='2000-01-01';await e.click('freeze');old.resolve(response([]));await initial;assert.match(e.$('forecasts').textContent,/QA frozen/);assert.equal(e.calls.filter(x=>x.body).length,1);assert.equal(e.calls.find(x=>x.body).body.prediction,0);
++});
++test('a settlement refresh cannot be replaced by an older uncompleted forecast list',async()=>{
++ const old=deferred();let gets=0;const e=studio(call=>call.body?response({ok:true}):++gets===2?old.promise:response([forecastRow('due',gets>=3)]));await e.list();const stale=e.list();await e.$('forecasts').children[0].children.find(n=>n.tagName==='BUTTON').onclick();await e.options[0].onSubmit({actual:'0',source:'QA',vintage:'QA version',attribution:''});
++ old.resolve(response([forecastRow('due')]));await stale;assert.match(e.$('forecasts').textContent,/已结算/);assert.equal(e.$('forecasts').children[0].children.filter(n=>n.tagName==='BUTTON').length,0);
++});
++test('late memory list responses cannot append duplicates or remove newly saved memory',async()=>{
++ const old=deferred();let n=0;const e=studio(()=>++n===1?old.promise:response([memoryRow('QA new')]));const a=e.memories();await e.memories();old.resolve(response([memoryRow('QA old')]));await a;assert.match(e.$('memories').textContent,/QA new/);assert.doesNotMatch(e.$('memories').textContent,/QA old/);assert.equal(e.$('memories').children.length,1);
++});
++test('a superseded memory list failure is ignored while the latest failure preserves the displayed list',async()=>{
++ const old=deferred();let n=0;const e=studio(()=>++n===1?old.promise:n===2?response([memoryRow('QA new')]):Promise.reject(Error('QA latest error')));const a=e.memories();await e.memories();old.reject(Error('QA old error'));await a;await assert.rejects(e.memories(),/QA latest error/);assert.match(e.$('memories').textContent,/QA new/);
++});
++function stress(){
++ const nodes={},events={},calls=[],$=id=>nodes[id]??=new Element();
++ const c={document:{getElementById:$,createElement:tag=>new Element(tag)},window:{addEventListener:(type,fn)=>(events[type]??=[]).push(fn)},localStorage:{getItem:()=>''},sessionStorage:{getItem:()=>null,setItem(){}},setTimeout(){},URL,FormData,fetch:async(url,config)=>{calls.push({url,body:config.body});return response({id:'QA same'});}};
++ vm.createContext(c);vm.runInContext(appSource,c);for(const name of ['updateAuthUI','loadSamples','buildWizard'])c[name]=()=>{};events.DOMContentLoaded[0]();
++ c.__result={data:{code:'600519',name:'QA'},research_pack_id:'QA-fixed-pack',valuation:{model:'PE',scenarios:{neutral_p50:10},assumptions:{pe:20},channel:{},simulation:{runs:100,seed:42,dispersion:1}}};vm.runInContext('CURRENT=__result',c);c.resetStress();c.syncStressControls('PE');c.renderStressResult=j=>$('stressResult').textContent=j.id;
++ const edit=(id,value,type='input')=>{if(typeof value==='boolean')$(id).checked=value;else $(id).value=String(value);if(type==='input'&&id.startsWith('s')&&!id.endsWith('Override'))c.syncVal(id,id+'V');$(id).emit(type);};return{c,$,calls,edit,run:()=>c.runStress()};
++}
++test('editing completed pressure parameters immediately invalidates the displayed old result',async()=>{
++ const e=stress();await e.run();assert.equal(e.$('stressResult').textContent,'QA same');e.edit('sMultiple',.8);assert.match(e.$('stressResult').textContent,/参数已改变.*重新/);assert.doesNotMatch(e.$('stressResult').textContent,/QA same/);
++});
++test('a pressure response for .8 cannot be displayed after the user moves to .6',async()=>{
++ const e=stress(),wait=deferred();e.edit('sMultiple',.8);e.c.fetch=(url,config)=>{e.calls.push({url,body:config.body});return wait.promise;};const pending=e.run();e.edit('sMultiple',.6);wait.resolve(response({id:'QA stale .8'}));await pending;assert.match(e.$('stressResult').textContent,/参数已改变/);assert.doesNotMatch(e.$('stressResult').textContent,/QA stale/);assert.equal(e.calls[0].body.get('multiple_mult'),'0.8');
++});
++test('an obsolete pressure error cannot replace the current edited-parameter status',async()=>{
++ const e=stress(),wait=deferred();e.c.fetch=()=>wait.promise;const pending=e.run();e.edit('sMultiple',.6);wait.reject(Error('QA old failure'));await pending;assert.match(e.$('stressResult').textContent,/参数已改变/);assert.doesNotMatch(e.$('stressResult').textContent,/QA old failure/);
++});
++test('pressure editing and reverting still invalidates an old pending request',async()=>{
++ const e=stress(),wait=deferred();e.c.fetch=()=>wait.promise;const pending=e.run();e.edit('sMultiple',.6);e.edit('sMultiple',1);wait.resolve(response({id:'QA stale'}));await pending;assert.doesNotMatch(e.$('stressResult').textContent,/QA stale/);
++});
++test('override checkbox changes invalidate pressure results, including explicit zero assumptions',async()=>{
++ const e=stress();e.c.__result.valuation.model='DCF';e.c.syncStressControls('DCF');e.edit('sGrowth',0);await e.run();assert.equal(e.calls[0].body.get('growth'),'0');e.edit('sGrowthOverride',false,'change');assert.match(e.$('stressResult').textContent,/参数已改变/);await e.run();assert.equal(e.calls[1].body.has('growth'),false);
++});
++test('each pressure slider and override invalidates its old result through actual bound events',()=>{
++ const e=stress();for(const id of ['sGrowth','sWacc','sTerminal','sFcf','sDps','sMultiple']){e.$('stressResult').textContent='QA OLD';e.edit(id,.5);assert.doesNotMatch(e.$('stressResult').textContent,/QA OLD/,id);}
++ for(const id of ['sGrowthOverride','sWaccOverride','sTerminalOverride']){e.$('stressResult').textContent='QA OLD';e.edit(id,true,'change');assert.doesNotMatch(e.$('stressResult').textContent,/QA OLD/,id);}
++});
++test('unchanged pressure requests keep the original snapshot, assumptions and simulation payload',async()=>{
++ const e=stress();e.edit('sMultiple',.6);await e.run();const fd=e.calls[0].body;assert.equal(fd.get('code'),'600519');assert.equal(fd.get('research_pack_id'),'QA-fixed-pack');assert.deepEqual(JSON.parse(fd.get('industry_params')),{assumptions:{pe:20},channel:{}});assert.equal(fd.get('valuation_model'),'PE');assert.equal(fd.get('mc_runs'),'100');assert.equal(fd.get('seed'),'42');assert.equal(fd.get('multiple_mult'),'0.6');assert.equal(e.$('stressResult').textContent,'QA same');
++});
++test('newer pressure requests win even when an older request completes last',async()=>{
++ const e=stress(),old=deferred();let n=0;e.c.fetch=()=>++n===1?old.promise:Promise.resolve(response({id:'QA latest'}));const a=e.run();await e.run();old.resolve(response({id:'QA old'}));await a;assert.equal(e.$('stressResult').textContent,'QA latest');
++});
++test('latest pressure errors remain visible and an explicit retry can still succeed',async()=>{
++ const e=stress();e.c.fetch=()=>Promise.reject(Error('QA current failure'));await e.run();assert.match(e.$('stressResult').textContent,/QA current failure/);e.c.fetch=async()=>response({id:'QA retried'});await e.run();assert.equal(e.$('stressResult').textContent,'QA retried');
++});

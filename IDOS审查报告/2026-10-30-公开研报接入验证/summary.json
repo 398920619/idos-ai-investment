@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-30",
+  "company": "09992 泡泡玛特",
+  "version": "48efa43a5ee2fa4c4df8ef4dfb7e95098e30225442faeefd11c9dc95a22e5127",
+  "public_full_pdfs": 4,
+  "pages": 85,
+  "automated_tests": {
+    "后端": {
+      "count": 816,
+      "status": "通过",
+      "log": "logs/backend-tests.log"
+    },
+    "前端": {
+      "count": 413,
+      "status": "通过",
+      "log": "logs/frontend-tests.log"
+    },
+    "估值相关": {
+      "count": 28,
+      "status": "通过",
+      "log": "logs/upgrade-tests.log"
+    }
+  },
+  "automated_passed": 1257,
+  "browser_functional_checks": 14,
+  "browser_functional_passed": 14,
+  "report_completeness_checks": 2,
+  "report_completeness_failed": 2,
+  "matrix_total": 16,
+  "matrix_passed": 14,
+  "matrix_failed": 2,
+  "matrix_blocked": 0,
+  "matrix_not_tested": 0,
+  "ai_requests": 8,
+  "ai_request_limit": 8,
+  "additional_ai_after_fix": 0,
+  "report_quality": {
+    "schema": "research-quality/2",
+    "status": "incomplete",
+    "core_status": "ready_for_review",
+    "strategy_status": "incomplete",
+    "missing": [],
+    "checks": [
+      {
+        "name": "商业模式与价值链",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "行业、竞争与市场边界",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "管理层与公司治理",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "财务质量与资本配置",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "失败路径与反对证据",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "数据时点与财务期间",
+        "passed": true
+      },
+      {
+        "name": "估值结果或明确阻断原因",
+        "passed": true
+      }
+    ],
+    "strategy_missing": [
+      "W",
+      "SO",
+      "ST",
+      "WO",
+      "WT"
+    ],
+    "note": "研究问题与证据链达到最低审阅条件不等于研究结论可靠；SWOT/TOWS 缺项单独列示，不以填满八格代替研究质量。"
+  },
+  "strategy_counts": {
+    "S": 3,
+    "W": 0,
+    "O": 1,
+    "T": 3,
+    "SO": 0,
+    "ST": 0,
+    "WO": 0,
+    "WT": 0
+  },
+  "old_records_preserved": 4789,
+  "normal_service": "http://127.0.0.1:8012/analysis?tab=report",
+  "limitations": [
+    "4份为经核验固定全文目录；尚未实现全市场或最新研报自动发现。",
+    "文本逐页提取与机构原文可追溯，不代表85页每项观点已独立核验。",
+    "原有模型的计算逻辑和默认参数未变；本轮没有独立审计所有模型金融假设。",
+    "Word完成实际下载和内容解析，未在Word应用中逐页审阅；PDF解析34页、macOS渲染抽查首页，未逐页人工审阅。",
+    "本机Poppler缺中文映射，PDF外观改用macOS原生渲染验证；没有修改产品导出或系统字体。",
+    "引文长度与来源分配修复经自动化及真实材料离线验证，未追加付费整流程重跑。"
+  ]
+}

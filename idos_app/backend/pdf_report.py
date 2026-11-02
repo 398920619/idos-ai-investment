@@ -3,7 +3,7 @@
 接收前端传来的分析结果 JSON（与 /api/stock/analyze 返回结构一致），
 生成一份可下载的 PDF 报告：基本信息 / 财务要点 / 估值与蒙特卡洛情景 /
 IDOS 五步分析报告（Markdown）/ 预先失败推理 5 角 / 免责声明。
-中文字体使用 reportlab 内置 STSong-Light（无需外部字体文件）。
+中文字体优先使用随项目打包的 OFL 字体，嵌入PDF以避免阅读器替换字形。
 """
 import io
 from datetime import datetime
@@ -13,20 +13,14 @@ from reportlab.lib.units import mm
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
     HRFlowable, KeepTogether, PageBreak,
 )
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
-# 注册中文字体（reportlab 内置 CID 字体，支持中文）
-try:
-    pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
-    CJK = "STSong-Light"
-except Exception:
-    CJK = "Helvetica"
+from report_fonts import pdf_font
+CJK = pdf_font()
 
 # ---------- 颜色 ----------
 NAVY = colors.HexColor("#0f172a")
@@ -99,8 +93,9 @@ def _md_to_flowables(md, S):
             table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),BG),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),.4,LINE),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
             flow.extend([table,Spacer(1,6)]);skip=end
             continue
-        if line.startswith("### "):
-            flow.append(Paragraph(_rich(line[4:]), S["CJKBody"]))
+        heading=re.match(r'^#{3,6}\s+(.+)$',line)
+        if heading:
+            flow.append(Paragraph(_rich(heading[1]), S["CJKBody"]))
             flow.append(Spacer(1, 2))
             continue
         if line.startswith("## "):

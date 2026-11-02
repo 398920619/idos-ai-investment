@@ -1,0 +1,201 @@
+- complementary:
+  - strong: QA隔离验证 · 8034 · 测试记录与传输故障模拟，财务数据与公式不改
+- banner:
+  - link "IDOS 研究工作台":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+  - generic: 仅本机保存 · 你决定正式升级
+- main:
+  - paragraph: EVIDENCE → REVIEW → IMPROVE
+  - heading "让每一次研究，都能被检验。" [level=1]
+  - paragraph: 保存判断，核对证据，控制组合风险。系统发现问题，你验收改进。
+  - navigation "本页研究工具":
+    - link "问题诊断":
+      - /url: "#upgrades"
+    - link "证据报告":
+      - /url: "#reports"
+    - link "组合风险预算":
+      - /url: "#risk"
+    - link "研究复盘":
+      - /url: "#review"
+    - link "问题反馈":
+      - /url: "#feedback"
+    - link "长期记忆":
+      - /url: "#memory"
+  - status: 本条反馈已保存；保存期间的新输入已保留，尚未提交。
+  - heading "问题诊断与升级建议" [level=2]
+  - paragraph: 先解决影响研究判断的问题。每条建议列明案例、已知与未知原因、最小方案和验证标准；你决定做、延后或不做。
+  - paragraph: 规则巡检：已关闭 · 上次：未安排 · 下次：未安排 · 错误：无 · 本轮 AI 调用：尚无新版记录
+  - checkbox "启用本地规则巡检"
+  - text: 启用本地规则巡检
+  - text: 间隔（分钟）
+  - spinbutton "间隔（分钟）": "60"
+  - button "保存设置"
+  - button "立即诊断 · 不调用 AI"
+  - paragraph: 规则诊断只检查已保存研究和已加载数据；没有发现问题不代表研究已被证实。本地服务停止或电脑关机时巡检停止。 新规范巡检尚未运行，请点击立即诊断。
+  - heading "当前优先处理的三项问题" [level=3]
+  - paragraph: 按影响研究判断的严重程度排序。P0：可能直接造成错误结果；P1：核心数据或研究受阻；P2：局部完整性与覆盖；P3：文字和工程整理。未知成本明确标注，不虚构收益。
+  - paragraph: 当前没有未决定的新版研究问题；可能尚未巡检、已有决定或未加载资料，不能据此认定系统可靠。
+  - generic "其他建议、已决定事项与历史问题"
+  - generic "工程工具 · 文字修补候选、验收与回滚"
+  - heading "证据报告 · 管理层固定必备" [level=2]
+  - text: 公司代码
+  - textbox "公司代码": "601939"
+  - text: 数据方式
+  - combobox "数据方式":
+    - option "实时，失败明确提示" [selected]
+    - option "演示样品"
+  - button "载入公司"
+  - paragraph: 也可从估值页面带入当前输入。
+  - generic "核对财务、假设与渠道输入"
+  - heading "补充可追溯证据" [level=3]
+  - text: 章节
+  - combobox "章节":
+    - option "一页研究结论" [selected]
+    - option "商业模式与价值链"
+    - option "行业、竞争与市场边界"
+    - option "产品、地区、渠道与经营驱动"
+    - option "管理层与公司治理"
+    - option "财务质量与资本配置"
+    - option "SWOT 与 TOWS"
+    - option "估值与反向估值"
+    - option "失败路径与反对证据"
+    - option "跟踪指标与下一步研究"
+    - option "来源、假设与版本"
+  - text: 管理层主题
+  - combobox "管理层主题":
+    - option "董事长、CEO、CFO及任期" [selected]
+    - option "持股、激励、稀释与利益冲突"
+    - option "历史承诺与实际兑现"
+    - option "并购、回购、分红和扩产回报"
+    - option "关联交易、审计与披露"
+    - option "核心人员变动与接班梯队"
+    - option "人才培养和创始人依赖"
+  - text: 主张
+  - textbox "主张":
+    - /placeholder: 例如：本期回购金额与股数变化
+  - text: 来源链接 / 文件页码
+  - textbox "来源链接 / 文件页码"
+  - text: 数据所属日期
+  - textbox "数据所属日期"
+  - text: 经营机制
+  - textbox "经营机制"
+  - text: 影响变量
+  - textbox "影响变量"
+  - text: 观察指标
+  - textbox "观察指标"
+  - text: 推翻条件
+  - textbox "推翻条件"
+  - button "加入待核验证据"
+  - button "生成可复核报告"
+  - button "导出 Markdown 与版本" [disabled]
+  - button "导出完整快照 JSON" [disabled]
+  - button "打印 / 保存 PDF" [disabled]
+  - generic "本机已保存的报告"
+  - heading "组合风险预算" [level=2]
+  - paragraph: 计算共同压力情景下，由现金出资的新增仓位上限。不是最优仓位，不保证最大回撤。凯利保留在深度分析的高级工具中。
+  - button "载入明确标注的虚构演示"
+  - status
+  - text: 资金基数
+  - spinbutton "资金基数"
+  - text: 统一计价币种
+  - textbox "统一计价币种"
+  - text: 持有期
+  - textbox "持有期"
+  - text: 换出股票代码（留空为现金加仓）
+  - textbox "换出股票代码（留空为现金加仓）"
+  - text: 压力假设依据
+  - textbox "压力假设依据"
+  - text: 现有现金（%）
+  - spinbutton "现有现金（%）"
+  - text: 需要保留现金（%）
+  - spinbutton "需要保留现金（%）"
+  - text: 组合压力损失预算（%）
+  - spinbutton "组合压力损失预算（%）"
+  - text: 单公司上限（%）
+  - spinbutton "单公司上限（%）"
+  - text: 行业上限（%）
+  - spinbutton "行业上限（%）"
+  - text: 国家上限（%）
+  - spinbutton "国家上限（%）"
+  - text: 按流动性允许新增（%）
+  - spinbutton "按流动性允许新增（%）"
+  - text: 目标股票代码
+  - textbox "目标股票代码"
+  - text: 目标行业
+  - textbox "目标行业"
+  - text: 目标国家
+  - textbox "目标国家"
+  - heading "现有持仓" [level=3]
+  - button "＋ 添加持仓"
+  - heading "共同压力情景" [level=3]
+  - paragraph: 每个情景必须覆盖所有持仓。损失为正，盈利为负；汇率、费用与跳空影响应包含在损失假设内。
+  - button "＋ 添加情景"
+  - generic "高级：查看或导入组合 JSON"
+  - button "计算可行上限"
+  - heading "研究跟踪与复盘" [level=2]
+  - paragraph: 在结果发生前冻结判断；到期再记录实际结果。预测误差与投资收益分开，不用一次盈亏奖励“专家”。
+  - status: 未冻结的输入仅在本标签页暂存；草稿未核验，需手动点击“冻结研究判断”才会保存为记录。
+  - text: 论点
+  - textbox "论点"
+  - text: 观察指标
+  - textbox "观察指标":
+    - /placeholder: 例如：季度毛利率（%）
+  - text: 目标期
+  - textbox "目标期":
+    - /placeholder: 例如：2026Q4
+  - text: 复核日期
+  - textbox "复核日期"
+  - text: 预测值
+  - spinbutton "预测值"
+  - text: 可容忍绝对误差
+  - spinbutton "可容忍绝对误差"
+  - text: 证据来源
+  - textbox "证据来源"
+  - text: 模型 / 参数版本
+  - textbox "模型 / 参数版本"
+  - text: 评价标准
+  - textbox "评价标准":
+    - /placeholder: 明确口径及实际值采用哪个版本
+  - text: 数据与参数快照
+  - textbox "数据与参数快照"
+  - button "冻结研究判断"
+  - region "反馈实际问题":
+    - heading "反馈实际问题" [level=3]
+    - text: 类型
+    - combobox "类型":
+      - option "数据错误" [selected]
+      - option "引用错误"
+      - option "参数错误"
+      - option "操作失败"
+      - option "研究价值"
+    - text: 问题与复现证据
+    - textbox "问题与复现证据" [active]: QA-P2反馈第二条：等待期间的新输入，尚未提交。
+    - button "保存反馈，供巡检复核"
+  - heading "我确认的长期记忆" [level=2]
+  - paragraph: 仅手动确认后保存。聊天里可选择是否使用；用于回答时会发给配置的 AI 服务。不要保存密钥或敏感凭据。
+  - text: 研究偏好或需要长期保留的说明
+  - textbox "研究偏好或需要长期保留的说明"
+  - checkbox "我确认将以上内容存为长期记忆"
+  - text: 我确认将以上内容存为长期记忆
+  - button "确认保存"

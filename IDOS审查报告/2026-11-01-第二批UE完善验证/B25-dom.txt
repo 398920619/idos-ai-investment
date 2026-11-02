@@ -1,0 +1,548 @@
+- complementary: 隔离UE功能验证 · 8042 · UE_TEST为假设测试，非真实公司；日常记录不受影响；AI请求上限0次
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": UE_TEST
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · ue-isolate
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "隔离UE假设测试（非真实公司） · UE_TEST · 1 个版本" [selected]
+    - option "泡泡玛特 · 09992 · 7 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-11-01 12:08:37（北京时间） · 仍有缺口 · ue-isolate" [selected]
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-11-01 12:08:37（北京时间） · ue-isolate
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "隔离UE假设测试（非真实公司）（UE_TEST）" [level=2]
+- paragraph: 财务期间 2026-01-31 · 生成 2026-11-01 12:08:37（北京时间） · 行情 CNY / 估值 CNY
+- paragraph: 保存的历史研究快照，观点仍须审阅。
+- paragraph: 正文仍有缺口 · 策略 0/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: 需要明确可证伪的核心判断，以及支持和反对它的材料。
+  - listitem: 需要实名可比公司、相同期间和口径，比较产品、价格、客户行为及资本回报。
+  - listitem: 需要人物经历与任期、重大决策、投入、事后结果和失败纠错记录。
+- paragraph: 其余 5 项见下方各章研究问题和执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 CNY；每股估值 CNY/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2026-01-31；数据时点 未记录。未记录汇率依据时，不自行换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- text: 导出范围
+- combobox "导出范围":
+  - option "主报告 · 八个关键问题"
+  - option "完整报告 · 含核验附录" [selected]
+- button "下载 HTML"
+- button "下载 PDF"
+- button "下载 Word"
+- paragraph: Word 可以编辑；正式分享前请检查表格与分页。
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 此报告仅用于隔离功能测试，所有手工参数均为测试假设，不是公司数据。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 需要实名可比公司、相同期间和口径，比较产品、价格、客户行为及资本回报。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 需要最强替代解释、可观察指标、复核日期和明确失效条件。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- status: 已导出基础报告与所选经营版本的组合；旧报告未覆盖。
+- text: 经营研究版本
+- combobox "经营研究版本":
+  - option "新建经营研究（未保存）"
+  - option "2026-11-01T04:31:17.228384+00:00 · f3a2cedeef6b" [selected]
+  - option "2026-11-01T04:26:46.136640+00:00 · cce789cca1a5"
+  - option "2026-11-01T04:25:34.830310+00:00 · f22ec903bd80"
+- paragraph: 已保存独立经营研究版本 f3a2cedeef6b46fab4044457791e62c2；基于公司报告 ue-isolated-v1。所选历史报告没有被改写。
+- heading "三个经营状态 · 先看结果与约束" [level=3]
+- paragraph: 三个独立的条件状态，不是已发生的时间趋势。金额随各自期间、经济单位和币种解释。
+- heading "当前状态" [level=4]
+- paragraph: 2026-01 · CNY · 订单
+- generic: 期间经营利润
+- strong: 300 CNY
+- term: 单位贡献利润
+- definition: "7"
+- term: 盈亏平衡交易量
+- definition: "57.14"
+- term: 期间现金近似
+- definition: "300"
+- heading "盈亏平衡条件" [level=4]
+- paragraph: 2026-01 · CNY · 订单
+- generic: 期间经营利润
+- strong: 0 CNY
+- term: 单位贡献利润
+- definition: "7"
+- term: 盈亏平衡交易量
+- definition: "57.14"
+- term: 期间现金近似
+- definition: "0"
+- generic "成立条件与投入"
+- heading "成熟状态" [level=4]
+- paragraph: 2026-01 · CNY · 订单
+- generic: 期间经营利润
+- strong: "-200 CNY"
+- term: 单位贡献利润
+- definition: "5"
+- term: 盈亏平衡交易量
+- definition: "240"
+- term: 期间现金近似
+- definition: "-200"
+- heading "当前成本条件下：交易量变化如何影响利润" [level=4]
+- figure "横轴：订单交易量；纵轴：期间经营利润（CNY）。曲线仅绘至本次范围内的可行产能；新增固定费在扩容处跳升。":
+  - img "条件利润曲线，期间2026-01；盈亏平衡量57.14；产能上限1,000":
+    - generic: "-505"
+    - generic: "-143.3"
+    - generic: "218.3"
+    - generic: "580"
+    - generic: "0"
+    - generic: "41.7"
+    - generic: "83.3"
+    - generic: "125"
+    - generic: 当前
+  - generic: 横轴：订单交易量；纵轴：期间经营利润（CNY）。曲线仅绘至本次范围内的可行产能；新增固定费在扩容处跳升。
+  - paragraph: 盈亏平衡量：57.14；产能上限：1,000。
+- generic "完整 UE 指标与条件提醒"
+- heading "市场规模：需求能否转为可获得收入" [level=3]
+- paragraph: 补齐市场边界、年度、币种和净收入口径后，才绘制同尺度市场图。
+- generic "商业模式画布 · 九项判断与缺口"
+- button "按当前成本反推盈亏平衡状态"
+- paragraph: 反推沿用当前成本结构；成熟状态需要另外论证，系统不会自动填成更赚钱。
+- generic "当前最需要补齐的问题（39项）"
+- heading "成本、经营驱动与动态现金路径" [level=3]
+- generic "当前 · 明细核对结果"
+- paragraph: 明细口径：2026-01 · CNY · 订单；UE口径：2026-01 · CNY · 订单
+- table:
+  - row "成本项目 归属 金额 来源状态":
+    - columnheader "成本项目"
+    - columnheader "归属"
+    - columnheader "金额"
+    - columnheader "来源状态"
+  - row "原料履约（隔离假设） 每笔现金变动 3 研究假设，不是已公布事实":
+    - cell "原料履约（隔离假设）"
+    - cell "每笔现金变动"
+    - cell "3"
+    - cell "研究假设，不是已公布事实"
+  - row "租金人工（隔离假设） 期间现金固定 400 研究假设，不是已公布事实":
+    - cell "租金人工（隔离假设）"
+    - cell "期间现金固定"
+    - cell "400"
+    - cell "研究假设，不是已公布事实"
+- paragraph: 每笔现金变动成本：明细小计 3；UE原输入 3；差额 0；已确认完整覆盖，来源仍待核验
+- paragraph: 期间现金固定费：明细小计 400；UE原输入 400；差额 0；已确认完整覆盖，来源仍待核验
+- paragraph: 驱动公式：日均进店客流 × 成交转化率 × 本期间营业天数 = 100 订单
+- paragraph: 明细与驱动仅核对，不自动替换UE。确认完整成本也不等于来源已独立核验；不同阶段不默认改善。
+- img "当前成本利润瀑布图，2026-01，CNY":
+  - generic: 1,000
+  - generic: 净收入
+  - generic: "-300"
+  - generic: 现金变动成本
+  - generic: "-400"
+  - generic: 现金固定费
+  - generic: "0"
+  - generic: 扩容经营费
+  - generic: "300"
+  - generic: 现金经营利润
+- paragraph: 同期间现金经营口径 · CNY。不含税费、资本支出和营运资金；不是净利润/FCFF，不代表所填销量可实现。
+- checkbox "我确认以这些条件值替换本阶段对应输入（不是核验数据）"
+- generic: 我确认以这些条件值替换本阶段对应输入（不是核验数据）
+- button "应用当前明细/驱动到UE输入" [disabled]
+- paragraph
+- generic "盈亏平衡 · 明细核对结果"
+- generic "终局/成熟 · 明细核对结果"
+- heading "逐月现金路径 · CNY" [level=4]
+- strong: 按所填条件计算，数据与可实现性仍待核验
+- paragraph: 项目现金近似=交易量×(单位净收入−单位现金成本)−固定费−扩容经营费−现金税−维护资本支出−扩张资本支出−营运资金增加；现金余额另计融资净流入
+- paragraph: 逐月独立输入，不自动沿用/插值阶段数值。期初投入勿与月度资本支出或营运资金重复；销量、融资能否实现仍待验证；资金缺口仅按期初/月末观察，不反映月内收付峰值。融资不计入项目回本；首次收回后可能再次为负。不是完整FCFF、IRR或投资胜率；缺失后续累计留空。
+- img "逐月现金余额与累计项目现金；断档不连接":
+  - generic "2026-01 现金余额 600"
+  - generic "2026-02 现金余额 900"
+  - generic "2026-03 现金余额 900"
+  - generic "2026-01 累计项目现金 100"
+  - generic "2026-02 累计项目现金 -1,100"
+  - generic "2026-03 累计项目现金 -1,100"
+  - generic: "900"
+  - generic: "-1,100"
+  - generic: 2026-01
+  - generic: 2026-03
+- paragraph: 蓝线：现金余额（含已填融资）；紫线：累计项目现金（不含融资）。均为月末条件值；不跨缺失月份连线。
+- table:
+  - row "月份 经营状态 项目现金近似 融资净流入 现金余额 累计项目现金":
+    - columnheader "月份"
+    - columnheader "经营状态"
+    - columnheader "项目现金近似"
+    - columnheader "融资净流入"
+    - columnheader "现金余额"
+    - columnheader "累计项目现金"
+  - row "2026-01 当前 300 0 600 100":
+    - cell "2026-01"
+    - cell "当前"
+    - cell "300"
+    - cell "0"
+    - cell "600"
+    - cell "100"
+  - row "2026-02 终局/成熟 -1,200 1,500 900 -1,100":
+    - cell "2026-02"
+    - cell "终局/成熟"
+    - cell "-1,200"
+    - cell "1,500"
+    - cell "900"
+    - cell "-1,100"
+  - row "2026-03 盈亏平衡 0 0 900 -1,100":
+    - cell "2026-03"
+    - cell "盈亏平衡"
+    - cell "0"
+    - cell "0"
+    - cell "900"
+    - cell "-1,100"
+- paragraph: 期末现金 900；期初/月末可见资金缺口（不含月内峰值） 0；首次项目收回投入月份 2026-01；首次收回后再度为负：是
+- generic "完整画布、敏感性、批次、公式与证据"
+- generic "修改研究假设 · 商业画布、三个 UE 与市场规模"
+- option "每笔现金变动成本" [selected]
+- option "期间现金固定费"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "每笔现金变动成本"
+- option "期间现金固定费" [selected]
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "不启用驱动推导"
+- option "零售：客流×转化×营业天数（订单）" [selected]
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "每笔现金变动成本" [selected]
+- option "期间现金固定费"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "每笔现金变动成本"
+- option "期间现金固定费" [selected]
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "每笔现金变动成本" [selected]
+- option "期间现金固定费"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "每笔现金变动成本"
+- option "期间现金固定费" [selected]
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "请选择状态"
+- option "当前条件" [selected]
+- option "盈亏平衡条件"
+- option "终局/成熟条件"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "请选择状态"
+- option "当前条件"
+- option "盈亏平衡条件"
+- option "终局/成熟条件" [selected]
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "请选择状态"
+- option "当前条件"
+- option "盈亏平衡条件" [selected]
+- option "终局/成熟条件"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- paragraph: UE采用现金经营成本口径，期间经营利润不等同财报营业利润；期间经营现金近似不是完整FCFF，静态回本期不含完整现金时序。集团财务仅供参考，不代替单店、单客输入。主报告导出经营摘要；完整报告包含画布、输入、公式与来源。
+- button "导出含经营模型 HTML"
+- button "导出含经营模型 PDF"
+- button "导出含经营模型 Word"
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要明确可证伪的核心判断，以及支持和反对它的材料。
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "此报告仅用于隔离功能测试，所有手工参数均为测试假设，不是公司数据。" [level=3]
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：隔离本地测试 · 期间：未记录
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要实名可比公司、相同期间和口径，比较产品、价格、客户行为及资本回报。
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要人物经历与任期、重大决策、投入、事后结果和失败纠错记录。
+  - paragraph: 需要区分管理层贡献与行业景气，不能由持股比例或职位推断能力。
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 尚未形成有来源的判断
+  - paragraph: 尚未取得同口径利润与现金输入，暂不绘制财务对照。
+  - generic "下一步研究问题"
+  - paragraph: 需要核对利润到现金的桥接、营运资金、资本支出、债务和资本回报的期间口径。
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要原文、政策状态与生效日期，以及公司实际业务暴露；政策目录不构成公司影响证据。
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 尚未形成有来源的判断
+  - paragraph: 本版本没有可绘制的同币种情景结果；缺失值不会按零填入。
+  - paragraph: 此保存版本未记录财报更新核对与盈利质量分析；请在当前工作台重新核验，历史结果保持原样。
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: 多个模型可能共用财务输入，不能视为独立验证。
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - paragraph: 本版本没有保存模型结果，不能补造估值。
+  - generic "下一步研究问题"
+  - paragraph: 需要可核对的参数、财务期间、币种与适用性；不同方法不能简单平均为目标价。
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要最强替代解释、可观察指标、复核日期和明确失效条件。
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 尚未完成此项研究 0条": S · 0条
+- button "W 尚未完成此项研究 0条": W · 0条
+- button "O 尚未完成此项研究 0条": O · 0条
+- button "T 尚未完成此项研究 0条": T · 0条
+- button "SO 尚未完成此项研究 0条": SO · 0条
+- button "WO 尚未完成此项研究 0条": WO · 0条
+- button "ST 尚未完成此项研究 0条": ST · 0条
+- button "WT 尚未完成此项研究 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的S观点；不能据此认定公司没有此类因素。
+- heading "W · 劣势" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的W观点；不能据此认定公司没有此类因素。
+- heading "O · 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的O观点；不能据此认定公司没有此类因素。
+- heading "T · 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的T观点；不能据此认定公司没有此类因素。
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的SO观点；不能据此认定公司没有此类因素。
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的WO观点；不能据此认定公司没有此类因素。
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的ST观点；不能据此认定公司没有此类因素。
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的WT观点；不能据此认定公司没有此类因素。
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 213f4be75bea1c0c4b3cbfdfbeac678d543a425649cd54b9244ddb3deebff4fb；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

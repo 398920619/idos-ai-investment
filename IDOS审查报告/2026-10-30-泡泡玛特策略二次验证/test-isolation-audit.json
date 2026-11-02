@@ -1,0 +1,139 @@
+{
+  "isolated_rows": 31,
+  "kinds": {
+    "raw_evidence": 21,
+    "research_pack": 10
+  },
+  "match_basis": "首次回归时间窗口、隔离环境独立重现的相同fixture内容、排除既有基线ID；确认真实报告和研究任务没有引用这些ID。",
+  "all_other_records_unchanged": true,
+  "remaining_records": 4805,
+  "recoverable_archive": "/tmp/idos-popmart-strategy-round2-20261030/quarantined-test-records.sqlite3",
+  "backup": "/tmp/idos-popmart-strategy-round2-20261030/normal-before-test-isolation.sqlite3",
+  "ids": [
+    {
+      "id": "8d37605b4f711c07c254bc5506e52fa89601fd6709b42dccae38153ce36be9cc",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "a8765fc210199ee71adbe29981ad9e6790af5324157839b0781941f9b81621be",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "d00e03d0c307556c094120b894010eff03ff732650a8ec96050bd8759959517b",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "d38e44091bd647ff5bb04db84db002434fed5de137ec223605cf86459ec9accd",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "755ed203d119fed96dac757187582dd963bb79f4aec9e85dcbd087eb89fe6528",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "ab7a174b38e1e800603ea2f730b4199cf789548c82fc76cb84e36bb22e480a5a",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "9abfaa2afd0967785f305bf2672fa5fb91893b580dbfd0a34d8c845401d0d7b2",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "a92dfedf1da837bda66671e0fc8f9303595da844b707550099d2117846437810",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "11a3016079cd319af12b1e614e672a3c42c6ae2dee4bdf41edb9f6375c95c07f",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "7816426d05873a1bfaa83bcdd8afbd5f501112db59fdf8b6a3a5d0e2e6aade78",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "5210372ac481d4ad93f6d7aa51b31fac9a582048d95de5a2ed7a6add3f9e8ff3",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "2717804ad1b5844ff0de6be37a216a531a6902b2a2fa9fb3516ad9ae76bb4f26",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "8aafb7ddcd9b4e6701cdaf58ecbf6a0b8835ed474340b54707cb5e18bbaa6438",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "e128b0beb57181030d69ae6454b098b9a1a7e326305165abd179d8ad5df379da",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "33c64dfec7f52f2415b93ac3ce0a01a4403df2dadf86511f077f2e6f36ab7b05",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "9ac8594705342d7af15e6140b53cd467a62364f305c834b372059ce905c04923",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "492e9b87486ce6e97705c32bb9346b5933ee377838edb5a048d00c52fa7197cb",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "f79b05114a6c51674b7734dbc7e1cb8c17de45549a2a541a3e5a22e15de65ce0",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "7bf1a4a93993d6564c534a04b80a88aa7f8c9db38f7e304a8fe23901b4ba1313",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "052c2c06ef8047546644cb911727556bc0efe16ca39893000242b0795bed67c1",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "078af0c3390fb8c93fb291c3c3976b1041f20d5443618d1fc1b3f00ce0cf4611",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "618f2606575bff0afb836255de31cdf7c3b30dfd5e2d89a16110a06123d9edba",
+      "kind": "research_pack"
+    },
+    {
+      "id": "c794d0de8b8a257190da73b0ad97d5b35c453edb5a59d90487400be636c6e4b4",
+      "kind": "research_pack"
+    },
+    {
+      "id": "702943052a23276ea7aea3b90833c76a0a8c42fb596299ee2fa4fea504e0aa28",
+      "kind": "research_pack"
+    },
+    {
+      "id": "89b922bf0944786731b37706ea2e7da23f624036cf2902e3ea014c3f05743535",
+      "kind": "research_pack"
+    },
+    {
+      "id": "e1e49c9bdebe28bc58c4a7f20546146a5572b42b32d3df3c96c70d63d6080179",
+      "kind": "research_pack"
+    },
+    {
+      "id": "5921b5ddff41581ce18413402d87dcf8fd777d1ceb9877235902e71995a262b3",
+      "kind": "research_pack"
+    },
+    {
+      "id": "997c0deb908c9b2bd2f843f0fcb390bc19e6b307a67fd46076af1d9f878368ef",
+      "kind": "research_pack"
+    },
+    {
+      "id": "7fd964de629af39ad0e18935c0879865ad2bd78ce820024e5a4a639d69b94c80",
+      "kind": "research_pack"
+    },
+    {
+      "id": "3f6bc3e0b6226441ca0ab807fb5dd52dbc3b279c0ed80203d338507c2dbbc597",
+      "kind": "research_pack"
+    },
+    {
+      "id": "c6b5576cb64bc464cf0c0c24f37cf2840cf22433cb22dd2aca53c86ef1010cca",
+      "kind": "research_pack"
+    }
+  ],
+  "future_test_environment": "IDOS_RESEARCH_DB与DB_PATH在启动测试进程前指向独立临时库；隔离重跑816项通过。"
+}

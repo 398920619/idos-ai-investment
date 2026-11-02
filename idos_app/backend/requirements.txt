@@ -12,4 +12,6 @@ python-docx
 pypdf
 
 reportlab
+Pillow
+fonttools
 yfinance==1.7.0

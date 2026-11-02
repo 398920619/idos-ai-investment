@@ -1,0 +1,7 @@
+{
+  "reason": "Starlette 0.27 middleware request body consumption blocked downstream; removed QA-only body read",
+  "research_runs_before_restart": 0,
+  "model_requests_before_restart": 0,
+  "qa_pid": 26452,
+  "business_source_changed_for_this_fix": false
+}

@@ -1,0 +1,684 @@
+{
+  "schema": "strategy-synthesis/1",
+  "company_code": "09992",
+  "financial_period": "2025-12-31",
+  "financial_currency": "CNY",
+  "prepared_at": "2026-11-01",
+  "sources": {
+    "interim26": {
+      "key": "interim26",
+      "title": "泡泡玛特2026中期报告",
+      "provider": "泡泡玛特（港交所披露）",
+      "published_at": "2026-09-24",
+      "observation_period": "2026H1；存量指标2026-06-30与2025-12-31，周转天数半年与全年口径须分列",
+      "format": "pdf",
+      "kind": "公司正式中期报告；未经审计中期财务资料",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf",
+      "content_hash": "01b68f6b1c14e53d235bf8cb476d87db1345f00eeeabc10533c820ae00894d44",
+      "pages_total": 130,
+      "pages_parsed": 128,
+      "id": "SY-01b68f6b1c14e53d235bf8cb",
+      "role": "official",
+      "institution_group": "泡泡玛特（港交所披露）"
+    },
+    "bocom26": {
+      "key": "bocom26",
+      "title": "泡泡玛特：1季度中国市场增长亮眼，海外市场调整；下调目标价，维持买入",
+      "provider": "交银国际",
+      "published_at": "2026-05-13",
+      "observation_period": "2026Q1及报告时点的预测；历史机构观点，不是Q3后的结论",
+      "format": "pdf",
+      "kind": "券商公司研究全文；历史观点与预测",
+      "url": "https://tdt.bocomgroup.com/BOCOM_TD_TRACK/external/download?q=262edab58aee45b7c28b3dd58d5d945549280fd6cFsD9Z9HxCfG5XCkrPqG0p3Q_F7iSgnhy7bw4QmZJlUBAzIOivUae2lXVStvSGh8j1WCLsSh7hjz6Lk8EGTCziidnNHgfHQyWn2qB7TtixJedyLdxnDPVSzpxiNkbvr_O-C00SSUNy7aI0y4QSosGGp70Wxoy2X25XJjAnw6n9N5ysbWe5ktu_y4OAc1mt7rHyNAK72Blqt_KGlk9r5uWNg%2C%2C",
+      "content_hash": "3375e8772493755e07665ad260f9caf985e6f6a384c935c90b72f6d336143eee",
+      "pages_total": 6,
+      "pages_parsed": 6,
+      "id": "SY-3375e8772493755e07665ad2",
+      "role": "research",
+      "institution_group": "交银国际"
+    },
+    "dbs26": {
+      "key": "dbs26",
+      "title": "Pop Mart International Group Ltd - 1H26 below; fix first, grow later",
+      "provider": "DBS Bank (Hong Kong) / Mavis Hui",
+      "published_at": "2026-08-21",
+      "observation_period": "2026H1评论与2026/2027预测；早于Q3经营公告",
+      "format": "html",
+      "kind": "机构官网公开研究文章；不是已取得完整PDF个股研报",
+      "url": "https://www.dbs.com.hk/treasures/aics/templatedata/article/recentdevelopment/data/en/DBSV/082026/9992_HK_08212026.xml",
+      "content_hash": "68227c48b757c5a52e5147efa5bb8cd321ebd21b046fbe64e2e147072b4f5835",
+      "id": "SY-68227c48b757c5a52e5147ef",
+      "role": "research",
+      "institution_group": "DBS",
+      "title_marker": "1H26 below; fix first, grow later",
+      "date_marker": "21 Aug 2026"
+    },
+    "circana26us": {
+      "key": "circana26us",
+      "title": "US Toy Industry Sales Accelerate in 2026, Circana Reports",
+      "provider": "Circana",
+      "published_at": "2026-06-15",
+      "observation_period": "美国玩具零售追踪样本；2026年1—4月对比2025年同期；非公司订单",
+      "format": "html",
+      "kind": "统计机构官网公开说明；不是完整付费数据库",
+      "url": "https://www.circana.com/post/us-toy-industry-sales-accelerate-in-2026-circana-reports",
+      "content_hash": "58736f03ba79f2dfb3640a679103c9cfe4d634e23374d631a6531a4da28cee15",
+      "id": "SY-58736f03ba79f2dfb3640a67",
+      "role": "industry",
+      "institution_group": "Circana",
+      "title_marker": "US Toy Industry Sales Accelerate in 2026",
+      "date_marker": "June 15, 2026"
+    },
+    "circana26global": {
+      "key": "circana26global",
+      "title": "Circana Reveals Regional Toy Market Dynamics Across Europe, The Americas, and Asia-Pacific",
+      "provider": "Circana",
+      "published_at": "2026-08-10",
+      "observation_period": "2026H1及截至2026年6月的12个月；地区与样本范围按原说明，不是公司份额",
+      "format": "html",
+      "kind": "统计机构官网公开说明；同机构多文不构成多项独立验证",
+      "url": "https://www.circana.com/post/circana-reveals-regional-toy-market-dynamics-across-europe-the-americas-and-asia-pacific",
+      "content_hash": "ec50ea04d1882169aa8ca5ee1b862589d0ce37b10ce5c9879b787b2efe9be75e",
+      "id": "SY-ec50ea04d1882169aa8ca5ee",
+      "role": "industry",
+      "institution_group": "Circana",
+      "title_marker": "Circana Reveals Regional Toy Market Dynamics",
+      "date_marker": "August 10, 2026"
+    },
+    "opss25": {
+      "title": "英国OPSS：仿冒Pop Mart Labubu毛绒玩具召回通告2507-0062",
+      "provider": "英国 Office for Product Safety and Standards",
+      "published_at": "2025-08-18",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+      "key": "opss25",
+      "format": "html",
+      "content_hash": "b321e8ed09bdca918c8d5f7983b174d03b4475b6d8e8363541550ba04fd64e8a",
+      "observation_period": "2025年英国仿冒Labubu召回个案，不是正版召回或公司损失",
+      "kind": "监管机构原文；适用范围有限",
+      "role": "official",
+      "institution_group": "英国 Office for Product Safety and Standards",
+      "title_marker": "Counterfeit Pop Mart Labubu Plush Toys",
+      "date_marker": "18 August 2025"
+    },
+    "samr23": {
+      "title": "盲盒经营行为规范指引（试行）",
+      "provider": "市场监管总局",
+      "published_at": "2023-06-15",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html",
+      "key": "samr23",
+      "format": "html",
+      "content_hash": "9d0904351861f379f9de3d3ba29a39d2b46ed9f8e027adf7c1f17b9c4cfe3ba2",
+      "observation_period": "2023年发布的盲盒规范，适用SKU和后续执行需核对；不是2026新增政策",
+      "kind": "监管机构原文；适用范围有限",
+      "role": "official",
+      "institution_group": "市场监管总局",
+      "title_marker": "盲盒经营行为规范指引",
+      "date_marker": "2023年06月15日"
+    },
+    "interim_announcement26": {
+      "key": "interim_announcement26",
+      "title": "泡泡玛特2026中期业绩公告",
+      "provider": "泡泡玛特（港交所披露）",
+      "published_at": "2026-08-20",
+      "observation_period": "2026H1和2025H1，人民币千元，未经审计；与中报同源不算独立事实",
+      "format": "pdf",
+      "kind": "公司业绩公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000353.pdf",
+      "content_hash": "4d3a04bfaefb0173cd9e1639e8e8d6df3fdf789c261202e28c2cc0c29a01d65e",
+      "role": "official",
+      "institution_group": "泡泡玛特（港交所披露）"
+    },
+    "annual25": {
+      "title": "泡泡玛特2025年报",
+      "provider": "香港交易所公司披露",
+      "published_at": "2026-04-21",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "content_hash": "0900d931d40b535a81173fa4fa97c2b7e6509a438934039093c470f4f5cc58c1",
+      "kind": "公司年报原文；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2025年度；多年度比较按原表，不能当作2026当期表现",
+      "role": "official",
+      "institution_group": "香港交易所公司披露"
+    },
+    "q326": {
+      "title": "泡泡玛特2026年第三季度最新经营更新（未审计）",
+      "provider": "香港交易所公司披露",
+      "published_at": "2026-10-27",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf",
+      "content_hash": "92234424087f455a786558f9a9c6c900573392160a63f4720371b07ee3197490",
+      "kind": "公司官方经营更新全文；初步管理账目，未经审计或审阅；不能当作全年财报；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2026Q3较2025Q3，同比区间、未经审计",
+      "role": "official",
+      "institution_group": "香港交易所公司披露"
+    },
+    "cinda26": {
+      "title": "泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进",
+      "provider": "信达证券",
+      "published_at": "2026-05-13",
+      "url": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+      "content_hash": "0a8b341d547bfae6ab791ec51377a1e2739520c6f589020d552ec26d079a8883",
+      "kind": "公开券商研报原文；机构观点与预测，未独立核验；仅代表报告时点，不替代当前财务数据；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2026Q1观察与2026年5月机构判断，非Q3后观点",
+      "role": "research",
+      "institution_group": "信达证券"
+    },
+    "phillip26": {
+      "title": "POP MART: Concentration and operating cost concerns emerge",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "published_at": "2026-05-13",
+      "url": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "content_hash": "38c0720aa8843c04f0b5aef0e21da76a2d51ea9f97d16c1ce1e9dbc9d1860078",
+      "kind": "公开券商研报原文；机构观点与预测，未独立核验；仅代表报告时点，不替代当前财务数据；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2025实际与2026年5月机构观点，非Q3后观点",
+      "role": "research",
+      "institution_group": "辉立证券 / Phillip Securities (HK)"
+    },
+    "dbs25": {
+      "title": "China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners",
+      "provider": "星展集团研究 / DBS Group Research",
+      "published_at": "2025-08-12",
+      "url": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf",
+      "content_hash": "e12660fedac613e1f8f3b771e5c03c1f42280816f9beb635c1e411852e64eef3",
+      "kind": "公开券商研报原文；机构观点与预测，未独立核验；仅代表报告时点，不替代当前财务数据；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2025H1观察与2H25展望；历史行业观点",
+      "role": "research",
+      "institution_group": "DBS"
+    },
+    "minsheng24": {
+      "title": "泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示",
+      "provider": "民生证券",
+      "published_at": "2024-08-01",
+      "url": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf",
+      "content_hash": "f99a2642a1c0f61779550b7a5ee67908d82cde2cb3d98d33fd6b6acf0fa73e81",
+      "kind": "公开券商研报原文；机构观点与预测，未独立核验；仅代表报告时点，不替代当前财务数据；PDF文字已提取，尚未独立核验",
+      "format": "pdf",
+      "observation_period": "2023年实际与2024年8月历史渠道研究，不当作2026状态",
+      "role": "research",
+      "institution_group": "民生证券"
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-IP",
+      "source_key": "interim26",
+      "page": 7,
+      "quote": "In the first half of 2026, the Group focused its development priorities on \norganisational capability building and management system enhancement, \ncontinued to optimize its organisational structure and functional \narrangements, strengthened middle-office enablement and global synergy, \nand continuously enhanced its organisational operational efficiency and \nglobal management capabilities, laying a solid foundation for long-term \nsound development. During the Reporting Period, the Group recorded a \nrevenue of RMB17,172.9 million, with a year-on-year growth of 23.8%.\nIP Incubation and Operation"
+    },
+    {
+      "id": "E-IP-REVENUE",
+      "source_key": "interim26",
+      "page": 7,
+      "quote": "Among them, THE MONSTERS, Twinkle Twinkle, CRYBABY, DIMOO, \nSKULLPANDA, HIRONO and MOLLY generated revenues of RMB4,454.4 million, \nRMB2,650.0 million, RMB1,632.6 million, RMB1,619.2 million, RMB1,551.2 \nmillion, RMB1,008.9 million and RMB900.6 million, respectively, during the \nReporting Period."
+    },
+    {
+      "id": "E-US",
+      "source_key": "interim26",
+      "page": 12,
+      "quote": "In the Americas market, we continuously advanced the strategic layout \nwith the United States as the core market. We continued to steadily \nexpand our offline channels, broaden our brand coverage and enhance \nthe awareness and influence of our IPs. During the Reporting Period, \nthere was a net increase of 22 physical stores, increasing the number of \nstores from 64 as of 31 December 2025 to 86 as of 30 June 2026."
+    },
+    {
+      "id": "E-STOCK",
+      "source_key": "interim26",
+      "page": 33,
+      "quote": "Our inventories comprise finished goods. Our inventories increased from \nRMB5,472.8 million as of 31 December 2025 to RMB6,101.5 million as of 30 \nJune 2026. This was mainly due to the inventory prepared in advance for \noverseas market expansion. Inventory turnover days increased from 123 days \nin 2025 to 201 days for the six months ended 30 June 2026."
+    },
+    {
+      "id": "E-CASH",
+      "source_key": "interim26",
+      "page": 33,
+      "quote": "Our cash and cash equivalents primarily comprise cash at bank. Cash and \ncash equivalents decreased from RMB13,775.1 million as of 31 December \n2025 to RMB12,442.1 million as of 30 June 2026,"
+    },
+    {
+      "id": "E-COST",
+      "source_key": "interim26",
+      "page": 29,
+      "quote": "Our distribution and selling expenses increased by 23.1% from RMB3,192.6 \nmillion for the first half of 2025 to RMB3,931.1 million for the first half of \n2026, of which, lease-related expenses, employee benefit expenses and \ntransportation and logistics expenses accounted for a significant part."
+    },
+    {
+      "id": "E-PROFIT",
+      "source_key": "interim_announcement26",
+      "page": 2,
+      "quote": "Distribution and selling expenses 4 (3,931,123) (3,192,590)\nGeneral and administrative expenses 4 (926,526) (770,405)\nReversal/(provision) of expected credit loss allowance \n for financial assets, net 2,651 (746)\nOther income 5 302,837 67,232\nOther (losses)/gains-net 6 (688,833) 179,186\nOperating profit 6,724,746 6,043,741"
+    },
+    {
+      "id": "E-ANNOUNCE",
+      "source_key": "interim_announcement26",
+      "page": 2,
+      "quote": "Distribution and selling expenses 4 (3,931,123) (3,192,590)\nGeneral and administrative expenses 4 (926,526) (770,405)"
+    },
+    {
+      "id": "E-Q3",
+      "source_key": "q326",
+      "page": 1,
+      "quote": "Overall revenue (unaudited) for the third quarter of 2026 recorded a period-on-period decrease \nof 45%-50% as compared to the third quarter of 2025, among which, revenue attributed from \noperations in the PRC recorded a period-on-period decrease of 25%-30%, revenue attributed from \noperations in Asia-Pacific 1 recorded a period-on-period decrease of 65%-70%, revenue attributed \nfrom operations in America recorded a period-on-period decrease of 70%-75%, and revenue \nattributed from operations in Europe and other regions recorded a period-on-period decrease of \n50%-55%."
+    },
+    {
+      "id": "E-BOCOM",
+      "source_key": "bocom26",
+      "page": 1,
+      "quote": "我们认为这一放缓是阶段性的"
+    },
+    {
+      "id": "E-PHILLIP",
+      "source_key": "phillip26",
+      "page": 1,
+      "quote": "IP Concentration and Heavy-Asset Expansion Pose \nRisks"
+    },
+    {
+      "id": "E-CINDA",
+      "source_key": "cinda26",
+      "page": 1,
+      "quote": "IP 方面持续推出爆款系列，星星人势能强劲。"
+    },
+    {
+      "id": "E-DBS25",
+      "source_key": "dbs25",
+      "page": 1,
+      "quote": "value-focused sectors are decisively \noutperforming premium discretionary players amid cautious \nconsumer spending."
+    },
+    {
+      "id": "E-MS24",
+      "source_key": "minsheng24",
+      "page": 1,
+      "quote": "出海策略：由近到远，由试到铺。"
+    },
+    {
+      "id": "E-DBS-OPINION",
+      "source_key": "dbs26",
+      "page": null,
+      "quote": "traffic-normalisation story rather than a demand collapse",
+      "anchor": "traffic-normalisation story rather than a demand collapse"
+    },
+    {
+      "id": "E-DBS-CONFLICT",
+      "source_key": "dbs26",
+      "page": null,
+      "quote": "distribution & selling expenses jumped 35.2% y/y to RMB3.9bn",
+      "anchor": "distribution & selling expenses jumped 35.2%"
+    },
+    {
+      "id": "E-INDUSTRY-US",
+      "source_key": "circana26us",
+      "page": null,
+      "quote": "Unit sales increased by +5%, while average selling price (ASP) grew by +7%.",
+      "anchor": "Unit sales increased by +5%"
+    },
+    {
+      "id": "E-INDUSTRY-REGIONS",
+      "source_key": "circana26global",
+      "page": null,
+      "quote": "North America: U.S. and Canada; Latin America: Brazil, Chile, Peru, Mexico; Europe: Belgium, France, Germany, Italy, Netherlands, Spain, UK",
+      "anchor": "North America: U.S. and Canada;"
+    },
+    {
+      "id": "E-INDUSTRY-CN",
+      "source_key": "circana26global",
+      "page": null,
+      "quote": "In China, adult consumers continue to be an important growth cohort,",
+      "anchor": "In China, adult consumers"
+    },
+    {
+      "id": "E-FAKE",
+      "source_key": "opss25",
+      "page": null,
+      "quote": "Product: Counterfeit Pop Mart Labubu Plush Toys",
+      "anchor": "Product: Counterfeit Pop Mart Labubu Plush Toys"
+    },
+    {
+      "id": "E-RULE",
+      "source_key": "samr23",
+      "page": null,
+      "quote": "第二条 在中华人民共和国境内开展盲盒经营，适用本指引。",
+      "anchor": "第二条 在中华人民共和国境内开展盲盒经营，适用本指引。"
+    },
+    {
+      "id": "E-PROTECTION",
+      "source_key": "annual25",
+      "page": 173,
+      "quote": "For overseas intellectual property protection, we have formed a \ndedicated team for overseas brand protection, coordinated with \nlocal operation teams to strictly crack down on counterfeit sales, and \nimplemented graded treatment based on the severity of infringement."
+    }
+  ],
+  "premises": [
+    {
+      "id": "S1",
+      "swot_type": "S",
+      "claim": "公司已商业化运营多个IP；这是多IP经营基础，不能仅凭历史收入认定长期护城河。",
+      "evidence_refs": [
+        "E-IP",
+        "E-IP-REVENUE",
+        "E-CINDA"
+      ],
+      "scope": "2026H1公司披露，2026年5月机构观点单列",
+      "mechanism": "多IP产品和渠道为试验不同内容提供基础；新品能否替代头部贡献仍需持续验证。",
+      "alternative": "爆款仍有偶然性，多个IP有收入不等于每个IP能持续盈利。",
+      "indicator": "分IP同期间收入、毛利和研发投入；新品批次表现",
+      "falsifier": "新IP贡献不能持续或新增投入回报低于预期时收窄判断。"
+    },
+    {
+      "id": "S2",
+      "swot_type": "S",
+      "claim": "公司披露以美国为核心的美洲渠道布局，已有当地线下经营基础；美洲门店数不能全部当作美国门店数。",
+      "evidence_refs": [
+        "E-US",
+        "E-MS24"
+      ],
+      "scope": "2026H1渠道事实；2024历史路径仅作背景",
+      "mechanism": "现有渠道可作为限定地区的小规模需求验证载体，不能把网络扩张直接当作回报。",
+      "alternative": "当地门店经营效率与单位现金回报可能不足，历史进入路径不证明当前效率。",
+      "indicator": "当地同店、成熟店现金成本、加权营业月数及退货",
+      "falsifier": "当地渠道不具备目标品类或新增投入不能覆盖成本时不适用。"
+    },
+    {
+      "id": "S3",
+      "swot_type": "S",
+      "claim": "年报披露的海外品牌保护团队为应对仿冒提供组织基础；不能据此认定维权效果已实现。",
+      "evidence_refs": [
+        "E-PROTECTION"
+      ],
+      "scope": "2025年报披露的组织能力，当前执行效果待补",
+      "mechanism": "组织与当地团队协作可以支持线索核验和正品鉴别；效果须以具体案件和渠道结果验证。",
+      "alternative": "仿冒可能持续，执行成本可能高于收益。",
+      "indicator": "公司公开维权进展、渠道治理及可核对成本",
+      "falsifier": "团队资源或授权不足、执行无法减少相关问题时重新评价。"
+    },
+    {
+      "id": "W1",
+      "swot_type": "W",
+      "claim": "2026H1仍有头部IP收入暴露；同时已有多个IP贡献，不能把集中暴露直接写成孵化失败。",
+      "evidence_refs": [
+        "E-IP-REVENUE",
+        "E-PHILLIP"
+      ],
+      "scope": "2026H1收入结构；辉立2026年5月风险判断单列",
+      "mechanism": "若头部IP需求下降而其他IP不能替代，收入可能受影响；Q3总收入下降不能直接归因为某个IP。",
+      "alternative": "新IP与跨品类经营可能分散风险，仍缺同期间IP变化与利润贡献。",
+      "indicator": "分IP同期间收入、组合利润、退货与库存",
+      "falsifier": "当同期间资料显示其他IP已形成可持续替代，集中风险判断应收窄。"
+    },
+    {
+      "id": "W2",
+      "swot_type": "W",
+      "claim": "中报披露库存余额增加及周转指标变化，需关注资金占用；半年与全年周转天数不直接计算恶化百分比。",
+      "evidence_refs": [
+        "E-STOCK",
+        "E-CASH",
+        "E-DBS-OPINION"
+      ],
+      "scope": "存量2026-06-30对比2025-12-31；周转天数半年与全年分列",
+      "mechanism": "备货占用资金，是否过量取决于地区、SKU、销售与库龄匹配。",
+      "alternative": "公司解释为海外扩张备货；现金缓冲仍在，不能据此推断流动性危机或所有库存滞销。",
+      "indicator": "同期间库存、库龄、减值、经营现金流与地区SKU消化",
+      "falsifier": "如果可比期间库存健康消化且未靠大幅折价，压力判断应减弱。"
+    },
+    {
+      "id": "O1",
+      "swot_type": "O",
+      "claim": "美国玩具零售追踪显示2026年前四个月销量与均价增长，可研究当地收藏需求；不等于公司订单增长。",
+      "evidence_refs": [
+        "E-INDUSTRY-US",
+        "E-INDUSTRY-REGIONS"
+      ],
+      "scope": "2026年1—4月美国样本；地区定义单列",
+      "mechanism": "外部需求为已覆盖美国的相关产品提供待检验机会，但品类、渠道和客户匹配不能省略。",
+      "alternative": "行业样本可能主要由其他品类或授权品牌驱动。",
+      "indicator": "美国相关品类终端销售、可比客群与公司当地渠道表现",
+      "falsifier": "目标品类、客群或渠道不匹配时不能传导到本公司。"
+    },
+    {
+      "id": "O2",
+      "swot_type": "O",
+      "claim": "行业机构指出中国成人客群是重要增长群体；是否对应本公司的具体品类和付费客户仍待核对。",
+      "evidence_refs": [
+        "E-INDUSTRY-CN"
+      ],
+      "scope": "2026年8月公开行业说明；逐项趋势期间与样本须核对",
+      "mechanism": "成人收藏需求可作为检验公司中国业务机会的方向，不能由注册会员总量推导获客成本或留存。",
+      "alternative": "成人消费偏好可能流向其他IP与品类。",
+      "indicator": "同品类消费调研、付费活跃、同批次留存和订单频次",
+      "falsifier": "行业需求不能匹配公司品类或实际购买时不能保留机会推论。"
+    },
+    {
+      "id": "T1",
+      "swot_type": "T",
+      "claim": "英国监管曾召回仿冒Labubu毛绒玩具；它是仿冒渠道风险线索，不是正版产品召回或公司损失。",
+      "evidence_refs": [
+        "E-FAKE"
+      ],
+      "scope": "2025年英国个案；不能改写为2026新事件",
+      "mechanism": "仿冒可能混淆正品识别，但传导至公司收入、声誉或成本需要独立资料。",
+      "alternative": "事件对象是仿冒品，正品影响可能有限。",
+      "indicator": "公司维权、消费者识别、当地正品渠道投诉与成本",
+      "falsifier": "缺乏公司暴露或影响证据时不得宣称损失已经发生。"
+    },
+    {
+      "id": "T2",
+      "swot_type": "T",
+      "claim": "盲盒规范对境内相关经营施加约束；不能把2023指引写成2026新增监管，也不能泛化到全部产品。",
+      "evidence_refs": [
+        "E-RULE"
+      ],
+      "scope": "2023发布的境内盲盒经营指引；具体SKU适用和后续修订待核对",
+      "mechanism": "只有受定义覆盖的随机销售业务，才应逐项核对公示与消费者保护义务。",
+      "alternative": "不同产品和销售方式的适用性不同，合规支出未量化。",
+      "indicator": "规则适用SKU、概率公示、消费者投诉及后续正式修订",
+      "falsifier": "不属于规则覆盖范围的SKU不能据此认定受限。"
+    }
+  ],
+  "actions": [
+    {
+      "tows_type": "SO",
+      "claim": "若已核实美国现有渠道覆盖相关收藏品类，可在现有渠道做有限需求验证，再决定增量投入。",
+      "strategy_refs": [
+        "S2",
+        "O1"
+      ],
+      "evidence_refs": [
+        "E-US",
+        "E-INDUSTRY-US"
+      ],
+      "status": "reviewable_candidate",
+      "scope": "按前提的地区、业务及期间分别核对；未来行动及效果均非已实现事实",
+      "company_action": "限定现有渠道及匹配SKU，小批量测试，先设预算与退出条件。",
+      "investor_action": "核对美国相关品类及可比渠道表现；不以全行业增速直接上调公司预测。",
+      "cost": "测试、履约和机会成本；阈值须另经预算确认，不编具体数值。",
+      "missing": "",
+      "mechanism": "现有渠道与当地需求匹配是必要条件；单次试验不能证明可规模化。",
+      "indicator": "同渠道净增订单、退货、贡献利润及新增投入",
+      "falsifier": "需求无法匹配SKU或增量贡献不能覆盖成本时停止。",
+      "alternative": "观察到的购买可能来自促销或渠道转移，而不是新增需求。"
+    },
+    {
+      "tows_type": "ST",
+      "claim": "若仿冒事件在当地造成识别混淆，可用已有品牌保护团队做线索分级和正品鉴别的小规模行动。",
+      "strategy_refs": [
+        "S3",
+        "T1"
+      ],
+      "evidence_refs": [
+        "E-PROTECTION",
+        "E-FAKE"
+      ],
+      "status": "reviewable_candidate",
+      "scope": "按前提的地区、业务及期间分别核对；未来行动及效果均非已实现事实",
+      "company_action": "先核实当地授权及事件，再做渠道鉴别和维权试验。",
+      "investor_action": "跟踪公司公开案件与正品渠道反馈，不能把仿冒召回记成正版质量事故。",
+      "cost": "法律、人员与渠道协作成本，效果不可预设。",
+      "missing": "",
+      "mechanism": "组织能力直接对应仿冒识别问题；收入改善仍需单独证明。",
+      "indicator": "可核对案件处理、正品误认与相关成本",
+      "falsifier": "事件与公司无实际暴露或行动成本超过效果时收窄。",
+      "alternative": "仿冒治理可能不改变真实正品需求。"
+    },
+    {
+      "tows_type": "WO",
+      "claim": "待核实库存中存在美国相关收藏SKU及可执行调拨后，才可研究以现有需求窗口消化库存的有限试验。",
+      "strategy_refs": [
+        "W2",
+        "O1"
+      ],
+      "evidence_refs": [
+        "E-STOCK",
+        "E-INDUSTRY-US"
+      ],
+      "status": "bridge_pending",
+      "scope": "按前提的地区、业务及期间分别核对；未来行动及效果均非已实现事实",
+      "company_action": "先取得SKU、地区与库龄匹配，再评估调拨和采购节奏；资料未齐不启动。",
+      "investor_action": "等待地区与品类库存披露，不能用美国行业增长解释集团全部库存。",
+      "cost": "调拨、运输、折价、渠道冲突与错失销售。",
+      "missing": "缺少同地区、同品类的库存与终端需求对应关系，以及可用调拨和履约成本。",
+      "mechanism": "集团库存与美国玩具样本尚不能直接相接，保留可检验候选，不计为已形成策略。",
+      "indicator": "匹配SKU库存去化、净售价、贡献现金与运输成本",
+      "falsifier": "库存地区/品类不匹配或成本不可覆盖时放弃。",
+      "alternative": "库存增加可能是合理备货，行业增长也可能不涉及本公司商品。"
+    },
+    {
+      "tows_type": "WT",
+      "claim": "待核实头部IP相关SKU确属规则覆盖的随机销售业务后，再研究合规核查与该业务集中暴露控制。",
+      "strategy_refs": [
+        "W1",
+        "T2"
+      ],
+      "evidence_refs": [
+        "E-IP-REVENUE",
+        "E-RULE"
+      ],
+      "status": "bridge_pending",
+      "scope": "按前提的地区、业务及期间分别核对；未来行动及效果均非已实现事实",
+      "company_action": "核清受约束SKU和渠道，评估采购与产品组合调整的代价；不把全部头部IP收入视为盲盒收入。",
+      "investor_action": "跟踪具体SKU规则适用与相关收入占比，避免把头部IP集中度和监管暴露直接等同。",
+      "cost": "审核、组合调整、库存及潜在销售损失。",
+      "missing": "缺少头部IP收入中受规则覆盖SKU的占比、对应库存和可替代贡献；仅有集团IP收入和原则性规则不足。",
+      "mechanism": "必须先建立同一业务暴露，不能以通用合规措施声称已降低IP依赖。",
+      "indicator": "规则覆盖收入、同业务库存和其他IP可替代贡献",
+      "falsifier": "SKU不受该规则覆盖，或调整没有降低相应暴露时放弃。",
+      "alternative": "监管可能只影响部分销售形式，IP集中本身也不证明发生违规。"
+    }
+  ],
+  "topics": [
+    {
+      "id": "ip",
+      "title": "IP竞争力与集中暴露",
+      "verdict": "有限支持，持续性待检验",
+      "facts": "H1报告有多个IP收入贡献；同时保留头部IP暴露。",
+      "support": "信达5月关注新品与IP推进，交银5月仍支持平台化路径。",
+      "counter": "辉立5月提示集中与扩张成本风险；这些都不是Q3后的最新评级。",
+      "judgment": "已有多IP经营基础，但还不能认定它足以抵消头部波动；Q3收入下行不直接归因某个IP。",
+      "conditions": "比较同期间分IP收入与利润，核对投入和新品批次。",
+      "watch": "分IP同期间贡献、产品回报与现金兑现",
+      "fact_refs": [
+        "E-IP",
+        "E-IP-REVENUE"
+      ],
+      "support_refs": [
+        "E-CINDA",
+        "E-BOCOM"
+      ],
+      "counter_refs": [
+        "E-PHILLIP",
+        "E-Q3"
+      ]
+    },
+    {
+      "id": "overseas",
+      "title": "海外渠道与真实需求",
+      "verdict": "解释存在分歧",
+      "facts": "公司披露以美国为核心的美洲布局；Q3整体及多个地区收入同比下降。",
+      "support": "星展8月文章倾向于流量正常化解释；民生2024报告只提供历史进入路径。",
+      "counter": "Q3更新晚于上述研究；更早行业增长与公司后来下行并非同期间同品类证据。",
+      "judgment": "保留需求、渠道和基数等解释，不以单一机构观点确认需求健康或需求坍塌。",
+      "conditions": "必须补足同季度、同地区、同渠道的可比数据。",
+      "watch": "当地终端、同店、退货、库存和门店经营期",
+      "fact_refs": [
+        "E-US",
+        "E-Q3"
+      ],
+      "support_refs": [
+        "E-DBS-OPINION",
+        "E-MS24"
+      ],
+      "counter_refs": [
+        "E-INDUSTRY-US"
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "成本、库存与来源冲突",
+      "verdict": "口径冲突未解，数值不采纳",
+      "facts": "公司8月公告及9月中报列示H1销售费用3,931,123千元、上年3,192,590千元；中报说明同比23.1%。",
+      "support": "星展文章的流量正常化解释可作为待验证的另一种解释。",
+      "counter": "星展官网文章将销售费用增幅写为35.2%；尚未找到能解释此差异的明确重分类或调整口径。",
+      "judgment": "该冲突字段不采纳为财务事实；经营利润变化还需拆分毛利组合、费用及其他损益，不能全部归因为门店固定成本。",
+      "conditions": "同期间、同合并范围、同列报基础对账；半年与全年周转天数分列。",
+      "watch": "公司报表、库龄、存货减值、现金流和费用性质",
+      "fact_refs": [
+        "E-COST",
+        "E-PROFIT",
+        "E-ANNOUNCE",
+        "E-STOCK"
+      ],
+      "support_refs": [
+        "E-DBS-OPINION"
+      ],
+      "counter_refs": [
+        "E-DBS-CONFLICT"
+      ]
+    },
+    {
+      "id": "customers",
+      "title": "客户与外部需求",
+      "verdict": "行业机会有背景，传导待补",
+      "facts": "Circana美国样本显示年初销量及均价上升；8月公开说明提及中国成人增长客群。",
+      "support": "独立行业背景可帮助设计地区与品类需求验证。",
+      "counter": "行业样本不是公司订单，注册会员不是付费活跃或跨年留存；2025行业展望也不能当作2026结果。",
+      "judgment": "O类保留有限外部需求方向，不能据此计算公司份额、客户终身价值或直接外推收入。",
+      "conditions": "地域、品类、观察窗口和付费客户集合一致。",
+      "watch": "同品类购买频次、订单、付费活跃及批次留存",
+      "fact_refs": [
+        "E-INDUSTRY-US",
+        "E-INDUSTRY-CN"
+      ],
+      "support_refs": [
+        "E-INDUSTRY-REGIONS"
+      ],
+      "counter_refs": [
+        "E-DBS25"
+      ]
+    },
+    {
+      "id": "newbusiness",
+      "title": "新业务、竞争与治理边界",
+      "verdict": "回报证据仍不足",
+      "facts": "公司仍在扩展渠道与IP相关业务，但新增业务收入不等于回报。",
+      "support": "交银历史研究支持平台化经营路径。",
+      "counter": "辉立提示扩张成本风险；合规与仿冒材料各有特定适用范围。",
+      "judgment": "新业务需要单列投入、经营贡献和资本回收；不由集团毛利率替代门店或项目UE。",
+      "conditions": "先取得项目或同业务口径的收入、现金成本、资本支出和经营期。",
+      "watch": "项目现金流、投入回报、退出成本及执行记录",
+      "fact_refs": [
+        "E-US",
+        "E-COST"
+      ],
+      "support_refs": [
+        "E-BOCOM"
+      ],
+      "counter_refs": [
+        "E-PHILLIP",
+        "E-RULE",
+        "E-FAKE"
+      ]
+    }
+  ],
+  "source_limits": [
+    "本轮为固定、已逐项核对的泡泡玛特资料包，不是全市场或全机构实时研报发现；不按机构数量投票。",
+    "券商研究资料6份、研究机构去重5家：5份PDF与1篇官网公开研究文章；星展两篇不算两家，转载与中英文同报告不重复计数。",
+    "公司8月业绩公告与9月中报为同一H1事实来源；多个机构复述同一财报不构成多项独立事实证明。",
+    "星展2026网页部分费用数值与公司同期披露有未解释差异，冲突字段不采纳；未认定其全部观点失效。",
+    "2024/2025历史研究保留用于背景，与2026Q1、H1、Q3分列，旧预测不伪装成当前共识或已实现值。",
+    "慧博/迈博交银2026-08-21报告本轮只核到目录摘要，未取得全文，不纳入证据；高盛等受限完整研报未接入、未采购。",
+    "原文与指纹可核对不代表研究推论或行动效果已经独立证实；WO、WT桥接未齐，不计入可审阅策略。"
+  ]
+}

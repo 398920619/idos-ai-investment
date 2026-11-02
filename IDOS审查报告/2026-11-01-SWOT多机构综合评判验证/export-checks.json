@@ -1,0 +1,63 @@
+{
+  "report.html": {
+    "bytes": 110074,
+    "sha256": "9b3986b6d4c73bcbc8ee2828854fae1fc28aa0b2b334afa12fc808c18196cadd",
+    "checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "口径冲突未解": true,
+      "35.2%": true,
+      "23.1%": true,
+      "同地区": true,
+      "2026-10-30": true,
+      "123.54": true,
+      "E-DBS-CONFLICT": true
+    },
+    "source_urls": 0
+  },
+  "report-full.html": {
+    "bytes": 218838,
+    "sha256": "9bac2b4a7f5070c8ba14c70888ac251854618431229aa2bc1c3d3671e527e2a1",
+    "checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "口径冲突未解": true,
+      "35.2%": true,
+      "23.1%": true,
+      "同地区": true,
+      "2026-10-30": true,
+      "123.54": true,
+      "E-DBS-CONFLICT": true
+    },
+    "source_urls": 10
+  },
+  "report.docx": {
+    "bytes": 259074,
+    "sha256": "d0f3dfb5736e5bf92a9f05cc9c9803ffbf4178344347e6c7062e2d64f28749c7",
+    "checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "口径冲突未解": true,
+      "35.2%": true,
+      "23.1%": true,
+      "同地区": true,
+      "2026-10-30": true,
+      "123.54": true,
+      "E-DBS-CONFLICT": true
+    },
+    "source_urls": 0
+  },
+  "pdf_pages": 30,
+  "report.pdf": {
+    "bytes": 322889,
+    "sha256": "b8b47895fd6184ecd36c3306c87b1e387314fcfae1db9934c45bdab280b9d4e8",
+    "checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "口径冲突未解": true,
+      "35.2%": true,
+      "23.1%": true,
+      "同地区": true,
+      "2026-10-30": true,
+      "123.54": true,
+      "E-DBS-CONFLICT": true
+    },
+    "source_urls": 0
+  }
+}

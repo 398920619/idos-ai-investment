@@ -28,7 +28,11 @@ def _report(code, version=None):
 def defaults(code: str = '', report_version: str = None):
     try:
         report = _report(code, report_version)
+        from business_sources import for_report
+        company=(report or {}).get('company') or {};stock=((report or {}).get('snapshot') or {}).get('stock') or {}
         return {'input': engine.default_input(code, report), 'reference_facts': engine.reference_facts(report),
+                'draft_context':{'financial_period':company.get('report_date') or '', 'financial_currency':stock.get('financial_currency') or stock.get('reporting_currency') or ''},
+                'operating_references':for_report(report),
                 'canvas_questions': {k: {'title': v[0], 'question': v[1]} for k, v in engine.CANVAS.items()},
                 'ai_called': False, 'note': '初始材料来自已保存报告；不自动填充缺失的单店/客户数据，不联网或调用AI'}
     except ValueError as exc:

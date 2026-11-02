@@ -1,0 +1,486 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "601939"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 660fa5d08e
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 7 个版本"
+    - option "宁德时代 · 300750 · 3 个版本"
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本" [selected]
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-29 10:24:23（北京时间） · 仍有缺口 · 660fa5d08e" [selected]
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-29 10:24:23（北京时间） · 660fa5d08e
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "建设银行（601939）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-29 10:24:23（北京时间） · 行情 CNY / 估值 CNY
+- paragraph: 保存的历史研究快照，观点仍须审阅。
+- paragraph: 正文 1/8 章已有论点 · 策略 0/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: 需要明确可证伪的核心判断，以及支持和反对它的材料。
+  - listitem: 收入来自哪些客户、产品和合同？利润由销量、价格还是服务贡献？
+  - listitem: 竞争优势对应什么可观测证据：成本、技术、转换成本还是渠道？
+- paragraph: 其余 5 项见下方各章研究问题和执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 CNY；每股估值 CNY/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-29 10:23:12。未记录汇率依据时，不自行换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 收入来自哪些客户、产品和合同？利润由销量、价格还是服务贡献？
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 竞争优势对应什么可观测证据：成本、技术、转换成本还是渠道？
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 列出最强反对论点、传导路径、最先出现的指标和论点失效条件。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- status: 已绑定所选公司与报告版本。资料线索与研究假设须核对；打开不调用 AI。
+- status: 未保存输入仅在本标签页暂存，需手动保存为经营版本；草稿不是已核验数据。
+- text: 经营研究版本
+- combobox "经营研究版本":
+  - option "新建经营研究（未保存）" [selected]
+- heading "经营模型待计算" [level=3]
+- paragraph: 本公司为金融机构。订单式 UE 与普通产品市场测算不适用；可展开“修改研究假设”研究商业画布，量化需净息差、信用成本和资本占用模型。
+- generic "修改研究假设 · 商业画布、三个 UE 与市场规模" [active]
+- paragraph: 已有财报截止日：2025-12-31；具体经营期间须另行填写，财报截止日不能替代销量/成本覆盖期间
+- paragraph: 本公司属于金融机构：订单式 UE 与普通产品市场测算不适用；画布可研究，数值分析需要净息差、信用成本和资本占用的专用模型。
+- generic "所选报告的集团财务参考值（不代替单位经济输入）"
+- generic: 计算币种
+- textbox "计算币种":
+  - /placeholder: 填写依据或保留研究缺口
+  - text: CNY
+- generic: 经济单位（例如：单店每月的订单）
+- textbox "经济单位（例如：单店每月的订单）":
+  - /placeholder: 填写依据或保留研究缺口
+- generic: 当前研究期间
+- textbox "当前研究期间":
+  - /placeholder: 填写依据或保留研究缺口
+- paragraph: 不同经营阶段可以选不同期间，但必须使用同一经济单位与币种。零售交易量不得用集团利润率替代；盈亏平衡解是条件阈值。
+- generic "一 · 商业模式画布：九项可核验问题"
+- paragraph: 需要改变模型定义时，先调整研究假设再核对结果。此工作区不把单位经营利润直接当作公司 FCFF，不会自动改变所选报告的估值。
+- button "计算并检查假设"
+- button "计算并保存经营版本"
+- paragraph: UE采用现金经营成本口径，期间经营利润不等同财报营业利润；期间经营现金近似不是完整FCFF，静态回本期不含完整现金时序。集团财务仅供参考，不代替单店、单客输入。主报告导出经营摘要；完整报告包含画布、输入、公式与来源。
+- button "导出含经营模型 HTML" [disabled]
+- button "导出含经营模型 PDF" [disabled]
+- button "导出含经营模型 Word" [disabled]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要明确可证伪的核心判断，以及支持和反对它的材料。
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 收入来自哪些客户、产品和合同？利润由销量、价格还是服务贡献？
+  - paragraph: 分部是否包含金融业务、合营投资或内部交易？集团估值是否需要拆分？
+  - paragraph: 拆解销量×单价、产品结构、地区和毛利率；列出缺失分部数据。
+  - paragraph: 需要同期间的产品、地区、渠道与量价拆分，检验增长是否可持续。
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 竞争优势对应什么可观测证据：成本、技术、转换成本还是渠道？
+  - paragraph: 产能、需求和价格处于什么阶段？哪些竞争者会破坏利润？
+  - paragraph: 需要实名可比公司、相同期间和口径，比较产品、价格、客户行为及资本回报。
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 董事长、CEO、CFO及任期
+  - paragraph: 持股、激励、稀释与利益冲突
+  - paragraph: 历史承诺与实际兑现
+  - paragraph: 并购、回购、分红和扩产回报
+  - paragraph: 关联交易、审计与披露
+  - paragraph: 核心人员变动与接班梯队
+  - paragraph: 人才培养和创始人依赖
+  - paragraph: 需要人物经历与任期、重大决策、投入、事后结果和失败纠错记录。
+  - paragraph: 需要区分管理层贡献与行业景气，不能由持股比例或职位推断能力。
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 计算
+  - heading "经营现金流减资本支出为 2,077,678,000,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 期间：2025-12-31
+  - generic "其余 3 条研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2025-12-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "5.7e+11"
+    - generic: "1.1e+12"
+    - generic: "1.7e+12"
+    - generic: "2.3e+12"
+    - generic: 合并净利润
+    - generic "合并净利润 339,790,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 2,101,242,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 23,564,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - paragraph: 其余 2 条材料见原始核验附录。
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 需要原文、政策状态与生效日期，以及公司实际业务暴露；政策目录不构成公司影响证据。
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 尚未形成有来源的判断
+  - heading "各模型情景 · CNY/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位CNY/股":
+    - generic: "0"
+    - generic: "10"
+    - generic: "20"
+    - generic: "30"
+    - generic: "40"
+    - generic: PB-ROE
+    - generic "PB-ROE · 悲观 8.89 CNY/股"
+    - generic "PB-ROE · 基准 13.31 CNY/股"
+    - generic "PB-ROE · 乐观 18.99 CNY/股"
+    - generic "PB-ROE · 极端压力 2.46 CNY/股"
+    - generic: RIM
+    - generic "RIM · 悲观 8.84 CNY/股"
+    - generic "RIM · 基准 13.25 CNY/股"
+    - generic "RIM · 乐观 18.92 CNY/股"
+    - generic "RIM · 极端压力 2.42 CNY/股"
+    - generic: DDM
+    - generic "DDM · 悲观 4.16 CNY/股"
+    - generic "DDM · 基准 6.36 CNY/股"
+    - generic "DDM · 乐观 9.51 CNY/股"
+    - generic "DDM · 极端压力 1.44 CNY/股"
+    - generic: PE
+    - generic "PE · 悲观 16.58 CNY/股"
+    - generic "PE · 基准 25.91 CNY/股"
+    - generic "PE · 乐观 37.31 CNY/股"
+    - generic "PE · 极端压力 4.15 CNY/股"
+    - generic: PEG
+    - generic "PEG · 悲观 12.44 CNY/股"
+    - generic "PEG · 基准 19.43 CNY/股"
+    - generic "PEG · 乐观 27.98 CNY/股"
+    - generic "PEG · 极端压力 3.11 CNY/股"
+    - generic: PB
+    - generic "PB · 悲观 10.59 CNY/股"
+    - generic "PB · 基准 13.24 CNY/股"
+    - generic "PB · 乐观 15.89 CNY/股"
+    - generic "PB · 极端压力 5.3 CNY/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PB-ROE
+      - generic: 基准 13.31 CNY/股
+    - paragraph:
+      - strong: RIM
+      - generic: 基准 13.25 CNY/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 6.36 CNY/股
+    - paragraph:
+      - strong: PE
+      - generic: 基准 25.91 CNY/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 19.43 CNY/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 13.24 CNY/股
+  - paragraph: 虚线为同币种现价 11.95 CNY/股。
+  - generic "查看逐情景数值"
+  - paragraph: 未绘制：DCF（金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型）；EV/EBITDA（金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型）
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PB-ROE · CNY" [selected]
+    - option "RIM · CNY"
+    - option "DDM · CNY"
+    - option "PE · CNY"
+    - option "PEG · CNY"
+    - option "PB · CNY"
+  - heading "PB-ROE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（CNY）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化CNY":
+    - generic: "-2"
+    - generic: "-0.82"
+    - generic: "0.09"
+    - generic: "1"
+    - generic: "2"
+    - generic: 可持续 ROE
+    - generic: +1个百分点
+    - generic "可持续 ROE +1个百分点：每股差额 1.66 CNY"
+    - generic: "+1.66"
+    - generic: 股权资本成本
+    - generic: +1个百分点
+    - generic "股权资本成本 +1个百分点：每股差额 -1.48 CNY"
+    - generic: "-1.48"
+    - generic: 永续增长率
+    - generic: +1个百分点
+    - generic "永续增长率 +1个百分点：每股差额 0.01 CNY"
+    - generic: "+0.01"
+  - generic "查看参数与重算数值"
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-29
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: PB-ROE
+  - strong: "13.31"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: RIM
+  - strong: "13.25"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "6.36"
+  - generic: CNY / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PE
+  - strong: "25.91"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PEG
+  - strong: "19.43"
+  - generic: CNY / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "13.24"
+  - generic: CNY / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（2 项）"
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "PB-ROE · 股权资本成本 9% → 15.21 CNY/股 10% → 13.31 CNY/股 11% → 11.83 CNY/股 11.95 CNY/股":
+        - cell "PB-ROE · 股权资本成本"
+        - cell "9% → 15.21 CNY/股"
+        - cell "10% → 13.31 CNY/股"
+        - cell "11% → 11.83 CNY/股"
+        - cell "11.95 CNY/股"
+      - row "RIM · 股权资本成本 9% → 15.14 CNY/股 10% → 13.25 CNY/股 11% → 11.78 CNY/股 11.95 CNY/股":
+        - cell "RIM · 股权资本成本"
+        - cell "9% → 15.14 CNY/股"
+        - cell "10% → 13.25 CNY/股"
+        - cell "11% → 11.78 CNY/股"
+        - cell "11.95 CNY/股"
+      - row "DDM · 股权资本成本 9% → 7.3 CNY/股 10% → 6.36 CNY/股 11% → 5.63 CNY/股 11.95 CNY/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 7.3 CNY/股"
+        - cell "10% → 6.36 CNY/股"
+        - cell "11% → 5.63 CNY/股"
+        - cell "11.95 CNY/股"
+      - row "PE · 参考市盈率 15倍 → 19.43 CNY/股 20倍 → 25.91 CNY/股 25倍 → 32.39 CNY/股 11.95 CNY/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 19.43 CNY/股"
+        - cell "20倍 → 25.91 CNY/股"
+        - cell "25倍 → 32.39 CNY/股"
+        - cell "11.95 CNY/股"
+      - row "PEG · 参考 PEG 0.75倍 → 14.57 CNY/股 1倍 → 19.43 CNY/股 1.25倍 → 24.29 CNY/股 11.95 CNY/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 14.57 CNY/股"
+        - cell "1倍 → 19.43 CNY/股"
+        - cell "1.25倍 → 24.29 CNY/股"
+        - cell "11.95 CNY/股"
+      - row "PB · 参考市净率 0.75倍 → 9.93 CNY/股 1倍 → 13.24 CNY/股 1.25倍 → 16.55 CNY/股 11.95 CNY/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 9.93 CNY/股"
+        - cell "1倍 → 13.24 CNY/股"
+        - cell "1.25倍 → 16.55 CNY/股"
+        - cell "11.95 CNY/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - paragraph: 比较同一预测年度的收入、利润、估值假设和报告日期，禁止把评级平均当共识。
+  - paragraph: 区分论证质量与事后收益；用已到期预测检验误差，不使用未来信息。
+  - paragraph: 需要可核对的参数、财务期间、币种与适用性；不同方法不能简单平均为目标价。
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 尚未形成有来源的判断
+  - generic "下一步研究问题"
+  - paragraph: 列出最强反对论点、传导路径、最先出现的指标和论点失效条件。
+  - paragraph: 需要最强替代解释、可观察指标、复核日期和明确失效条件。
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 尚未完成此项研究 0条": S · 0条
+- button "W 尚未完成此项研究 0条": W · 0条
+- button "O 尚未完成此项研究 0条": O · 0条
+- button "T 尚未完成此项研究 0条": T · 0条
+- button "SO 尚未完成此项研究 0条": SO · 0条
+- button "WO 尚未完成此项研究 0条": WO · 0条
+- button "ST 尚未完成此项研究 0条": ST · 0条
+- button "WT 尚未完成此项研究 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的S观点；不能据此认定公司没有此类因素。
+- heading "W · 劣势" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的W观点；不能据此认定公司没有此类因素。
+- heading "O · 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的O观点；不能据此认定公司没有此类因素。
+- heading "T · 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的T观点；不能据此认定公司没有此类因素。
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的SO观点；不能据此认定公司没有此类因素。
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的WO观点；不能据此认定公司没有此类因素。
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的ST观点；不能据此认定公司没有此类因素。
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 尚未完成此项研究 · 0 条
+- paragraph: 本保存版本没有形成可展示的WT观点；不能据此认定公司没有此类因素。
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 dc9c13f8fb23d375f81a0096b09cfaaa8c4b3f37951dd336ab5fa6e73455c9ab；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

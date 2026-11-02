@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-01",
+  "scope": "报告深度、完整阅读和出处链；不是全站全功能重测",
+  "version": "b539537398c291ba2253c358edde04caa592fa6fc6031598a30b9b9fab4dc40c",
+  "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=b539537398c291ba2253c358edde04caa592fa6fc6031598a30b9b9fab4dc40c#report-core",
+  "new_observations": 21,
+  "chapter_observations_before": 24,
+  "chapter_observations_after": 45,
+  "automated": {
+    "backend": 879,
+    "frontend": 454,
+    "upgrade": 28,
+    "passed": 1361,
+    "failed": 0
+  },
+  "browser": {
+    "actual": 26,
+    "passed": 26,
+    "failed": 0,
+    "blocked": 0
+  },
+  "ai_requests": 0,
+  "remaining": [
+    {
+      "priority": "P2",
+      "issue": "PDF敏感性对照表仍以Markdown文本显示",
+      "impact": "数据和参数一致，但PDF的敏感性表不如Word表格易读。既有排版行为，本轮没有改动PDF渲染器。",
+      "evidence": "pdf-final-render/page-19.png"
+    },
+    {
+      "priority": "证据缺口",
+      "issue": "WO、WT仍未通过原有核验",
+      "impact": "保留6/8类已有论点；新增原文定位不等于策略推论成立，本轮没有降低门槛或重跑AI。",
+      "evidence": "D20-dom.txt"
+    },
+    {
+      "priority": "资料更新",
+      "issue": "2026中报财务衔接、后续实际分红与资本配置回报尚未在本批完整补齐",
+      "impact": "财务与估值保持原2025年度快照；2026Q3只作为单列期间的未审计经营观察。应另建经过完整核对的财务新快照。",
+      "evidence": "preservation-checks.json"
+    },
+    {
+      "priority": "来源扩展",
+      "issue": "自动发现最新全市场报告及更多公司的行业专属资料尚未实现",
+      "impact": "本轮对4份已知公开券商全文作实际网络与指纹检查；不是全市场实时扫描，不保证渠道永久可用。深度资料包仅适配09992/2025年度/CNY，其他公司入口禁用。",
+      "evidence": "D02-dom.txt"
+    },
+    {
+      "priority": "资料缺口",
+      "issue": "同口径同行成交价、客户批次留存、CAC/LTV、门店加权营业期、成熟店现金成本仍缺可靠披露",
+      "impact": "不能由年末门店数与全年收入硬算单店UE，不能把年度复购率当跨年留存；付费或受限国际机构研报未接入。",
+      "evidence": "D11-dom.txt"
+    }
+  ],
+  "financial_snapshot_unchanged": true,
+  "valuation_unchanged": true,
+  "source_documents_used_by_new_pack": 5,
+  "live_broker_pdfs_checked": 4
+}

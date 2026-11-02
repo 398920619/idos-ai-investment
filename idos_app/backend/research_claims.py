@@ -104,7 +104,7 @@ def _draft(pack,collection,run):
     deep=collection.get('_request',{}).get('research_mode')=='deep'
     groups=([SECTIONS[1:3],[SECTIONS[3]],[SECTIONS[4]],[SECTIONS[5]],[SECTIONS[6]], [SECTIONS[8],SECTIONS[10],SECTIONS[12],'市场、政策与业务传导']] if deep else [SECTIONS[1:6],[SECTIONS[6],SECTIONS[8],SECTIONS[10],SECTIONS[12],'市场、政策与业务传导']])
     for n,group in enumerate(groups):
-        batch=run.call('analysis_'+str(n),'经营研究' if n==0 else '财务、市场与政策研究',POLICY+methodology_prompt(group)+'只输出JSON claims数组，最多十条；每个有材料的指定章节一至两条。不输出SWOT/TOWS。'
+        batch=run.call('analysis_'+str(n),'经营研究' if n==0 else '财务、市场与政策研究',POLICY+methodology_prompt(group)+'只输出JSON claims数组，最多十条。按重要性覆盖各章节不同子问题，材料充分的关键章节可写三至四条，各条须有独立观察内容与原文；材料不足就少写，不设最低条数，不为填满凑数。不输出SWOT/TOWS。'
             'claim采用定性研究表达，不写年份、年龄、任期数字、金额、百分数或中文数量；具体数值保留在连续supporting_quote与已有计算卡中，不换算单位、不在claim重复报告年份。'
             '每条只引用一段完整连续原文，不能将跨页事实拼接为摘录。人物简历只是背景，优先讨论有具体事件和经营结果的决策；没有事件材料就明确缺口，不用职位代替能力评价。',
             json.dumps({'company':pack['identity'],'allowed_sections':group,'management_topics':MANAGEMENT,'research_context':context,'documents':chapter_materials(list(by_id.values()),group)},ensure_ascii=False),

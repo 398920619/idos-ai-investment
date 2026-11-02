@@ -1,0 +1,24 @@
+{
+  "changed_existing_files": [
+    "idos_app/backend/report_center.py",
+    "idos_app/backend/strategy_research.py",
+    "idos_app/backend/report_reader.py",
+    "idos_app/static/index.html",
+    "idos_app/static/report-workspace.js",
+    "idos_app/static/reports.html",
+    "idos_app/static/report-workspace.css",
+    "idos_app/static/tests/report-workspace.test.cjs"
+  ],
+  "missing_existing_files": [],
+  "new_product_files": [
+    "idos_app/backend/strategy_synthesis.py",
+    "idos_app/backend/data/popmart_strategy_2026.json",
+    "idos_app/backend/tests/test_strategy_synthesis.py"
+  ],
+  "baseline_scope": "Existing backend and static source files; upgrade worker reviewed separately.",
+  "additional_upgrade_change": {
+    "file": "idos_app/upgrade/documents_worker.py",
+    "sha256": "70d59a8bf11d6a036d7b98ca8462808838bb5ce0e20b461240fa3040a5dc7dab",
+    "scope": "Atomic public-document cache publication; no valuation/default changes."
+  }
+}

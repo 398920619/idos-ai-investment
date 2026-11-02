@@ -1,0 +1,102 @@
+[
+  {
+    "number": 1,
+    "requested_model": "deepseek-chat",
+    "at": "2026-10-30T05:33:26.578424+00:00",
+    "status": "returned",
+    "actual_model": "deepseek-flash",
+    "finish_reason": "stop",
+    "tokens": {
+      "completion_tokens": 1364,
+      "prompt_tokens": 10941,
+      "total_tokens": 12305,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 10685
+    }
+  },
+  {
+    "number": 2,
+    "requested_model": "deepseek-chat",
+    "at": "2026-10-30T05:33:35.362220+00:00",
+    "status": "returned",
+    "actual_model": "deepseek-flash",
+    "finish_reason": "stop",
+    "tokens": {
+      "completion_tokens": 489,
+      "prompt_tokens": 3705,
+      "total_tokens": 4194,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3577
+    }
+  },
+  {
+    "number": 3,
+    "requested_model": "deepseek-chat",
+    "at": "2026-10-30T05:33:38.497787+00:00",
+    "status": "returned",
+    "actual_model": "deepseek-flash",
+    "finish_reason": "stop",
+    "tokens": {
+      "completion_tokens": 546,
+      "prompt_tokens": 7240,
+      "total_tokens": 7786,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 512
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 6728
+    }
+  },
+  {
+    "number": 4,
+    "requested_model": "deepseek-chat",
+    "at": "2026-10-30T05:33:42.446389+00:00",
+    "status": "returned",
+    "actual_model": "deepseek-flash",
+    "finish_reason": "stop",
+    "tokens": {
+      "completion_tokens": 718,
+      "prompt_tokens": 15186,
+      "total_tokens": 15904,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 14930
+    }
+  },
+  {
+    "number": 5,
+    "requested_model": "deepseek-chat",
+    "at": "2026-10-30T05:33:48.261555+00:00",
+    "status": "returned",
+    "actual_model": "deepseek-flash",
+    "finish_reason": "stop",
+    "tokens": {
+      "completion_tokens": 477,
+      "prompt_tokens": 6634,
+      "total_tokens": 7111,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 512
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 6122
+    }
+  }
+]

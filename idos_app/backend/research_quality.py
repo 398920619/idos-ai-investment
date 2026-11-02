@@ -62,7 +62,7 @@ def evidence_cards(documents):
             for start in range(0,len(part),1200):
                 excerpt=part[start:start+1200]
                 key=hashlib.sha256((str(d.get('content_hash') or d.get('url') or d.get('id'))+'|'+str(page)+'|'+excerpt).encode()).hexdigest()[:24]
-                cards.append({'id':'E-'+key,'document_id':d.get('id'),'title':d.get('title'),'source':d.get('url'),'published_at':d.get('published_at'),'pdf_page':page,'excerpt':excerpt,'status':'原文摘录待核验，不等于已证实事实','kind':d.get('kind'),'content_hash':d.get('content_hash')})
+                cards.append({'id':'E-'+key,'document_id':d.get('id'),'title':d.get('title'),'provider':d.get('provider'),'source':d.get('url'),'published_at':d.get('published_at'),'pdf_page':page,'excerpt':excerpt,'status':'原文摘录待核验，不等于已证实事实','kind':d.get('kind'),'content_hash':d.get('content_hash')})
     return cards
 
 def attach(report,collection):

@@ -1,0 +1,15 @@
+{
+  "version": "48efa43a5ee2fa4c4df8ef4dfb7e95098e30225442faeefd11c9dc95a22e5127",
+  "code": "09992",
+  "counts": {
+    "S": 3,
+    "W": 0,
+    "O": 1,
+    "T": 3,
+    "SO": 0,
+    "ST": 0,
+    "WO": 0,
+    "WT": 0
+  },
+  "seed_records": 7
+}

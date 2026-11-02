@@ -1,0 +1,18 @@
+{
+  "changed_from_task_start": [
+    "idos_app/backend/free_research.py",
+    "idos_app/backend/strategy_research.py",
+    "idos_app/backend/company_research.py",
+    "idos_app/backend/research_quality.py",
+    "idos_app/backend/report_reader.py",
+    "idos_app/static/index.html",
+    "idos_app/static/report-workspace.js",
+    "idos_app/static/research.js",
+    "idos_app/static/reports.html",
+    "idos_app/upgrade/index.html"
+  ],
+  "unchanged_source_files": 274,
+  "deleted": [],
+  "calculation_and_default_parameters_unchanged": true,
+  "existing_P2_files_unchanged": true
+}

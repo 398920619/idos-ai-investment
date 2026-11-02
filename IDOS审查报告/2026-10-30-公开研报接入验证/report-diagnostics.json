@@ -1,0 +1,366 @@
+{
+  "company": {
+    "code": "09992",
+    "name": "泡泡玛特",
+    "currency": "HKD",
+    "data_source": "live",
+    "report_date": "2025-12-31",
+    "as_of": "2026/10/30 11:35:02"
+  },
+  "quality_gate": {
+    "schema": "research-quality/2",
+    "status": "incomplete",
+    "core_status": "ready_for_review",
+    "strategy_status": "incomplete",
+    "missing": [],
+    "checks": [
+      {
+        "name": "商业模式与价值链",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "行业、竞争与市场边界",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "管理层与公司治理",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "财务质量与资本配置",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "失败路径与反对证据",
+        "passed": true,
+        "basis": "至少一条有来源、推导路径、影响变量与反证条件的论点；仍须人工审阅"
+      },
+      {
+        "name": "数据时点与财务期间",
+        "passed": true
+      },
+      {
+        "name": "估值结果或明确阻断原因",
+        "passed": true
+      }
+    ],
+    "strategy_missing": [
+      "W",
+      "SO",
+      "ST",
+      "WO",
+      "WT"
+    ],
+    "note": "研究问题与证据链达到最低审阅条件不等于研究结论可靠；SWOT/TOWS 缺项单独列示，不以填满八格代替研究质量。"
+  },
+  "strategy_coverage": {
+    "S": {
+      "count": 3,
+      "status": "已有论证待核验"
+    },
+    "W": {
+      "count": 0,
+      "status": "待补证据"
+    },
+    "O": {
+      "count": 1,
+      "status": "已有论证待核验"
+    },
+    "T": {
+      "count": 3,
+      "status": "已有论证待核验"
+    },
+    "SO": {
+      "count": 0,
+      "status": "待补证据"
+    },
+    "ST": {
+      "count": 0,
+      "status": "待补证据"
+    },
+    "WO": {
+      "count": 0,
+      "status": "待补证据"
+    },
+    "WT": {
+      "count": 0,
+      "status": "待补证据"
+    }
+  },
+  "strategy_diagnostics": {
+    "schema": "strategy-diagnostics/1",
+    "quadrants": {
+      "S": {
+        "status": "available",
+        "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+        "evidence_count": 3
+      },
+      "W": {
+        "status": "citation_failed",
+        "reason": "连续摘录无法在引用正文定位",
+        "evidence_count": 0
+      },
+      "O": {
+        "status": "available",
+        "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+        "evidence_count": 1
+      },
+      "T": {
+        "status": "available",
+        "reason": "已有来源观点；逐条复核状态见条目，不等于独立证实",
+        "evidence_count": 3
+      },
+      "SO": {
+        "status": "semantic_rejected",
+        "reason": "S1前提有原文支持（泡泡玛特与本地KOL合作推广盲盒、形成社交裂变），但O1的原文仅说明2025年上半年中国零售同比约5%，增长由必选与补贴品类支撑，石油、饮料、汽车等品类偏弱，消费环境谨慎但偏正面。该证据并未提供潮玩或盲盒兴趣人群需求增长的任何信息，而策略claim却把“宏观零售增长可部分转化为潮玩兴趣人群的可触达需求”当作桥接假设。这正是把待验证的跨品类传导写成机制前提：宏观零售增长主要来自必选与补贴品类，与潮玩需求之间没有原文关联，不能仅靠“若经验证成立”补造。此外，“达人内容可被模板化复制以降低单次投放成本”在原文中无任何依据，属于新增事实断言。失败条件虽覆盖模板化效果，但无法弥补O1与潮玩需求之间缺失的传导环节。应reject，并要求换用有原文依据的潮玩或盲盒需求/定价证据作为O前提。",
+        "evidence_count": 0
+      },
+      "ST": {
+        "status": "semantic_rejected",
+        "reason": "S3前提有原文支持：包装上印制多国语言产品信息及CE、UKCA、FSC、Triman、WEEE等标识，属已披露的标识管理能力。T2前提亦有原文：部分业务位于海外，若展业国家与我国发生贸易摩擦、加征关税，可能增加出口成本或削弱竞争力。但策略机制存在明显断裂：T2指向的是关税带来的价格与利润冲击，而策略处理的是标签与认证适配，claim声称可“降低贸易摩擦下的合规返工与清关延误”。原文没有任何证据表明关税或贸易限制变化会同步改变标签与认证要求，也没有证据表明标签预适配能减少清关延误或返工；该桥接是自行假设的新增因果，而非原文支持。因此该策略并未直接处理T2所述的成本与竞争力威胁，机制不自洽。此外，“按目标市场预适配标签”在原文中无记载，虽可作为行动假设，但其与T2的传导环节缺失，不能仅以失败条件兜底。应reject，或要求换用与关税成本直接相关的威胁前提及对应机制。",
+        "evidence_count": 0
+      },
+      "WO": {
+        "status": "not_run",
+        "reason": "缺少前提 W",
+        "evidence_count": 0
+      },
+      "WT": {
+        "status": "not_run",
+        "reason": "缺少前提 W",
+        "evidence_count": 0
+      }
+    },
+    "citation_failures": [
+      {
+        "claim": "泡泡玛特存货由2024年末约15.25亿元增至2025年末约54.73亿元，营运资金中存货占用大幅上升。",
+        "status": "citation_failed",
+        "reason": "连续摘录无法在引用正文定位",
+        "swot_type": "W"
+      },
+      {
+        "claim": "泡泡玛特2025年存货减值亏损约2118万元，高于2024年约1443万元。",
+        "status": "citation_failed",
+        "reason": "连续摘录无法在引用正文定位",
+        "swot_type": "W"
+      },
+      {
+        "claim": "泡泡玛特2025年经营活动现金流中存货变动为负约39.32亿元，较2024年负约6.34亿元显著扩大。",
+        "status": "citation_failed",
+        "reason": "连续摘录无法在引用正文定位",
+        "swot_type": "W"
+      }
+    ],
+    "can_resume": false,
+    "ai_requests_this_run": 8,
+    "ai_requests_total": 8,
+    "budget_limit": 8,
+    "budget_exhausted": false,
+    "strategy_version": "strategy/8",
+    "can_repair": true,
+    "tows_validation": {
+      "raw_rows_count": 2,
+      "accepted_rows_count": 2,
+      "rejected_rows": [],
+      "normalizations": [],
+      "response_error": null,
+      "raw_response_available": true,
+      "missing_pairs": []
+    },
+    "note": "材料、引用、语义复核和策略前提分别诊断；逐条模型复核不等于独立核验。",
+    "reused_claim_count": 0,
+    "reused_from_versions": []
+  },
+  "ai": {
+    "ai_requests_total": 8,
+    "ai_requests_this_run": 8,
+    "request_limit": 8,
+    "generation_status": "drafted"
+  },
+  "strategy_audit": [
+    {
+      "stage": null,
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特通过本地KOL达人以展示、开盒、测评等方式推广盲盒产品，形成社交裂变并提升品牌影响力。",
+      "decision": "accepted",
+      "reason": "引文明确称泡泡玛特与本地KOL达人合作，以展示、开盒、测评等方式推广盲盒产品，并称达人分享形成社交裂变、提升品牌影响力；主张与原文一致，且已注明为券商研报观点、效果未量化。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特调整产品售后政策、更新缺陷识别标准并简化退换流程，以提升客户服务处理效率和售后体验。",
+      "decision": "accepted",
+      "reason": "引文明确列出科学调整售后政策、更新缺陷识别标准、简化退换流程、扩大一线与二线客服授权范围，并称有效提升客服处理效率、优化售后体验；主张各分句均有原文对应。",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特在包装上印制多国语言产品信息及CE、UKCA、FSC等标识，以规范包装标识的合规性与透明度。",
+      "decision": "accepted",
+      "reason": "引文明确称持续完善包装标识规范性与透明度，清晰印制多国语言产品信息、执行标准、安全使用说明及保养事项，并列举CE、UKCA、FSC、Triman、WEEE等标识；主张与原文一致。",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "2025年上半年中国零售销售同比增长约5%，必选与补贴品类支撑，消费环境谨慎但偏正面。",
+      "decision": "accepted",
+      "reason": "引文明确称2025年上半年中国零售销售同比增长5%，由必选与补贴品类支撑，石油产品、饮料和汽车等部分领域偏弱，显示谨慎但正面的消费环境；主张与原文一致，且已注明为宏观零售整体而非潮玩品类。",
+      "source": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "万代南梦宫表示将继续扩大高达模型与卡牌游戏产能以满足增长的需求。",
+      "decision": "revise",
+      "reason": "引文确实称万代南梦宫将继续扩大高达模型与卡牌游戏产能以满足增长需求，但主体是万代南梦宫，不是泡泡玛特；原候选将其标为泡泡玛特的O（外部机会），属于跨主体外推，证据不支持。可保留的有限事实是：万代南梦宫表示相关品类需求增长并将扩产。",
+      "source": "https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html"
+    },
+    {
+      "stage": null,
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "万代南梦宫称其业绩来自在日式IP全球流行背景下，将日本培育的商业模式适当本地化并向全球扩展。",
+      "decision": "revise",
+      "reason": "引文确实称万代南梦宫的业绩来自在日式IP全球流行背景下，将日本培育的商业模式适当本地化并向全球扩展；但主体是万代南梦宫，原候选将其标为泡泡玛特的O（外部机会），属于跨主体外推，证据不支持。可保留的有限事实是：万代南梦宫将自身业绩归因于IP全球流行与商业模式本地化扩展。",
+      "source": "https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html"
+    },
+    {
+      "stage": null,
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "券商研报将海外潮玩市场竞争加剧列为泡泡玛特风险之一。",
+      "decision": "accepted",
+      "reason": "引文在“风险提示”中明确列出“海外潮玩市场竞争加剧的风险”，主张仅称券商研报将其列为风险之一，与原文一致，且已注明属机构风险提示而非已发生事实。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "券商研报提示，若展业国家与我国发生国际贸易摩擦、加征关税，可能增加泡泡玛特出口产品成本或削弱商品竞争力。",
+      "decision": "accepted",
+      "reason": "引文明确称公司部分业务位于海外，若展业国家与我国发生国际贸易摩擦、以加征关税等方式增加我国出口产品成本，或削减公司商品竞争力；主张以条件性风险提示表述，与原文一致。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": null,
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "市场监管总局发布盲盒经营行为规范指引，要求盲盒经营者依据生产经营成本和市场供求合理确定盲盒价格。",
+      "decision": "accepted",
+      "reason": "引文第七条明确要求盲盒经营者依据生产经营成本和市场供求状况合理确定盲盒价格；主张与原文一致，且已注明为试行规范、执行力度尚不明确。",
+      "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特通过本地KOL达人以展示、开盒、测评等方式推广盲盒产品，形成社交裂变并提升品牌影响力。",
+      "decision": "accepted",
+      "reason": "引文明确称泡泡玛特与本地KOL达人合作，以展示、开盒、测评等方式推广盲盒产品，并称达人分享形成社交裂变、提升品牌影响力；主张与原文一致，主体与产品范围未越界，且已注明为券商研报观点、效果未量化。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特调整产品售后政策、更新缺陷识别标准并简化退换流程，以提升客户服务处理效率和售后体验。",
+      "decision": "accepted",
+      "reason": "引文明确列出科学调整售后政策、更新缺陷识别标准、简化退换流程、扩大一线与二线客服授权范围，并称有效提升客服处理效率、优化售后体验；主张各分句均有原文对应，属公司披露的运营改进，未据此确认壁垒。",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "S",
+      "tows_type": null,
+      "claim": "泡泡玛特在包装上印制多国语言产品信息及CE、UKCA、FSC等标识，以规范包装标识的合规性与透明度。",
+      "decision": "accepted",
+      "reason": "引文明确称持续完善包装标识规范性与透明度，清晰印制多国语言产品信息、执行标准、安全使用说明及保养事项，并列举CE、UKCA、FSC、Triman、WEEE等标识；主张与原文一致，未超出已披露范围。",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "2025年上半年中国零售销售同比增长约5%，必选与补贴品类支撑，消费环境谨慎但偏正面。",
+      "decision": "accepted",
+      "reason": "引文明确称2025年上半年中国零售销售同比增长5%，由必选与补贴品类支撑，石油产品、饮料和汽车等部分领域偏弱，显示谨慎但正面的消费环境；主张与原文一致，且已注明为宏观零售整体而非潮玩品类，属范围有限的外部观察。",
+      "source": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "万代南梦宫表示将继续扩大高达模型与卡牌游戏产能，以满足增长的需求。",
+      "decision": "reject",
+      "reason": "引文主体为万代南梦宫，称其将继续扩大高达模型与卡牌游戏产能以满足增长需求；原候选将其标为泡泡玛特的外部机会（O），属跨主体外推，证据不支持。万代南梦宫自身扩产计划也不能证明泡泡玛特所处潮玩行业需求增长或泡泡玛特受益，O不成立。",
+      "source": "https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "O",
+      "tows_type": null,
+      "claim": "万代南梦宫称其业绩来自在日式IP全球流行背景下，将日本培育的商业模式适当本地化并向全球扩展。",
+      "decision": "reject",
+      "reason": "引文主体为万代南梦宫，称其业绩来自日式IP全球流行背景下将日本培育的商业模式本地化并向全球扩展；原候选将其标为泡泡玛特的外部机会（O），属跨主体外推。该表述是万代南梦宫对自身业绩的归因，不构成泡泡玛特面临的外部需求、供给或制度机会，O不成立。",
+      "source": "https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "券商研报将海外潮玩市场竞争加剧列为泡泡玛特风险之一。",
+      "decision": "accepted",
+      "reason": "引文在“风险提示”中明确列出“海外潮玩市场竞争加剧的风险”，主张仅称券商研报将其列为风险之一，与原文一致，主体为泡泡玛特，且已注明属机构风险提示而非已发生事实。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "券商研报提示，若展业国家与我国发生国际贸易摩擦、加征关税，可能增加泡泡玛特出口产品成本或削弱商品竞争力。",
+      "decision": "accepted",
+      "reason": "引文明确称公司部分业务位于海外，若展业国家与我国发生国际贸易摩擦、以加征关税等方式增加我国出口产品成本，或削减公司商品竞争力；主张以条件性风险提示表述，与原文一致，主体为泡泡玛特。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    },
+    {
+      "stage": "premise_final",
+      "swot_type": "T",
+      "tows_type": null,
+      "claim": "市场监管总局发布盲盒经营行为规范指引，要求盲盒经营者依据生产经营成本和市场供求合理确定盲盒价格。",
+      "decision": "accepted",
+      "reason": "引文第七条明确要求盲盒经营者依据生产经营成本和市场供求状况合理确定盲盒价格；主张与原文一致，属监管制度要求，且已注明为试行规范、执行力度尚不明确。",
+      "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html"
+    },
+    {
+      "stage": "final",
+      "swot_type": null,
+      "tows_type": "SO",
+      "claim": "策略假设：若将本地KOL达人内容按可复制的投放模板运营，并优先用于必选与补贴品类之外的潮玩兴趣人群，可考虑在零售环境偏正面的窗口内放大社交裂变触达；该假设不要求资料已记载模板化投放或效果。",
+      "decision": "reject",
+      "reason": "S1前提有原文支持（泡泡玛特与本地KOL合作推广盲盒、形成社交裂变），但O1的原文仅说明2025年上半年中国零售同比约5%，增长由必选与补贴品类支撑，石油、饮料、汽车等品类偏弱，消费环境谨慎但偏正面。该证据并未提供潮玩或盲盒兴趣人群需求增长的任何信息，而策略claim却把“宏观零售增长可部分转化为潮玩兴趣人群的可触达需求”当作桥接假设。这正是把待验证的跨品类传导写成机制前提：宏观零售增长主要来自必选与补贴品类，与潮玩需求之间没有原文关联，不能仅靠“若经验证成立”补造。此外，“达人内容可被模板化复制以降低单次投放成本”在原文中无任何依据，属于新增事实断言。失败条件虽覆盖模板化效果，但无法弥补O1与潮玩需求之间缺失的传导环节。应reject，并要求换用有原文依据的潮玩或盲盒需求/定价证据作为O前提。",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf；https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf"
+    },
+    {
+      "stage": "final",
+      "swot_type": null,
+      "tows_type": "ST",
+      "claim": "策略假设：若在已印制多国语言信息与CE、UKCA、FSC等标识的包装基础上，针对高关税风险市场预先完成标签与认证适配，可考虑降低贸易摩擦下的合规返工与清关延误；该假设不要求资料已记载按市场预适配标签。",
+      "decision": "reject",
+      "reason": "S3前提有原文支持：包装上印制多国语言产品信息及CE、UKCA、FSC、Triman、WEEE等标识，属已披露的标识管理能力。T2前提亦有原文：部分业务位于海外，若展业国家与我国发生贸易摩擦、加征关税，可能增加出口成本或削弱竞争力。但策略机制存在明显断裂：T2指向的是关税带来的价格与利润冲击，而策略处理的是标签与认证适配，claim声称可“降低贸易摩擦下的合规返工与清关延误”。原文没有任何证据表明关税或贸易限制变化会同步改变标签与认证要求，也没有证据表明标签预适配能减少清关延误或返工；该桥接是自行假设的新增因果，而非原文支持。因此该策略并未直接处理T2所述的成本与竞争力威胁，机制不自洽。此外，“按目标市场预适配标签”在原文中无记载，虽可作为行动假设，但其与T2的传导环节缺失，不能仅以失败条件兜底。应reject，或要求换用与关税成本直接相关的威胁前提及对应机制。",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf；https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf"
+    }
+  ]
+}

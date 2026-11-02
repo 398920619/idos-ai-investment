@@ -1,0 +1,92 @@
+[
+  {
+    "page": 1,
+    "opening": "IDOS · 第 1 页\n隔离UE假设测试（非真实公司） 公司研究报告\n报告版本：ue-isolated-v1\n研究生成日期：2026-11-01 12:08:",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 2,
+    "opening": "IDOS · 第 2 页\n5 财务质量与资本配置\n利润如何变成现金，增长需要投入多少资本？\n尚未形成有来源的判断\n下一步研究问题\n• 需要核对利润到现金的桥接、",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 3,
+    "opening": "IDOS · 第 3 页\nSO\n尚未取得足够材料。\nST\n尚未取得足够材料。\nWO\n尚未取得足够材料。\nWT\n尚未取得足够材料。\n经营研究补充版本\n经营研究记录",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 4,
+    "opening": "IDOS · 第 4 页\n研究判断：尚未形成判断\n影响变量：待明确\n失效条件：待明确\n#### 收入来源\n研究问题：如何收费？成交额、净收入和授权收入分别是多少",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 5,
+    "opening": "IDOS · 第 5 页\n• 期间净收入：1,000\n• 所需扩张台阶数：0\n• 扩张新增固定成本：0\n• 期间经营利润：300\n• 期间经营现金近似：300\n",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 6,
+    "opening": "IDOS · 第 6 页\n• 算术敏感性：单位现金变动成本变化-10%；经营利润=17.14；其他输入固定的算术敏感性，不代表真实价格弹性或\n预测概率\n• 算术",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 7,
+    "opening": "IDOS · 第 7 页\n计算、输入与来源\n#### 当前状态 · 单位贡献利润\n公式：单位净收入 − 单位现金变动成本\n结果：7 CNY/订单\n确定性计算；可",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 8,
+    "opening": "IDOS · 第 8 页\n来源和覆盖确认另存，并未独立核验。\n• 输入 单位净收入（stages.current.unit_price）=10；未提供依据的手工",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 9,
+    "opening": "IDOS · 第 9 页\n公式：初始现金投入 ÷ 期间现金近似 ÷ 每年相同经营期间数\n结果：0.06 年\n确定性计算；可靠程度取决于输入及模型适用性\n• 输入",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 10,
+    "opening": "IDOS · 第 10 页\n确定性计算；可靠程度取决于输入及模型适用性\n• 输入 单位净收入（stages.breakeven.unit_price）=10；未",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 11,
+    "opening": "IDOS · 第 11 页\n确定性计算；可靠程度取决于输入及模型适用性\n• 输入 期间销量（stages.breakeven.volume）=57.14；研究假",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 12,
+    "opening": "IDOS · 第 12 页\n• 输入 单位现金变动成本（stages.mature.variable_cost_per_unit）=4；未提供依据的手工输入，仅",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 13,
+    "opening": "IDOS · 第 13 页\n• 输入 初始现金投入（stages.mature.cash_investment）=200；未提供依据的手工输入，仅作研究假设；来",
+    "contains_cash": false,
+    "contains_cost": false
+  },
+  {
+    "page": 14,
+    "opening": "IDOS · 第 14 页\n• stages.current.step_fixed_cost：已参与计算，但尚无来源或假设说明；结果只作为未证实的手工假设\n• ",
+    "contains_cash": false,
+    "contains_cost": true
+  },
+  {
+    "page": 15,
+    "opening": "IDOS · 第 15 页\n• 现金固定费（隔离假设）；期间现金固定费=1200\n性质：研究假设，不是已公布事实；来源：未提供；日期：未提供；原文/假设：未提供",
+    "contains_cash": true,
+    "contains_cost": false
+  }
+]

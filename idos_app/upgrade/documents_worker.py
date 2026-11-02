@@ -1,5 +1,6 @@
 """Public report discovery and bounded PDF text extraction in a killable worker."""
 import sys,json,re,hashlib,io,time
+import os,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
 import web_research as web
@@ -25,6 +26,20 @@ def open_reader(raw):
     return reader
 
 
+def _atomic_cache_write(path, raw):
+    """Publish complete archives so concurrent readers never see a truncated PDF."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.archive-', delete=False) as file:
+            temporary = Path(file.name)
+            file.write(raw)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def extract_document(item):
     url=item['url'];raw=None;cache_used=False
     expected=item.get('expected_sha256')
@@ -43,11 +58,12 @@ def extract_document(item):
         url,kind,raw=web.retrieve(url,limit=PDF_MAX_BYTES,allow_pdf=True)
         if expected:
             if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('官方文件内容发生变化，需重新核验指定年度补充数据')
-            cache.parent.mkdir(parents=True,exist_ok=True);cache.write_bytes(raw)
+            _atomic_cache_write(cache,raw)
     if not raw.startswith(b'%PDF'):raise ValueError('来源未返回PDF正文')
     digest=hashlib.sha256(raw).hexdigest()
     archive=CACHE_ROOT/(digest+'.pdf')
-    archive.parent.mkdir(parents=True,exist_ok=True);archive.write_bytes(raw)
+    if not cache_used:
+        _atomic_cache_write(archive,raw)
     if not cache_used:index.write_text(json.dumps({'sha256':digest,'fetched_at':time.time()}),encoding='utf-8')
     reader=open_reader(raw)
     keywords=['管理层','董事','治理','主营','分行业','分产品','竞争','风险','折旧','摊销','现金流','资本','盈利预测','管理層','業務','風險','競爭','激勵','現金流','IP','revenue','governance','business','risk factors','competition','customer','supply','director','compensation','cash flow','stock-based','export']

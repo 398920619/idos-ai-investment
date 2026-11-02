@@ -1,0 +1,50 @@
+[
+  {
+    "format": "HTML",
+    "bytes": 149302,
+    "sha256": "ea583a76b54210f142aad51ad2dc3f5be9fb2f47d78a7a3479ed6da6323b09ee",
+    "pdf_pages": null,
+    "fields": {
+      "泡泡玛特": true,
+      "e9c3fbcfd2": true,
+      "121%": true,
+      "221": true,
+      "策略假设": true,
+      "售后": true,
+      "潮玩": true
+    },
+    "status": "通过"
+  },
+  {
+    "format": "Word",
+    "bytes": 81662,
+    "sha256": "829e2aa290ede01ee72bdc4d164f922e400b1d2d795333c7a564697dc72c0289",
+    "pdf_pages": null,
+    "fields": {
+      "泡泡玛特": true,
+      "e9c3fbcfd2": true,
+      "121%": true,
+      "221": true,
+      "策略假设": true,
+      "售后": true,
+      "潮玩": true
+    },
+    "status": "通过"
+  },
+  {
+    "format": "PDF",
+    "bytes": 157708,
+    "sha256": "cedd3ea59da34c2db9a867b8a987c8854c3665cc92500c47c1e40e24d7fca81d",
+    "pdf_pages": 39,
+    "fields": {
+      "泡泡玛特": true,
+      "e9c3fbcfd2": true,
+      "121%": true,
+      "221": true,
+      "策略假设": true,
+      "售后": true,
+      "潮玩": true
+    },
+    "status": "通过"
+  }
+]

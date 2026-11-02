@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-01",
+  "scope": "经营草稿恢复、组合报告图表和中文字体兼容",
+  "automated_tests": {
+    "backend": 860,
+    "frontend": 449,
+    "upgrade": 28,
+    "total": 1337
+  },
+  "browser_checks": {
+    "通过": 31
+  },
+  "browser_total": 31,
+  "combined_exports": 6,
+  "legacy_word_download": true,
+  "rendered": [
+    {
+      "format": "PDF",
+      "scope": "main",
+      "pages": 6,
+      "all_pages_visually_reviewed": true
+    },
+    {
+      "format": "Word",
+      "scope": "main",
+      "pages": 7,
+      "all_pages_visually_reviewed": true
+    },
+    {
+      "format": "PDF",
+      "scope": "full",
+      "pages": 17,
+      "all_pages_visually_reviewed": true
+    },
+    {
+      "format": "Word",
+      "scope": "full",
+      "pages": 22,
+      "all_pages_visually_reviewed": true
+    }
+  ],
+  "compatibility": {
+    "baseline_source_files": 312,
+    "changed_existing_files": [
+      "idos_app/backend/report_export.py",
+      "idos_app/backend/requirements.txt",
+      "idos_app/backend/report_center.py",
+      "idos_app/backend/pdf_report.py",
+      "idos_app/backend/business_api.py",
+      "idos_app/static/index.html",
+      "idos_app/static/business-view.js",
+      "idos_app/static/reports.html",
+      "idos_app/static/tests/business-busy.test.cjs"
+    ],
+    "unchanged_existing_source_files": 303,
+    "business_research_and_detail_engines_byte_identical": true,
+    "daily_records_before": 4825,
+    "daily_records_after": 4825,
+    "daily_research_payloads_and_saved_versions_unchanged": true,
+    "existing_diagnostic_suggestions_refreshed_on_service_restart": 58,
+    "qa_business_records": 4,
+    "explicit_new_qa_business_version": "80e19f51fa9a4921a68dae0b9d357f2b",
+    "ai_requests": 0,
+    "original_qa_business_records_unchanged": 3
+  },
+  "ai_requests": 0,
+  "remaining": [
+    "缺少可靠的同店同期间经营量、现金成本及税费/资本投入与收付时序，不能由集团费用或年末店数硬推单位UE。",
+    "草稿仅在当前标签页暂存，不承诺关闭标签页、跨设备或跨浏览器同步；本地存储故障仅做隔离自动化验证。",
+    "静态导出图表不含网页交互；Word已用内置LibreOffice逐页渲染，没有在Microsoft Word GUI逐台验证。",
+    "已有腾讯历史每股DCF等口径缺口未在本批改算；未重新生成SWOT/TOWS或降低证据标准。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "before": {
+    "bearLeft": 748,
+    "documentWidth": 1440,
+    "supportRight": 692,
+    "tableClientWidth": 722,
+    "tableRight": 821,
+    "tableScrollWidth": 722,
+    "viewport": 1440
+  },
+  "after": {
+    "bearLeft": 748,
+    "documentWidth": 1440,
+    "supportRight": 692,
+    "tableClientWidth": 593,
+    "tableRight": 692,
+    "tableScrollWidth": 648,
+    "viewport": 1440
+  }
+}

@@ -1,0 +1,308 @@
+- banner:
+  - link "IDOS":
+    - /url: /
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+- main:
+  - paragraph: 未来展望 · 现实证据 · 后续检验
+  - heading "经济预测" [level=1]
+  - paragraph: 先看中美经济方向，再看增长与通胀的历史和未来。点开图旁依据，核对日期、口径与来源。
+  - button "读取最新已采集结果"
+  - status: 已读取。同一份宏观快照集中展示；季度路径、历史检验与修订单独切换。机构出版物已标注发布日期，尚未核对的年份不会补造。
+  - navigation "经济图表目录":
+    - link "中美时钟":
+      - /url: "#macro-observation"
+    - link "增长与通胀展望":
+      - /url: "#macroReader"
+    - link "行业传导":
+      - /url: "#macro-transmission"
+  - heading "中美经济时钟 · 增长 × 通胀动量" [level=2]
+  - paragraph: 两国按各自口径并排观察，不比较点的远近。增长放缓不等于衰退，通胀回落不等于物价下降。
+  - figure "中国增长与通胀动量。增长变化-0.10，通胀变化-0.40个百分点。":
+    - generic: 中国
+    - generic: 增长下行／通胀下行
+    - generic: 通胀动能变化 ↑
+    - text: 增长下行
+    - text: 通胀上行
+    - text: 增长上行
+    - text: 通胀上行
+    - text: 增长下行
+    - text: 通胀下行
+    - text: 增长上行
+    - text: 通胀下行
+    - generic: "+0.63"
+    - generic: −0.63
+    - generic: "0"
+    - generic "中国：增长变化 -0.10；通胀变化 -0.40 个百分点":
+      - generic: 中国
+    - generic: ← 增长减速 增长动能变化（百分点） 增长加速 →
+    - generic: 增长 -0.10 个百分点
+    - generic: 通胀 -0.40 个百分点
+    - generic: 保存水平 · GDP累计同比 4.60% · 2026Q3（累计同比）
+    - generic: CPI同比 0.90% · 2026-09（窗口末月）
+    - paragraph: 灰色带：±0.1个百分点描述性横盘区，并非统计显著性。
+    - generic "观察窗口与定位依据"
+  - figure "美国增长与通胀动量。增长变化+1.20，通胀变化-0.36个百分点。":
+    - generic: 美国
+    - generic: 增长上行／通胀下行 · 通胀信号分化
+    - generic: 通胀动能变化 ↑
+    - text: 增长下行
+    - text: 通胀上行
+    - text: 增长上行
+    - text: 通胀上行
+    - text: 增长下行
+    - text: 通胀下行
+    - text: 增长上行
+    - text: 通胀下行
+    - generic: "+1.50"
+    - generic: −1.50
+    - generic: "0"
+    - generic "美国：增长变化 +1.20；通胀变化 -0.36 个百分点":
+      - generic: 美国
+    - generic: ← 增长减速 增长动能变化（百分点） 增长加速 →
+    - generic: 增长 +1.20 个百分点
+    - generic: 通胀 -0.36 个百分点
+    - generic: 保存水平 · 实际GDP季度环比折年率 3.40% · 2026Q3
+    - generic: CPI同比 3.74% · 2026-09（窗口末月）
+    - paragraph: 灰色带：±0.1个百分点描述性横盘区，并非统计显著性。
+    - generic "观察窗口与定位依据"
+  - generic "当前数值、来源和趋势计算明细"
+  - heading "美国政策事实" [level=3]
+  - paragraph:
+    - text: 2026-10-28 · 维持
+    - text: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent
+  - link "官方公告":
+    - /url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+  - paragraph: 政策事实独立于趋势象限；最新政策行动以上述公告为准。
+  - text: 国家
+  - combobox "国家":
+    - option "中国" [selected]
+    - option "美国"
+  - text: 指标
+  - combobox "指标":
+    - option "GDP · 全年实际增长" [selected]
+    - option "CPI · 全年平均涨幅"
+  - paragraph: 统计计算生成 2026/10/30 02:04:56 · 机构参照核对 2026-10-20 · official-outlooks/20261020.2
+  - region "2026年进度与全年预测":
+    - heading "2026年 · 一至四季度与全年" [level=3]
+    - paragraph: 仅读取现有保存结果，不补值、不重算。季度／月度口径：累计实际同比%；Q4累计同比即全年同比，其他季度不代表单季同比。统计输入截止 2026Q3 · 获取 2026/10/30 02:04:49。
+    - heading "2026Q1" [level=4]
+    - strong: 5.00%
+    - generic: 保存观察值 · 仍须核对来源
+    - heading "2026Q2" [level=4]
+    - strong: 4.70%
+    - generic: 保存观察值 · 仍须核对来源
+    - heading "2026Q3" [level=4]
+    - strong: 4.60%
+    - generic: 保存观察值 · 仍须核对来源
+    - heading "2026Q4" [level=4]
+    - strong: 5.35%
+    - generic: 统计条件预测 · 非主判断
+    - heading "2026年全年" [level=4]
+    - paragraph: 本机统计对照：5.35% · 保存的统计条件预测 · 非主判断 · 全年实际GDP同比%=当年Q4累计同比；没有平均四个累计同比
+    - paragraph:
+      - text: 机构参照：IMF 4.50% · 全年实际GDP同比 · 发布 2026-10-13 ·
+      - link "原始出版物":
+        - /url: https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf
+    - paragraph:
+      - text: 机构参照：OECD 4.50% · 全年实际GDP同比 · 发布 2026-09-23 ·
+      - link "原始出版物":
+        - /url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/f751d02b-en.pdf
+    - paragraph:
+      - text: 机构参照：世界银行 4.20% · 全年实际GDP同比 · 发布 2026-06-11 ·
+      - link "原始出版物":
+        - /url: https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/related/GEP-Jun-2026-gdp-growth.pdf
+    - paragraph: 中国GDP累计同比不等于单季同比；美国季度环比折年率不能直接平均成全年同比；CPI全年平均涨幅与十二月同比分开。以上统计值与机构参照不是已验证的IDOS主预测，缺失不等于零。
+  - navigation "宏观研究视图":
+    - button "未来年度展望" [pressed]
+    - button "季度与月份"
+    - button "历史能力检验"
+    - button "预测修订与历史"
+  - heading "中国GDP累计同比" [level=2]
+  - figure "每个点是一项有日期的机构预测，不是已实现数据；不同机构之差不是概率区间。数值、旧版出版物和原始来源可在下方展开。":
+    - heading "2026—2028 年机构展望" [level=3]
+    - generic: IMF · 2026-10-13
+    - generic: OECD · 2026-09-23
+    - generic: 世界银行 · 2026-06-11
+    - img "三个年度的机构独立预测点，不连接为预测路径":
+      - generic: 2026年
+      - generic "IMF 2026年 4.50%，发布2026-10-13；全年实际GDP同比"
+      - generic: 4.50%
+      - generic "OECD 2026年 4.50%，发布2026-09-23；全年实际GDP同比"
+      - generic: 4.50%
+      - generic "世界银行 2026年 4.20%，发布2026-06-11；全年实际GDP同比"
+      - generic: 4.20%
+      - generic: 2027年
+      - generic "IMF 2027年 4.00%，发布2026-10-13；全年实际GDP同比"
+      - generic: 4.00%
+      - generic "OECD 2027年 4.20%，发布2026-09-23；全年实际GDP同比"
+      - generic: 4.20%
+      - generic "世界银行 2027年 4.30%，发布2026-06-11；全年实际GDP同比"
+      - generic: 4.30%
+      - generic: 2028年
+      - generic "世界银行 2028年 4.20%，发布2026-06-11；全年实际GDP同比"
+      - generic: 4.20%
+      - generic: "-0.10%"
+      - generic: 2.65%
+      - generic: 5.40%
+    - generic: 每个点是一项有日期的机构预测，不是已实现数据；不同机构之差不是概率区间。数值、旧版出版物和原始来源可在下方展开。
+  - figure "累计实际同比%；Q4累计同比即全年同比，其他季度不代表单季同比。最后观察 2026Q3：4.60%。 预测从 2026Q4 起；紫色区域为预测期间，不是概率区间。 缺失值不按零处理，不跨断档连线。":
+    - heading "中国GDP累计同比 · 历史与未来趋势" [level=3]
+    - generic: 观察值
+    - generic: 统计条件预测 · 非主判断
+    - img "中国GDP累计同比历史观察和统计预测，单位百分比；断档不连接":
+      - generic: "%"
+      - generic: "0.00"
+      - generic: "3.11"
+      - generic: "6.22"
+      - generic "2022Q4：3.10%，保存版本中的观察值"
+      - generic "2023Q1：4.70%，保存版本中的观察值"
+      - generic "2023Q2：5.70%，保存版本中的观察值"
+      - generic "2023Q3：5.40%，保存版本中的观察值"
+      - generic "2023Q4：5.40%，保存版本中的观察值"
+      - generic "2024Q1：5.30%，保存版本中的观察值"
+      - generic "2024Q2：5.00%，保存版本中的观察值"
+      - generic "2024Q3：4.80%，保存版本中的观察值"
+      - generic "2024Q4：5.00%，保存版本中的观察值"
+      - generic "2025Q1：5.40%，保存版本中的观察值"
+      - generic "2025Q2：5.30%，保存版本中的观察值"
+      - generic "2025Q3：5.20%，保存版本中的观察值"
+      - generic "2025Q4：5.00%，保存版本中的观察值"
+      - generic "2026Q1：5.00%，保存版本中的观察值"
+      - generic "2026Q2：4.70%，保存版本中的观察值"
+      - generic "2026Q3：4.60%，保存版本中的观察值"
+      - generic "2026Q4：5.35%，保存版本的统计条件预测"
+      - generic "2027Q1：5.75%，保存版本的统计条件预测"
+      - generic "2027Q2：5.97%，保存版本的统计条件预测"
+      - generic "2027Q3：6.09%，保存版本的统计条件预测"
+      - generic "2027Q4：6.15%，保存版本的统计条件预测"
+      - generic "2028Q1：6.19%，保存版本的统计条件预测"
+      - generic "2028Q2：6.20%，保存版本的统计条件预测"
+      - generic "2028Q3：6.21%，保存版本的统计条件预测"
+      - generic "2028Q4：6.22%，保存版本的统计条件预测"
+      - generic "2029Q1：6.22%，保存版本的统计条件预测"
+      - generic "2029Q2：6.22%，保存版本的统计条件预测"
+      - generic "2029Q3：6.22%，保存版本的统计条件预测"
+      - generic: 2022Q4
+      - generic: 2025Q1
+      - generic: 2027Q2
+      - generic: 2029Q3
+    - generic: 累计实际同比%；Q4累计同比即全年同比，其他季度不代表单季同比。最后观察 2026Q3：4.60%。 预测从 2026Q4 起；紫色区域为预测期间，不是概率区间。 缺失值不按零处理，不跨断档连线。
+  - paragraph: IDOS主判断：尚未建立经独立年度验证的主预测；统计路径仅作对照。
+  - generic "逐年数值、来源与统计对照"
+  - generic "指标口径、统计截期与回测摘要"
+  - generic "来源版本、更新时间与运行状态"
+  - heading "行业因子传导" [level=2]
+  - heading "行业 × 因子 β 热图" [level=3]
+  - paragraph: 蓝色：β>0，同向 · 紫色：β<0，反向 · 浅灰：β=0；色深表示绝对值，格内保留数值。
+  - paragraph: 颜色不能直接解释为受益或受损。方向取决于 β × 因子变动；冲击反向时影响方向也反转。
+  - table:
+    - rowgroup:
+      - row "行业 GDP +1个百分点 CPI +1个百分点 利率 +100基点 人民币贬值 +1%":
+        - columnheader "行业"
+        - columnheader "GDP +1个百分点"
+        - columnheader "CPI +1个百分点"
+        - columnheader "利率 +100基点"
+        - columnheader "人民币贬值 +1%"
+    - rowgroup:
+      - row "银行 +0.80 -0.20 +1.20 -0.10":
+        - cell "银行"
+        - cell "+0.80"
+        - cell "-0.20"
+        - cell "+1.20"
+        - cell "-0.10"
+      - row "保险 +0.60 +0.10 +0.80 -0.20":
+        - cell "保险"
+        - cell "+0.60"
+        - cell "+0.10"
+        - cell "+0.80"
+        - cell "-0.20"
+      - row "房地产 +0.50 -0.30 -1.00 +0.10":
+        - cell "房地产"
+        - cell "+0.50"
+        - cell "-0.30"
+        - cell "-1.00"
+        - cell "+0.10"
+      - row "白酒/消费 +0.60 -0.90 -0.30 -0.20":
+        - cell "白酒/消费"
+        - cell "+0.60"
+        - cell "-0.90"
+        - cell "-0.30"
+        - cell "-0.20"
+      - row "半导体/科技 +1.20 -0.50 -0.80 +0.60":
+        - cell "半导体/科技"
+        - cell "+1.20"
+        - cell "-0.50"
+        - cell "-0.80"
+        - cell "+0.60"
+      - row "软件/云计算 +1.00 -0.60 -1.10 +0.30":
+        - cell "软件/云计算"
+        - cell "+1.00"
+        - cell "-0.60"
+        - cell "-1.10"
+        - cell "+0.30"
+      - row "互联网/平台 +1.10 -0.40 -0.70 +0.20":
+        - cell "互联网/平台"
+        - cell "+1.10"
+        - cell "-0.40"
+        - cell "-0.70"
+        - cell "+0.20"
+      - row "新能源/电池 +1.30 -0.60 -0.90 +0.50":
+        - cell "新能源/电池"
+        - cell "+1.30"
+        - cell "-0.60"
+        - cell "-0.90"
+        - cell "+0.50"
+      - row "汽车/新能源 +1.40 -0.50 -0.60 +0.70":
+        - cell "汽车/新能源"
+        - cell "+1.40"
+        - cell "-0.50"
+        - cell "-0.60"
+        - cell "+0.70"
+      - row "医药 +0.50 -0.10 -0.40 +0.10":
+        - cell "医药"
+        - cell "+0.50"
+        - cell "-0.10"
+        - cell "-0.40"
+        - cell "+0.10"
+      - row "公用事业/铁路 +0.30 +0.20 -0.50 -0.30":
+        - cell "公用事业/铁路"
+        - cell "+0.30"
+        - cell "+0.20"
+        - cell "-0.50"
+        - cell "-0.30"
+      - row "能源/石油 +0.40 +0.90 +0.20 +0.30":
+        - cell "能源/石油"
+        - cell "+0.40"
+        - cell "+0.90"
+        - cell "+0.20"
+        - cell "+0.30"
+      - row "潮玩/盲盒/Z世代 +1.00 -0.70 -1.20 +0.80":
+        - cell "潮玩/盲盒/Z世代"
+        - cell "+1.00"
+        - cell "-0.70"
+        - cell "-1.20"
+        - cell "+0.80"
+  - paragraph: 当前系数来自产品方案设定，未经历史回归及样本外校准。这是条件研究工具，不是实测预测能力。
+  - generic "常见冲击的研究假说与传导限制"
+  - generic "条件冲击推演 · 假设变化如何传导"
+  - generic "宏观报告 · 保存、读取与导出"

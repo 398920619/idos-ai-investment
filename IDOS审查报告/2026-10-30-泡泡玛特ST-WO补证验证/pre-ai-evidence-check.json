@@ -1,0 +1,323 @@
+{
+  "ai_called": false,
+  "added_ids": [
+    "D-63ff951f3e4ec8c16aeb",
+    "D-d3f1e3b1b175fab69b0b",
+    "D-50912d670ea8b6cd9297"
+  ],
+  "cards": [
+    {
+      "id": "SC-09a91a8cc0617aa631ca7c6f",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 173,
+      "topics": [
+        "S"
+      ],
+      "characters": 268,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-30bd88f69136c4957d465431",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+      "provider": "信达证券",
+      "publication": "2026-05-13",
+      "observation_period": null,
+      "page": 4,
+      "topics": [
+        "S"
+      ],
+      "characters": 66,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-f8c93ec7a47eca305c467587",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf",
+      "provider": "民生证券",
+      "publication": "2024-08-01",
+      "observation_period": null,
+      "page": 15,
+      "topics": [
+        "S"
+      ],
+      "characters": 86,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-6eb5364291e58a178ff48d81",
+      "source": "https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu",
+      "provider": "Circana",
+      "publication": "2026-01-27",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "S"
+      ],
+      "characters": 340,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-d254a4b939dc576e36467c41",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 80,
+      "topics": [
+        "S"
+      ],
+      "characters": 690,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-2e6f394bcde5f26102c0eca1",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 167,
+      "topics": [
+        "S"
+      ],
+      "characters": 551,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-b8cd0c31cd24975b0cc25688",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+      "provider": "信达证券",
+      "publication": "2026-05-13",
+      "observation_period": null,
+      "page": 2,
+      "topics": [
+        "W"
+      ],
+      "characters": 683,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-1a904b657994f3f18bb646b9",
+      "source": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "publication": "2026-05-13",
+      "observation_period": null,
+      "page": 1,
+      "topics": [
+        "W"
+      ],
+      "characters": 212,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-73c6c26fd8d541df70476e8b",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 221,
+      "topics": [
+        "W"
+      ],
+      "characters": 694,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-fb9a4232016a8d4e384d3b57",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf",
+      "provider": "民生证券",
+      "publication": "2024-08-01",
+      "observation_period": null,
+      "page": 21,
+      "topics": [
+        "W"
+      ],
+      "characters": 90,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-1a33775fb77c41681a6d0b50",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 283,
+      "topics": [
+        "W"
+      ],
+      "characters": 695,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-fa90dbf25ae1b9521f0a3a31",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf",
+      "provider": "香港交易所公司披露",
+      "publication": "2026-04-21",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": 324,
+      "topics": [
+        "W"
+      ],
+      "characters": 698,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-03639b122566611332f25bc7",
+      "source": "https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports",
+      "provider": "Circana",
+      "publication": "2026-02-03",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "O"
+      ],
+      "characters": 113,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-0733deeb39d84648183c86b8",
+      "source": "https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu",
+      "provider": "Circana",
+      "publication": "2026-01-27",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "O"
+      ],
+      "characters": 103,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-58f55bb0aef7bc5e7fac6036",
+      "source": "https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf",
+      "provider": "星展集团研究 / DBS Group Research",
+      "publication": "2025-08-12",
+      "observation_period": null,
+      "page": 2,
+      "topics": [
+        "O"
+      ],
+      "characters": 414,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-0fbcfddbba8ae6f41619c50b",
+      "source": "https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html",
+      "provider": "万代南梦宫",
+      "publication": null,
+      "observation_period": null,
+      "page": null,
+      "topics": [
+        "O"
+      ],
+      "characters": 116,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-abe0b0b466ddffc7c62f57cf",
+      "source": "https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports",
+      "provider": "Circana",
+      "publication": "2026-02-03",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "O"
+      ],
+      "characters": 233,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-381fc1c77e26ca2476247142",
+      "source": "https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu",
+      "provider": "Circana",
+      "publication": "2026-01-27",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "O"
+      ],
+      "characters": 83,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-319f940db855b2082dce34fa",
+      "source": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+      "provider": "英国 Office for Product Safety and Standards",
+      "publication": "2025-08-18",
+      "observation_period": "2025-08-18",
+      "page": null,
+      "topics": [
+        "T"
+      ],
+      "characters": 388,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-33d03c4236d44887c52a0dc2",
+      "source": "https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports",
+      "provider": "Circana",
+      "publication": "2026-02-03",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "T"
+      ],
+      "characters": 151,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-d2e7fa5071c73cf6db66b689",
+      "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html",
+      "provider": "市场监管总局",
+      "publication": "2023-06-15",
+      "observation_period": null,
+      "page": null,
+      "topics": [
+        "T"
+      ],
+      "characters": 242,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-98c29ef3a2783a614386087c",
+      "source": "https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf",
+      "provider": "信达证券",
+      "publication": "2026-05-13",
+      "observation_period": null,
+      "page": 1,
+      "topics": [
+        "T"
+      ],
+      "characters": 32,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-4b95a244c86f9a65a94bec22",
+      "source": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062",
+      "provider": "英国 Office for Product Safety and Standards",
+      "publication": "2025-08-18",
+      "observation_period": "2025-08-18",
+      "page": null,
+      "topics": [
+        "T"
+      ],
+      "characters": 162,
+      "exact_original_match": true
+    },
+    {
+      "id": "SC-8cce5687d0664aa96c286919",
+      "source": "https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports",
+      "provider": "Circana",
+      "publication": "2026-02-03",
+      "observation_period": "2025-01-01/2025-12-31",
+      "page": null,
+      "topics": [
+        "T"
+      ],
+      "characters": 181,
+      "exact_original_match": true
+    }
+  ],
+  "note": "文章按网页段落定位，无PDF页码；年报173为PDF物理页。"
+}

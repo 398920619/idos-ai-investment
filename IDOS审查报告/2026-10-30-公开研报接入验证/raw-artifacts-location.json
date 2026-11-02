@@ -1,0 +1,86 @@
+[
+  {
+    "original": "sources/dbs.pdf",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/dbs.pdf"
+  },
+  {
+    "original": "sources/phillip.html",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/phillip.html"
+  },
+  {
+    "original": "sources/phillip.txt",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/phillip.txt"
+  },
+  {
+    "original": "sources/deep-cn.pdf",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/deep-cn.pdf"
+  },
+  {
+    "original": "sources/phillip.pdf",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/phillip.pdf"
+  },
+  {
+    "original": "sources/deep-cn.txt",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/deep-cn.txt"
+  },
+  {
+    "original": "sources/dbs.txt",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/dbs.txt"
+  },
+  {
+    "original": "sources/cinda.pdf",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/cinda.pdf"
+  },
+  {
+    "original": "sources/cinda.txt",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/sources/cinda.txt"
+  },
+  {
+    "original": "before-research_quality.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-research_quality.py"
+  },
+  {
+    "original": "before-index.html",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-index.html"
+  },
+  {
+    "original": "before-upgrade-index.html",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-upgrade-index.html"
+  },
+  {
+    "original": "before-research.js",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-research.js"
+  },
+  {
+    "original": "before-company_research.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-company_research.py"
+  },
+  {
+    "original": "before-report_reader.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-report_reader.py"
+  },
+  {
+    "original": "before-report-workspace.js",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-report-workspace.js"
+  },
+  {
+    "original": "before-free_research.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-free_research.py"
+  },
+  {
+    "original": "before-documents_worker.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-documents_worker.py"
+  },
+  {
+    "original": "before-reports.html",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-reports.html"
+  },
+  {
+    "original": "before-strategy_research.py",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/before-strategy_research.py"
+  },
+  {
+    "original": "collector-result.json",
+    "retained_local_path": "/tmp/idos-public-research-20261030/original-audit-materials/collector-result.json"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "format": "html",
+    "file": "exports/IDOS_UE_TEST_经营研究_f3a2cede.html",
+    "bytes": 51427,
+    "sha256": "5e49d6ff9f49d9536dbcd8a7254b3a18e315a36e9de76a30910f485a4c5224a5",
+    "checks": {
+      "UE_TEST": true,
+      "f3a2cede": true,
+      "ue-isolated-v1": true,
+      "2026-01": true,
+      "2026-02": true,
+      "2026-03": true,
+      "原料履约": true,
+      "租金人工": true,
+      "1500": true,
+      "1100": true,
+      "900": true,
+      "融资不计入项目回本": true,
+      "研究假设": true,
+      "期末累计项目现金": true
+    },
+    "structure": {
+      "monthly_table_rows_with_header": 4
+    }
+  },
+  {
+    "format": "docx",
+    "file": "exports/IDOS_UE_TEST_经营研究_f3a2cede.docx",
+    "bytes": 45082,
+    "sha256": "dbe7675ee165af20c178bf03edbfae58f430fc99adca5dd7553fe33d99f9a4cd",
+    "checks": {
+      "UE_TEST": true,
+      "f3a2cede": true,
+      "ue-isolated-v1": true,
+      "2026-01": true,
+      "2026-02": true,
+      "2026-03": true,
+      "原料履约": true,
+      "租金人工": true,
+      "1500": true,
+      "1100": true,
+      "900": true,
+      "融资不计入项目回本": true,
+      "研究假设": true,
+      "期末累计项目现金": true
+    },
+    "structure": {
+      "monthly_table_rows_with_header": 4
+    }
+  },
+  {
+    "format": "pdf",
+    "file": "exports/IDOS_UE_TEST_经营研究_f3a2cede.pdf",
+    "bytes": 35166,
+    "sha256": "f5eb7b3dccc03ed13ce6c604318a4f98acc4fad631d00731c630552590319340",
+    "checks": {
+      "UE_TEST": true,
+      "f3a2cede": true,
+      "ue-isolated-v1": true,
+      "2026-01": true,
+      "2026-02": true,
+      "2026-03": true,
+      "原料履约": true,
+      "租金人工": true,
+      "1500": true,
+      "1100": true,
+      "900": true,
+      "融资不计入项目回本": true,
+      "研究假设": true,
+      "期末累计项目现金": true
+    },
+    "structure": {
+      "pdf_pages": 15
+    }
+  }
+]

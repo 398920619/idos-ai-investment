@@ -1,0 +1,11 @@
+{
+  "changed": [
+    "idos_app/static/index.html",
+    "idos_app/static/report-workspace.js",
+    "idos_app/static/reports.html",
+    "idos_app/static/tests/report-workspace.test.cjs"
+  ],
+  "unchanged": 285,
+  "backend_and_calculation_sources_unchanged": true,
+  "existing_other_changes_preserved": true
+}

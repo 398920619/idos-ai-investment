@@ -1,0 +1,759 @@
+- complementary:
+  - text: 隔离UE功能验证 · 8042 · UE_TEST为假设测试，非真实公司；日常记录不受影响；AI请求上限0次
+  - button "隔离：下次保存模拟失败"
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "09992"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · 500f0df472
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "隔离UE假设测试（非真实公司） · UE_TEST · 1 个版本"
+    - option "泡泡玛特 · 09992 · 7 个版本" [selected]
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-30 14:17:40（北京时间） · 仍有缺口 · 500f0df472" [selected]
+    - option "2026-10-30 13:38:46（北京时间） · 仍有缺口 · b46c1b4a2a"
+    - option "2026-10-30 13:33:51（北京时间） · 仍有缺口 · efdb5d8e24"
+    - option "2026-10-30 12:29:09（北京时间） · 仍有缺口 · e9c3fbcfd2"
+    - option "2026-10-30 12:28:22（北京时间） · 仍有缺口 · b1bcf6bb61 · 可继续"
+    - option "2026-10-30 11:56:37（北京时间） · 仍有缺口 · 48efa43a5e"
+    - option "2026-10-30 11:10:26（北京时间） · 仍有缺口 · 19977b195d"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-30 14:17:40（北京时间） · 500f0df472
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "泡泡玛特（09992）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-30 14:17:40（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 WO、WT；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。
+- paragraph: 已有正文，待审阅 · 策略 6/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: SWOT / TOWS 尚缺 2 类论点，需核对材料与执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 HKD；每股估值 HKD/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-30 14:00:43。2025年报报表为人民币千元，接口金额为元，财报保留人民币；估值仅在汇率核验通过后换算港币并比较股价。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- option "2026-10-30 13:38:46（北京时间） · b46c1b4a2a" [selected]
+- option "2026-10-30 13:33:51（北京时间） · efdb5d8e24"
+- option "2026-10-30 12:29:09（北京时间） · e9c3fbcfd2"
+- option "2026-10-30 12:28:22（北京时间） · b1bcf6bb61"
+- option "2026-10-30 11:56:37（北京时间） · 48efa43a5e"
+- option "2026-10-30 11:10:26（北京时间） · 19977b195d"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 研报披露公司季度经营数据中中国地区收入增速领先，线下与线上渠道均实现增长。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 现有材料缺泡泡玛特与同行同款成交价、品质及复购的同口径实测，无法得出优劣排名。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 英国监管机构召回的是仿冒Labubu毛绒玩具，通告明确对象为仿冒品，不能据此推断正版产品存在安全问题或公司已发生损失。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- status: 已恢复未保存经营草稿；未自动计算或保存，数据仍未核验。
+- status: 草稿已恢复；包含原文、成本明细、驱动模板和逐月路径，不含已保存状态或计算结果。
+- button "清除本份经营草稿"
+- text: 经营研究版本
+- combobox "经营研究版本":
+  - option "新建经营研究（未保存）" [selected]
+- heading "经营模型待计算" [level=3]
+- paragraph: 已恢复未保存经营草稿；请核对来源、期间和币种，再手动计算或保存版本。
+- generic "修改研究假设 · 商业画布、三个 UE 与市场规模"
+- paragraph: 已有财报截止日：2025-12-31；具体经营期间须另行填写，财报截止日不能替代销量/成本覆盖期间
+- generic "所选报告的集团财务参考值（不代替单位经济输入）"
+- generic "人工核对的经营披露线索（不代替单位输入）"
+- generic: 计算币种
+- textbox "计算币种":
+  - /placeholder: 填写依据或保留研究缺口
+  - text: CNY
+- generic: 经济单位（例如：单店每月的订单）
+- textbox "经济单位（例如：单店每月的订单）":
+  - /placeholder: 填写依据或保留研究缺口
+  - text: 隔离报告A草稿
+- generic: 当前研究期间
+- textbox "当前研究期间":
+  - /placeholder: 填写依据或保留研究缺口
+- paragraph: 不同经营阶段可以选不同期间，但必须使用同一经济单位与币种。零售交易量不得用集团利润率替代；盈亏平衡解是条件阈值。
+- generic "一 · 商业模式画布：九项可核验问题"
+- generic "二 · 当前、盈亏平衡、成熟：三个经营状态"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- generic "四 · 逐月动态现金路径（独立输入，不插值）"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- generic "三 · TAM / SAM / SOM：需求、服务边界与现实能力"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- paragraph: 需要改变模型定义时，先调整研究假设再核对结果。此工作区不把单位经营利润直接当作公司 FCFF，不会自动改变所选报告的估值。
+- button "计算并检查假设"
+- button "计算并保存经营版本"
+- paragraph: UE采用现金经营成本口径，期间经营利润不等同财报营业利润；期间经营现金近似不是完整FCFF，静态回本期不含完整现金时序。集团财务仅供参考，不代替单店、单客输入。主报告导出经营摘要；完整报告包含画布、输入、公式与来源。
+- button "导出含经营模型 HTML" [disabled]
+- button "导出含经营模型 PDF" [disabled]
+- button "导出含经营模型 Word" [disabled]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "券商研报将毛利率接近奢侈品水平归因于热门IP与情感价值带来的定价能力，同时指出收入高度依赖少数头部IP。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 情感价值与IP认同支撑溢价购买，替代品在IP热度下降或价格敏感时获得份额。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 毛利提升主要来自采购成本压缩与产品结构变化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 头部IP收入占比与新IP成功率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 期间：2026-05-13
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "研报披露公司季度经营数据中中国地区收入增速领先，线下与线上渠道均实现增长。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 爆款IP带动线上线下同步放量。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 增长主要来自渠道扩张与铺货而非同店需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 中国区线下与线上收入同比
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 期间：2026-05-13
+  - generic "原文摘录与定位"
+  - generic "其余 3 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "现有材料缺泡泡玛特与同行同款成交价、品质及复购的同口径实测，无法得出优劣排名。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需同口径价格与复购实测才能识别客户选择机制。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 高标价或收入增长不自动证明定价权。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 同款成交价、促销力度、复购率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+    - text: · 期间：2026-01-27；日期未核验
+  - generic "原文摘录与定位"
+  - generic "其余 3 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "现有材料未提供董事长、CEO及CFO的职责、任期、持股激励、历史承诺兑现或接班安排的具体事件，管理层能力与资本配置回报无法据此评价。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需具体决策背景、投入与结果才能归因。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 业绩主要由行业景气与IP热度驱动。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 承诺兑现、回购分红与项目回报披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 期间：2026-05-13
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 计算
+  - heading "经营现金流减资本支出为 9,693,615,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 期间：2025-12-31
+  - generic "其余 3 条研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2025-12-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "3.5e+9"
+    - generic: "7.0e+9"
+    - generic: "1.1e+10"
+    - generic: "1.4e+10"
+    - generic: 合并净利润
+    - generic "合并净利润 13,012,042,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 10,865,152,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 1,171,537,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - paragraph: 其余 2 条材料见原始核验附录。
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "盲盒规范指引由市场监管总局发布并自发布之日起实施，对抽取概率公示、未成年人销售与价格行为提出要求，构成公司国内业务的合规约束。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 合规要求可能提高信息披露与运营成本，并通过抽取规则与未成年人限制影响部分销售。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 指引为规范性文件，实际执行力度与地方差异尚待观察，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司对概率公示、保底机制与未成年人保护的执行披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+    - text: · 期间：2023-06-15
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "两家券商对同一公司给出不同评级与目标价，反映市场对新IP孵化与费用扩张的判断存在分歧。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 分歧集中在增长可持续性与费用刚性，若IP热度回落，重资产费用难快速收缩。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 评级差异也可能源于估值方法与基准不同，而非基本面判断分歧，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续季度实际收入与利润率相对预测的偏离
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 期间：2026-05-13；2026-05-13
+  - generic "原文摘录与定位"
+  - generic "其余 1 条研究观点与反证"
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "88"
+    - generic: "176"
+    - generic: "264"
+    - generic: "351"
+    - generic: DCF
+    - generic "DCF · 悲观 82.67 HKD/股"
+    - generic "DCF · 基准 123.54 HKD/股"
+    - generic "DCF · 乐观 183.9 HKD/股"
+    - generic "DCF · 极端压力 34.13 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 29.99 HKD/股"
+    - generic "DDM · 基准 45.91 HKD/股"
+    - generic "DDM · 乐观 68.64 HKD/股"
+    - generic "DDM · 极端压力 10.4 HKD/股"
+    - generic: PE
+    - generic "PE · 悲观 144.63 HKD/股"
+    - generic "PE · 基准 225.98 HKD/股"
+    - generic "PE · 乐观 325.41 HKD/股"
+    - generic "PE · 极端压力 36.16 HKD/股"
+    - generic: EV/EBITDA
+    - generic "EV/EBITDA · 悲观 111.25 HKD/股"
+    - generic "EV/EBITDA · 基准 168.58 HKD/股"
+    - generic "EV/EBITDA · 乐观 238.66 HKD/股"
+    - generic "EV/EBITDA · 极端压力 34.8 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 108.47 HKD/股"
+    - generic "PEG · 基准 169.48 HKD/股"
+    - generic "PEG · 乐观 244.06 HKD/股"
+    - generic "PEG · 极端压力 27.12 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 15.76 HKD/股"
+    - generic "PB · 基准 19.7 HKD/股"
+    - generic "PB · 乐观 23.64 HKD/股"
+    - generic "PB · 极端压力 7.88 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: DCF
+      - generic: 基准 123.54 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 45.91 HKD/股
+    - paragraph:
+      - strong: PE
+      - generic: 基准 225.98 HKD/股
+    - paragraph:
+      - strong: EV/EBITDA
+      - generic: 基准 168.58 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 169.48 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 19.7 HKD/股
+  - paragraph: 虚线为同币种现价 135.1 HKD/股。
+  - generic "查看逐情景数值"
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "DCF · HKD" [selected]
+    - option "DDM · HKD"
+    - option "PE · HKD"
+    - option "EV/EBITDA · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+  - heading "DCF · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "-17"
+    - generic: "-8"
+    - generic: "0.2"
+    - generic: "9"
+    - generic: "17"
+    - generic: 预测期增长率
+    - generic: +1个百分点
+    - generic "预测期增长率 +1个百分点：每股差额 4.82 HKD"
+    - generic: "+4.82"
+    - generic: 永续增长率
+    - generic: +1个百分点
+    - generic "永续增长率 +1个百分点：每股差额 15.08 HKD"
+    - generic: "+15.08"
+    - generic: 加权资本成本
+    - generic: +1个百分点
+    - generic "加权资本成本 +1个百分点：每股差额 -14.68 HKD"
+    - generic: "-14.68"
+  - generic "查看参数与重算数值"
+  - heading "DCF · 现金流与折现" [level=3]
+  - paragraph: 以下为固定假设下的预测年次，并非已发生经营数据。纵轴沿用模型金额 CNY，未转换为亿元。
+  - generic: ■ 预测现金流
+  - generic: ■ 折现值
+  - img "DCF逐年现金流及其折现值，模型金额CNY":
+    - generic: "0"
+    - generic: "3.4e+9"
+    - generic: "6.7e+9"
+    - generic: "1.0e+10"
+    - generic "预测第1年 · 现金流 7,427,903,799.44 CNY（模型金额）"
+    - generic "预测第1年 · 折现值 6,814,590,641.69 CNY（模型金额）"
+    - generic: 第1年
+    - generic "预测第2年 · 现金流 8,022,136,103.4 CNY（模型金额）"
+    - generic "预测第2年 · 折现值 6,752,071,461.49 CNY（模型金额）"
+    - generic: 第2年
+    - generic "预测第3年 · 现金流 8,663,906,991.67 CNY（模型金额）"
+    - generic "预测第3年 · 折现值 6,690,125,851.75 CNY（模型金额）"
+    - generic: 第3年
+    - generic "预测第4年 · 现金流 9,357,019,551 CNY（模型金额）"
+    - generic "预测第4年 · 折现值 6,628,748,550.36 CNY（模型金额）"
+    - generic: 第4年
+    - generic "预测第5年 · 现金流 10,105,581,115.08 CNY（模型金额）"
+    - generic "预测第5年 · 折现值 6,567,934,343.48 CNY（模型金额）"
+    - generic: 第5年
+  - img "终值占企业价值74.1%，预测期折现值占25.9%"
+  - paragraph:
+    - text: 终值占企业价值
+    - strong: 74.1%
+    - text: ；预测期折现值占 25.9%。终值占比高意味着结果更依赖长期假设。
+  - generic "查看逐年现金流"
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-30
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: DCF
+  - strong: "123.54"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PE
+  - strong: "225.98"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "45.91"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: EV/EBITDA
+  - strong: "168.58"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PEG
+  - strong: "169.48"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "19.7"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "DCF · 加权资本成本 8% → 143.14 HKD/股 9% → 123.54 HKD/股 10% → 108.87 HKD/股 135.1 HKD/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 143.14 HKD/股"
+        - cell "9% → 123.54 HKD/股"
+        - cell "10% → 108.87 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "DDM · 股权资本成本 9% → 52.68 HKD/股 10% → 45.91 HKD/股 11% → 40.65 HKD/股 135.1 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 52.68 HKD/股"
+        - cell "10% → 45.91 HKD/股"
+        - cell "11% → 40.65 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PE · 参考市盈率 15倍 → 169.48 HKD/股 20倍 → 225.98 HKD/股 25倍 → 282.47 HKD/股 135.1 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 169.48 HKD/股"
+        - cell "20倍 → 225.98 HKD/股"
+        - cell "25倍 → 282.47 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 128.77 HKD/股 10倍 → 168.58 HKD/股 12.5倍 → 208.4 HKD/股 135.1 HKD/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 128.77 HKD/股"
+        - cell "10倍 → 168.58 HKD/股"
+        - cell "12.5倍 → 208.4 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 127.11 HKD/股 1倍 → 169.48 HKD/股 1.25倍 → 211.86 HKD/股 135.1 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 127.11 HKD/股"
+        - cell "1倍 → 169.48 HKD/股"
+        - cell "1.25倍 → 211.86 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 14.78 HKD/股 1倍 → 19.7 HKD/股 1.25倍 → 24.63 HKD/股 135.1 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 14.78 HKD/股"
+        - cell "1倍 → 19.7 HKD/股"
+        - cell "1.25倍 → 24.63 HKD/股"
+        - cell "135.1 HKD/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - generic: 研究推论待核验
+  - heading "英国监管机构召回的是仿冒Labubu毛绒玩具，通告明确对象为仿冒品，不能据此推断正版产品存在安全问题或公司已发生损失。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 仿冒品泛滥可能侵蚀品牌信任与渠道秩序，但该通告本身不证明公司收入受损。
+  - paragraph:
+    - strong: 反方要点：
+    - text: 仿冒品规模扩大可能间接影响正版销售与品牌形象，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司对仿冒品的维权与渠道管控披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062
+    - text: · 期间：2025-08-18
+  - generic "原文摘录与定位"
+  - generic "其余 2 条研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 2条": W · 2条
+- button "O 已有可审阅观点 1条": O · 1条
+- button "T 已有可审阅观点 3条": T · 3条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 论点与证据不符 0条": WO · 0条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 论点与证据不符 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 泡泡玛特设有专职海外品牌保护团队，并与本地运营团队协同打击仿冒销售。
+  - strong: S2
+  - text: 泡泡玛特在包装上印制多国语言产品信息及多地区安全与环保标识。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: W1
+  - text: 泡泡玛特2025年末使用权资产较2024年末明显上升。
+  - strong: W2
+  - text: 泡泡玛特预付商标注册费在2025年末出现，2024年末为零。
+- generic "查看 2 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- list:
+  - strong: O1
+  - text: Circana统计显示2025年美国玩具行业在消费需求回升下恢复增长，并转向更高价值购买。
+- generic "查看 1 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: T1
+  - text: 英国OPSS对仿冒Pop Mart Labubu毛绒玩具发布召回通告，指其存在窒息风险。
+  - strong: T2
+  - text: 市场监管总局发布盲盒经营行为规范指引（试行），规范盲盒经营行为。
+- generic "查看 3 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若美国玩具行业消费需求回升且购买结构转向更高价值，可考虑以本地KOL展示、开盒、测评内容承接该需求，在已披露的KOL合作方式上做小规模增量试验。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: W1原文仅显示使用权资产由927,558千元升至2,791,171千元，属租赁投入增加，不能直接等同于“租赁成本已发生且构成弱点”或“租金负担需被增量销售覆盖”；该上升也可能对应门店扩张带来的收入机会，原文未支持其为效率恶化或负担。O1为美国玩具行业总体需求回…
+- generic "查看完整缺口或退回原因"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若仿冒品安全召回引发监管与消费者关注，可考虑用已披露的专职海外品牌保护团队与本地运营协同，在英国等市场对仿冒销售线索做分级处置并公开正版鉴别信息的小规模试验。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: W2原文仅显示2025年末预付商标注册费45,711千元、2024年末为零，属知识产权前置投入的会计科目，不能直接推出“合规压力”或“整改风险”这一弱点；商标注册预付与盲盒销售信息披露、营销话术合规之间无原文机制连接。T2为2023年盲盒经营行为规范指引的原则…
+- generic "查看完整缺口或退回原因"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 e126a6914808d5e85f838485a301df54b04eb52a2187d4c87e90ca9494b39723；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

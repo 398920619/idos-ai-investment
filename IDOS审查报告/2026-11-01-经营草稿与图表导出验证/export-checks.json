@@ -1,0 +1,56 @@
+[
+  {
+    "scope": "main",
+    "format": "html",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "4201797565718c322a545fcf44581b764916d1ad2d1eee1ce08d43d4c7c18ee1",
+    "bytes": 248285
+  },
+  {
+    "scope": "main",
+    "format": "docx",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "9cadf0de7ed9634458917322b555946c78f3fe6a089772960a4480def12ba34a",
+    "bytes": 280900
+  },
+  {
+    "scope": "main",
+    "format": "pdf",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "2631bd3cb8dbfbc2992bf1d8bf241b0c021ceef9b57a06641078906dbc529065",
+    "bytes": 281944
+  },
+  {
+    "scope": "full",
+    "format": "html",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "20526d14d3e25fd21bd0b73270abe10fbfe2b3cf82c95d0b55bb0f3f59607a3a",
+    "bytes": 289157
+  },
+  {
+    "scope": "full",
+    "format": "docx",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "5fd6f4b0ee85df499d02377f1f90154492a36dfc7308cf8dbdfd63aed05322a6",
+    "bytes": 294774
+  },
+  {
+    "scope": "full",
+    "format": "pdf",
+    "charts": 4,
+    "company_and_versions_match": true,
+    "sources_and_frozen_values_present": true,
+    "sha256": "d0ce9208a75198e2fe4b8ffdb8a3fde6e2bcd011d357be6ecbbedaa887b05bf2",
+    "bytes": 314108
+  }
+]

@@ -93,7 +93,7 @@ test('chat rename saves the selected session, uses current title, and cancellati
  vm.createContext(c);vm.runInContext(handler,c);await c.renameChat.onclick();assert.equal(focused,true);assert.equal(calls.length,0);assert.equal(options.fields[0].value,'old title');c.sessionId='different';await options.onSubmit({title:'new title'});assert.equal(calls[0][0],'/sessions/original');assert.equal(calls[0][1].title,'new title');assert.equal(calls.length,2);
 });
 test('settlement keeps future records disabled, submits zero with attribution and refreshes once',async()=>{
- const text=source('studio.js'),fn=text.slice(text.indexOf('async function forecasts()'),text.indexOf("\naction('saveFeedback'"));const document=dom(),container=document.createElement('div'),calls=[];let options,reads=0;
+  const text=source('studio.js'),fn=text.slice(text.indexOf('let forecastListRevision=0;'),text.indexOf('\nlet feedbackInputRevision'));const document=dom(),container=document.createElement('div'),calls=[];let options,reads=0;
  const rows=[{id:'due',payload:{target_period:'QA',thesis:'count',due_at:'2000-01-01T00:00:00Z',prediction:5}},{id:'future',payload:{target_period:'QA',thesis:'count',due_at:'2999-01-01T00:00:00Z'}}];
  const c={$:id=>id==='notice'?document.createElement('p'):container,el:(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;},item:(title,text)=>{const n=document.createElement('article');n.textContent=title+text;return n;},details(){},api:async(url,p)=>{if(!p){reads++;return rows;}calls.push({url,p});rows[0].payload.outcome={abs_error:5};},window:{IDOSInputDialog:{open:async o=>{options=o;}}}};
  vm.createContext(c);vm.runInContext(fn,c);await c.forecasts();const buttons=walk(container).filter(n=>n.tagName==='BUTTON');assert.equal(buttons[0].disabled,false);assert.equal(buttons[1].disabled,true);
@@ -101,7 +101,7 @@ test('settlement keeps future records disabled, submits zero with attribution an
  await options.onSubmit({actual:'0',source:'QA source',vintage:'QA date',attribution:'QA'});assert.equal(calls[0].p.actual,0);assert.equal(calls[0].p.attribution,'QA');assert.equal(reads,2);assert.match(container.textContent,/已结算，绝对误差 5/);
 });
 test('successful settlement followed by a list failure closes the save path and cannot be submitted twice',async()=>{
- const text=source('studio.js'),fn=text.slice(text.indexOf('async function forecasts()'),text.indexOf("\naction('saveFeedback'"));
+  const text=source('studio.js'),fn=text.slice(text.indexOf('let forecastListRevision=0;'),text.indexOf('\nlet feedbackInputRevision'));
  const document=dom(),container=document.createElement('div'),notice=document.createElement('p');document.body.append(container);let options,saves=0;
  const rows=[{id:'QA',payload:{target_period:'QA',thesis:'isolated',due_at:'2000-01-01T00:00:00Z',prediction:5}}];
  const c={$:id=>id==='notice'?notice:container,el:(tag,text)=>{const n=document.createElement(tag);n.textContent=text||'';return n;},item:(a,b)=>{const n=document.createElement('article');n.textContent=a+b;return n;},details(){},

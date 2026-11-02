@@ -79,6 +79,9 @@ def supplement(report, business_version=None):
     result['business_research'] = {'id':row['id'], 'created_at':row['created_at'],
                                   'version':model.get('version'), 'markdown':render_markdown(model),
                                   'summary_markdown':render_summary(model)}
+    from business_charts import specs
+    charts=specs(model)
+    if charts:result['business_research']['charts']=charts
     return result
 
 
@@ -133,6 +136,61 @@ async def strategy_repair(request: Request):
 @router.get('/api/report-center')
 def report_catalog():
     return catalog()
+
+
+@router.post('/api/report-center/source-depth')
+async def source_depth(request: Request):
+    return await _source_operation(request, enrich=True)
+
+
+@router.post('/api/report-center/source-check')
+async def source_check(request: Request):
+    return await _source_operation(request, enrich=False)
+
+
+@router.post('/api/report-center/strategy-synthesis')
+async def strategy_synthesis(request: Request):
+    return await _source_operation(request, enrich='strategy-synthesis')
+
+
+async def _source_operation(request, enrich):
+    from discovery_api import require_local_origin
+    import json
+    require_local_origin(request)
+    raw = await request.body()
+    if len(raw) > 4096:
+        raise HTTPException(413, detail='原文研究请求过大')
+    try:
+        payload = json.loads(raw)
+        if not isinstance(payload, dict) or not payload.get('version'):
+            raise ValueError('必须明确选择公司和基础报告版本')
+        base = await run_in_threadpool(selected, payload.get('code'), payload['version'])
+        if enrich:
+            if enrich == 'strategy-synthesis':
+                from strategy_synthesis import synthesize as supplement_sources
+            else:
+                from report_enrichment import enrich as supplement_sources
+            report = await run_in_threadpool(supplement_sources, base)
+            return {'report': report, 'view': frozen_view(report), 'ai_called': False}
+        from research_channels import check
+        return await run_in_threadpool(check, base['company']['code'])
+    except (ValueError, TypeError) as error:
+        raise HTTPException(400, detail=str(error))
+    except LookupError as error:
+        raise HTTPException(404, detail=str(error))
+
+
+@router.get('/api/report-center/compare')
+def compare_saved(code: str, version: str, baseline: str):
+    from report_comparison import compare_reports
+    try:
+        if not version or not baseline:
+            raise ValueError('比较必须明确指定两个保存版本，不能默认改读最新版本')
+        return compare_reports(selected(code, version), selected(code, baseline))
+    except ValueError as error:
+        raise HTTPException(400, detail=str(error))
+    except LookupError as error:
+        raise HTTPException(404, detail=str(error))
 
 
 @router.get('/api/report-center/report')

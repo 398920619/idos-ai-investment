@@ -1,0 +1,47 @@
+{
+  "old_records_preserved": 4825,
+  "current_records": 4825,
+  "new_records": 0,
+  "changed_existing_files": [
+    "idos_app/backend/report_center.py",
+    "idos_app/static/research.css",
+    "idos_app/static/index.html",
+    "idos_app/static/expert-view.js",
+    "idos_app/static/business-view.js",
+    "idos_app/static/report-workspace.js",
+    "idos_app/static/macro-view.js",
+    "idos_app/static/economy.css",
+    "idos_app/static/economy.html",
+    "idos_app/static/reports.html",
+    "idos_app/static/report-workspace.css",
+    "idos_app/static/tests/report-workspace.test.cjs",
+    "idos_app/static/tests/macro-view.test.cjs"
+  ],
+  "unchanged_existing_files": 288,
+  "new_files": [
+    "idos_app/backend/report_comparison.py",
+    "idos_app/backend/tests/test_report_comparison.py"
+  ],
+  "financial_formulas_defaults_and_gates_unchanged": true,
+  "ai_requests": 0,
+  "tests": {
+    "backend": 832,
+    "frontend": 427,
+    "upgrade": 28,
+    "total": 1287
+  },
+  "browser": {
+    "total": 20,
+    "pass": 20,
+    "failed": 0,
+    "scope": "5项隔离生产渲染器布局检查；15项日常服务页面检查"
+  },
+  "normal_health": 200,
+  "exports_unchanged": true,
+  "remaining": [
+    "泡泡玛特WO及较新候选WT证据缺口",
+    "宏观主预测独立验证",
+    "后续三UE驱动、详细成本与动态现金路径"
+  ],
+  "report": "report.html"
+}

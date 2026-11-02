@@ -1,0 +1,53 @@
+{
+  "html": {
+    "bytes": 110074,
+    "sha256": "f4bc8690c39753a59a25021bbc85c9abbba523ff41462b83116d426046812c67",
+    "pages": null,
+    "content_checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "35.2%": true,
+      "23.1%": true,
+      "E-DBS-CONFLICT": true,
+      "关键桥接待补": true,
+      "123.54": true,
+      "40330fee02f4": true
+    },
+    "original_source_links": 14
+  },
+  "docx": {
+    "bytes": 259073,
+    "sha256": "0b10b55a2ed18505fcd67052e5684e2b089027751068a1093caf42e4c0603a6d",
+    "pages": null,
+    "content_checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "35.2%": true,
+      "23.1%": true,
+      "E-DBS-CONFLICT": true,
+      "关键桥接待补": true,
+      "123.54": true,
+      "40330fee02f4": true
+    },
+    "original_source_links": 14
+  },
+  "pdf": {
+    "bytes": 322889,
+    "sha256": "d5f429396cff05d6a9c18aa0a42f317e96287a7cbd3246e6a37f17ec940e2073",
+    "pages": 30,
+    "content_checks": {
+      "SWOT/TOWS 多机构综合评判": true,
+      "35.2%": true,
+      "23.1%": true,
+      "E-DBS-CONFLICT": true,
+      "关键桥接待补": true,
+      "123.54": true,
+      "40330fee02f4": true
+    },
+    "original_source_links": 14
+  },
+  "render_validation": {
+    "pdf": 30,
+    "word_libreoffice": 43,
+    "all_pages_reviewed_in_contacts": true,
+    "same_report_content_as_final": "Rendered QA candidate has the same research/financial text; final file changes version/time/header identity only. Native Microsoft Word not run."
+  }
+}

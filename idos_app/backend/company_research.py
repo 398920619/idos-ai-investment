@@ -85,10 +85,13 @@ def filings(stock):
 
 
 def collect(stock):
-    documents=[];failures=[];directory=[]
+    documents=[];failures=[];directory=[];access_requirements=[]
     from research_dossier import collect_comparisons
     tasks={'新闻线索':lambda:news(stock)}
-    if stock.get('code')=='09992':tasks['同行与政策原文']=lambda:collect_comparisons(stock)
+    if stock.get('code')=='09992':
+        tasks['同行与政策原文']=lambda:collect_comparisons(stock)
+        from public_research import collect as public_reports
+        tasks['公开中英文研报全文']=lambda:public_reports(stock)
     from hk_disclosures import DOCUMENTS
     if re.fullmatch(r'\d{5,6}',stock['code']) or stock['code'] in DOCUMENTS:tasks['财报与券商研报']=lambda:filings(stock)
     if stock['code'] in OFFICIAL_PAGES:tasks['公司官网']=lambda:official(stock)
@@ -106,6 +109,7 @@ def collect(stock):
                 if isinstance(result,dict):
                     documents.extend(result['documents']);failures.extend(result.get('failures',[]))
                     directory.extend(result.get('directory',[]))
+                    access_requirements.extend(result.get('access_requirements',[]))
                 else:documents.extend(result)
             except Exception as exc:
                 from official_materials import failure_reason
@@ -114,7 +118,7 @@ def collect(stock):
         d['id']='D-'+hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:20]
         d['retrieved_at']=store.now()
     unique={d.get('content_hash') or d.get('url') or d['id']:d for d in documents}
-    return {'documents':list(unique.values()),'research_directory':directory,'failures':failures,'collected_at':store.now(),'note':'公司披露、券商预测、新闻分开引用，不自动替换财务字段；PDF仅摘取部分页，表格需原文复核；不同机构不等于独立证据。'}
+    return {'documents':list(unique.values()),'research_directory':directory,'failures':failures,'access_requirements':access_requirements,'collected_at':store.now(),'note':'公司披露、券商预测、新闻分开引用，不自动替换财务字段；完整PDF取得、文字提取、分析节选和观点核验分别标注；表格需原文复核，不同机构不等于独立证据。'}
 
 def company_report(p):
     if not isinstance(p,dict) or not isinstance(p.get('pack_id'),str):raise ValueError('请先取得公司研究快照')

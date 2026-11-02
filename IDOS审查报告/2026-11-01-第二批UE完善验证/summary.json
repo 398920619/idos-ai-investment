@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-01",
+  "scope": "第二批：三状态UE的成本、驱动与动态现金路径",
+  "automated": {
+    "backend": 849,
+    "frontend": 434,
+    "upgrade": 28,
+    "total": 1311,
+    "failed": 0
+  },
+  "browser": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "isolated_scenarios": 21,
+    "normal_service_scenarios": 6
+  },
+  "ai_requests": 0,
+  "normal_data": {
+    "normal_record_count_before": 4825,
+    "normal_record_count_after": 4825,
+    "removed": 0,
+    "research_records_modified": 0,
+    "added": 0,
+    "background_diagnostic_suggestions_refreshed": 58,
+    "note": "日常服务原有启动检查更新诊断建议；报告、经营版本和其他研究记录逐条未改变。",
+    "test_records_in_normal_store": 0,
+    "ai_requests_in_this_round": 0
+  },
+  "compatibility": {
+    "legacy_saved_models_exact": 1,
+    "legacy_summary_and_markdown_exact": true,
+    "protected_functions_unchanged": [
+      "_stage",
+      "_steps",
+      "_break_even",
+      "_market",
+      "_normalize_stage",
+      "_number",
+      "_source",
+      "default_input",
+      "reference_facts"
+    ],
+    "core_valuation_sources_unchanged": true,
+    "existing_source_files_checked": 303,
+    "changed_existing_source_files": [
+      "idos_app/backend/business_research.py",
+      "idos_app/static/index.html",
+      "idos_app/static/business-view.js",
+      "idos_app/static/business.css",
+      "idos_app/static/reports.html",
+      "idos_app/static/tests/business-busy.test.cjs"
+    ],
+    "new_code_files": [
+      "idos_app/backend/business_detail.py",
+      "idos_app/static/business-detail-view.js",
+      "idos_app/backend/tests/test_business_detail.py",
+      "idos_app/static/tests/business-detail.test.cjs"
+    ],
+    "unrelated_existing_sources_changed": false
+  },
+  "remaining": [
+    "真实企业单位收入/成本、同期间经营驱动和月度现金参数仍需可靠来源，不从集团利润率代填。",
+    "动态路径为用户逐月条件输入的现金近似，不是完整FCFF/IRR，不含月内收付峰值，也不保证融资或销量可实现。",
+    "经营编辑仍需明确保存经营版本；新明细未新增跨刷新草稿机制。本轮刷新恢复验证针对已保存版本。",
+    "页面图表尚未嵌入相同的Word/PDF图形；旧PDF字体的项目符号在部分阅读器仍有兼容问题。"
+  ]
+}

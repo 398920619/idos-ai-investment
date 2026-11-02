@@ -29,6 +29,22 @@ def _inline_html(text):
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', escaped)
 
 
+def _business_figures(report):
+    """Only the explicitly selected supplement supplies frozen chart data."""
+    from business_charts import png
+    business=report.get('business_research') or {}
+    for chart in business.get('charts') or []:
+        from business_charts import finite
+        number=lambda v:format(v,',.2f').rstrip('0').rstrip('.') if finite(v) else '缺失/不可计算'
+        if chart['kind']=='cash':
+            last=chart['rows'][-1]
+            values='末行 '+str(last['month'])+'：现金余额 '+number(last.get('cash_balance'))+'；累计项目现金 '+number(last.get('cumulative_project_cash'))+'。'
+        else:values='期间 '+str(chart.get('period') or '未记录')+'；现金经营利润 '+number(chart['bars'][-1]['value'])+'。'
+        caption='公司 '+str((report.get('company') or {}).get('code') or '未记录')+'；'+chart['title']+' · '+chart['currency']+'；'+values+' 条件研究假设，非已核验数据；'+chart['note']+' 经营版本 '+str(business.get('id') or '')
+        try:yield caption,png(chart)
+        except (OSError,ValueError):yield caption+'；图表组件暂不可用，请以本报告的逐项数值表为准。',None
+
+
 def html(report, scope='full'):
     from report_reader import frozen_view
     view = frozen_view(report)
@@ -57,6 +73,9 @@ def html(report, scope='full'):
             body.append('<blockquote>'+_inline_html(line[2:])+'</blockquote>')
         else:
             body.append('<p>'+_inline_html(line)+'</p>')
+    import base64
+    for caption,picture in _business_figures(report):
+        body.append('<figure>'+('<img style="width:100%;height:auto" alt="'+html_lib.escape(caption,quote=True)+'" src="data:image/png;base64,'+base64.b64encode(picture).decode()+'">' if picture else '')+'<figcaption>'+_inline_html(caption)+'</figcaption></figure>')
     title = html_lib.escape(str(report.get('company', {}).get('name') or report.get('company', {}).get('code') or 'IDOS')+' 公司研究报告')
     style = 'body{margin:0;background:#f5f7fc;color:#20304b;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:880px;margin:30px auto;padding:38px;background:white}h1{color:#000;font-size:28px}h2{margin-top:34px;font-size:21px}h3{font-size:17px}a{color:#466ccc}p{overflow-wrap:anywhere}blockquote{margin:12px 0;padding:12px 18px;background:#f4f6fc;border-left:3px solid #a3b5e7}.bullet{padding-left:16px}.bullet:before{content:"• ";margin-left:-14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border:1px solid #dbe2f0;text-align:left;vertical-align:top}th{background:#f1f4fc}.identity{color:#687894;font-size:12px}@media print{body{background:white}main{margin:0;max-width:none;padding:0}h2,h3{break-after:avoid}table{font-size:10pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}'
     return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+style+'</style></head><body><main>'+
@@ -89,6 +108,11 @@ def pdf(report, scope='full'):
                     if lead <= 0: break
                     following.keepWithNext = True
                 else: break
+    from reportlab.platypus import Image,KeepTogether
+    for caption,picture in _business_figures(report):
+        content=[Paragraph(html_lib.escape(caption),_styles()['CJKBody'])]
+        if picture:content.insert(0,Image(io.BytesIO(picture),width=460,height=460*680/1500))
+        flow.extend([Spacer(1,12),KeepTogether(content)])
     doc.build(flow, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()
 
@@ -160,6 +184,14 @@ def word(report, scope='full'):
         else:
             p=document.add_paragraph();add_inline(p,line.lstrip('> '))
             if chapter_lead>0:p.paragraph_format.keep_with_next=True;chapter_lead-=1
+    for caption,picture in _business_figures(report):
+        if picture:
+            p=document.add_paragraph();p.paragraph_format.keep_with_next=True
+            image=p.add_run().add_picture(io.BytesIO(picture),width=Inches(6.4))
+            image._inline.docPr.set('descr',caption)
+        document.add_paragraph(caption)
     footer=section.footer.paragraphs[0];footer.text='IDOS 研究快照  '
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
+    from word_fonts import embed
+    if not embed(document):document.add_paragraph('本次未能嵌入中文字体；打开文件需系统提供中文字体，正文及数值仍可编辑。')
     buf=io.BytesIO();document.save(buf);return buf.getvalue()

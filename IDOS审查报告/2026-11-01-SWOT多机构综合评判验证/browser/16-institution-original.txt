@@ -1,0 +1,444 @@
+- banner:
+  - generic: You are in DBS Treasures
+  - link "ATM & Branch":
+    - /url: https://www.dbs.com.hk/index/locator.page?pid=hk-treasures-global-header-textlink-branch
+  - link "Help & Support":
+    - /url: https://www.dbs.com.hk/personal/support/index.html?pid=hk-treasures-global-header-textlink-helpsupport
+  - list:
+    - link "Why Us":
+      - /url: /treasures/why-us.page
+    - link "Invest":
+      - /url: /treasures/investments/default.page
+    - link "Insure":
+      - /url: /treasures/insurance/default.page
+    - generic: Bank
+    - list:
+      - link "Accounts":
+        - /url: /treasures/accounts/default.page
+      - link "Credit Cards":
+        - /url: /treasures/credit-cards/default.page
+      - link "Borrow":
+        - /url: /treasures/loans/default.page
+    - link "Insights":
+      - /url: https://www.dbs.com.hk/treasures/aics/investment-strategy/index.page
+    - link "Global Wealth":
+      - /url: /treasures/disclaimer-notice.page?toURL=https://www.dbs.com/global-wealth/index.html?pid=hk-pweb-treasures-en-home-navigation-international
+  - link "ATM & Branch":
+    - /url: https://www.dbs.com.hk/index/locator.page?pid=hk-treasures-global-header-textlink-branch
+  - link "DBS Logo":
+    - /url: /treasures/default.page
+    - img "DBS Logo"
+  - navigation:
+    - link "Why Us":
+      - /url: /treasures/why-us.page
+      - generic: Why Us
+    - link "Invest":
+      - /url: /treasures/investments/default.page
+      - generic: Invest
+    - link "Insure":
+      - /url: /treasures/insurance/default.page
+      - generic: Insure
+    - link "Bank":
+      - /url: javascript:void()
+      - text: Bank
+    - link "Insights":
+      - /url: https://www.dbs.com.hk/treasures/aics/investment-strategy/index.page
+      - generic: Insights
+    - link "Global Wealth":
+      - /url: /treasures/disclaimer-notice.page?toURL=https://www.dbs.com/global-wealth/index.html?pid=hk-pweb-treasures-en-home-navigation-international
+      - generic: Global Wealth
+  - link "Login":
+    - /url: https://internet-banking.hk.dbs.com/crl_verify_userid.html
+    - button "Login":
+      - text: Login
+- link "Market Insights":
+  - /url: https://www.dbs.com.hk/treasures/aics/investment-strategy/index.page
+- link:
+  - /url: https://www.dbs.com.hk/treasures/undefined.undefined
+- heading "Pop Mart International Group Ltd - 1H26 below; fix first, grow later" [level=2]
+- generic: Mavis Hui21 Aug 2026
+- list:
+  - strong: 1H26 results came below expectations, mainly due to slower 2Q26 growth and bigger margin squeeze vs. expectations. 2H26 could decelerate further amid the steepest comparable base for 3Q26; supply-chain fixes and store upgrades override sales growth
+  - strong: Overseas slump along with traffic normalization rather than demand collapse; global store rollout shifts from speed to strict site selection
+  - strong: New verticals (e.g., desserts, theme park II) extend IP beyond toys; RMB2–5bn buyback also signals conviction
+  - strong: "Cut FY26/FY27 EPS by 12%/17% and lower TP to HKD195 on 17x 12-month rolling PE (previous TP: HKD247 on 20x FY26 PE). The counter currently trades at 13.4x PE with 2% yield; we retain a BUY in view of sound medium-term potentials from its strengthening IP portfolio."
+- paragraph:
+  - strong: 1H26 profit growth decelerates on overseas weakness and margin compression.
+  - text: Pop Mart delivered revenue of RMB17.2bn in 1H26, up 23.8% y/y, with gross profit rising 22.6% to RMB12bn on a 69.7% gross margin (-0.7ppt). Operating profit grew 11.3% to RMB6.7bn as operating leverage softened. Attributable profit came in at RMB5bn (+10.1%), while non-IFRS adjusted net profit reached RMB5.2bn (+9.5%), at 30% adjusted net margin. Basic and diluted EPS were RMB 3.8 (+10.5%) and RMB 3.79 (+10.8%), respectively. The deceleration from 1H25's triple-digit profit growth reflects a normalising base, overseas demand headwinds, and stepped-up investment in global footprint expansion.
+- paragraph:
+  - strong: Domestic rebound masks overseas contraction as geographic-mix shifts.
+  - text: "The PRC market stood out, with revenue surging 47.3% y/y to RMB12.2bn, representing 71% of group sales (1H25: 60%). PRC gross margin remained robust at 72.1% (-1.8ppt). By contrast, overseas revenue contracted 9.1% to RMB5bn (29% of total), with gross margin falling 4.1ppt to 63.7%. Regionally, Southeast Asia declined 12.3% to RMB2.3bn, East Asia (incl. HK/Macau/Taiwan) fell 8.5% to RMB1.4bn, and Europe & others dropped 15.6% to RMB0.4bn. Only North America bucked the trend, growing 2.4% to RMB0.8bn."
+- paragraph:
+  - strong: Plush toys surge 60% and overtake designer toys as core revenue driver.
+  - text: "Product mix shifted materially: plush toys revenue soared 60% y/y to RMB9.8bn, surpassing designer toys (RMB 6.16bn, -4.3%) to become the largest category at 57% of sales. The plush margin of 67.8% (-2.3ppt) trails designer toys at 73.2% (-1.5ppt), implying a modest structural margin dilution as the mix tilts toward lower-ticket, higher-volume plush SKUs. Other products grew 18.4% to RMB1.2bn. The plush outperformance underscores the viral success of the Labubu and related IP franchises."
+- paragraph:
+  - strong: Offline channel strength and accelerated store rollout underpin domestic traction.
+  - text: Offline revenue grew 26.5% y/y to RMB11.3bn, driven by retail stores (+28.2% to RMB9.3bn) and roboshops (+19.1% to RMB2bn). Online revenue rose 17.1% to RMB4.3bn, with Douyin leading at RMB1.2bn (+22.8%), followed by Pop Mart WeChat mini-program at RMB1.1bn (+12.5%) and Tmall at RMB1bn (+15.2%). Wholesale and other channels contributed RMB1.6bn (+25.6%). The store network expanded to 676 retail stores (+46 net) and 2,827 roboshops (+190 net), with PRC adding 28 stores and 116 roboshops, and overseas adding 18 stores and 74 roboshops. Registered members crossed 100mn, reinforcing the recurring-revenue ecosystem.
+- paragraph:
+  - strong: Margin erosion and operating deleverage.
+  - text: While gross margin held relatively firm at 69.7%, operating margin compressed meaningfully as distribution & selling expenses jumped 35.2% y/y to RMB3.9bn and administrative expenses rose 28.3% to RMB1.4bn. The step-up in opex reflects front-loaded costs for overseas store openings, marketing campaigns, and talent build-out. Net cash remained exceptionally strong at RMB13.4bn, providing ample balance-sheet capacity to fund the global rollout without straining liquidity.
+- paragraph:
+  - strong: Repositioning 2026 as a rectification year.
+  - text: "Management explicitly labelled 2026 as a year for adjustments, prioritising operational fixes over sales goals, even at the cost of likely missing the prior 20% y/y full-year revenue growth target. Chairman Wang stressed that last year’s viral traffic surge had masked structural weaknesses, ranging from supply-chain forecasting errors to inconsistent store-level service standards. Hence, the current focus is on building a sustainable global platform. Evidence of this health improvement is visible in its IP portfolio: Labubu’s revenue contribution has fallen to roughly 25% of sales, while six IPs exceeded RMB1bn sales each in 1H26, and eleven surpassed RMB100mn revenue each, with Twinkle Twinkle sales surging remarkably by 580.6% to RMB2.7bn. Organisationally, Pop Mart has consolidated four regional teams under a unified global operational platform to enforce consistent brand presentation, service protocols and merchandising standards across all markets. During 1H26, a total of 11.2mn shares were repurchased and cancelled for c.RMB1.55bn. The board also announced a RMB2–5bn share buyback programme over the next six months to signal conviction in long-term value creation beyond near-term earnings volatility."
+- paragraph:
+  - strong: 2H26 guidance turns cautious on record comparables.
+  - text: Domestically, offline foot traffic grew at double-digit rates y/y in 5M26, while Jun 2026 turned slightly flat amid an exceptionally high base created by last year’s marketing event; Jul-Aug 2026 quickly returned to a positive territory. By contrast, overseas revenue contracted 9.1% as online channels - where traffic had spiked abnormally in 2025 due to an under-built store network - suffered the sharpest correction. Offline stores overseas remain healthy and busy, underscoring management’s view that the pullback was a traffic-normalisation story rather than a demand collapse. Looking ahead, the company warned that 3Q26 will face an even more demanding comparable base, and that full-year profit growth will likely decelerate further in 2H26. Overseas operating margins are also under pressure due to weaker scale leverage and pre-opening costs for new stores. Therefore, we cut our revenue estimates for FY26/FY27 by 11%/16% and earnings by 12%/17% in view of a more cautious near-term outlook.
+- paragraph:
+  - strong: Cross-regional allocation and supply-chain digitisation to restore inventory balance.
+  - text: "Inventory rose by c.RMB600–700mn from year-end 2025, driven chiefly by demand-forecasting deviations during last year’s explosive growth, elongated logistics lead times to the western markets, and mistimed product launches such as the world cup-themed labubu collection hitting shelves in march – a bit too early to sustain sell-through. Pop Mart noted that inventory inflected downward starting in Jul 2026, supported by three levers: (1) global cross-regional stock transfers to match supply with geographically divergent demand; (2) tighter order controls in 2H26 to align procurement with a more rationalised sales forecast; and (3) supply-chain realignment and localised production (using overseas factories to supply overseas markets) to shorten lead times and reduce air-freight reliance. The company ruled out large-scale discounting to clear stock, opting instead to protect brand equity while gradually optimising SKU mix and warehouse layout across its ten-country logistics network."
+- paragraph:
+  - strong: New verticals (desserts, home appliances & entertainment) on disciplined rollout pace.
+  - text: Pop Mart is advancing its conglomeratisation strategy alongside globalisation, using internal incubation, external partnerships and strategic investments to embed its IPs into broader lifestyle scenarios. The dessert business, which originated from its theme park F&B operations, opened its first standalone store in Aranya (Hebei, China) in Jun 2026 and a second in Singapore’s Sentosa in Jul 2026; the Aranya flagship recorded over 60,000 visits, while the Singapore location achieved an average ticket above SGD50 within its first month. The company has also rolled out 40-plus dessert pop-ups across 25 cities in China. Home appliances and food merchandise are also progressing on schedule, and Pop Mart’s film project remains in development. Management emphasised discipline, stating that the immediate priority is refining product development, staff training and supply-chain fundamentals rather than chasing store count, ensuring that each new vertical genuinely deepens the emotional bond between fans and its IP ecosystem.
+- paragraph:
+  - strong: Beijing theme park expansion drives footfall and night-time engagement.
+  - text: Following a year-long renovation, the Beijing theme park reopened this summer with an expanded map, new attractions and a night-tour programme that has already shifted the visitor experience. Footfall doubled m/m and rose c.40% y/y post-expansion, with more than 25% of traffic coming from night tours. Guest feedback on atmosphere and immersion has exceeded internal expectations, though management acknowledged operational friction points including long queues for popular attractions and seasonal extremes (summer heat and winter cold). Looking forward, bubble street will undergo renovation next year, and concept design for phase two has commenced with plans to introduce additional IPs into the park. Strategically, Pop Mart views the park not merely as a revenue line but as a brand-building platform that transforms casual buyers into emotionally invested fans through live performances and narrative world-building.
+- paragraph:
+  - strong: Store network pivots from speed to quality.
+  - text: Domestically, Pop Mart renovated and relocated more than 20 stores in 1H26, delivering double-digit improvements in both sales per sm and overall traffic. Several dozen additional upgrades are planned for 2H26 across tier-1 through tier-3 cities in Mainland China, as well as Hong Kong, Macau and Taiwan. Flagship formats are no longer confined to Shanghai or Beijing; newly opened large-format stores in tier-2 and tier-3 cities have matched or even exceeded the 30-day footfall of the Shanghai flagship. In overseas markets, the strategy has shifted from quantity over quality to rigorous site selection, as the company is now willing to delay openings rather than compromise on location, size or lease terms. Early stores in sub-optimal positions are being relocated or resized toward the standard 150–200sm prototype, and similar renovation efforts are beginning in Asia Pacific. Globally, the network stands at 676 retail stores (+46 net) and 2,827 roboshops (+190 net), with online-offline membership integration ensuring a seamless user journey across every touchpoint. Over the medium-term, we believe margin stabilisation and re-accelerating profit growth should be more easily achievable as the store network matures and opex leverage improves.
+- paragraph:
+  - text: Access more at
+  - link "DBS Insights Direct":
+    - /url: https://www.dbs.com/insightsdirect/company/TR5079208968?source=aics&sourceid=tmp&subsource=&logincode=true
+- generic: Have a question?
+- text: "Note: All views expressed are current as at the stated date of publication."
+- paragraph:
+  - strong:
+    - text: GENERAL DISCLOSURE/DISCLAIMER
+    - text: This report is prepared by DBS Bank (Hong Kong) Limited (“DBS HK”).
+  - text: This report is solely intended for the clients of DBS Bank Ltd., DBS HK, DBS Vickers (Hong Kong) Limited
+  - strong: (“DBSV HK”)
+  - text: ", and DBS Vickers Securities (Singapore) Pte Ltd."
+  - strong: (“DBSVS”)
+  - text: ", its respective connected and associated corporations and affiliates only and no part of this document may be (i) copied, photocopied or duplicated in any form or by any means or (ii) redistributed without the prior written consent of DBS HK."
+- paragraph:
+  - text: The research set out in this report is based on information obtained from sources believed to be reliable, but we (which collectively refers to DBS Bank Ltd., DBS HK, DBSV HK, DBSVS, its respective connected and associated corporations, affiliates and their respective directors, officers, employees and agents (collectively, the “
+  - strong: DBS Group
+  - text: ”) have not conducted due diligence on any of the companies, verified any information or sources or taken into account any other factors which we may consider to be relevant or appropriate in preparing the research. Accordingly, we do not make any representation or warranty as to the accuracy, completeness or correctness of the research set out in this report. Opinions expressed are subject to change without notice. This research is prepared for general circulation. Any recommendation contained in this document does not have regard to the specific investment objectives, financial situation and the particular needs of any specific addressee. This document is for the information of addressees only and is not to be taken in substitution for the exercise of judgement by addressees, who should obtain separate independent legal or financial advice. The DBS Group accepts no liability whatsoever for any direct, indirect and/or consequential loss (including any claims for loss of profit) arising from any use of and/or reliance upon this document and/or further communication given in relation to this document. This document is not to be construed as an offer or a solicitation of an offer to buy or sell any securities. The DBS Group, along with its affiliates and/or persons associated with any of them may from time to time have interests in the securities mentioned in this document. The DBS Group, may have positions in, and may effect transactions in securities mentioned herein and may also perform or seek to perform broking, investment banking and other banking services for these companies.
+- paragraph: Any valuations, opinions, estimates, forecasts, ratings or risk assessments herein constitutes a judgment as of the date of this report, and there can be no assurance that future results or events will be consistent with any such valuations, opinions, estimates, forecasts, ratings or risk assessments. The information in this document is subject to change without notice, its accuracy is not guaranteed, it may be incomplete or condensed, it may not contain all material information concerning the company (or companies) referred to in this report and the DBS Group is under no obligation to update the information in this report.
+- paragraph: This publication has not been reviewed or authorized by any regulatory authority in Singapore, Hong Kong or elsewhere. There is no planned schedule or frequency for updating research publication relating to any issuer.
+- paragraph: "The valuations, opinions, estimates, forecasts, ratings or risk assessments described in this report were based upon a number of estimates and assumptions and are inherently subject to significant uncertainties and contingencies. It can be expected that one or more of the estimates on which the valuations, opinions, estimates, forecasts, ratings or risk assessments were based will not materialize or will vary significantly from actual results. Therefore, the inclusion of the valuations, opinions, estimates, forecasts, ratings or risk assessments described herein IS NOT TO BE RELIED UPON as a representation and/or warranty by the DBS Group (and/or any persons associated with the aforesaid entities), that:"
+- paragraph: (a) such valuations, opinions, estimates, forecasts, ratings or risk assessments or their underlying assumptions will be achieved, and
+- paragraph: (b) there is any assurance that future results or events will be consistent with any such valuations, opinions, estimates, forecasts, ratings or risk assessments stated therein.
+- paragraph: Please contact the primary analyst for valuation methodologies and assumptions associated with the covered companies or price targets.
+- paragraph: Any assumptions made in this report that refers to commodities, are for the purposes of making forecasts for the company (or companies) mentioned herein. They are not to be construed as recommendations to trade in the physical commodity or in the futures contract relating to the commodity referred to in this report.
+- paragraph:
+  - text: On 3 June 2021, President J. Biden issued Executive Order 14032 (“the EO”), superseding Executive Order 13959 of 12 November 2020. The EO, which takes effect on 2 August 2021, prohibits US persons from investing in publicly traded securities or derivatives thereof from firms listed as Chinese Military-Industrial Complex Companies (“CMICs”). The list of CMICs can be found on the US Department of the Treasury’s website at https://home.treasury.gov/policy-issues/financial-sanctions/consolidated-sanctions-list/ns-cmic-list.
+  - text: DBS Vickers Securities (USA) Inc (“DBSVUSA”), a US-registered broker-dealer, does not have its own investment banking or research department, has not participated in any public offering of securities as a manager or co-manager or in any other investment banking transaction in the past twelve months and does not engage in market-making.
+- paragraph: RESTRICTIONS ON DISTRIBUTION
+- table:
+  - rowgroup:
+    - row "General This report is not directed to, or intended for distribution to or use by, any person or entity who is a citizen or resident of or located in any locality, state, country or other jurisdiction where such distribution, publication, availability or use would be contrary to law or regulation.":
+      - cell "General":
+        - paragraph:
+          - strong: General
+      - cell "This report is not directed to, or intended for distribution to or use by, any person or entity who is a citizen or resident of or located in any locality, state, country or other jurisdiction where such distribution, publication, availability or use would be contrary to law or regulation.":
+        - paragraph: This report is not directed to, or intended for distribution to or use by, any person or entity who is a citizen or resident of or located in any locality, state, country or other jurisdiction where such distribution, publication, availability or use would be contrary to law or regulation.
+    - row "Australia This report is being distributed in Australia by DBS Bank Ltd, DBSVS or DBSV HK. DBS Bank Ltd holds Australian Financial Services Licence no. 475946. DBSVS and DBSV HK are exempted from the requirement to hold an Australian Financial Services Licence under the Corporation Act 2001 (“CA”) in respect of financial services provided to the recipients. Both DBS Bank Ltd and DBSVS are regulated by the Monetary Authority of Singapore under the laws of Singapore, and DBSV HK is regulated by the Hong Kong Securities and Futures Commission under the laws of Hong Kong, which differ from Australian laws. Distribution of this report is intended only for “wholesale investors” within the meaning of the CA.":
+      - cell "Australia":
+        - paragraph:
+          - strong: Australia
+      - cell "This report is being distributed in Australia by DBS Bank Ltd, DBSVS or DBSV HK. DBS Bank Ltd holds Australian Financial Services Licence no. 475946. DBSVS and DBSV HK are exempted from the requirement to hold an Australian Financial Services Licence under the Corporation Act 2001 (“CA”) in respect of financial services provided to the recipients. Both DBS Bank Ltd and DBSVS are regulated by the Monetary Authority of Singapore under the laws of Singapore, and DBSV HK is regulated by the Hong Kong Securities and Futures Commission under the laws of Hong Kong, which differ from Australian laws. Distribution of this report is intended only for “wholesale investors” within the meaning of the CA.":
+        - paragraph: This report is being distributed in Australia by DBS Bank Ltd, DBSVS or DBSV HK. DBS Bank Ltd holds Australian Financial Services Licence no. 475946.
+        - paragraph: DBSVS and DBSV HK are exempted from the requirement to hold an Australian Financial Services Licence under the Corporation Act 2001 (“CA”) in respect of financial services provided to the recipients. Both DBS Bank Ltd and DBSVS are regulated by the Monetary Authority of Singapore under the laws of Singapore, and DBSV HK is regulated by the Hong Kong Securities and Futures Commission under the laws of Hong Kong, which differ from Australian laws.
+        - paragraph: Distribution of this report is intended only for “wholesale investors” within the meaning of the CA.
+    - row "Hong Kong This report is being distributed in Hong Kong by DBS Bank Ltd, DBS Bank (Hong Kong) Limited and DBS Vickers (Hong Kong) Limited, all of which are registered with or licensed by the Hong Kong Securities and Futures Commission to carry out the regulated activity of advising on securities. DBS Bank Ltd., Hong Kong Branch is a limited liability company incorporated in Singapore. For any query regarding the materials herein, please contact Dennis Lam (Reg No. AH8290) at dbsvhk@dbs.com":
+      - cell "Hong Kong":
+        - paragraph:
+          - strong: Hong Kong
+      - cell "This report is being distributed in Hong Kong by DBS Bank Ltd, DBS Bank (Hong Kong) Limited and DBS Vickers (Hong Kong) Limited, all of which are registered with or licensed by the Hong Kong Securities and Futures Commission to carry out the regulated activity of advising on securities. DBS Bank Ltd., Hong Kong Branch is a limited liability company incorporated in Singapore. For any query regarding the materials herein, please contact Dennis Lam (Reg No. AH8290) at dbsvhk@dbs.com":
+        - paragraph: This report is being distributed in Hong Kong by DBS Bank Ltd, DBS Bank (Hong Kong) Limited and DBS Vickers (Hong Kong) Limited, all of which are registered with or licensed by the Hong Kong Securities and Futures Commission to carry out the regulated activity of advising on securities. DBS Bank Ltd., Hong Kong Branch is a limited liability company incorporated in Singapore.
+        - paragraph:
+          - text: For any query regarding the materials herein, please contact Dennis Lam (Reg No. AH8290) at
+          - link "dbsvhk@dbs.com":
+            - /url: mailto:dbsvhk@dbs.com
+    - row "Indonesia This report is being distributed in Indonesia by PT DBS Vickers Sekuritas Indonesia.":
+      - cell "Indonesia":
+        - paragraph:
+          - strong: Indonesia
+      - cell "This report is being distributed in Indonesia by PT DBS Vickers Sekuritas Indonesia.":
+        - paragraph: This report is being distributed in Indonesia by PT DBS Vickers Sekuritas Indonesia.
+    - row:
+      - cell "Malaysia":
+        - paragraph:
+          - strong: Malaysia
+      - cell:
+        - paragraph: This report is distributed in Malaysia by AllianceDBS Research Sdn Bhd ("ADBSR"). Recipients of this report, received from ADBSR are to contact the undersigned at 603-2604 3333 in respect of any matters arising from or in connection with this report. In addition to the General Disclosure/Disclaimer found at the preceding page, recipients of this report are advised that ADBSR (the preparer of this report), its holding company Alliance Investment Bank Berhad, their respective connected and associated corporations, affiliates, their directors, officers, employees, agents and parties related or associated with any of them may have positions in, and may effect transactions in the securities mentioned herein and may also perform or seek to perform broking, investment banking/corporate advisory and other services for the subject companies. They may also have received compensation and/or seek to obtain compensation for broking, investment banking/corporate advisory and other services from the subject companies.
+        - paragraph: Wong Ming Tek, Executive Director, ADBSR
+    - row "Singapore This report is distributed in Singapore by DBS Bank Ltd (Company Regn. No. 196800306E) or DBSVS (Company Regn No. 198600294G), both of which are Exempt Financial Advisers as defined in the Financial Advisers Act and regulated by the Monetary Authority of Singapore. DBS Bank Ltd and/or DBSVS, may distribute reports produced by its respective foreign entities, affiliates or other foreign research houses pursuant to an arrangement under Regulation 32C of the Financial Advisers Regulations. Where the report is distributed in Singapore to a person who is not an Accredited Investor, Expert Investor or an Institutional Investor, DBS Bank Ltd accepts legal responsibility for the contents of the report to such persons only to the extent required by law. Singapore recipients should contact DBS Bank Ltd at 6878 8888 for matters arising from, or in connection with the report.":
+      - cell "Singapore":
+        - paragraph:
+          - strong: Singapore
+      - cell "This report is distributed in Singapore by DBS Bank Ltd (Company Regn. No. 196800306E) or DBSVS (Company Regn No. 198600294G), both of which are Exempt Financial Advisers as defined in the Financial Advisers Act and regulated by the Monetary Authority of Singapore. DBS Bank Ltd and/or DBSVS, may distribute reports produced by its respective foreign entities, affiliates or other foreign research houses pursuant to an arrangement under Regulation 32C of the Financial Advisers Regulations. Where the report is distributed in Singapore to a person who is not an Accredited Investor, Expert Investor or an Institutional Investor, DBS Bank Ltd accepts legal responsibility for the contents of the report to such persons only to the extent required by law. Singapore recipients should contact DBS Bank Ltd at 6878 8888 for matters arising from, or in connection with the report.":
+        - paragraph: This report is distributed in Singapore by DBS Bank Ltd (Company Regn. No. 196800306E) or DBSVS (Company Regn No. 198600294G), both of which are Exempt Financial Advisers as defined in the Financial Advisers Act and regulated by the Monetary Authority of Singapore. DBS Bank Ltd and/or DBSVS, may distribute reports produced by its respective foreign entities, affiliates or other foreign research houses pursuant to an arrangement under Regulation 32C of the Financial Advisers Regulations. Where the report is distributed in Singapore to a person who is not an Accredited Investor, Expert Investor or an Institutional Investor, DBS Bank Ltd accepts legal responsibility for the contents of the report to such persons only to the extent required by law. Singapore recipients should contact DBS Bank Ltd at 6878 8888 for matters arising from, or in connection with the report.
+    - row "Thailand This report is being distributed in Thailand by DBS Vickers Securities (Thailand) Co Ltd. For any query regarding the materials herein, please contact [Chanpen Sirithanarattanakul] at [DBSVTresearch@dbs.com]":
+      - cell "Thailand":
+        - paragraph:
+          - strong: Thailand
+      - cell "This report is being distributed in Thailand by DBS Vickers Securities (Thailand) Co Ltd. For any query regarding the materials herein, please contact [Chanpen Sirithanarattanakul] at [DBSVTresearch@dbs.com]":
+        - paragraph:
+          - text: This report is being distributed in Thailand by DBS Vickers Securities (Thailand) Co Ltd.
+          - text: For any query regarding the materials herein, please contact [Chanpen Sirithanarattanakul] at [DBSVTresearch@dbs.com]
+    - row:
+      - cell "United Kingdom":
+        - paragraph:
+          - strong: United Kingdom
+      - cell:
+        - paragraph: This report is produced by DBS HK which is regulated by the Hong Kong Monetary Authority
+        - paragraph: This report is disseminated in the United Kingdom by DBS Bank Ltd, London Branch (“DBS UK”). DBS Bank Ltd is regulated by the Monetary Authority of Singapore. DBS UK is authorised by the Prudential Regulation Authority and is subject to regulation by the Financial Conduct Authority and limited regulation by the Prudential Regulation Authority. Details about the extent of our regulation by the Prudential Regulation Authority are available from us on request.
+        - paragraph: In respect of the United Kingdom, this report is solely intended for the clients of DBS UK, its respective connected and associated corporations and affiliates only and no part of this document may be (i) copied, photocopied or duplicated in any form or by any means or (ii) redistributed without the prior written consent of DBS UK. This communication is directed at persons having professional experience in matters relating to investments. Any investment activity following from this communication will only be engaged in with such persons. Persons who do not have professional experience in matters relating to investments should not rely on this communication.
+    - row:
+      - cell "Dubai International Financial Centre":
+        - paragraph:
+          - strong: Dubai International Financial Centre
+      - cell:
+        - paragraph: This communication is provided to you as a Professional Client or Market Counterparty as defined in the DFSA Rulebook Conduct of Business Module (the "COB Module"), and should not be relied upon or acted on by any person which does not meet the criteria to be classified as a Professional Client or Market Counterparty under the DFSA rules.
+        - paragraph: This communication is from the branch of DBS Bank Ltd operating in the Dubai International Financial Centre (the "DIFC") under the trading name "DBS Bank Ltd. (DIFC Branch)" ("DBS DIFC"), registered with the DIFC Registrar of Companies under number 156 and having its registered office at units 608 - 610, 6th Floor, Gate Precinct Building 5, PO Box 506538, DIFC, Dubai, United Arab Emirates.
+        - paragraph:
+          - text: DBS DIFC is regulated by the Dubai Financial Services Authority (the "DFSA") with a DFSA reference number F000164. For more information on DBS DIFC and its affiliates, please see
+          - link "http://www.dbs.com/ae/our--network/default.page.":
+            - /url: http://www.dbs.com/ae/our--network/default.page.
+        - paragraph: Where this communication contains a research report, this research report is prepared by the entity referred to therein, which may be DBS Bank Ltd or a third party, and is provided to you by DBS DIFC. The research report has not been reviewed or authorised by the DFSA. Such research report is distributed on the express understanding that, whilst the information contained within is believed to be reliable, the information has not been independently verified by DBS DIFC.
+        - paragraph: Unless otherwise indicated, this communication does not constitute an "Offer of Securities to the Public" as defined under Article 12 of the Markets Law (DIFC Law No.1 of 2012) or an "Offer of a Unit of a Fund" as defined under Article 19(2) of the Collective Investment Law (DIFC Law No.2 of 2010).
+        - paragraph: The DFSA has no responsibility for reviewing or verifying this communication or any associated documents in connection with this investment and it is not subject to any form of regulation or approval by the DFSA. Accordingly, the DFSA has not approved this communication or any other associated documents in connection with this investment nor taken any steps to verify the information set out in this communication or any associated documents, and has no responsibility for them. The DFSA has not assessed the suitability of any investments to which the communication relates and, in respect of any Islamic investments (or other investments identified to be Shari'a compliant), neither we nor the DFSA has determined whether they are Shari'a compliant in any way.
+        - paragraph: Any investments which this communication relates to may be illiquid and/or subject to restrictions on their resale. Prospective purchasers should conduct their own due diligence on any investments. If you do not understand the contents of this document you should consult an authorised financial adviser.
+    - row:
+      - cell "United States":
+        - paragraph:
+          - strong: United States
+      - cell "This report was prepared by DBS HK. DBSVUSA did not participate in its preparation. The research analyst(s) named on this report are not registered as research analysts with FINRA and are not associated persons of DBSVUSA. The research analyst(s) are not subject to FINRA Rule 2241 restrictions on analyst compensation, communications with a subject company, public appearances and trading securities held by a research analyst. This report is being distributed in the United States by DBSVUSA, which accepts responsibility for its contents. This report may only be distributed to Major U.S. Institutional Investors (as defined in SEC Rule 15a-6) and to such other institutional investors and qualified persons as DBSVUSA may authorize. Any U.S. person receiving this report who wishes to effect transactions in any securities referred to herein should contact DBSVUSA directly and not its affiliate.":
+        - paragraph: This report was prepared by DBS HK. DBSVUSA did not participate in its preparation. The research analyst(s) named on this report are not registered as research analysts with FINRA and are not associated persons of DBSVUSA. The research analyst(s) are not subject to FINRA Rule 2241 restrictions on analyst compensation, communications with a subject company, public appearances and trading securities held by a research analyst. This report is being distributed in the United States by DBSVUSA, which accepts responsibility for its contents. This report may only be distributed to Major U.S. Institutional Investors (as defined in SEC Rule 15a-6) and to such other institutional investors and qualified persons as DBSVUSA may authorize. Any U.S. person receiving this report who wishes to effect transactions in any securities referred to herein should contact DBSVUSA directly and not its affiliate.
+    - row "Other jurisdictions In any other jurisdictions, except if otherwise restricted by laws or regulations, this report is intended only for qualified, professional, institutional or sophisticated investors as defined in the laws and regulations of such jurisdictions.":
+      - cell "Other jurisdictions":
+        - paragraph:
+          - strong: Other jurisdictions
+      - cell "In any other jurisdictions, except if otherwise restricted by laws or regulations, this report is intended only for qualified, professional, institutional or sophisticated investors as defined in the laws and regulations of such jurisdictions.":
+        - paragraph: In any other jurisdictions, except if otherwise restricted by laws or regulations, this report is intended only for qualified, professional, institutional or sophisticated investors as defined in the laws and regulations of such jurisdictions.
+- paragraph
+- strong: DBS Bank (Hong Kong) Limited
+- text: "13"
+- superscript: th
+- text: Floor One Island East, 18 Westlands Road, Quarry Bay, Hong Kong
+- text: "Tel: (852) 3668-4181, Fax: (852) 2521-1812"
+- table:
+  - rowgroup:
+    - 'row "HONG KONG DBS Bank (Hong Kong) Ltd Contact: Dennis Lam 13th Floor One Island East, 18 Westlands Road, Quarry Bay, Hong Kong Tel: 852 3668 4181 Fax: 852 2521 1812 e-mail: dbsvhk@dbs.com SINGAPORE DBS Bank Ltd Contact: Paul Yong 12 Marina Boulevard, Marina Bay Financial Centre Tower 3 Singapore 018982 Tel: 65 6878 8888 Fax: 65 65353 418 e-mail: groupresearch@dbs.com Company Regn. No. 196800306E"':
+      - 'cell "HONG KONG DBS Bank (Hong Kong) Ltd Contact: Dennis Lam 13th Floor One Island East, 18 Westlands Road, Quarry Bay, Hong Kong Tel: 852 3668 4181 Fax: 852 2521 1812 e-mail: dbsvhk@dbs.com"':
+        - paragraph:
+          - strong: HONG KONG
+        - paragraph:
+          - strong: DBS Bank (Hong Kong) Ltd
+        - paragraph:
+          - strong: "Contact: Dennis Lam"
+        - paragraph: 13th Floor One Island East,
+        - paragraph: 18 Westlands Road,
+        - paragraph: Quarry Bay, Hong Kong
+        - paragraph: "Tel: 852 3668 4181"
+        - paragraph: "Fax: 852 2521 1812"
+        - paragraph: "e-mail: dbsvhk@dbs.com"
+        - paragraph:
+          - strong
+      - 'cell "SINGAPORE DBS Bank Ltd Contact: Paul Yong 12 Marina Boulevard, Marina Bay Financial Centre Tower 3 Singapore 018982 Tel: 65 6878 8888 Fax: 65 65353 418 e-mail: groupresearch@dbs.com Company Regn. No. 196800306E"':
+        - paragraph:
+          - strong: SINGAPORE
+        - paragraph:
+          - strong: DBS Bank Ltd
+        - paragraph:
+          - strong: "Contact:"
+          - strong: Paul Yong
+        - paragraph: 12 Marina Boulevard,
+        - paragraph: Marina Bay Financial Centre Tower 3
+        - paragraph: Singapore 018982
+        - paragraph: "Tel: 65 6878 8888"
+        - paragraph: "Fax: 65 65353 418"
+        - paragraph: "e-mail: groupresearch@dbs.com"
+        - paragraph: Company Regn. No. 196800306E
+    - 'row "THAILAND DBS Vickers Securities (Thailand) Co Ltd Contact: Chanpen Sirithanarattanakul 989 Siam Piwat Tower Building, 14th-15th Floor Rama 1 Road, Pathumwan, Bangkok Thailand 10330 Tel. 66 2 857 7831 Fax: 66 2 658 1269 e-mail: DBSVTresearch@dbs.com Company Regn. No 0105539127012 Securities and Exchange Commission, Thailand INDONESIA PT DBS Vickers Sekuritas (Indonesia) Contact: Maynard Priajaya Arif DBS Bank Tower Ciputra World 1, 32/F Jl. Prof. Dr. Satrio Kav. 3-5 Jakarta 12940, Indonesia Tel: 62 21 3003 4900 Fax: 6221 3003 4943 e-mail: indonesiaresearch@dbs.com"':
+      - 'cell "THAILAND DBS Vickers Securities (Thailand) Co Ltd Contact: Chanpen Sirithanarattanakul 989 Siam Piwat Tower Building, 14th-15th Floor Rama 1 Road, Pathumwan, Bangkok Thailand 10330 Tel. 66 2 857 7831 Fax: 66 2 658 1269 e-mail: DBSVTresearch@dbs.com Company Regn. No 0105539127012 Securities and Exchange Commission, Thailand"':
+        - paragraph
+        - paragraph:
+          - strong
+          - strong: THAILAND
+        - paragraph:
+          - strong: DBS Vickers Securities (Thailand) Co Ltd
+        - paragraph:
+          - strong: "Contact: Chanpen Sirithanarattanakul"
+        - paragraph: 989 Siam Piwat Tower Building,
+        - paragraph: 14th-15th Floor
+        - paragraph: Rama 1 Road, Pathumwan,
+        - paragraph: Bangkok Thailand 10330
+        - paragraph: Tel. 66 2 857 7831
+        - paragraph: "Fax: 66 2 658 1269"
+        - paragraph: "e-mail: DBSVTresearch@dbs.com"
+        - paragraph: Company Regn. No 0105539127012
+        - paragraph: Securities and Exchange Commission, Thailand
+      - 'cell "INDONESIA PT DBS Vickers Sekuritas (Indonesia) Contact: Maynard Priajaya Arif DBS Bank Tower Ciputra World 1, 32/F Jl. Prof. Dr. Satrio Kav. 3-5 Jakarta 12940, Indonesia Tel: 62 21 3003 4900 Fax: 6221 3003 4943 e-mail: indonesiaresearch@dbs.com"':
+        - paragraph:
+          - strong: INDONESIA
+        - paragraph:
+          - strong: PT DBS Vickers Sekuritas (Indonesia)
+        - paragraph:
+          - strong: "Contact: Maynard Priajaya Arif"
+        - paragraph: DBS Bank Tower
+        - paragraph: Ciputra World 1, 32/F
+        - paragraph: Jl. Prof. Dr. Satrio Kav. 3-5
+        - paragraph: Jakarta 12940, Indonesia
+        - paragraph: "Tel: 62 21 3003 4900"
+        - paragraph: "Fax: 6221 3003 4943"
+        - paragraph: "e-mail: indonesiaresearch@dbs.com"
+        - paragraph
+        - paragraph:
+          - strong
+    - row:
+      - cell:
+        - paragraph
+        - paragraph:
+          - strong
+      - cell:
+        - paragraph
+- generic: Have a question?
+- link "Yes, Contact me":
+  - /url: https://www.dbs.com.hk/treasures/dbs-forms/contact-me-wealth.page?pid=hk-aics-article-contact-us
+- list:
+  - text: Print
+- heading "Related Stories" [level=3]
+- list:
+  - 'link "Pop Mart International - 1Q26: China doubles; overseas faces adjustment"':
+    - /url: templatedata/article/recentdevelopment/data/en/DBSV/052026/9992_HK_05132026.xml
+  - text: 13 May 2026
+  - link "Pop Mart - Global cultural icon accelerating expansion":
+    - /url: templatedata/article/recentdevelopment/data/en/DBSV/032026/9992_HK_03262026.xml
+  - text: 26 Mar 2026
+  - link "Pop Mart - Key pillars of success and growth":
+    - /url: templatedata/article/recentdevelopment/data/en/DBSV/012026/9992_HK_01232026.xml
+  - text: 23 Jan 2026
+- heading "About Us" [level=4]
+- list:
+  - link "What's New":
+    - /url: https://www.dbs.com.hk/personal/news.page?pid=hk-treasures-en-home-footer
+    - generic: What's New
+  - link "Newsroom":
+    - /url: https://www.dbs.com/hongkong/en/newsroom/default.page?pid=hk-treasures-en-home-footer
+    - generic: Newsroom
+  - link "Social Good":
+    - /url: https://www.dbs.com/hongkong/en/social-good/default.page?pid=hk-treasures-en-home-footer
+    - generic: Social Good
+  - link "Careers in DBS Group":
+    - /url: https://www.dbs.com/careers/default.page?pid=hk-treasures-en-home-footer
+    - generic: Careers in DBS Group
+  - link "Data Policy":
+    - /url: https://www.dbs.com.hk/personal/data-policy.page?pid=hk-treasures-en-home-footer
+    - generic: Data Policy
+  - link "Other Policies":
+    - /url: https://www.dbs.com.hk/personal/cop.page?pid=hk-treasures-en-home-footer
+    - generic: Other Policies
+  - link "Our Team":
+    - /url: https://www.dbs.com.hk/treasures/team.page?pid=hk-treasures-en-home-footer
+    - generic: Our Team
+- heading "Quick Links" [level=4]
+- list:
+  - link "All Latest Offers":
+    - /url: https://www.dbs.com.hk/treasures/latest-promotions.page?pid=hk-treasures-en-home-footer
+    - generic: All Latest Offers
+  - link "Rates and Fee Schedule":
+    - /url: https://www.dbs.com.hk/treasures/ratesfees.page?pid=hk-treasures-en-home-footer
+    - generic: Rates and Fee Schedule
+  - link "Wealth Management Account Terms & Conditions":
+    - /url: https://www.dbs.com.hk/iwov-resources/pdf/Terms%20and%20Conditions/T-and-C_for_Accounts_under_Wealth_Management_Investment_Portfolio.pdf
+    - generic: Wealth Management Account Terms & Conditions
+  - link "Key Facts Statement":
+    - /url: https://www.dbs.com.hk/personal/key-facts-statement.page?pid=hk-treasures-en-home-footer
+    - generic: Key Facts Statement
+  - link "Foreign Exchange Rates":
+    - /url: https://www.dbs.com.hk/personal/key-facts-statement.page?pid=hk-treasures-en-home-footer
+    - generic: Foreign Exchange Rates
+  - link "Disclaimer":
+    - /url: https://www.dbs.com.hk/personal/investments/invest-your-wealth-disclaimer.page?pid=hk-treasures-en-home-footer
+    - generic: Disclaimer
+  - link "Stock Quote":
+    - /url: https://stockquote.dbs.com/dbs-portal/html/portal/index?lang=en
+    - generic: Stock Quote
+  - link "DBS eStamp":
+    - /url: https://www.dbs.com.hk/personal/promotions/estamp-2022a/index.html?cid=hk-en-cbg-tr-estamp-2023-footer&pid=hk-treasures-en-home-footer
+    - generic: DBS eStamp
+- heading "Talk to our Staff" [level=4]
+- paragraph:
+  - text: "24-hour Hotline:"
+  - text: (852) 2961 2338
+  - text: Or let us
+  - link "contact you":
+    - /url: https://www.dbs.com.hk/treasures/dbs-forms/contact-me-wealth.page?pid=hk-treasures-en-home-footer
+  - link "Other hotlines":
+    - /url: https://www.dbs.com.hk/personal/contact-us.page?pid=hk-treasures-en-home-footer
+- heading "Others" [level=4]
+- list:
+  - link "Compliment Us":
+    - /url: https://www.dbs.com.hk/personal/forms/customer-compliment-form.page?pid=hk-pweb-treasures-en-home-footer-r3n1-compliment
+    - generic: Compliment Us
+  - link "Customer Feedback":
+    - /url: https://www.hk.dbs.com/ecPortalWeb/ContactUs/Form01.aspx?Lang=en-us&pid=hk-treasures-en-home-footer
+    - generic: Customer Feedback
+  - link "Make an Appointment":
+    - /url: https://www.dbs.com.hk/treasures/dbs-forms/eappointment-wealth.page?pid=hk-treasures-en-home-footer
+    - generic: Make an Appointment
+  - link "Forms":
+    - /url: https://www.dbs.com.hk/personal/form/default.page?pid=hk-treasures-en-home-footer
+    - generic: Forms
+  - link "My Treasures Reward":
+    - /url: https://www.dbs.com.hk/treasures/privileges/my-treasures-reward?pid=hk-treasures-en-home-footer
+    - generic: My Treasures Reward
+  - link "Join DBS Treasures":
+    - /url: https://www.dbs.com.hk/treasures/join-dbs-treasures/index.html?pid=hk-treasures-en-home-footer
+    - generic: Join DBS Treasures
+  - link "Barrier-free Banking Services":
+    - /url: https://www.dbs.com.hk/iwov-resources/pdf/barrier-free-banking-services-en.pdf
+    - generic: Barrier-free Banking Services
+- heading "Need help?" [level=4]
+- paragraph:
+  - text: Ways to get our
+  - link "Help & Support":
+    - /url: /personal/support/index.html?pid=hk-treasures-en-home-footer
+- heading "Markets" [level=4]
+- list:
+  - link "Hong Kong":
+    - /url: https://www.dbs.com.hk
+    - generic: Hong Kong
+  - link "EN":
+    - /url: "#"
+  - link "繁":
+    - /url: "#"
+  - link "Singapore":
+    - /url: https://www.dbs.com.sg
+    - generic: Singapore
+  - link "India":
+    - /url: https://www.dbs.bank.in
+    - generic: India
+  - link "Indonesia":
+    - /url: https://www.dbs.id
+    - generic: Indonesia
+  - link "Mainland China":
+    - /url: https://www.dbs.com.cn
+    - generic: Mainland China
+  - link "Taiwan":
+    - /url: https://www.dbs.com.tw
+    - generic: Taiwan
+- link "Web Conditions of Use|":
+  - /url: https://www.dbs.com.hk/i-bank/condition-of-use.page
+- link "Data Policy|":
+  - /url: https://www.dbs.com.hk/i-bank/data-policy.page
+- link "Vulnerability Disclosure Policy":
+  - /url: https://www.dbs.com/vdp/default.page
+- generic: ©Copyright. DBS Bank (Hong Kong) Limited 星展銀行 (香港) 有限公司 | Co. Reg. No. 00513603
+- link "youtube":
+  - /url: https://www.dbs.com.hk/personal-zh/disclaimer/index.html?toURL=https://www.youtube.com/user/DBSHongKong
+- link "facebook":
+  - /url: https://www.dbs.com.hk/personal-zh/disclaimer/index.html?toURL=https://www.facebook.com/dbs.hk
+- alert
+- dialog:
+  - banner:
+    - generic: DBS Research Disclaimer
+  - paragraph: The information set out in this website ("Information") is not directed to, or intended for distribution to or use by, any person or entity that is a citizen or resident of or located in any locality, state, country, or other jurisdiction (including but not limited to citizens or residents of the United States of America) where such distribution, publication, availability or use would be contrary to law or regulation.
+  - paragraph: This Information is not an offer to sell or the solicitation of an offer to buy any security in any jurisdiction (including but not limited to the United States of America) where such an offer or solicitation would be contrary to law or regulation.
+  - paragraph: This Information is published for general circulation only and does not have regard to the specific investment objectives, financial situation and the particular needs of any specific person. Visitors accessing this website should always seek advice from an independent financial adviser regarding the suitability of the Information referred to herein (taking into account the specific investment objectives, financial situation and/or particular needs of each person in receipt of the Information) before making any investment and/or any purchase in reliance of the Information.
+  - contentinfo:
+    - button "Cancel"
+    - button "Accept"

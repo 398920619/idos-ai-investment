@@ -1,0 +1,1912 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "09992"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · b539537398
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 9 个版本" [selected]
+    - option "宁德时代 · 300750 · 3 个版本"
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本"
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-11-01 15:08:14（北京时间） · 仍有缺口 · b539537398" [selected]
+    - option "2026-11-01 14:57:01（北京时间） · 仍有缺口 · b6b1d3d7ce"
+    - option "2026-10-30 14:17:40（北京时间） · 仍有缺口 · 500f0df472"
+    - option "2026-10-30 13:38:46（北京时间） · 仍有缺口 · b46c1b4a2a"
+    - option "2026-10-30 13:33:51（北京时间） · 仍有缺口 · efdb5d8e24"
+    - option "2026-10-30 12:29:09（北京时间） · 仍有缺口 · e9c3fbcfd2"
+    - option "2026-10-30 12:28:22（北京时间） · 仍有缺口 · b1bcf6bb61 · 可继续"
+    - option "2026-10-30 11:56:37（北京时间） · 仍有缺口 · 48efa43a5e"
+    - option "2026-10-30 11:10:26（北京时间） · 仍有缺口 · 19977b195d"
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-11-01 15:08:14（北京时间） · b539537398
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已导出当前选择的冻结报告，没有重新生成观点。
+- heading "泡泡玛特（09992）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-11-01 15:08:14（北京时间） · 行情 HKD / 估值 HKD
+- paragraph: 新增原文观察及有边界的解释；旧版保留。财务、行情与估值沿用基础快照；季度经营更新单列观察期间，不与全年财报混算或直接年化。来源日期与数据期间分列，推论仍须核验。 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 WO、WT；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。
+- paragraph: 已有正文，待审阅 · 策略 6/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: SWOT / TOWS 尚缺 2 类论点，需核对材料与执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 HKD；每股估值 HKD/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-30 14:00:43。2025年报报表为人民币千元，接口金额为元，财报保留人民币；估值仅在汇率核验通过后换算港币并比较股价。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- text: 导出范围
+- combobox "导出范围":
+  - option "主报告 · 八个关键问题"
+  - option "完整报告 · 含核验附录" [selected]
+- button "下载 HTML"
+- button "下载 PDF"
+- button "下载 Word"
+- paragraph: Word 可以编辑；正式分享前请检查表格与分页。
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- button "补充公开研究资料（不调用 AI）"
+- paragraph: 按需收集当前公司的公开材料并保存。不会修改当前历史报告；随后补全 SWOT / TOWS 时，可使用本公司新增的可提取正文。仅目录或读取失败的材料不能当作已读证据。
+- heading "原文深度研究与来源渠道" [level=3]
+- paragraph: 渠道检查将实际读取公开PDF并比对已核对指纹。原文补充当前试点泡泡玛特2025财年；基于已保存全文，并补充预先核对且不晚于基础快照时点的指定官方公告；逐页复核，不更新财务输入。旧版、行情和估值保留，不调用AI。
+- button "检查公开研报渠道（不调用 AI）"
+- button "补充已核对原文并保存新研究版本"
+- paragraph: 本版已补充 21 条原文观察；基础版本 500f0df472c6c57324bd659206fcda5e4ac113480f800b14c0ec95437a66f85b。新增原文观察及有边界的解释；旧版保留。财务、行情与估值沿用基础快照；季度经营更新单列观察期间，不与全年财报混算或直接年化。来源日期与数据期间分列，推论仍须核验。
+- generic "当前保存版本的资料覆盖"
+- generic "与其他保存版本比较（不调用 AI）"
+- option "2026-11-01 14:57:01（北京时间） · b6b1d3d7ce" [selected]
+- option "2026-10-30 14:17:40（北京时间） · 500f0df472"
+- option "2026-10-30 13:38:46（北京时间） · b46c1b4a2a"
+- option "2026-10-30 13:33:51（北京时间） · efdb5d8e24"
+- option "2026-10-30 12:29:09（北京时间） · e9c3fbcfd2"
+- option "2026-10-30 12:28:22（北京时间） · b1bcf6bb61"
+- option "2026-10-30 11:56:37（北京时间） · 48efa43a5e"
+- option "2026-10-30 11:10:26（北京时间） · 19977b195d"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 公司披露2026Q3中国业务线下收入同比下降5%—10%，线上下降45%—50%；这是未审计同比区间，不能直接推算客户流失或单位利润。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 现有材料缺泡泡玛特与同行同款成交价、品质及复购的同口径实测，无法得出优劣排名。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 季度更新来自董事会对管理账目的初步审阅，未获审计师审计或审阅，公告明确其资料可能调整。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- option "新建经营研究（未保存）" [selected]
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "不启用驱动推导" [selected]
+- option "零售：客流×转化×营业天数（订单）"
+- option "餐饮：桌数×翻台×人数×营业天数（人次）"
+- option "制造：日产能×利用率×良品率×营业天数（件）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（未核验）" [selected]
+- option "用户提供披露值（须有原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- option "研究假设（非已披露事实）" [selected]
+- option "披露值（须填来源及原文）"
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 事实摘录待核验
+  - heading "公司披露2026年第三季度整体收入同比下降45%—50%；这是未经审计的经营更新，不能当作全年业绩或直接年化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 先核对最新经营方向，再分别阅读2025年度基数；季度同比区间不是全年增长假设。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 基数、渠道和产品周期都可能影响当季变化，公告未完成归因拆分。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续正式财报、同季度可比基数及各地区和渠道。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf
+    - text: · 资料日期（原记录）：2026-10-27
+  - strong: 香港交易所公司披露 · 泡泡玛特2026年第三季度最新经营更新（未审计）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-27
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2026Q3对比2025Q3，同比区间、未经审计
+  - paragraph:
+    - strong: 原文口径：
+    - text: 同比比较2026Q3与2025Q3，单位为百分比区间；不是环比、全年增长或经审计金额。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Overall revenue (unaudited) for the third quarter of 2026 recorded a period-on-period decrease of 45%-50% as compared to the third quarter of 2025, among which, revenue attributed from operations in the PRC recorded a period-on-period decrease of 25%-30%, revenue attributed from operations in Asia-Pacific 1 recorded a period-on-period decrease of 65%-70%, revenue attributed from operations in America recorded a period-on-period decrease of 70%-75%, and revenue attributed from operations in Europe and other regions recorded a period-on-period decrease of 50%-55%.
+  - paragraph: "原页定位：{\"SRC-92234424087f455a786558f9\":[1]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "2025年收入371.20亿元、经营利润168.90亿元（人民币，原表千元换算）；年度利润增长需要与最新季度变化及现金兑现分别核对。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 从同一公司、同一报表的多年收入与利润对照建立经营起点；不能由历史增速外推未来增长。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 短期爆款、基数与产品结构可能放大增速，并非稳定的长期增长。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续同期间收入、毛利、经营利润及现金流。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表列序为2025、2024、2023、2022、2021年度；金额均为人民币千元，未另行换算。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "7"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "6"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=7
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Revenue 收入 37,120,052 13,037,749 6,301,002 4,617,324 4,490,651 Gross profit 毛利 26,764,916 8,707,765 3,864,071 2,654,543 2,758,624 Operating profit 經營溢利 16,890,474 4,154,272 1,230,646 583,380 1,149,812 Profit before income tax 除所得稅前溢利 17,036,622 4,365,812 1,415,755 639,529 1,171,191 Profit for the year 年內溢利 13,012,042 3,308,345 1,088,771 475,801 854,567
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[7]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "2025年THE MONSTERS占收入38.1%，艺术家IP合计占90.0%；头部IP的持续性与其他IP贡献需要同时观察。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 按IP收入表区分公司整体增长与单一IP贡献；份额可揭示依赖，但不能证明需求将下降。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 其他IP和跨品类延展可能降低头部IP回落的影响。
+  - paragraph:
+    - strong: 下一观察：
+    - text: THE MONSTERS与其他IP的同口径收入、占比与产品表现。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表比较2025与2024年度；收入为人民币千元，占比为百分比；IP与品类是交叉维度。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "28"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "27"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=28
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Artist IPs 藝術家IP 33,406,250 90.0% 11,120,848 85.3% THE MONSTERS THE MONSTERS 14,161,064 38.1% 3,040,664 23.3% SKULLPANDA SKULLPANDA 3,539,542 9.5% 1,308,262 10.0% CRYBABY CRYBABY 2,929,006 7.9% 1,164,885 8.9% MOLLY MOLLY 2,897,084 7.8% 2,093,172 16.1% DIMOO DIMOO 2,776,695 7.5% 909,561 7.0%
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[28]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 13 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 事实摘录待核验
+  - heading "公司披露2026Q3中国业务线下收入同比下降5%—10%，线上下降45%—50%；这是未审计同比区间，不能直接推算客户流失或单位利润。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 线上与线下的经营变化不能由总收入概括，更不能直接据收入区间推算单位现金利润。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 渠道迁移、库存和高基数可能共同影响结果，不能直接等同客户流失。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 线上与线下的同季度收入、补货和退货，以及后续正式财报。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf
+    - text: · 资料日期（原记录）：2026-10-27
+  - strong: 香港交易所公司披露 · 泡泡玛特2026年第三季度最新经营更新（未审计）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-27
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2026Q3对比2025Q3，中国渠道、未经审计
+  - paragraph:
+    - strong: 原文口径：
+    - text: 同比比较2026Q3与2025Q3中国业务，单位为百分比区间；不是客流、订单或单位利润。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: "The revenue (unaudited) attributed from each respective channel of the operations in the PRC for the third quarter of 2026 as compared to the third quarter of 2025 is as follows: (1) for offline channels, a period-on-period decrease of 5%-10% was recorded; and (2) for online channels, a period-on-period decrease of 45%-50% was recorded."
+  - paragraph: "原页定位：{\"SRC-92234424087f455a786558f9\":[1]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "2025年中国、亚太、美洲分别贡献56.2%、21.6%、18.3%的收入；中国含港澳台，美洲不等于美国。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 地区增长影响收入组合、履约和汇兑风险；需匹配相同地区范围，不能把美洲等同美国。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 地区增长可能同时包含新店、线上放量和价格变化，不能直接归为同店需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分地区收入、销售渠道、当地门店经营期和汇率影响。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表比较2025与2024年度；收入为人民币千元，占比和增幅为百分比；中国含港澳台，美洲不等于美国。
+  - paragraph:
+    - strong: PDF页码：
+    - text: 20、22
+  - paragraph:
+    - strong: 印刷页码：
+    - text: 19、21
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=20
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: The PRC 中國 20,851,717 56.2% 8,886,483 68.2% 134.6% Asia Pacific 亞太 8,011,027 21.6% 3,109,700 23.8% 157.6% Americas 美洲 6,806,189 18.3% 802,219 6.2% 748.4% Europe and other regions 歐洲及其他地區 1,451,119 3.9% 239,347 1.8% 506.3%
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[20,22]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "补充原文 · PDF第22页（独立摘录）"
+  - generic: 事实摘录待核验
+  - heading "2025年中国业务线下收入114.21亿元、线上85.22亿元（人民币）；零售店和机器人商店属于线下子项，不能与线下总额重复相加。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 渠道结构会影响费用、存货与现金回收；收入增速本身不能证明获客成本或单位利润改善。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 线上增长可能包含渠道迁移、补货和营销，未必全部是新增终端需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 按渠道收入、平台费用、净收入口径及同店和新增网点贡献。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表比较2025与2024年度；收入为人民币千元，占比和增幅为百分比；各渠道存在层级，不可重复求和。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "21"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "20"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=21
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Offline channels 線下渠道 11,421,362 54.8% 5,351,613 60.2% 113.4% Retail stores 零售店 10,075,432 48.3% 4,600,798 51.8% 119.0% Roboshops 機器人商店 1,345,930 6.5% 750,815 8.4% 79.3% Online channels 線上渠道 8,522,321 40.9% 2,771,950 31.2% 207.4% Pop Draw 泡泡瑪特抽盒機 3,423,456 16.4% 1,113,741 12.5% 207.4% Tmall flagship store 天貓旗艦店 1,785,332 8.6% 627,788 7.1% 184.4% DouYin platform 抖音平台 1,589,842 7.6% 601,231 6.8% 164.4% Other online channels 其他線上渠道 1,723,691 8.3% 429,190 4.8% 301.6%
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[21]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "展开其余 10 条完整研究观点与反证"
+  - generic: 事实摘录待核验
+  - heading "2025年毛绒玩具贡献50.4%的收入，手办贡献32.4%；品类和IP是交叉维度，不能把两套收入相加。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 按品类表观察结构变化；品类与IP是交叉维度，不能把两套收入相加。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 新品周期和供给能力可能改变结构，不能把一种产品的高增长外推到全品类。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 同IP跨品类收入、新品总数、补货和退货，以及各品类毛利。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表比较2025与2024年度；收入为人民币千元，占比为百分比；品类不能与IP收入叠加。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "29"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "28"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=29
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Plush toys 毛絨 18,708,074 50.4% 2,832,078 21.7% 560.6% Figure toys 手辦 12,022,569 32.4% 6,936,087 53.2% 73.3% MEGA MEGA 1,916,082 5.2% 1,683,780 12.9% 13.8% Other IP-related products and others 衍生品及其他 4,473,327 12.0% 1,585,804 12.2% 182.1%
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[29]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "公司把IP孵化运营、潮玩零售、乐园体验及数字娱乐纳入同一平台；各业务的投入、收入归属与回报仍须分别验证。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: IP可通过商品、渠道及体验业务变现；业务连接关系是公司披露，不自动等于协同收益已经实现。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 新业务可能增加投入，却未必形成可量化的交叉销售或回报。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 各业务收入、投入、授权合同、关联结算与可归因的客户转化。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: PDF页码：
+    - text: "46"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "45"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=46
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: IP 是我們業務 的核心。我們建立了覆蓋潮流玩具 IP全產業鏈的 綜合運營平台，包括 IP孵化與運營、潮流玩具與 零售、主題樂園與體驗、數字娛樂四大版塊， 通過該平台我們得以激發粉絲對潮流的熱情， 給他們帶來快樂和美好。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[46]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "会员复购率有特定年度内购买次数定义，不能自动当作跨年留存率或长期复购概率。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 按年报脚注解释年度指标；复购与留存的分母、窗口和客户集合不能混用。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 同一年度内重复交易不证明下一年度仍继续购买。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 年度脚注、分母口径与客户批次留存。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: PDF页码：
+    - text: "18"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "17"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=18
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 2 2025 年，會員中購買過 2次或以上的佔比。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[18]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "门店期末数量与全年渠道收入需要分别阅读，缺少门店加权营业期时不能直接推算单店UE。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 期末门店是存量时点，收入覆盖全年；两个指标直接相除不能代表成熟店或同店经济性。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 门店开闭时间、地区组合与升级店占比可能改变表观店均值。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 加权营业月数、同店口径、成熟店与新店的收入和现金成本。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: PDF页码：
+    - text: "22"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "21"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=22
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Total 合計 445 10,075,432 431 4,600,798 2,396 1,345,930 2,339 750,815 – Retail stores.
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[22]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "年报披露中国内地注册会员、会员销售占比与会员复购指标，但注册会员不等于活跃付费客户，也不等于全球客群。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 客户规模与重复购买应按地域、活跃定义和观察窗口拆分，不能由注册总量推导LTV或CAC。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 注册增长、活动和供给节奏可能影响重复购买；尚无客户批次留存与获客成本。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 会员指标脚注、付费活跃数、同批次留存、复购窗口及获客成本。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: PDF页码：
+    - text: "18"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: 17、17
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=18
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 截至 2025 年12 月31 日，中國內地累計註冊會員總數 從2024 年12 月31 日的4,608 萬人增長至 7,258 萬人，新增註冊會員 2,650 萬人。2025 年會 員貢獻銷售額佔比 93.7%，會員複購率 2 為 55.7%。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[18]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "补充原文 · PDF第18页（独立摘录）"
+  - generic: 机构观点／历史研究
+  - heading "民生的历史深度报告讨论了从展会批发、快闪试水到零售店的海外渠道演进，可作为历史路径研究，不能当作当前所有地区的经营状态。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 这属于机构对历史扩张过程的分析；不同模式对投入、控制力和现金回收的影响须结合当期合同验证。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 历史市场进入方式可能不再适用于新地区，渠道扩张也可能提高成本。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 各市场当期经营模式、直营或加盟归属、开店投入及退出成本。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf
+    - text: · 资料日期（原记录）：2024-08-01
+  - strong: 民生证券 · 泡泡玛特深度报告：从产品出海到文化出海，泡泡玛特全球化启示
+  - paragraph:
+    - strong: 发布日：
+    - text: 2024-08-01
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2023实际与2024年8月报告时点；报告内未来预测非实现值
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 出海策略：由近到远，由试到铺。
+  - paragraph: "原页定位：{\"D-e0dcc6f2378f6fe2e647\":[1]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 研究推论待核验
+  - heading "研报披露公司季度经营数据中中国地区收入增速领先，线下与线上渠道均实现增长。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 爆款IP带动线上线下同步放量。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 增长主要来自渠道扩张与铺货而非同店需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 中国区线下与线上收入同比
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: 信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "研报披露毛绒玩具贡献收入过半且同比大幅增长，显示产品结构已从传统盲盒向毛绒品类倾斜。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 单一爆款IP带动毛绒品类放量，形成结构性收入转移。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 毛绒增长来自渠道扩张与铺货，而非终端需求。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 分品类收入与毛利率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "研报指出销售费用中运输物流与短期租赁费用大幅上升，反映门店、人力与物流体系同步扩张带来的固定成本抬升。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 门店与物流网络先行投入，成本在收入确认前发生。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 费用增长主要来自一次性开店与促销活动。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 销售费用率与单店成本
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "研报称多数新品处于售罄状态，并将新兴IP的售罄视为势能强劲的信号，但未披露新品成功率的分母。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 限量投放制造稀缺，短期售罄不等于持续需求。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 售罄由供给端限量而非需求端驱动。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 推新数量与售罄/滞销分布
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: 信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "现有材料缺泡泡玛特与同行同款成交价、品质及复购的同口径实测，无法得出优劣排名。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需同口径价格与复购实测才能识别客户选择机制。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 高标价或收入增长不自动证明定价权。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 同款成交价、促销力度、复购率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+    - text: · 资料日期（原记录）：2026-01-27；日期未核验
+  - strong: Circana · Circana：2025年G12玩具与收藏玩具零售统计公开说明
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-01-27
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025-01-01/2025-12-31
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu
+  - generic "文件指纹与读取范围"
+  - strong: 万代南梦宫 · 万代南梦宫2025玩具业务说明
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "美国玩具零售统计显示毛绒品类是降幅最大的品类之一，与公司毛绒品类高增长形成方向差异，提示品类口径不可直接混用。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 若整体品类下滑而公司增长，则更可能来自份额与IP驱动。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 地区结构差异使两组数据不可比。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 美国毛绒品类同比变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports
+    - text: · 资料日期（原记录）：2026-02-03
+  - strong: Circana · Circana：2025年美国玩具零售、品类分化与收藏需求公开说明
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-02-03
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025-01-01/2025-12-31
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.circana.com/post/u-s-toy-industry-returns-to-growth-in-2025-circana-reports
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "万代南梦宫玩具 hobby 部门自述以多元IP、卡牌与模型套件及北美中国本地化推动海外扩张。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 广IP与本地化渠道可能分流成人收藏与模型客群。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 双方品类与客群重叠有限，替代关系可能较弱。
+  - paragraph:
+    - strong: 下一观察：
+    - text: IP投放数量、北美与中国业务扩张表述
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+    - text: · 资料日期（原记录）：日期未核验
+  - strong: 万代南梦宫 · 万代南梦宫2025玩具业务说明
+  - paragraph:
+    - strong: 发布日：
+    - text: 未核验
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.bandainamco.co.jp/en/ir/library/toyhobby_unit2025.html
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 事实摘录待核验
+  - heading "年报列明董事长兼行政总裁的战略管理职责；职责和履历只是治理背景，不足以证明资本配置能力。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 先厘清谁负责决策，再用具体投入、过程与结果作归因。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 公司业绩可能主要受IP热度或行业景气影响，而非某一管理者的贡献。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 具体决策时间、投入、回报及承诺兑现。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2026年4月年报刊载时点；履历含历史事件，不作能力测评
+  - paragraph:
+    - strong: PDF页码：
+    - text: "39"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "38"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=39
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 王寧先生， 39 歲，本公司執行董事、董事會主 席及行政總裁。王先生於 2010 年10 月成立本集 團，負責本公司整體戰略規劃及管理。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[39]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "年报中的末期股息属于带股东批准条件的分派安排，不能把当时拟派事项直接当作已经派付。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 分红需区分董事会建议、股东批准、登记与实际派付节点；不据拟派股息反推持续派息能力。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 资金需求与后续经营情况可能改变未来分配政策。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 股东大会结果、实际派付公告、现金投入和可分配利润。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025年度拟派股息；2026年4月年报刊载的有条件安排，非已派结果
+  - paragraph:
+    - strong: PDF页码：
+    - text: "47"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "46"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=47
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 董事會已決定宣派截至 2025 年12 月31 日止年度 的末期股息每股已發行普通股人民幣 2.3817 元。 擬派末期股息須待股東在將於 2026 年5 月13 日 （星期三） 舉行的本公司應屆股東週年大會 （ 「股 東週年大會」 ） 上審議及批准。末期股息將向 2026 年5 月22 日 （星期五） 名列本公司股東名冊 的股東派付。待股東週年大會批准，末期股息 預計將於 2026 年5月28日 （星期四） 分派。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[47]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 研究推论待核验
+  - heading "现有材料未提供董事长、CEO及CFO的职责、任期、持股激励、历史承诺兑现或接班安排的具体事件，管理层能力与资本配置回报无法据此评价。" [level=3]
+  - paragraph: 本版补充说明：这是基础版本当时的资料缺口。本版已补充年报中的职责背景；具体决策回报、承诺兑现和接班安排仍需另行核验，不能继续把已补背景写成完全未取得。
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需具体决策背景、投入与结果才能归因。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 业绩主要由行业景气与IP热度驱动。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 承诺兑现、回购分红与项目回报披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: 信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 10 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 事实摘录待核验
+  - heading "2025年毛利率为72.1%，2024年为66.8%；公司将变化解释为海外组合及采购供应链安排，具体贡献仍需分部和成本资料验证。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 区分收入组合和成本控制的影响；不能将总体毛利率直接归因为品牌定价权。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 产品结构、渠道组合或阶段性采购条件也可能推动毛利率变化。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 按地区和品类毛利、采购价格、供应商集中度及库存。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: PDF页码：
+    - text: "30"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "29"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=30
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: 本公司的毛利由 2024 年的人民幣 8,707.8 百萬元 上升到 2025 年的人民幣 26,764.9 百萬元，增長了 207.4%，主要由於我們的收入增加以及銷售成 本的控制。我們的毛利率由 2024 年的66.8% 增長 至2025 年的72.1%，主要由於 (1) 海外銷售佔比提 升拉動毛利率的增長；及 (2) 我們採用柔性供應 鏈策略，增強對供應商的議價能力，集中向核 心供應商採購以縮減採購成本。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[30]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 事实摘录待核验
+  - heading "经销及销售开支中的物流费用与财报附注按性质列示的物流费用须区分，不能混合费用范围，也不能自动全部归为固定成本。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 费用归属、现金与权责发生制、固定和可变性质须分别确认；按性质与按功能披露不能重复求和。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 不同列报范围和费用分配会造成数值差异，并不自动说明数据错误或成本刚性。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 费用附注明细、分配口径、合同和销量变动下的成本行为。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 管理层讨论段金额为人民币百万元；附注按性质表金额为人民币千元，费用范围不同，不能混算或重复相加。
+  - paragraph:
+    - strong: PDF页码：
+    - text: 30、285
+  - paragraph:
+    - strong: 印刷页码：
+    - text: 29、284
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=30
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: － 運輸及物流開支。運輸及物流開支從 2024 年的人民幣 467.6 百萬元增長到 2025 年的人 民幣1,778.5 百萬元，增長了 280.3%。主要由 於(1) 線上渠道收入增長，運費費用增加； 及(2) 亞太、美洲、歐洲及其他地區收入快 速增加，海外運輸成本增加。 － 佣金及電商平台服務費。
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[30,285]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "补充原文 · PDF第285页（独立摘录）"
+  - generic: 事实摘录待核验
+  - heading "合并损益表分别列示毛利、销售及行政开支和经营利润，应沿同一合并口径核对利润形成过程。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 损益表项目不能与未经对齐的分部、调整后利润或现金流混用。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 损益改善不代表现金同步到账，亦不说明新增投入的回报。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 合并损益、非经常性项目与利润到现金的桥接。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表2025、2024年度；金额为人民币千元，附注号不属于金额列，括号表示减项。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "219"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "218"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=219
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Revenue 收益 6 37,120,052 13,037,749 Cost of sales 銷售成本 7 (10,355,136) (4,329,984) Gross profit 毛利 26,764,916 8,707,765 Distribution and selling expenses 經銷及銷售開支 7 (8,082,433) (3,650,464) General and administrative expenses 一般及行政開支 7 (1,770,114) (947,093) Provision for impairment losses on financial assets 金融資產減值虧損撥備 (11,805) (3,446) Other income 其他收入 8 149,921 84,288 Other losses – net 其他虧損 － 淨額 9 (160,011) (36,778) Operating profit 經營溢利 16,890,474 4,154,272 Finance income 財務收入 10 158,966 212,335
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[219]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic "展开其余 7 条完整研究观点与反证"
+  - generic: 事实摘录待核验
+  - heading "2025年经营活动现金净额108.65亿元、现金所得税支出40.77亿元（人民币）；经营现金流不能直接当作FCFF，税款与再投资需逐项桥接。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 经营现金流与利润口径不同；购建支出和金融资产流动不应混作同一种再投资，也不能直接当作FCFF。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 税款、营运资金和支付时点可能改变现金实现，需结合附注核对。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金税、营运资金、维护和扩张投入、投资资产及租赁付款。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf
+    - text: · 资料日期（原记录）：2026-04-21
+  - strong: 香港交易所公司披露 · 泡泡玛特2025年报
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-04-21
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025财年实际；比较年度按原表列示
+  - paragraph:
+    - strong: 原文口径：
+    - text: 原表2025、2024年度；金额为人民币千元，附注号不属于金额列，括号表示现金流出。
+  - paragraph:
+    - strong: PDF页码：
+    - text: "226"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "225"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=226
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: Cash flows from operating activities 經營活動產生的現金流量 Cash generated from operations 經營所得現金 34(a) 14,704,780 5,415,453 Interest received 已收利息 237,628 227,247 Income tax paid 已付所得稅 (4,077,256) (688,480) Net cash generated from operating activities 經營活動所得現金淨額 10,865,152 4,954,220 Cash flows from investing activities 投資活動產生的現金流量 Increase in financial assets at fair value through profit or loss 按公平值計入損益的 金融資產增加 3.3(a) (11,344,669) (4,351,977) Purchases of property, plant and equipment 購買物業、廠房及設備 (985,250) (372,668) Purchases of intangible assets 購買無形資產 (186,287) (144,022) Proceeds from disposal of financial assets at fair
+  - paragraph: "原页定位：{\"D-7c81a815fe98f126040f\":[226]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 计算
+  - heading "经营现金流减资本支出为 9,693,615,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 资料日期（原记录）：2025-12-31
+  - generic: 接口观察待核验
+  - heading "收入：37120052000.0" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需结合财报口径与现金流质量复核
+  - paragraph:
+    - strong: 下一观察：
+    - text: 收入
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：原数据接口 / live · 资料日期（原记录）：2025-12-31
+  - generic: 接口观察待核验
+  - heading "归母净利润：12775689000.0" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需结合财报口径与现金流质量复核
+  - paragraph:
+    - strong: 下一观察：
+    - text: 归母净利润
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：原数据接口 / live · 资料日期（原记录）：2025-12-31
+  - generic: 接口观察待核验
+  - heading "自由现金流：9693615000.0" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需结合财报口径与现金流质量复核
+  - paragraph:
+    - strong: 下一观察：
+    - text: 自由现金流
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：原数据接口 / live · 资料日期（原记录）：2025-12-31
+  - generic: 接口观察待核验
+  - heading "净债务：-10907987000.0" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 需结合财报口径与现金流质量复核
+  - paragraph:
+    - strong: 下一观察：
+    - text: 净债务
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：原数据接口 / live · 资料日期（原记录）：2025-12-31
+  - generic: 研究推论待核验
+  - heading "ROE · 期间待核验：22.226485%；接口 ROE 的期间及平均净资产口径需核验，不自动年化。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 指标期间与平均或期末净资产口径需分别核验
+  - paragraph:
+    - strong: 下一观察：
+    - text: ROE · 期间待核验
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：东方财富港股指标：股东权益回报率(%) · 资料日期（原记录）：接口指标，期间未单列
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 2025-12-31 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "3.5e+9"
+    - generic: "7.0e+9"
+    - generic: "1.1e+10"
+    - generic: "1.4e+10"
+    - generic: 合并净利润
+    - generic "合并净利润 13,012,042,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 10,865,152,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 1,171,537,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "盲盒规范指引由市场监管总局发布并自发布之日起实施，对抽取概率公示、未成年人销售与价格行为提出要求，构成公司国内业务的合规约束。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 合规要求可能提高信息披露与运营成本，并通过抽取规则与未成年人限制影响部分销售。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 指引为规范性文件，实际执行力度与地方差异尚待观察，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司对概率公示、保底机制与未成年人保护的执行披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+    - text: · 资料日期（原记录）：2023-06-15
+  - strong: 市场监管总局 · 盲盒经营行为规范指引（试行）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2023-06-15
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_e2facd76a7fb4e90b03912cffb5e7d53.html
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "全球收藏玩具零售在统计样本中增长，且成年消费者自购比例上升，为潮玩品类需求提供外部背景，但不等于公司销售。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 品类需求扩张可能通过渠道与授权产品传导至公司海外收入，但份额与价格传导需单独验证。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 该样本不含中国且收藏玩具口径宽于盲盒，不能据此推算公司订单，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司海外收入与品类增速的相对表现
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu
+    - text: · 资料日期（原记录）：2026-01-27
+  - strong: Circana · Circana：2025年G12玩具与收藏玩具零售统计公开说明
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-01-27
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025-01-01/2025-12-31
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.circana.com/post/global-toy-industry-rebounds-in-2025-as-sales-rise-7-fueled-by-pop-culture-collectibles-and-kidu
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 3 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 机构观点／历史研究
+  - heading "星展的历史行业报告把泡泡玛特放在消费子行业分化背景下讨论；行业观点不能替代本公司的实际经营结果。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 保留机构当时的行业判断与观察窗口；不能把行业报告中同行的业绩转记到本公司。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 公司特殊IP周期可能与行业整体需求不同。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 报告发布后的公司实际经营与当时预测分别复盘。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf
+    - text: · 资料日期（原记录）：2025-08-12
+  - strong: "星展集团研究 / DBS Group Research · China / Hong Kong Consumer Sector: From 1H mixed bag to 2H25 winners"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2025-08-12
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025年上半年观察与下半年展望；历史机构观点
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://www.dbs.com/content/article/pdf/AIO/082025/250812_insights_consumer_sector_from_1h_mixed_bag_to_2h25_winners.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: value-focused sectors are decisively outperforming premium discretionary players amid cautious consumer spending.
+  - paragraph: "原页定位：{\"D-61f2db451130bd8a0a55\":[1]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 研究推论待核验
+  - heading "两家券商对同一公司给出不同评级与目标价，反映市场对新IP孵化与费用扩张的判断存在分歧。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 分歧集中在增长可持续性与费用刚性，若IP热度回落，重资产费用难快速收缩。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 评级差异也可能源于估值方法与基准不同，而非基本面判断分歧，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续季度实际收入与利润率相对预测的偏离
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 资料日期（原记录）：2026-05-13；2026-05-13
+  - strong: 信达证券 · 泡泡玛特：中国表现依然突出，欧美淡季有所弱化，多元化业务加速推进
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202605131822276408_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - strong: "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "有机构以IP集中度和重资产扩张为由下调评级，认为股价取决于新IP孵化稳定性与新场景盈利。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 若单一IP贡献过高，热度回落会同时冲击收入与固定成本摊薄。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 集中度担忧可能被持续推出新爆款所抵消，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 头部IP收入占比及新业务盈亏
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "2"
+  - link "打开原文与所在页":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf#page=2
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - heading "各模型情景 · HKD/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位HKD/股":
+    - generic: "0"
+    - generic: "88"
+    - generic: "176"
+    - generic: "264"
+    - generic: "351"
+    - generic: DCF
+    - generic "DCF · 悲观 82.67 HKD/股"
+    - generic "DCF · 基准 123.54 HKD/股"
+    - generic "DCF · 乐观 183.9 HKD/股"
+    - generic "DCF · 极端压力 34.13 HKD/股"
+    - generic: DDM
+    - generic "DDM · 悲观 29.99 HKD/股"
+    - generic "DDM · 基准 45.91 HKD/股"
+    - generic "DDM · 乐观 68.64 HKD/股"
+    - generic "DDM · 极端压力 10.4 HKD/股"
+    - generic: PE
+    - generic "PE · 悲观 144.63 HKD/股"
+    - generic "PE · 基准 225.98 HKD/股"
+    - generic "PE · 乐观 325.41 HKD/股"
+    - generic "PE · 极端压力 36.16 HKD/股"
+    - generic: EV/EBITDA
+    - generic "EV/EBITDA · 悲观 111.25 HKD/股"
+    - generic "EV/EBITDA · 基准 168.58 HKD/股"
+    - generic "EV/EBITDA · 乐观 238.66 HKD/股"
+    - generic "EV/EBITDA · 极端压力 34.8 HKD/股"
+    - generic: PEG
+    - generic "PEG · 悲观 108.47 HKD/股"
+    - generic "PEG · 基准 169.48 HKD/股"
+    - generic "PEG · 乐观 244.06 HKD/股"
+    - generic "PEG · 极端压力 27.12 HKD/股"
+    - generic: PB
+    - generic "PB · 悲观 15.76 HKD/股"
+    - generic "PB · 基准 19.7 HKD/股"
+    - generic "PB · 乐观 23.64 HKD/股"
+    - generic "PB · 极端压力 7.88 HKD/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: DCF
+      - generic: 基准 123.54 HKD/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 45.91 HKD/股
+    - paragraph:
+      - strong: PE
+      - generic: 基准 225.98 HKD/股
+    - paragraph:
+      - strong: EV/EBITDA
+      - generic: 基准 168.58 HKD/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 169.48 HKD/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 19.7 HKD/股
+  - paragraph: 虚线为同币种现价 135.1 HKD/股。
+  - generic "查看逐情景数值"
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "DCF · HKD" [selected]
+    - option "DDM · HKD"
+    - option "PE · HKD"
+    - option "EV/EBITDA · HKD"
+    - option "PEG · HKD"
+    - option "PB · HKD"
+  - heading "DCF · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（HKD）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化HKD":
+    - generic: "-17"
+    - generic: "-8"
+    - generic: "0.2"
+    - generic: "9"
+    - generic: "17"
+    - generic: 预测期增长率
+    - generic: +1个百分点
+    - generic "预测期增长率 +1个百分点：每股差额 4.82 HKD"
+    - generic: "+4.82"
+    - generic: 永续增长率
+    - generic: +1个百分点
+    - generic "永续增长率 +1个百分点：每股差额 15.08 HKD"
+    - generic: "+15.08"
+    - generic: 加权资本成本
+    - generic: +1个百分点
+    - generic "加权资本成本 +1个百分点：每股差额 -14.68 HKD"
+    - generic: "-14.68"
+  - generic "查看参数与重算数值"
+  - heading "DCF · 现金流与折现" [level=3]
+  - paragraph: 以下为固定假设下的预测年次，并非已发生经营数据。纵轴沿用模型金额 CNY，未转换为亿元。
+  - generic: ■ 预测现金流
+  - generic: ■ 折现值
+  - img "DCF逐年现金流及其折现值，模型金额CNY":
+    - generic: "0"
+    - generic: "3.4e+9"
+    - generic: "6.7e+9"
+    - generic: "1.0e+10"
+    - generic "预测第1年 · 现金流 7,427,903,799.44 CNY（模型金额）"
+    - generic "预测第1年 · 折现值 6,814,590,641.69 CNY（模型金额）"
+    - generic: 第1年
+    - generic "预测第2年 · 现金流 8,022,136,103.4 CNY（模型金额）"
+    - generic "预测第2年 · 折现值 6,752,071,461.49 CNY（模型金额）"
+    - generic: 第2年
+    - generic "预测第3年 · 现金流 8,663,906,991.67 CNY（模型金额）"
+    - generic "预测第3年 · 折现值 6,690,125,851.75 CNY（模型金额）"
+    - generic: 第3年
+    - generic "预测第4年 · 现金流 9,357,019,551 CNY（模型金额）"
+    - generic "预测第4年 · 折现值 6,628,748,550.36 CNY（模型金额）"
+    - generic: 第4年
+    - generic "预测第5年 · 现金流 10,105,581,115.08 CNY（模型金额）"
+    - generic "预测第5年 · 折现值 6,567,934,343.48 CNY（模型金额）"
+    - generic: 第5年
+  - img "终值占企业价值74.1%，预测期折现值占25.9%"
+  - paragraph:
+    - text: 终值占企业价值
+    - strong: 74.1%
+    - text: ；预测期折现值占 25.9%。终值占比高意味着结果更依赖长期假设。
+  - generic "查看逐年现金流"
+  - heading "财报更新状态 · 待完整核验" [level=4]
+  - paragraph: 模型财报期末 2025-12-31 · 本次目录比对 2026-10-30
+  - paragraph: 尚未完成最新披露的完整性核对，不能据此认定当前财报已是最新。
+  - text: 仅比对已人工核验的公告目录；不是实时全市场披露扫描。核验日期随来源记录保留。
+  - generic "盈利质量 · 报表利润不等于可持续利润"
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: PE 与 PEG 共用盈利基础；PB、PB-ROE 与 RIM 共用净资产基础。多个可计算模型不等于多项独立证据。DDM 仅反映股利情景，不能自动代表全部股东回报。
+  - heading "主要方法候选" [level=4]
+  - generic: DCF
+  - strong: "123.54"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PE
+  - strong: "225.98"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "45.91"
+  - generic: HKD / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: EV/EBITDA
+  - strong: "168.58"
+  - generic: HKD / 股
+  - paragraph: IP与消费业务：DCF需拆解地区、IP、利润率和再投资，PE交叉验证；固定增长起点尚非完整经营预测
+  - generic: PEG
+  - strong: "169.48"
+  - generic: HKD / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "19.7"
+  - generic: HKD / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - heading "敏感性 · 假设改变，结论如何变化" [level=3]
+  - paragraph: 单变量重算：倍数为当前假设的 75% / 100% / 125%，折现率为当前假设 ±1 个百分点。其余输入固定；不是合理估值区间或概率分布。默认参数未按行业校准。
+  - table:
+    - rowgroup:
+      - row "模型 / 假设 较低参数情景 当前假设 较高参数情景 本次报价":
+        - columnheader "模型 / 假设"
+        - columnheader "较低参数情景"
+        - columnheader "当前假设"
+        - columnheader "较高参数情景"
+        - columnheader "本次报价"
+    - rowgroup:
+      - row "DCF · 加权资本成本 8% → 143.14 HKD/股 9% → 123.54 HKD/股 10% → 108.87 HKD/股 135.1 HKD/股":
+        - cell "DCF · 加权资本成本"
+        - cell "8% → 143.14 HKD/股"
+        - cell "9% → 123.54 HKD/股"
+        - cell "10% → 108.87 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "DDM · 股权资本成本 9% → 52.68 HKD/股 10% → 45.91 HKD/股 11% → 40.65 HKD/股 135.1 HKD/股":
+        - cell "DDM · 股权资本成本"
+        - cell "9% → 52.68 HKD/股"
+        - cell "10% → 45.91 HKD/股"
+        - cell "11% → 40.65 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PE · 参考市盈率 15倍 → 169.48 HKD/股 20倍 → 225.98 HKD/股 25倍 → 282.47 HKD/股 135.1 HKD/股":
+        - cell "PE · 参考市盈率"
+        - cell "15倍 → 169.48 HKD/股"
+        - cell "20倍 → 225.98 HKD/股"
+        - cell "25倍 → 282.47 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "EV/EBITDA · 参考 EV/EBITDA 7.5倍 → 128.77 HKD/股 10倍 → 168.58 HKD/股 12.5倍 → 208.4 HKD/股 135.1 HKD/股":
+        - cell "EV/EBITDA · 参考 EV/EBITDA"
+        - cell "7.5倍 → 128.77 HKD/股"
+        - cell "10倍 → 168.58 HKD/股"
+        - cell "12.5倍 → 208.4 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PEG · 参考 PEG 0.75倍 → 127.11 HKD/股 1倍 → 169.48 HKD/股 1.25倍 → 211.86 HKD/股 135.1 HKD/股":
+        - cell "PEG · 参考 PEG"
+        - cell "0.75倍 → 127.11 HKD/股"
+        - cell "1倍 → 169.48 HKD/股"
+        - cell "1.25倍 → 211.86 HKD/股"
+        - cell "135.1 HKD/股"
+      - row "PB · 参考市净率 0.75倍 → 14.78 HKD/股 1倍 → 19.7 HKD/股 1.25倍 → 24.63 HKD/股 135.1 HKD/股":
+        - cell "PB · 参考市净率"
+        - cell "0.75倍 → 14.78 HKD/股"
+        - cell "1倍 → 19.7 HKD/股"
+        - cell "1.25倍 → 24.63 HKD/股"
+        - cell "135.1 HKD/股"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 5 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 事实摘录待核验
+  - heading "季度更新来自董事会对管理账目的初步审阅，未获审计师审计或审阅，公告明确其资料可能调整。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 暂定经营资料可作为跟踪信号，但应与正式财报复核，不能升级为经审计事实。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 后续核数和结算可能改变披露区间或最终金额。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续正式财报、修订公告与相同观察期间的对账。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf
+    - text: · 资料日期（原记录）：2026-10-27
+  - strong: 香港交易所公司披露 · 泡泡玛特2026年第三季度最新经营更新（未审计）
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-27
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2026Q3经营更新的发布时点2026-10-27；未审计、可能调整
+  - paragraph:
+    - strong: PDF页码：
+    - text: "2"
+  - paragraph:
+    - strong: 印刷页码：
+    - text: "2"
+  - link "打开原文与所在页":
+    - /url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf#page=2
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: This announcement is based on the Board ’s preliminary review of the relevant management accounts of the Group and the information currently available to the Board, and it is not based on any figures and information which have been audited or reviewed by the Group ’s auditors. The information contained in this announcement may be subject to change and adjustment. Shareholders of the Company and potential investors are advised to exercise caution when dealing in the Company ’s securities.
+  - paragraph: "原页定位：{\"SRC-92234424087f455a786558f9\":[2]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 机构观点／历史研究
+  - heading "辉立的公司研究列示头部IP收入份额；集中度与后续经营的联系仍须用后续数据验证。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 利润率与集中度应同时分析；机构对风险传导的判断不等于风险已发生。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 新IP与品类扩展可能缓解依赖；需后续数据，不能仅凭报告结论确认。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 各IP收入、毛利率、费用弹性与后续经营披露。
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
+    - text: · 资料日期（原记录）：2026-05-13
+  - strong: "辉立证券 / Phillip Securities (HK) · POP MART: Concentration and operating cost concerns emerge"
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-05-13
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025实际经营与2026年5月机构观点；非当前共识
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - blockquote: artist IPs generated 90% of revenue, with The Monsters contributing over RMB 14 billion, or 38% of total revenue.
+  - paragraph: "原页定位：{\"D-cd1ed075aa831cd838a2\":[1]}"
+  - paragraph: 摘录可定位不代表研究推论已经验证。
+  - generic: 研究推论待核验
+  - heading "英国监管机构召回的是仿冒Labubu毛绒玩具，通告明确对象为仿冒品，不能据此推断正版产品存在安全问题或公司已发生损失。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 仿冒品泛滥可能侵蚀品牌信任与渠道秩序，但该通告本身不证明公司收入受损。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 仿冒品规模扩大可能间接影响正版销售与品牌形象，属待验证的另一种解释。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公司对仿冒品的维权与渠道管控披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062
+    - text: · 资料日期（原记录）：2025-08-18
+  - strong: 英国 Office for Product Safety and Standards · 英国OPSS：仿冒Pop Mart Labubu毛绒玩具召回通告2507-0062
+  - paragraph:
+    - strong: 发布日：
+    - text: 2025-08-18
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 2025-08-18
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-counterfeit-pop-mart-labubu-plush-toys-2507-0062
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 2 条完整研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 3条": S · 3条
+- button "W 已有可审阅观点 2条": W · 2条
+- button "O 已有可审阅观点 1条": O · 1条
+- button "T 已有可审阅观点 3条": T · 3条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 论点与证据不符 0条": WO · 0条
+- button "ST 已有可审阅观点 1条": ST · 1条
+- button "WT 论点与证据不符 0条": WT · 0条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: S1
+  - text: 泡泡玛特设有专职海外品牌保护团队，并与本地运营团队协同打击仿冒销售。
+  - strong: S2
+  - text: 泡泡玛特在包装上印制多国语言产品信息及多地区安全与环保标识。
+- generic "查看 3 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: W1
+  - text: 泡泡玛特2025年末使用权资产较2024年末明显上升。
+  - strong: W2
+  - text: 泡泡玛特预付商标注册费在2025年末出现，2024年末为零。
+- generic "查看 2 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- list:
+  - strong: O1
+  - text: Circana统计显示2025年美国玩具行业在消费需求回升下恢复增长，并转向更高价值购买。
+- generic "查看 1 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: T1
+  - text: 英国OPSS对仿冒Pop Mart Labubu毛绒玩具发布召回通告，指其存在窒息风险。
+  - strong: T2
+  - text: 市场监管总局发布盲盒经营行为规范指引（试行），规范盲盒经营行为。
+- generic "查看 3 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若美国玩具行业消费需求回升且购买结构转向更高价值，可考虑以本地KOL展示、开盒、测评内容承接该需求，在已披露的KOL合作方式上做小规模增量试验。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: W1原文仅显示使用权资产由927,558千元升至2,791,171千元，属租赁投入增加，不能直接等同于“租赁成本已发生且构成弱点”或“租金负担需被增量销售覆盖”；该上升也可能对应门店扩张带来的收入机会，原文未支持其为效率恶化或负担。O1为美国玩具行业总体需求回…
+- generic "查看完整缺口或退回原因"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若仿冒品安全召回引发监管与消费者关注，可考虑用已披露的专职海外品牌保护团队与本地运营协同，在英国等市场对仿冒销售线索做分级处置并公开正版鉴别信息的小规模试验。"
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: W2原文仅显示2025年末预付商标注册费45,711千元、2024年末为零，属知识产权前置投入的会计科目，不能直接推出“合规压力”或“整改风险”这一弱点；商标注册预付与盲盒销售信息披露、营销话术合规之间无原文机制连接。T2为2023年盲盒经营行为规范指引的原则…
+- generic "查看完整缺口或退回原因"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 fb00e0e13138e9fc09a770d0498c329a4fa5c04c8db644048d334a72bedfd9aa；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

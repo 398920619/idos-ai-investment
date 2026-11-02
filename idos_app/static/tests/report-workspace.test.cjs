@@ -19,6 +19,17 @@ function detail(code,version){const r=report(code,version);return {report:r,view
 const catalog=(...rows)=>({companies:rows.map(([code,versions])=>({code,name:code,version_count:versions.length,versions:versions.map(version=>({version,created_at:'2026-10-20',reviewable:false}))}))});
 function setup(fetcher){const body=new Element('body'),downloads=[],calls=[],businessLoads=[];const context={window:{IDOSBusinessWorkspace:{mount(host,options){return {load:async(code,version,s={})=>{businessLoads.push({code,version,...s});options.onSelect(s.businessVersion||null);},destroy(){}};} }},URL:class extends URL{static createObjectURL(){return 'blob:test';}static revokeObjectURL(){}},URLSearchParams,setTimeout:()=>0,document:{body,createElement(tag){const e=new Element(tag);if(tag==='a')e.click=()=>downloads.push({href:e.href,download:e.download});return e;}},fetch:async(url,options={})=>{calls.push({url:String(url),options});return fetcher(String(url),options);}};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../report-workspace.js'),'utf8'),context);const host=new Element('div');return {api:context.window.IDOSReportWorkspace,context,host,calls,downloads,businessLoads};}
 
+for(const [name,anchors,visible] of [['document-page mapping',{'D-original':[1,221]},true],['legacy page array',[1,221],true],['empty mapping',{},false],['empty array',[],false],['missing location',undefined,false],['invalid legacy text','221',false]]){
+ test('saved quotation location supports '+name+' without changing evidence',async()=>{
+  const d=detail('09992','frozen'),item={claim:'有来源的研究观点',observation:'保留原始引文，不改写内容。',page_anchors:anchors};
+  d.view.strategy.W=[item];d.view.chapters=[{key:'core',title:'核心判断',items:[item],gaps:[]}];
+  const before=JSON.stringify(d),env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['frozen']]):d));
+  const controller=env.api.mount(env.host,{code:'09992',version:'frozen'});await controller.ready;
+  for(const key of ['chapters','strategy']){const text=env.host.querySelector('[data-rw="'+key+'"]').textContent;assert.equal(text.includes('原页定位：'),visible);if(visible)assert.ok(text.includes(JSON.stringify(anchors)));}
+  assert.equal(JSON.stringify(d),before);assert.ok(env.calls.every(c=>!c.options.method));
+ });
+}
+
 test('uncollected report shows a direct recovery action without pretending AI already ran',async()=>{
  const missing=detail('00700','old');missing.report.research_pack_id='frozen-tencent';missing.report.ai={generation_status:'needs_materials',reason:'未取得公司原文'};missing.report.collection={failures:[{source:'腾讯年报',reason:'连接超时'}]};
  const env=setup((url,options)=>url==='/api/report-center'?response(catalog(['00700',['old','new']])):options.method==='POST'?response({version:'new'}):response(url.includes('version=new')?detail('00700','new'):missing));
@@ -104,13 +115,13 @@ test('public research collection is explicit and displays real reading failures 
  const controller=env.api.mount(env.host,{code:'09992',version:'old'});await controller.ready;assert.equal(env.calls.filter(x=>x.options.method).length,0);const materials=env.host.querySelector('[data-rw="materials"]');await materials.children[0].onclick();const sent=JSON.parse(env.calls.find(x=>x.url==='/api/research/free-materials').options.body);assert.equal(sent.code,'09992');assert.match(materials.textContent,/部分正文 1 项/);assert.match(materials.textContent,/正文下载失败/);assert.equal(controller.getSelection().version,'old');
 });
 
-test('visual reader keeps one primary claim, folds the rest, binds charts and releases them on company switches',async()=>{
- const payload=(code,version)=>{const d=detail(code,version);d.view.context={financial_period_display:'2025年',quote_currency:'HKD',valuation_currency:'CNY'};d.view.valuation={currency:'CNY'};d.view.financial_quality={cards:[]};d.view.chapters=['business','competition','finance','valuation','risk'].map(key=>({key,title:key,question:key+'问题',status:'待审阅',items:[1,2,3].map(n=>({claim:key+'论点'+n,alternative:'反方'+n,indicator:'观察'+n})),gaps:[],available_count:3}));return d;};
+test('visual reader shows three complete claims, folds only overflow, and preserves chart lifecycle',async()=>{
+ const payload=(code,version)=>{const d=detail(code,version);d.view.context={financial_period_display:'2025年',quote_currency:'HKD',valuation_currency:'CNY'};d.view.valuation={currency:'CNY'};d.view.financial_quality={cards:[]};d.view.chapters=['business','competition','finance','valuation','risk'].map(key=>({key,title:key,question:key+'问题',status:'待审阅',items:[1,2,3,4,5].map(n=>({claim:key+'论点'+n,alternative:'反方'+n,indicator:'观察'+n})),gaps:[],available_count:5}));return d;};
  const env=setup(url=>response(url==='/api/report-center'?catalog(['A',['a']],['B',['b']]):url.includes('code=A')?payload('A','a'):payload('B','b'))),mounted=[],destroyed=[];
  env.context.window.IDOSReportCharts={mountValuation(host,data){mounted.push(['valuation',data]);return {destroy:()=>destroyed.push('valuation')};},mountFinancial(host,data){mounted.push(['finance',data]);return {destroy:()=>destroyed.push('finance')};}};
  const reader=env.api.mount(env.host,{code:'A',version:'a'});await reader.ready;
  const chapters=env.host.querySelector('[data-rw="chapters"]');
- for(const card of chapters.children){assert.equal(card.children.filter(c=>c.className==='rw-argument').length,1);const more=card.children.find(c=>c.className==='rw-other-arguments');assert.ok(more);assert.notEqual(more.open,true);assert.equal(more.children.length,3);}
+ for(const card of chapters.children){assert.equal(card.children.filter(c=>c.className==='rw-argument').length,3);const more=card.children.find(c=>c.className==='rw-other-arguments');assert.ok(more);assert.notEqual(more.open,true);assert.equal(more.children.length,3);}
  assert.equal(env.host.querySelector('[data-rw="focus"]').children[1].children.length,3);assert.deepEqual(mounted.map(x=>x[0]),['finance','valuation']);
  assert.match(env.host.querySelector('[data-rw="identity"]').textContent,/行情 HKD \/ 估值 CNY/);
  await reader.open({code:'B',version:'b'});assert.deepEqual(destroyed,['finance','valuation']);reader.destroy();assert.deepEqual(destroyed,['finance','valuation','finance','valuation']);
@@ -229,4 +240,105 @@ test('no reviewable report disables the choice without switching company',async(
  const c=env.api.mount(env.host,{code:'09988'});await c.ready;
  assert.equal(env.host.querySelectorAll('[data-rw-version-choice]')[1].disabled,true);
  assert.match(env.host.textContent,/尚无符合条件/);assert.equal(c.getSelection().code,'09988');
+});
+
+test('comparison is explicit, company-bound, and leaves selected report/export unchanged',async()=>{
+ const a=detail('09992','new'),b=detail('09992','old'),before=JSON.stringify([a,b]);
+ const compared={code:'09992',current:{version:'new'},baseline:{version:'old'},current_covered:6,baseline_covered:7,note:'只比较保存文本',basis:[{label:'财报币种',current:'CNY',baseline:'CNY',status:'same'}],strategy:[{key:'WT',current_count:0,baseline_count:1,added:[],not_listed:['旧条件策略']}]};
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['new','old']]):url.includes('/compare?')?compared:url.includes('version=old')?b:a));
+ const controller=env.api.mount(env.host,{code:'09992',version:'new'});await controller.ready;
+ assert.ok(!env.calls.some(c=>c.url.includes('/compare?')));
+ await env.host.querySelector('[data-rw="compare-run"]').onclick();
+ const output=env.host.querySelector('[data-rw="comparison-output"]').textContent;
+ assert.match(output,/当前版本不再列出 WT/);assert.match(output,/旧条件策略/);
+ assert.equal(controller.getSelection().version,'new');assert.equal(JSON.stringify([a,b]),before);
+ assert.ok(env.calls.every(c=>!c.options.method));
+ const query=new URL(env.calls.at(-1).url,'http://local').searchParams;assert.equal(query.get('baseline'),'old');
+});
+
+test('a pending comparison cannot overwrite a different selected company',async()=>{
+ const delayed=deferred();const env=setup(url=>url.includes('/compare?')?delayed.promise:response(url==='/api/report-center'?catalog(['A',['a','older']],['B',['b']]):url.includes('code=B')?detail('B','b'):detail('A','a')));
+ const controller=env.api.mount(env.host,{code:'A',version:'a'});await controller.ready;
+ const pending=env.host.querySelector('[data-rw="compare-run"]').onclick();await controller.open({code:'B',version:'b'});
+ delayed.resolve(response({code:'A',current:{version:'a'},baseline:{version:'older'},strategy:[],basis:[]}));await pending;
+ assert.equal(controller.getSelection().code,'B');assert.doesNotMatch(env.host.querySelector('[data-rw="comparison-output"]').textContent,/当前 a/);
+ assert.equal(env.host.querySelector('[data-rw="compare-run"]').disabled,true);
+});
+
+test('changing comparison input rejects the old response and clears old output',async()=>{
+ const pending=deferred();const env=setup(url=>url.includes('/compare?')?pending.promise:response(url==='/api/report-center'?catalog(['A',['a','b','c']]):detail('A','a')));
+ const controller=env.api.mount(env.host,{code:'A',version:'a'});await controller.ready;
+ const task=env.host.querySelector('[data-rw="compare-run"]').onclick(),input=env.host.querySelector('[data-rw="compare-baseline"]');input.value='c';input.onchange();
+ pending.resolve(response({code:'A',current:{version:'a'},baseline:{version:'b'},strategy:[],basis:[]}));await task;
+ assert.equal(env.host.querySelector('[data-rw="comparison-output"]').textContent,'');assert.match(env.host.querySelector('[data-rw="comparison-status"]').textContent,/重新比较/);
+});
+
+test('comparison failure is retryable without changing current report',async()=>{
+ const env=setup(url=>url.includes('/compare?')?{ok:false,json:async()=>({detail:'读取失败'})}:response(url==='/api/report-center'?catalog(['A',['a','b']]):detail('A','a')));
+ const controller=env.api.mount(env.host,{code:'A',version:'a'});await controller.ready;const button=env.host.querySelector('[data-rw="compare-run"]');await button.onclick();
+ assert.match(env.host.querySelector('[data-rw="comparison-status"]').textContent,/比较未完成.*读取失败/);assert.equal(button.disabled,false);assert.equal(controller.getSelection().version,'a');
+});
+
+test('currency hint exposes model-basis fallback instead of claiming original reporting currency',async()=>{
+ const d=detail('A','a');d.view.context={financial_currency:'HKD',financial_currency_basis:'按保存的模型金额口径展示，财报币种未单列，须核对'};
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['A',['a']]):d));const controller=env.api.mount(env.host,{code:'A',version:'a'});await controller.ready;
+ assert.match(env.host.querySelector('[data-rw="basis"]').textContent,/财报币种未单列，须核对/);assert.doesNotMatch(env.host.querySelector('[data-rw="basis"]').textContent,/财报保留 HKD/);
+});
+
+const sourceReady=(version='old')=>{const d=detail('09992',version);d.report.company.report_date='2025-12-31';d.report.snapshot={stock:{financial_currency:'CNY'}};d.view.context.financial_currency='CNY';return d;};
+const nodesOf=e=>[e,...e.children.flatMap(nodesOf)];
+const sourceButton=(env,name)=>nodesOf(env.host).find(e=>e.tagName==='BUTTON'&&e.textContent===name);
+
+test('source metadata and original observation are complete, safe, and period-specific',async()=>{
+ const d=sourceReady();d.view.chapters=[{key:'core',title:'核心',items:[{claim:'观察',show_original:true,observation:'同页原文',source_details:[{provider:'机构',title:'全文标题',published_at:'2026-04-21',observation_period:'2025实际',url:'javascript:bad()',pages:[7],content_hash:'a'.repeat(64)}]}],gaps:[]}];
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):d));await env.api.mount(env.host,{code:'09992',version:'old'}).ready;
+ assert.match(env.host.textContent,/2025实际/);assert.match(env.host.textContent,/全文标题/);assert.ok(nodesOf(env.host).some(n=>n.tagName==='DETAILS'&&n.open===true));assert.ok(!env.host.querySelectorAll('[href]').some(e=>String(e.href).startsWith('javascript:')));
+});
+
+test('source enrichment uses the captured report version and opens its saved candidate',async()=>{
+ const env=setup((url,options)=>response(url==='/api/report-center'?catalog(['09992',['old','new']]):options.method==='POST'?{report:{company:{code:'09992'},version:'new'}}:sourceReady(url.includes('version=new')?'new':'old')));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;await sourceButton(env,'补充已核对原文并保存新研究版本').onclick();
+ const request=env.calls.find(c=>c.url.endsWith('/source-depth'));assert.deepEqual(JSON.parse(request.options.body),{code:'09992',version:'old'});assert.equal(reader.getSelection().version,'new');
+});
+
+test('source response after company switch cannot replace the newly selected report',async()=>{
+ const pending=deferred();const env=setup((url,options)=>url==='/api/report-center'?response(catalog(['09992',['old']],['00700',['tencent']])):options.method==='POST'?pending.promise:response(url.includes('code=00700')?detail('00700','tencent'):sourceReady()));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;const task=sourceButton(env,'补充已核对原文并保存新研究版本').onclick();await new Promise(setImmediate);await reader.open({code:'00700',version:'tencent'});pending.resolve(response({report:{company:{code:'09992'},version:'new'}}));await task;
+ assert.equal(reader.getSelection().code,'00700');assert.equal(reader.getSelection().version,'tencent');
+});
+
+test('source check suppresses duplicate clicks, reports network failure, and can retry',async()=>{
+ const pending=deferred();let posts=0;const env=setup((url,options)=>url==='/api/report-center'?response(catalog(['09992',['old']])):options.method==='POST'?(posts++,pending.promise):response(sourceReady()));
+ await env.api.mount(env.host,{code:'09992',version:'old'}).ready;const button=sourceButton(env,'检查公开研报渠道（不调用 AI）'),task=button.onclick();await button.onclick();await new Promise(setImmediate);assert.equal(posts,1);
+ pending.resolve(response({code:'09992',note:'不会把缓存当网络成功',items:[{provider:'机构',status:'unavailable',reason:'连接失败',title:'报告',url:'https://example.com',cached_pages:4}]}));await task;assert.equal(button.disabled,false);assert.match(env.host.textContent,/本次网络不可用/);assert.match(env.host.textContent,/不能当作本次网络成功/);await button.onclick();assert.equal(posts,2);
+});
+
+test('failed source save retains the selected base report and re-enables retry',async()=>{
+ const env=setup((url,options)=>url==='/api/report-center'?response(catalog(['09992',['old']])):options.method==='POST'?{ok:false,json:async()=>({detail:'缺少原文，不写入'})}:response(sourceReady()));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;const button=sourceButton(env,'补充已核对原文并保存新研究版本');await button.onclick();assert.equal(reader.getSelection().version,'old');assert.equal(button.disabled,false);assert.match(env.host.textContent,/缺少原文，不写入/);
+});
+
+const synthesisName='整理多机构评判并保存新版本（不调用 AI）';
+test('multi-source review preserves conflict, separate webpage anchors, and pending strategy status',async()=>{
+ const d=sourceReady();d.view.strategy_synthesis={method:'人工候选；不是模型终审',cutoff:'2026-10-30',source_counts:{research_documents:6,research_institutions:5},premises:[{id:'W1',claim:'冻结的弱点候选',alternative:'仍有其他解释'}],topics:[{title:'费用口径冲突',verdict:'暂不采纳冲突数值',facts:'公司23.1%',support:'机构35.2%',counter:'口径未解释',judgment:'保留差异',conditions:'等待澄清',watch:'核对公告',fact_refs:['E1'],support_refs:['E1'],counter_refs:[]}],evidence:[{id:'E1',quote:'Short exact quotation',anchor:'正文标题',page:null,source:{title:'Article',kind:'官网公开文章',provider:'Institution',published_at:'2026-08-21',observation_period:'2026H1',content_hash:'a'.repeat(64),url:'https://example.com/research'}}],actions:[{tows_type:'WO',status:'bridge_pending',strategy_refs:['W1','O1'],claim:'有条件的待核查路径',company_action:'小范围试验',investor_action:'核对披露',cost:'未知',missing:'同地区同SKU数据',falsifier:'转化无改善'}],source_limits:['不是全文PDF'],retired:[]};
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):d));await env.api.mount(env.host,{code:'09992',version:'old'}).ready;
+ assert.match(env.host.textContent,/公司23.1%/);assert.match(env.host.textContent,/机构35.2%/);assert.match(env.host.textContent,/5家/);assert.match(env.host.textContent,/关键桥接待补/);assert.match(env.host.textContent,/网页正文定位/);assert.doesNotMatch(env.host.textContent,/PDF第null页/);
+ const evidenceButton=nodesOf(env.host).find(n=>n.tagName==='BUTTON'&&n.textContent==='E1');evidenceButton.onclick();assert.ok(nodesOf(env.host).some(n=>n.scrolled));
+ d.view.strategy_synthesis.superseded=true;
+});
+test('multi-source save captures selected version and never makes duplicate concurrent requests',async()=>{
+ const pending=deferred();const env=setup((url,options)=>options.method==='POST'?pending.promise:response(url==='/api/report-center'?catalog(['09992',['old','new']]):sourceReady(url.includes('version=new')?'new':'old')));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;const b=sourceButton(env,synthesisName),task=b.onclick();await b.onclick();
+ assert.equal(env.calls.filter(c=>c.options.method==='POST').length,1);assert.deepEqual(JSON.parse(env.calls.find(c=>c.options.method==='POST').options.body),{code:'09992',version:'old'});
+ pending.resolve(response({report:{company:{code:'09992'},version:'new'}}));await task;assert.equal(reader.getSelection().version,'new');
+});
+test('multi-source response cannot replace a newer company selection',async()=>{
+ const pending=deferred();const env=setup((url,options)=>options.method==='POST'?pending.promise:response(url==='/api/report-center'?catalog(['09992',['old']],['00700',['tencent']]):url.includes('code=00700')?detail('00700','tencent'):sourceReady()));
+ const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;const task=sourceButton(env,synthesisName).onclick();await reader.open({code:'00700',version:'tencent'});pending.resolve(response({report:{company:{code:'09992'},version:'new'}}));await task;assert.equal(reader.getSelection().code,'00700');assert.equal(sourceButton(env,synthesisName),undefined);
+});
+test('failed original verification is retryable and keeps the current report',async()=>{
+ const env=setup((url,options)=>options.method==='POST'?{ok:false,json:async()=>({detail:'原文指纹不符，未保存'})}:response(url==='/api/report-center'?catalog(['09992',['old']]):sourceReady()));const reader=env.api.mount(env.host,{code:'09992',version:'old'});await reader.ready;const b=sourceButton(env,synthesisName);await b.onclick();assert.equal(reader.getSelection().version,'old');assert.equal(b.disabled,false);assert.match(env.host.textContent,/原文指纹不符/);
+});
+test('superseded multi-source judgments visibly retain their frozen premise basis',async()=>{
+ const d=sourceReady();d.view.strategy_synthesis={superseded:true,method:'候选',cutoff:'2026-10-30',source_counts:{},premises:[{id:'S1',claim:'历史前提内容',alternative:'旧边界'}],topics:[],actions:[],evidence:[],source_limits:[],retired:[]};const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):d));await env.api.mount(env.host,{code:'09992',version:'old'}).ready;assert.match(env.host.textContent,/不能把其中编号套用/);assert.match(env.host.textContent,/历史前提内容/);
 });

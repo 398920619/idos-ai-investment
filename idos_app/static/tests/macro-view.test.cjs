@@ -123,3 +123,22 @@ test('validation explanation matches monthly CPI and quarterly GDP horizons',()=
   assert.ok(quarterly.includes('<td>1个季度</td>'));
   assert.ok(!quarterly.includes('预测下个月'));
 });
+
+test('current year summary preserves observed zero, beats stale forecast, and does not invent annual GDP',()=>{
+ const series={id:'cn_gdp',frequency:'quarterly',basis:'累计同比',current_year:[{period:'2026Q3',value:0,status:'observed'}],path:[{period:'2026Q3',value:7,status:'forecast'},{period:'2026Q4',value:4.8,status:'forecast'}],annual:[]};
+ const before=JSON.stringify(series),html=view.currentYearSummary(series,{},2026);
+ assert.match(html,/2026Q1[\s\S]*缺少数值/);assert.match(html,/2026Q3[\s\S]*0.00%[\s\S]*保存观察值/);
+ assert.doesNotMatch(html,/7.00%/);assert.match(html,/2026Q4[\s\S]*4.80%[\s\S]*非主判断/);
+ assert.match(html,/无法计算／未保存/);assert.equal(JSON.stringify(series),before);
+});
+
+test('monthly CPI summary keeps twelve periods, annual average and institutions separate',()=>{
+ const series={id:'us_cpi',frequency:'monthly',basis:'月度同比',current_year:[{period:'2026-09',value:3,status:'observed'}],annual:[{year:2026,value:2.5,status:'forecast',basis:'全年平均CPI'}]};
+ const html=view.currentYearSummary(series,{rows:[{series_id:'us_cpi',target_year:2026,value:2.8,institution:'公开机构',basis:'年均CPI',published_at:'2026-10-01',source_url:'https://example.com/original'},{series_id:'us_gdp',target_year:2026,value:99,institution:'其他口径'}]},2026);
+ assert.equal((html.match(/class="macro-period-card"/g)||[]).length,12);assert.match(html,/2026-12/);assert.doesNotMatch(html,/2026Q|99.00/);assert.match(html,/2.50%/);assert.match(html,/公开机构 2.80%/);
+});
+
+test('current year gaps do not copy previous-year data or treat missing status as verified',()=>{
+ const html=view.currentYearSummary({id:'cn_gdp',frequency:'quarterly',current_year:[{period:'2025Q4',value:8,status:'observed'},{period:'2026Q4',value:4}],annual:[{year:2025,value:8,status:'observed'}]}, {rows:[]},2026);
+ assert.doesNotMatch(html,/8.00%/);assert.match(html,/状态未记录/);assert.match(html,/未收录该年/);
+});

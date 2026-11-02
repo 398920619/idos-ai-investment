@@ -1,0 +1,14 @@
+{
+  "changed_existing_files": [
+    "idos_app/static/index.html",
+    "idos_app/static/studio.js",
+    "idos_app/static/studio.html",
+    "idos_app/static/app.js",
+    "idos_app/static/tests/p1-input-state.test.cjs"
+  ],
+  "new_regression_test": "idos_app/static/tests/p2-async-state.test.cjs",
+  "all_existing_backend_and_upgrade_python_unchanged": true,
+  "python_modules_checked": 117,
+  "baseline": "task-start SHA256",
+  "financial_formula_and_defaults_changed": false
+}

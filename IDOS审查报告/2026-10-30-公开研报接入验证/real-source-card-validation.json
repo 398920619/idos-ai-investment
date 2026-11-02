@@ -1,0 +1,247 @@
+{
+  "mode": "已冻结真实全文的离线检索与引文核对，没有AI调用，也未重写已保存报告",
+  "cards": [
+    {
+      "id": "SC-30bd88f69136c4957d465431",
+      "provider": "信达证券",
+      "page": 4,
+      "characters": 66,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-4a7a277f874ace8bbf13e538",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "page": 1,
+      "characters": 113,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-d254a4b939dc576e36467c41",
+      "provider": "香港交易所公司披露",
+      "page": 80,
+      "characters": 690,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-f8c93ec7a47eca305c467587",
+      "provider": "民生证券",
+      "page": 15,
+      "characters": 86,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-2e6f394bcde5f26102c0eca1",
+      "provider": "香港交易所公司披露",
+      "page": 167,
+      "characters": 551,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-227fe6c92dcce1d3c3a71309",
+      "provider": "香港交易所公司披露",
+      "page": 17,
+      "characters": 108,
+      "topics": [
+        "S"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-b8cd0c31cd24975b0cc25688",
+      "provider": "信达证券",
+      "page": 2,
+      "characters": 683,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-1a904b657994f3f18bb646b9",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "page": 1,
+      "characters": 212,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-73c6c26fd8d541df70476e8b",
+      "provider": "香港交易所公司披露",
+      "page": 221,
+      "characters": 694,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-fb9a4232016a8d4e384d3b57",
+      "provider": "民生证券",
+      "page": 21,
+      "characters": 90,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-1a33775fb77c41681a6d0b50",
+      "provider": "香港交易所公司披露",
+      "page": 283,
+      "characters": 695,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-fa90dbf25ae1b9521f0a3a31",
+      "provider": "香港交易所公司披露",
+      "page": 324,
+      "characters": 698,
+      "topics": [
+        "W"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-c0562c7d2b4058be84b42b53",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "page": 2,
+      "characters": 256,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-52cbf9856f3c1d62bf73fc01",
+      "provider": "信达证券",
+      "page": 4,
+      "characters": 109,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-58f55bb0aef7bc5e7fac6036",
+      "provider": "星展集团研究 / DBS Group Research",
+      "page": 2,
+      "characters": 414,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-0fbcfddbba8ae6f41619c50b",
+      "provider": "万代南梦宫",
+      "page": null,
+      "characters": 116,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-bc313df4e7b2e19c0d391a26",
+      "provider": "信达证券",
+      "page": 4,
+      "characters": 60,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-797ebe34f43ee5fd99135c1f",
+      "provider": "星展集团研究 / DBS Group Research",
+      "page": 2,
+      "characters": 371,
+      "topics": [
+        "O"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-98c29ef3a2783a614386087c",
+      "provider": "信达证券",
+      "page": 1,
+      "characters": 32,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-6215ab042e4fc59a24fcc530",
+      "provider": "辉立证券 / Phillip Securities (HK)",
+      "page": 2,
+      "characters": 37,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-d2e7fa5071c73cf6db66b689",
+      "provider": "市场监管总局",
+      "page": null,
+      "characters": 242,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-ca207f0fe925a7615d8b9fd4",
+      "provider": "民生证券",
+      "page": 1,
+      "characters": 48,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-8d3e526625ec0a10a1ff742a",
+      "provider": "民生证券",
+      "page": 40,
+      "characters": 87,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    },
+    {
+      "id": "SC-e89bfdcc04c29ba3b046d180",
+      "provider": "民生证券",
+      "page": 40,
+      "characters": 67,
+      "topics": [
+        "T"
+      ],
+      "original_quote_matches": true
+    }
+  ],
+  "all_passed": true,
+  "remaining": "旧版本W和TOWS仍保留缺口；本次没有新增付费生成来验证新的策略输出。"
+}

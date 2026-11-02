@@ -1,0 +1,11 @@
+{
+  "normal_record_count_before": 4825,
+  "normal_record_count_after": 4825,
+  "removed": 0,
+  "research_records_modified": 0,
+  "added": 0,
+  "background_diagnostic_suggestions_refreshed": 58,
+  "note": "日常服务原有启动检查更新诊断建议；报告、经营版本和其他研究记录逐条未改变。",
+  "test_records_in_normal_store": 0,
+  "ai_requests_in_this_round": 0
+}

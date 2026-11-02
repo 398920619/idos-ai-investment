@@ -1,0 +1,39 @@
+{
+  "source": "同一本机隔离验证的真实公开资料与已授权单次AI生成",
+  "version": "48efa43a5ee2fa4c4df8ef4dfb7e95098e30225442faeefd11c9dc95a22e5127",
+  "company": "09992",
+  "inserted": [
+    {
+      "id": "44ddfcd0e03db10796004ee51d041ca7c5bf29865152acfb59e7d90a662daf89",
+      "kind": "research_pack"
+    },
+    {
+      "id": "c8914f7599bc4b758ff7a068ca0ac948",
+      "kind": "research_run"
+    },
+    {
+      "id": "bbf7d45683ec44a38902db184a218374",
+      "kind": "report_candidate"
+    },
+    {
+      "id": "e12efcef3ab9318999d901e0121be01dc9137f4c7b8281da1bd7d58827cc93d0",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "665a9963f0830b7878e211104c72f250233e18163a4631b47673e70da18f233b",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "68cabb26414e1e8ac52b85de67c1e801693b7a4496e13ef52b60019ad9373a44",
+      "kind": "raw_evidence"
+    },
+    {
+      "id": "c1dbe16aea89d5135f3918edf1433a97b6a1fd73008e602f848cc39225928d66",
+      "kind": "raw_evidence"
+    }
+  ],
+  "quality": "report_candidate / incomplete，未提升为已核验或完整报告",
+  "ai_requests": 8,
+  "request_limit": 8,
+  "old_records_unchanged": 4789
+}
