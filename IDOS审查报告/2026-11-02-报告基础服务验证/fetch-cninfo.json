@@ -1,0 +1,60 @@
+{
+  "id": "8f50142c24dd4183b7c01643c05d0039",
+  "report_id": "b56a4c7c63796c1c90a1bd5009f85d35c73d441d4a75f855c9ecc58aee807791",
+  "metadata_snapshot": {
+    "code": "600519",
+    "company_id": "A:600519",
+    "company_name": "贵州茅台",
+    "directory_hash": "b56123e347b6d6c63144a6b9ba09321d5ea7fed4aba000dce53c5a1bceb962bc",
+    "discovery_url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "family_id": "4dc8ff501bba34c5c3c1becf73ef38fa30f4260b8884de5e80feaa684b289073",
+    "file_url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+    "id": "b56a4c7c63796c1c90a1bd5009f85d35c73d441d4a75f855c9ecc58aee807791",
+    "language": "unknown",
+    "market": "A",
+    "material_type": "company_disclosure",
+    "origin": "official_disclosure",
+    "published_at": "2026-04-17",
+    "publisher": "贵州茅台",
+    "source": "cninfo",
+    "source_document_key": "1225114741",
+    "source_name": "巨潮公司披露原文",
+    "summary": false,
+    "title": "贵州茅台2025年年度报告"
+  },
+  "downloaded_at": "2026-11-02T04:05:40.188160+00:00",
+  "final_url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+  "sha256": "474905deeaf0f875fc0a1b097a626c0c7852c427faadc5d7fc7816cbf45ea288",
+  "bytes": 1082847,
+  "file_state": "complete_pdf",
+  "content_type": "application/pdf",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "text": "贵州茅台酒股份有限公司2025 年年度报告\n1 / 143\n公司代码：600519 公司简称：贵州茅台\n贵州茅台酒股份有限公司\n2025 年年度报告",
+      "status": "extracted"
+    },
+    {
+      "pdf_page": 2,
+      "text": "贵州茅台酒股份有限公司2025 年年度报告\n2 / 143\n重要提示\n一、本公司董事会及董事、高级管理人员保证年度报告内容的真实性、准确性、完整性，不存在\n虚假记载、误导性陈述或重大遗漏，并承担个别和连带的法律责任。\n二、公司全体董事出席董事会会议。\n三、 天健会计师事务所(特殊普通合伙)为本公司出具了标准无保留意见的审计报告。\n四、公司负责人陈华、主管会计工作负责人余思明及会计机构负责人（会计主管人员）蔡聪应\n声明：保证年度报告中财务报告的真实、准确、完整。\n五、 董事会决议通过的本报告期利润分配预案或公积金转增股本预案\n公司拟以实施权益分派股权登记日登记的总股本扣除回购专用账户中的股份为基数，实施\n2025年年度利润分配。2025年年度利润分配拟向全体股东每股派发现金红利27.993元（含税），\n截至2026年3月31日，公司总股本为1,252,270,215股，回购专用证券账户中的股份数为794,176\n股，总股本扣除回购专用证券账户中的股份数为1,251,476,039股，以此计算合计拟派发现金红利\n35,032,568,759.73元（含税）。在实施权益分派的股权登记日前公司总股本扣除回购专用证券账\n户内的股份数如发生变动的，将维持分红总额不变，相应调整每股分配比例。\n截至报告期末，母公司存在未弥补亏损的相关情况及其对公司分红等事项的影响\n□适用 √不适用\n六、 前瞻性陈述的风险声明\n√适用 □不适用\n本年度报告中所涉及的未来计划、发展战略等前瞻性陈述因存在不确定性，不构成本公司对\n投资者的实质承诺，敬请投资者注意投资风险。\n七、是否存在被控股股东及其他关联方非经营性占用资金情况\n否\n八、 是否存在违反规定决策程序对外提供担保的情况\n否\n九、 是否存在半数以上董事无法保证公司所披露年度报告的真实性、准确性和完整性\n否",
+      "status": "extracted"
+    },
+    {
+      "pdf_page": 3,
+      "text": "贵州茅台酒股份有限公司2025 年年度报告\n3 / 143\n十、 重大风险提示\n本公司已在本年度报告中“公司关于公司未来发展的讨论与分析”章节阐述公司可能面对的\n风险，敬请投资者予以关注。\n十一、其他\n□适用 √不适用",
+      "status": "extracted"
+    }
+  ],
+  "issues": [],
+  "review_status": "unreviewed",
+  "eligible_for_analysis": false,
+  "notice": "文件与元信息核对不代表财务事实、研报观点或预测已经独立证实。本服务未接入IDOS计算或报告生成。",
+  "pages_total": 143,
+  "extraction_state": "仅提取前3个PDF物理页用于封面核对；未宣称全文已解析",
+  "issuer_check": "official_listing_bound_cover_code_matches",
+  "company_name_on_cover": true,
+  "cover_date_candidates": [],
+  "date_check": "not_stated_or_not_extracted",
+  "qa_http_status": 200,
+  "qa_elapsed_seconds": 0.396
+}

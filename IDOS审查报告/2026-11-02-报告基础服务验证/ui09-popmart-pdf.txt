@@ -1,0 +1,17 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~				70 button 重新获取并核对PDF
+~			74 text 完整PDF文件已取得；元信息及观点仍待审阅，不自动进入分析。
++			75 container
++				76 heading POP MART (9992.HK) - Concentration and operating cost concerns emerge, Value: 3
++					77 text POP MART (9992.HK) - Concentration and operating cost concerns emerge
++				78 text 获取时间：2026-11-02T04:07:53.962359+00:00 文件指纹 SHA-256：38c0720aa8843c04f0b5aef0e21da76a2d51ea9f97d16c1ce1e9dbc9d1860078 PDF总页数：6 · 仅提取前3个PDF物理页用于封面核对；未宣称全文已解析 主体核对：cover_code_candidate 日期核对：conflict_or_different_date_basis 封面日期候选：2026-05-13 · PDF第1页 · 13 May 2026 目录/官网日期与封面日期候选不同；保留两者，需人工核对，不自动选择其一
++				79 button (collapsed) PDF物理第1页 · extracted, Secondary Actions: Expand
++					80 text PDF物理第1页 · extracted
++				81 button (collapsed) PDF物理第2页 · extracted, Secondary Actions: Expand
++					82 text PDF物理第2页 · extracted
++				83 button (collapsed) PDF物理第3页 · extracted, Secondary Actions: Expand
++					84 text PDF物理第3页 · extracted
++				85 link Description: 核对记录JSON, Value: 127.0.0.1:8045/api/fetches/1f25a68abb584aacb8a763f351c01e02
++				86 link Description:  下载本次核对的原文件, Value: 127.0.0.1:8045/api/fetches/1f25a68abb584aacb8a763f351c01e02/file
+The focused UI element is 0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/

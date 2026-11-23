@@ -1,0 +1,36 @@
+{
+  "generated_version": "ecb6224619df0d77680cb8784c45dfb522deef828f4e928bb26b7cb4505ad390",
+  "ai_requests_this_run": 0,
+  "ai_requests_total": 0,
+  "snapshot_equal": true,
+  "valuation_equal": false,
+  "stock_equal": true,
+  "generation_status": "no_supported_claims",
+  "stages": [
+    {
+      "key": "analysis_0",
+      "status": "failed",
+      "reason": "未配置可用 AI 服务"
+    },
+    {
+      "key": "analysis_1",
+      "status": "failed",
+      "reason": "未配置可用 AI 服务"
+    },
+    {
+      "key": "peer_comparison",
+      "status": "failed",
+      "reason": "未配置可用 AI 服务"
+    },
+    {
+      "key": "strategy_draft",
+      "status": "failed",
+      "reason": "未配置可用 AI 服务"
+    }
+  ],
+  "valuation_values_equal": true,
+  "valuation_changed_fields": [
+    "/research_review/freshness/compared_at"
+  ],
+  "valuation_note": "仅新报告的财报核对日期按2026-11-02更新，模型值和假设相同；旧报告未修改。"
+}

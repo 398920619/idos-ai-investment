@@ -1,0 +1,171 @@
+{
+  "documents": [
+    {
+      "id": "D-0",
+      "title": "Isolated fixture 0",
+      "provider": "Fixture",
+      "text": "Our distribution network improved customer engagement and retention in the market.\n\nOperations are dependent on one supplier and inventory creates a bottleneck for cash flow.\n\nConsumer demand and collectible sales growth provide an opportunity for adults.\n\nCompetitors and export controls may adversely affect product supply and demand.\n\nIndependent non-executive directors oversee the remuneration committee.\n\nThe subsidiary owns assets but receives no subsidies.\n\nIndustry receives subsidies and demand for collectible products is growing.\n\nRevenue recognition and performance obligation determine the transaction price.\n\n公司海外渠道和品牌能力提升，但供应商依赖及存货集中仍需核查。\n\n市場需求及滲透擴大，同時面臨監管和競爭威脅。",
+      "published_at": "2026-01-01",
+      "kind": "公司原文",
+      "pdf_file_complete": false,
+      "content_hash": "925625399d01be7a8ce84ff91507be8473478268869a8169e9925397368cd380",
+      "url": "https://example.test/D-0"
+    },
+    {
+      "id": "D-1",
+      "title": "Isolated fixture 1",
+      "provider": "Fixture",
+      "text": "Operations are dependent on one supplier and inventory creates a bottleneck for cash flow.\n\nConsumer demand and collectible sales growth provide an opportunity for adults.\n\nCompetitors and export controls may adversely affect product supply and demand.\n\nIndependent non-executive directors oversee the remuneration committee.\n\nThe subsidiary owns assets but receives no subsidies.\n\nIndustry receives subsidies and demand for collectible products is growing.\n\nRevenue recognition and performance obligation determine the transaction price.\n\n公司海外渠道和品牌能力提升，但供应商依赖及存货集中仍需核查。\n\n市場需求及滲透擴大，同時面臨監管和競爭威脅。\n\nOur distribution network improved customer engagement and retention in the market.",
+      "published_at": "2026-01-01",
+      "kind": "同行原文",
+      "pdf_file_complete": false,
+      "content_hash": "9dcfb6149f2dd26579286aea02654a1edc048b9a3536cb5206fc902ca41ed9d5",
+      "url": "https://example.test/D-1"
+    },
+    {
+      "id": "D-2",
+      "title": "Isolated fixture 2",
+      "provider": "Fixture",
+      "text": "Consumer demand and collectible sales growth provide an opportunity for adults.\n\nCompetitors and export controls may adversely affect product supply and demand.\n\nIndependent non-executive directors oversee the remuneration committee.\n\nThe subsidiary owns assets but receives no subsidies.\n\nIndustry receives subsidies and demand for collectible products is growing.\n\nRevenue recognition and performance obligation determine the transaction price.\n\n公司海外渠道和品牌能力提升，但供应商依赖及存货集中仍需核查。\n\n市場需求及滲透擴大，同時面臨監管和競爭威脅。\n\nOur distribution network improved customer engagement and retention in the market.\n\nOperations are dependent on one supplier and inventory creates a bottleneck for cash flow.",
+      "published_at": "2026-01-01",
+      "kind": "统计原文",
+      "pdf_file_complete": false,
+      "content_hash": "e79f3ba774a0c42704f8243cb3489046236c40ba60a689c96c0a4490ea33c8f2",
+      "url": "https://example.test/D-2"
+    },
+    {
+      "id": "D-3",
+      "title": "Isolated fixture 3",
+      "provider": "Fixture",
+      "text": "Competitors and export controls may adversely affect product supply and demand.\n\nIndependent non-executive directors oversee the remuneration committee.\n\nThe subsidiary owns assets but receives no subsidies.\n\nIndustry receives subsidies and demand for collectible products is growing.\n\nRevenue recognition and performance obligation determine the transaction price.\n\n公司海外渠道和品牌能力提升，但供应商依赖及存货集中仍需核查。\n\n市場需求及滲透擴大，同時面臨監管和競爭威脅。\n\nOur distribution network improved customer engagement and retention in the market.\n\nOperations are dependent on one supplier and inventory creates a bottleneck for cash flow.\n\nConsumer demand and collectible sales growth provide an opportunity for adults.",
+      "published_at": "2026-01-01",
+      "kind": "政策原文",
+      "pdf_file_complete": false,
+      "content_hash": "0703abeb87b8c4863d3530d2607ff772c0aa3852c1e927846fce47b19828134d",
+      "url": "https://example.test/D-3"
+    }
+  ],
+  "expected": [
+    {
+      "id": "SC-077c4aff1161288122b5f398",
+      "document_id": "D-2",
+      "title": "Isolated fixture 2",
+      "source": "https://example.test/D-2",
+      "as_of": "2026-01-01",
+      "kind": "统计原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "公司海外渠道和品牌能力提升，但供应商依赖及存货集中仍需核查。",
+      "retrieval_topics": [
+        "S",
+        "W"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-21a9eb1872f76883b49653f6",
+      "document_id": "D-3",
+      "title": "Isolated fixture 3",
+      "source": "https://example.test/D-3",
+      "as_of": "2026-01-01",
+      "kind": "政策原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "Our distribution network improved customer engagement and retention in the market.",
+      "retrieval_topics": [
+        "S"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-8e4039d8fbf60c3b3016b0a8",
+      "document_id": "D-2",
+      "title": "Isolated fixture 2",
+      "source": "https://example.test/D-2",
+      "as_of": "2026-01-01",
+      "kind": "统计原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "Operations are dependent on one supplier and inventory creates a bottleneck for cash flow.",
+      "retrieval_topics": [
+        "W"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-0c00229064a0e2f46a61de75",
+      "document_id": "D-1",
+      "title": "Isolated fixture 1",
+      "source": "https://example.test/D-1",
+      "as_of": "2026-01-01",
+      "kind": "同行原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "Consumer demand and collectible sales growth provide an opportunity for adults.",
+      "retrieval_topics": [
+        "O"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-88877387199f20456cde2848",
+      "document_id": "D-1",
+      "title": "Isolated fixture 1",
+      "source": "https://example.test/D-1",
+      "as_of": "2026-01-01",
+      "kind": "同行原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "Industry receives subsidies and demand for collectible products is growing.",
+      "retrieval_topics": [
+        "O"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-05fb84616f12515aa53979db",
+      "document_id": "D-1",
+      "title": "Isolated fixture 1",
+      "source": "https://example.test/D-1",
+      "as_of": "2026-01-01",
+      "kind": "同行原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "市場需求及滲透擴大，同時面臨監管和競爭威脅。",
+      "retrieval_topics": [
+        "O",
+        "T"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    },
+    {
+      "id": "SC-053c7f8ce1efe85ad79e8cac",
+      "document_id": "D-0",
+      "title": "Isolated fixture 0",
+      "source": "https://example.test/D-0",
+      "as_of": "2026-01-01",
+      "kind": "公司原文",
+      "provider": "Fixture",
+      "published_full_pdf": false,
+      "page": null,
+      "quote": "Competitors and export controls may adversely affect product supply and demand.",
+      "retrieval_topics": [
+        "T"
+      ],
+      "source_notice": " 原文披露，不等于独立证实；同行事实不能当本公司事实",
+      "statistics_basis": null
+    }
+  ]
+}

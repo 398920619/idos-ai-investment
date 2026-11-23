@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-02",
+  "local_stage": {
+    "before_median_seconds": 8.238256582990289,
+    "after_median_seconds": 1.7267942920443602,
+    "reduction_percent": 79.0393237373826,
+    "speedup": 4.770838437991926,
+    "same_output_hash": true,
+    "documents": 35,
+    "quotes": 22
+  },
+  "source_parallelism": {
+    "before": 2,
+    "after": 4
+  },
+  "pdf_parallelism": {
+    "before": 1,
+    "after": 2
+  },
+  "tests": {
+    "backend": 908,
+    "frontend": 459,
+    "upgrade": 28
+  },
+  "test_total": 1395,
+  "browser_cases": {
+    "通过": 13
+  },
+  "ai_requests": 0,
+  "preservation": {
+    "before_records": 4833,
+    "after_records": 4838,
+    "deleted": [],
+    "added": [
+      "e1ed833e0b45a2aa70f9ba2d3f05016d07ba295c3e00a29679997cfd14459b3a",
+      "93c8cef5096bb88e6bf8a4ff559c97ee017986a5cae3e4851393d1b44d4ca034",
+      "e163c4a260bcfc1a49abb23e7fc4d083349d83264aff2b36a7774104d347c9ed",
+      "0fb6f7ca49708180831a2d80c4a823006fc12fe2239224e5e34f0f12e4f15440",
+      "fb66ca93d5921a9607a58f18db39b22da2c49b74bca5b28885ba3cdea71df0d4"
+    ],
+    "added_types": {
+      "raw_evidence": 4,
+      "research_pack": 1
+    },
+    "additional_record_note": "期间另有601939实时底稿4条、研究快照1条生成；不是本轮隔离生成的报告，保留未回滚。",
+    "old_report_financial_records_changed": 0,
+    "refreshed_suggestions": 58
+  },
+  "normal_health": {
+    "status": "ok",
+    "ai_ready": true,
+    "data_mode": "auto"
+  },
+  "limitations": [
+    "本地材料筛选/引用定位阶段的固定真实资料基准，不是含外部网络和AI的报告总耗时。",
+    "I/O对比为明确隔离的60ms/源延迟模拟，不作为真实网络提速保证。",
+    "真实页面生成使用真实归档快照/资料，并禁用AI；模拟缺材料入口用于测试重新生成。没有验证本轮付费模型的端到端生成时长。",
+    "既有AI审查、调用顺序、预算及恢复规则保留；首轮4条AI提示词逐字节回放相同，后续审核链由现有回归测试覆盖。",
+    "历史WO/WT和其他证据缺口保留，不通过删减审查或补造观点提速。"
+  ]
+}

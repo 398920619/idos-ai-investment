@@ -1,0 +1,15 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			55 button 检索材料, ID: searchButton
+~			61 text 辉立证券公开研究页面：返回 1 条。仅辉立官网按公司代码返回的当前公开文章与PDF；非全部港股研报、非全部历史、非高盛等授权研究。
+~			62 text 本页 1 条 · 所选来源查询完成 · 覆盖不完整，请结合分页及来源说明。目录记录尚未取得正文，不代表来源或观点已核验。摘要、镜像、机构文章与报告全文分列；无结果可能是渠道未覆盖或不可用。
++			58 button (disabled) 上一页, ID: previous
++			63 text 第 1 页
++			64 container
++				65 heading POP MART (9992.HK) - Concentration and operating cost concerns emerge, Value: 3
++					66 text POP MART (9992.HK) - Concentration and operating cost concerns emerge
++				67 text 券商研究 机构官网链接 曾取得PDF，仍待审阅 发布者／机构：Phillip Securities / 辉立证券 · 渠道记录日期：2026-05-28 公司：泡泡瑪特 · HK:09992 发现渠道：辉立证券公开研究页面 上次原文件核对：2026-11-02T04:05:40.814175+00:00；不代表来源此后未变。
++				68 link Description: 发现页／目录记录, Value: www1.poems.com.hk/en-us/research-and-analysis/research-report/?codeval=9992
++				69 link Description: 原文件入口, Value: research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf
++				70 button 重新获取并核对PDF
+The focused UI element is 0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/

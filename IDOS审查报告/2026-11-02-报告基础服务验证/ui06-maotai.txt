@@ -1,0 +1,250 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/
+	1 container
+		2 text ID IDOS 报告基础服务 独立检索 · 原文核对 · 不调用 AI
+	3 container
+		4 heading 先找到原文，再判断内容。, Value: 1
+			5 text 先找到原文，再判断内容。
+		6 text 公司公告、财报与券商研究分开检索。文件、机构、日期和正文状态逐项记录，不以摘要冒充全文。
+		7 container lookup
+			8 container
+				9 text 股票代码或公司名称
+				10 text field (settable) 股票代码或公司名称, Value: 600519, ID: query
+			11 container
+				12 text 市场
+				13 pop up button (collapsed, settable) 市场, Value: A股＋港股, ID: market, Secondary Actions: Expand
+					14 menu
+						15 (selected) A股＋港股
+						16 A股
+						17 港股
+			18 button 查找公司, ID: lookupButton
+		22 text 找到 1 个匹配候选，请明确选择。 名称和短代码可能对应多家或多个市场，请明确选择；第一版仅当前A股/港股官方目录，未覆盖全部历史更名及退市证券。 目录读取于 2026-11-02T03:53:48.980371+00:00
+		23 container
+			24 heading 贵州茅台, Value: 3
+				25 text 贵州茅台
+			26 text A · 600519
+			27 link Description: 官方目录来源, Value: cninfo.com.cn/new/data/szse_stock.json
+			28 button 选择并检索
+		29 container research
+			30 heading 贵州茅台 · A:600519, Value: 2, ID: companyTitle
+				31 text 贵州茅台 · A:600519
+			32 container
+				33 text 材料类型
+				34 pop up button (collapsed, settable) 材料类型, Value: 公司披露＋券商研报, ID: kind, Secondary Actions: Expand
+					35 menu
+						36 (selected) 公司披露＋券商研报
+						37 公司公告／财报
+						38 券商机构研报
+			39 container
+				40 text 发布日起
+				41 date field (settable) 发布日起, Value: 2026-04-17, ID: start
+					42 container
+						43 stepper
+						44 stepper
+						45 stepper
+					46 pop up button 显示日期选择器 显示日期选择器
+			47 container
+				48 text 发布日止
+				49 date field (settable) 发布日止, Value: 2026-04-17, ID: end
+					50 container
+						51 stepper
+						52 stepper
+						53 stepper
+					54 pop up button 显示日期选择器 显示日期选择器
+			55 button 检索材料, ID: searchButton
+			56 text 日期按发布渠道记录筛选，财务期间另行核对；历史预测不当作已实现数据。每次查询均显示覆盖范围。
+			61 container sourceStates
+				62 text 巨潮公司披露原文：返回 24 条。
+				63 text 东方财富券商研报目录/镜像：返回 2 条。第三方目录及文件镜像，非券商官网背书。
+			64 text 本页 26 条 · 所选来源查询完成 · 已返回本次范围的完整目录。目录记录尚未取得正文，不代表来源或观点已核验。摘要、镜像、机构文章与报告全文分列；无结果可能是渠道未覆盖或不可用。
+			58 button (disabled) 上一页, ID: previous
+			65 text 第 1 页
+			60 button (disabled) 下一页, ID: next
+			66 container reports
+				67 container
+					68 heading 贵州茅台第四届董事会2026年度第六次会议决议公告, Value: 3
+						69 text 贵州茅台第四届董事会2026年度第六次会议决议公告
+					70 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					71 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					72 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114735.PDF
+					73 button 获取PDF并核对
+				74 container
+					75 heading 贵州茅台关于贵州茅台集团财务有限公司的风险评估报告, Value: 3
+						76 text 贵州茅台关于贵州茅台集团财务有限公司的风险评估报告
+					77 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					78 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					79 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114745.PDF
+					80 button 获取PDF并核对
+				81 container
+					82 heading 贵州茅台2025年度内部控制评价报告, Value: 3
+						83 text 贵州茅台2025年度内部控制评价报告
+					84 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					85 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					86 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114729.PDF
+					87 button 获取PDF并核对
+				88 container
+					89 heading 贵州茅台2025年年度报告（英文版）, Value: 3
+						90 text 贵州茅台2025年年度报告（英文版）
+					91 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					92 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					93 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114733.PDF
+					94 button 获取PDF并核对
+				95 container
+					96 heading 关于贵州茅台酒股份有限公司非经营性资金占用及其他关联资金往来情况的专项审计说明, Value: 3
+						97 text 关于贵州茅台酒股份有限公司非经营性资金占用及其他关联资金往来情况的专项审计说明
+					98 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					99 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					100 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114716.PDF
+					101 button 获取PDF并核对
+				102 container
+					103 heading 贵州茅台2025年年度报告, Value: 3
+						104 text 贵州茅台2025年年度报告
+					105 text 公司披露 官方披露入口 曾取得PDF，仍待审阅 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文 上次原文件核对：2026-11-02T04:05:40.188160+00:00；不代表来源此后未变。
+					106 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					107 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF
+					108 button 重新获取并核对PDF
+				109 container
+					110 heading 贵州茅台2025年年度报告摘要, Value: 3
+						111 text 贵州茅台2025年年度报告摘要
+					112 text 公司披露 官方披露入口 摘要文件 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					113 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					114 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114731.PDF
+					115 button 获取PDF并核对
+				116 container
+					117 heading 贵州茅台关于日常关联交易的公告, Value: 3
+						118 text 贵州茅台关于日常关联交易的公告
+					119 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					120 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					121 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114727.PDF
+					122 button 获取PDF并核对
+				123 container
+					124 heading 贵州茅台2025年度环境、社会和治理（ESG）报告摘要, Value: 3
+						125 text 贵州茅台2025年度环境、社会和治理（ESG）报告摘要
+					126 text 公司披露 官方披露入口 摘要文件 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					127 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					128 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114725.PDF
+					129 button 获取PDF并核对
+				130 container
+					131 heading 贵州茅台审计委员会2025年度对会计师事务所履行监督职责情况的报告, Value: 3
+						132 text 贵州茅台审计委员会2025年度对会计师事务所履行监督职责情况的报告
+					133 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					134 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					135 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114710.PDF
+					136 button 获取PDF并核对
+				137 container
+					138 heading 面对承压，坚定改革, Value: 3
+						139 text 面对承压，坚定改革
+					140 text 券商研究 转载镜像 目录记录，尚无完整PDF核对记录 发布者／机构：信达证券 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：东方财富券商研报目录/镜像
+					141 link Description: 发现页／目录记录, Value: reportapi.eastmoney.com/report/list?code=600519&qType=0&pageSize=30&pageNo=1&beginTime=2026-04-17&endTime=2026-04-17
+					142 link Description: 原文件入口, Value: pdf.dfcfw.com/pdf/H3_AP202604171821287518_1.pdf
+					143 button 获取PDF并核对
+				144 container
+					145 heading 贵州茅台2025年度内部控制审计报告, Value: 3
+						146 text 贵州茅台2025年度内部控制审计报告
+					147 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					148 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					149 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114719.PDF
+					150 button 获取PDF并核对
+				151 container
+					152 heading 超预期出清，市场化改革持续推进, Value: 3
+						153 text 超预期出清，市场化改革持续推进
+					154 text 券商研究 转载镜像 目录记录，尚无完整PDF核对记录 发布者／机构：国金证券 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：东方财富券商研报目录/镜像
+					155 link Description: 发现页／目录记录, Value: reportapi.eastmoney.com/report/list?code=600519&qType=0&pageSize=30&pageNo=1&beginTime=2026-04-17&endTime=2026-04-17
+					156 link Description: 原文件入口, Value: pdf.dfcfw.com/pdf/H3_AP202604171821286410_1.pdf
+					157 button 获取PDF并核对
+				158 container
+					159 heading 贵州茅台2025年度独立董事述职报告（盛雷鸣）, Value: 3
+						160 text 贵州茅台2025年度独立董事述职报告（盛雷鸣）
+					161 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					162 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					163 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114724.PDF
+					164 button 获取PDF并核对
+				165 container
+					166 heading 贵州茅台关于“提质增效重回报”工作2025年度行动方案评估报告暨2026年度行动方案的公告, Value: 3
+						167 text 贵州茅台关于“提质增效重回报”工作2025年度行动方案评估报告暨2026年度行动方案的公告
+					168 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					169 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					170 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114712.PDF
+					171 button 获取PDF并核对
+				172 container
+					173 heading 关于贵州茅台酒股份有限公司涉及财务公司关联交易的存款、贷款等金融业务的专项说明, Value: 3
+						174 text 关于贵州茅台酒股份有限公司涉及财务公司关联交易的存款、贷款等金融业务的专项说明
+					175 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					176 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					177 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114715.PDF
+					178 button 获取PDF并核对
+				179 container
+					180 heading 贵州茅台2025年环境、社会及治理（ESG）报告（英文版）, Value: 3
+						181 text 贵州茅台2025年环境、社会及治理（ESG）报告（英文版）
+					182 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					183 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					184 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114738.PDF
+					185 button 获取PDF并核对
+				186 container
+					187 heading 贵州茅台2025年度独立董事述职报告（郭田勇）, Value: 3
+						188 text 贵州茅台2025年度独立董事述职报告（郭田勇）
+					189 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					190 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					191 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114717.PDF
+					192 button 获取PDF并核对
+				193 container
+					194 heading 贵州茅台2025年度独立董事述职报告（王鑫）, Value: 3
+						195 text 贵州茅台2025年度独立董事述职报告（王鑫）
+					196 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					197 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					198 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114747.PDF
+					199 button 获取PDF并核对
+				200 container
+					201 heading 贵州茅台对会计师事务所2025年度履职情况的评估报告, Value: 3
+						202 text 贵州茅台对会计师事务所2025年度履职情况的评估报告
+					203 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					204 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					205 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114714.PDF
+					206 button 获取PDF并核对
+				207 container
+					208 heading 贵州茅台关于续聘会计师事务所的公告, Value: 3
+						209 text 贵州茅台关于续聘会计师事务所的公告
+					210 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					211 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					212 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114709.PDF
+					213 button 获取PDF并核对
+				214 container
+					215 heading 贵州茅台董事会关于独立董事独立性评估的专项意见, Value: 3
+						216 text 贵州茅台董事会关于独立董事独立性评估的专项意见
+					217 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					218 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					219 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114722.PDF
+					220 button 获取PDF并核对
+				221 container
+					222 heading 贵州茅台关于2025年年度利润分配方案及2026年中期利润分配安排的公告, Value: 3
+						223 text 贵州茅台关于2025年年度利润分配方案及2026年中期利润分配安排的公告
+					224 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					225 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					226 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114720.PDF
+					227 button 获取PDF并核对
+				228 container
+					229 heading 贵州茅台2025年环境、社会及治理（ESG）报告, Value: 3
+						230 text 贵州茅台2025年环境、社会及治理（ESG）报告
+					231 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					232 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					233 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114711.PDF
+					234 button 获取PDF并核对
+				235 container
+					236 heading 贵州茅台2025年度审计报告, Value: 3
+						237 text 贵州茅台2025年度审计报告
+					238 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					239 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					240 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114713.PDF
+					241 button 获取PDF并核对
+				242 container
+					243 heading 贵州茅台2025年度董事会审计委员会履职情况报告, Value: 3
+						244 text 贵州茅台2025年度董事会审计委员会履职情况报告
+					245 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：贵州茅台 · 渠道记录日期：2026-04-17 公司：贵州茅台 · A:600519 发现渠道：巨潮公司披露原文
+					246 link Description: 发现页／目录记录, Value: cninfo.com.cn/new/hisAnnouncement/query
+					247 link Description: 原文件入口, Value: static.cninfo.com.cn/finalpage/2026-04-17/1225114743.PDF
+					248 button 获取PDF并核对
+		19 button (collapsed) 当前来源与覆盖边界, Secondary Actions: Expand
+			20 text 当前来源与覆盖边界
+		21 text 第一版独立于现有IDOS。目录记录默认待审阅，来源冲突与失败保留；不自动写入财务字段或报告结论。
+
+The focused UI element is 0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/

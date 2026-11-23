@@ -1,12 +1,14 @@
 """Public report discovery and bounded PDF text extraction in a killable worker."""
 import sys,json,re,hashlib,io,time
 import os,tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
 import web_research as web
 
 PDF_MAX_BYTES = 96 * 1024 * 1024
 PDF_MAX_PAGES = 1500
+DOCUMENT_WORKERS = 2
 CACHE_ROOT = Path(__file__).resolve().parent / 'cache/public-disclosures'
 
 
@@ -124,12 +126,18 @@ def run(code, progress=None):
         return {'documents':docs+pending,'failures':list(failures),'directory':directory[:30],
                 'pending_documents':[item['title'] for item in selected[len(docs):]]}
     if progress:progress(snapshot())
-    for item in selected:
-        try:docs.append(extract_document(item))
+    def read(item):
+        try:return extract_document(item),None
         except Exception as e:
-            failures.append({'source':item['title'],'reason':str(e) if isinstance(e,ValueError) else type(e).__name__})
-            docs.append({**item,'text':'仅取得目录，正文读取失败；不得根据标题推断结论','metadata_only':True})
-        if progress:progress(snapshot())
+            return ({**item,'text':'仅取得目录，正文读取失败；不得根据标题推断结论','metadata_only':True},
+                    {'source':item['title'],'reason':str(e) if isinstance(e,ValueError) else type(e).__name__})
+    # Fetch at most two PDFs concurrently. Consume in source order so final
+    # material selection, failed-source order and durable checkpoints stay stable.
+    with ThreadPoolExecutor(max_workers=DOCUMENT_WORKERS) as pool:
+        for document,failure in pool.map(read,selected):
+            docs.append(document)
+            if failure:failures.append(failure)
+            if progress:progress(snapshot())
     return snapshot()
 
 

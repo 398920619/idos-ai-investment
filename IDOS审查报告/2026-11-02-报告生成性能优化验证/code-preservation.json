@@ -1,0 +1,8 @@
+{
+  "modified_product_files": [
+    "idos_app/backend/strategy_research.py",
+    "idos_app/backend/company_research.py",
+    "idos_app/upgrade/documents_worker.py"
+  ],
+  "financial_formula_default_ui_changes": false
+}

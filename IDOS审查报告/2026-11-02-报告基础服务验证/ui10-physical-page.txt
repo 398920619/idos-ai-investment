@@ -1,0 +1,3 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+There has been no change in the accessibility tree.
+The focused UI element is 79 button (expanded) PDF物理第1页 · extracted, Secondary Actions: Collapse

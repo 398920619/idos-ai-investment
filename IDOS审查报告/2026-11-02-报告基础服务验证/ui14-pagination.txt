@@ -1,0 +1,215 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+1 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/
+	2 container
+		3 text ID IDOS 报告基础服务 独立检索 · 原文核对 · 不调用 AI
+	4 container
+		5 heading 先找到原文，再判断内容。, Value: 1
+			6 text 先找到原文，再判断内容。
+		7 text 公司公告、财报与券商研究分开检索。文件、机构、日期和正文状态逐项记录，不以摘要冒充全文。
+		8 container lookup
+			9 container
+				10 text 股票代码或公司名称
+				11 text field (settable) 股票代码或公司名称, Value: 09992, ID: query
+			12 container
+				13 text 市场
+				14 pop up button (collapsed, settable) 市场, Value: A股＋港股, ID: market, Secondary Actions: Expand
+					15 menu
+						16 (selected) A股＋港股
+						17 A股
+						18 港股
+			19 button 查找公司, ID: lookupButton
+		23 text 找到 1 个匹配候选，请明确选择。 名称和短代码可能对应多家或多个市场，请明确选择；第一版仅当前A股/港股官方目录，未覆盖全部历史更名及退市证券。 目录读取于 2026-11-02T03:53:48.980371+00:00
+		24 container
+			25 heading 泡泡瑪特, Value: 3
+				26 text 泡泡瑪特
+			27 text HK · 09992
+			28 link Description: 官方目录来源, Value: www1.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json
+			29 button 选择并检索
+		30 container research
+			31 heading 泡泡瑪特 · HK:09992, Value: 2, ID: companyTitle
+				32 text 泡泡瑪特 · HK:09992
+			33 container
+				34 text 材料类型
+				35 pop up button (collapsed, settable) 材料类型, Value: 公司披露＋券商研报, ID: kind, Secondary Actions: Expand
+					36 menu
+						37 (selected) 公司披露＋券商研报
+						38 公司公告／财报
+						39 券商机构研报
+			40 container
+				41 text 发布日起
+				42 date field (settable) 发布日起, Value: 2025-11-02, ID: start
+					43 container
+						44 stepper
+						45 stepper
+						46 stepper
+					47 pop up button 显示日期选择器 显示日期选择器
+			48 container
+				49 text 发布日止
+				50 date field (settable) 发布日止, Value: 2026-11-02, ID: end
+					51 container
+						52 stepper
+						53 stepper
+						54 stepper
+					55 pop up button 显示日期选择器 显示日期选择器
+			56 button 检索材料, ID: searchButton
+			57 text 日期按发布渠道记录筛选，财务期间另行核对；历史预测不当作已实现数据。每次查询均显示覆盖范围。
+			62 container sourceStates
+				63 text 港交所公司披露原文：返回 21 条。港交所每次最多返回500条；需用日期窗口细分查询，不能宣称已覆盖全部历史。
+				64 text 辉立证券公开研究页面：返回 0 条。仅辉立官网按公司代码返回的当前公开文章与PDF；非全部港股研报、非全部历史、非高盛等授权研究。
+			65 text 本页 21 条 · 所选来源查询完成 · 覆盖不完整，请结合分页及来源说明。目录记录尚未取得正文，不代表来源或观点已核验。摘要、镜像、机构文章与报告全文分列；无结果可能是渠道未覆盖或不可用。
+			59 button 上一页, ID: previous
+			66 text 第 2 页
+			61 button (disabled) 下一页, ID: next
+			67 container reports
+				68 container
+					69 heading 翌日披露報表 - [股份購回], Value: 3
+						70 text 翌日披露報表 - [股份購回]
+					71 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-31 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					72 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					73 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033101306_c.pdf
+					74 button 获取PDF并核对
+				75 container
+					76 heading 翌日披露報表 - [股份購回], Value: 3
+						77 text 翌日披露報表 - [股份購回]
+					78 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-30 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					79 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					80 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033000825_c.pdf
+					81 button 获取PDF并核对
+				82 container
+					83 heading 翌日披露報表 - [股份購回], Value: 3
+						84 text 翌日披露報表 - [股份購回]
+					85 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-27 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					86 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					87 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032701083_c.pdf
+					88 button 获取PDF并核对
+				89 container
+					90 heading 翌日披露報表 - [股份購回], Value: 3
+						91 text 翌日披露報表 - [股份購回]
+					92 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-26 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					93 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					94 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600875_c.pdf
+					95 button 获取PDF并核对
+				96 container
+					97 heading 截至2025年12月31日止年度的年度業績公佈及所得款項用途變更, Value: 3
+						98 text 截至2025年12月31日止年度的年度業績公佈及所得款項用途變更
+					99 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-25 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					100 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					101 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500286_c.pdf
+					102 button 获取PDF并核对
+				103 container
+					104 heading 截至二零二五年十二月三十一日止年度的末期股息, Value: 3
+						105 text 截至二零二五年十二月三十一日止年度的末期股息
+					106 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-25 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					107 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					108 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500294_c.pdf
+					109 button 获取PDF并核对
+				110 container
+					111 heading 建議修訂組織章程細則及採納第四次經修訂及重述組織章程大綱及細則, Value: 3
+						112 text 建議修訂組織章程細則及採納第四次經修訂及重述組織章程大綱及細則
+					113 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-25 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					114 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					115 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500276_c.pdf
+					116 button 获取PDF并核对
+				117 container
+					118 heading 董事會會議通告, Value: 3
+						119 text 董事會會議通告
+					120 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-04 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					121 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					122 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0304/2026030400791_c.pdf
+					123 button 获取PDF并核对
+				124 container
+					125 heading 截至二零二六年二月二十八日止月份之股份發行人的證券變動月報表, Value: 3
+						126 text 截至二零二六年二月二十八日止月份之股份發行人的證券變動月報表
+					127 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-03-02 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					128 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					129 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0302/2026030202139_c.pdf
+					130 button 获取PDF并核对
+				131 container
+					132 heading 自願公告 業務資料更新, Value: 3
+						133 text 自願公告 業務資料更新
+					134 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-02-09 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					135 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					136 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901221_c.pdf
+					137 button 获取PDF并核对
+				138 container
+					139 heading 截至二零二六年一月三十一日止月份之股份發行人的證券變動月報表, Value: 3
+						140 text 截至二零二六年一月三十一日止月份之股份發行人的證券變動月報表
+					141 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-02-03 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					142 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					143 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020301310_c.pdf
+					144 button 获取PDF并核对
+				145 container
+					146 heading 翌日披露報表 - [股份購回], Value: 3
+						147 text 翌日披露報表 - [股份購回]
+					148 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-01-21 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					149 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000068054&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=60&lang=ZH
+					150 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0121/2026012100571_c.pdf
+					151 button 获取PDF并核对
+				152 container
+					153 heading 翌日披露報表 - [股份購回], Value: 3
+						154 text 翌日披露報表 - [股份購回]
+					155 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-01-19 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					156 link Description: 发现页／目录记录, Value: …
+					157 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0119/2026011900758_c.pdf
+					158 button 获取PDF并核对
+				159 container
+					160 heading 根據首次公開發售後股份獎勵計劃授出獎勵, Value: 3
+						161 text 根據首次公開發售後股份獎勵計劃授出獎勵
+					162 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-01-14 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					163 link Description: 发现页／目录记录, Value: …
+					164 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011401090_c.pdf
+					165 button 获取PDF并核对
+				166 container
+					167 heading 根據首次公開發售後股份獎勵計劃授出獎勵, Value: 3
+						168 text 根據首次公開發售後股份獎勵計劃授出獎勵
+					169 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-01-09 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					170 link Description: 发现页／目录记录, Value: …
+					171 link Description: 原文件入口, Value: …
+					172 button 获取PDF并核对
+				173 container
+					174 heading 截至二零二五年十二月三十一日止月份之股份發行人的證券變動月報表, Value: 3
+						175 text 截至二零二五年十二月三十一日止月份之股份發行人的證券變動月報表
+					176 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2026-01-05 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					177 link Description: 发现页／目录记录, Value: …
+					178 link Description: 原文件入口, Value: …
+					179 button 获取PDF并核对
+				180 container
+					181 heading 提名委員會職權範圍, Value: 3
+						182 text 提名委員會職權範圍
+					183 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2025-12-31 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					184 link Description: 发现页／目录记录, Value: …
+					185 link Description: 原文件入口, Value: …
+					186 button 获取PDF并核对
+				187 container
+					188 heading (I)非執行董事辭任 (II)非執行董事委任；及(III)提名委員會組成變動, Value: 3
+						189 text (I)非執行董事辭任 (II)非執行董事委任；及(III)提名委員會組成變動
+					190 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2025-12-10 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					191 link Description: 发现页／目录记录, Value: …
+					192 link Description: 原文件入口, Value: …
+					193 button 获取PDF并核对
+				194 container
+					195 heading 董事會成員名單與其角色和職能, Value: 3
+						196 text 董事會成員名單與其角色和職能
+					197 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2025-12-10 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					198 link Description: 发现页／目录记录, Value: …
+					199 link Description: 原文件入口, Value: …
+					200 button 获取PDF并核对
+				201 container
+					202 heading 截至二零二五年十一月三十日止月份之股份發行人的證券變動月報表, Value: 3
+						203 text 截至二零二五年十一月三十日止月份之股份發行人的證券變動月報表
+					204 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2025-12-01 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					205 link Description: 发现页／目录记录, Value: …
+					206 link Description: 原文件入口, Value: …
+					207 button 获取PDF并核对
+				208 container
+					209 heading 截至二零二五年十月三十一日止月份之股份發行人的證券變動月報表, Value: 3
+						210 text 截至二零二五年十月三十一日止月份之股份發行人的證券變動月報表
+					211 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：泡泡瑪特 · 渠道记录日期：2025-11-03 公司：泡泡瑪特 · HK:09992 发现渠道：港交所公司披露原文
+					212 link Description: 发现页／目录记录, Value: …
+					213 link Description: 原文件入口, Value: …
+					214 button 获取PDF并核对
+		20 button (collapsed) 当前来源与覆盖边界, Secondary Actions: Expand
+			21 text 当前来源与覆盖边界
+		22 text 第一版独立于现有IDOS。目录记录默认待审阅，来源冲突与失败保留；不自动写入财务字段或报告结论。
+
+The focused UI element is 1 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/

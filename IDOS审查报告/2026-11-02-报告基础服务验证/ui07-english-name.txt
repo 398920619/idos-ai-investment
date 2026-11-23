@@ -1,0 +1,32 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/
+	1 container
+		2 text ID IDOS 报告基础服务 独立检索 · 原文核对 · 不调用 AI
+	3 container
+		4 heading 先找到原文，再判断内容。, Value: 1
+			5 text 先找到原文，再判断内容。
+		6 text 公司公告、财报与券商研究分开检索。文件、机构、日期和正文状态逐项记录，不以摘要冒充全文。
+		7 container lookup
+			8 container
+				9 text 股票代码或公司名称
+				10 text field (settable) 股票代码或公司名称, Value: POP MART, ID: query
+			11 container
+				12 text 市场
+				13 pop up button (collapsed, settable) 市场, Value: A股＋港股, ID: market, Secondary Actions: Expand
+					14 menu
+						15 (selected) A股＋港股
+						16 A股
+						17 港股
+			18 button 查找公司, ID: lookupButton
+		22 text 找到 1 个匹配候选，请明确选择。 名称和短代码可能对应多家或多个市场，请明确选择；第一版仅当前A股/港股官方目录，未覆盖全部历史更名及退市证券。 目录读取于 2026-11-02T03:53:48.980371+00:00
+		23 container
+			24 heading 泡泡瑪特, Value: 3
+				25 text 泡泡瑪特
+			26 text HK · 09992
+			27 link Description: 官方目录来源, Value: www1.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json
+			28 button 选择并检索
+		19 button (collapsed) 当前来源与覆盖边界, Secondary Actions: Expand
+			20 text 当前来源与覆盖边界
+		21 text 第一版独立于现有IDOS。目录记录默认待审阅，来源冲突与失败保留；不自动写入财务字段或报告结论。
+
+The focused UI element is 0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/

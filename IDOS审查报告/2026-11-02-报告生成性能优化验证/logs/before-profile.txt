@@ -1,0 +1,24 @@
+         21290958 function calls (21289518 primitive calls) in 10.840 seconds
+
+   Ordered by: cumulative time
+   List reduced from 133 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001   10.840   10.840 /Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/2026-11-02-报告生成性能优化验证/benchmark.py:16(stages)
+        1    0.028    0.028   10.704   10.704 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:170(source_cards)
+    59584    0.071    0.000   10.447    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:217(score)
+   119755    0.084    0.000    8.471    0.000 {built-in method builtins.sum}
+  1190474    0.798    0.000    8.310    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:30(term_matches)
+  1191680    0.185    0.000    8.026    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:218(<genexpr>)
+      101    0.008    0.000    5.258    0.052 {built-in method builtins.sorted}
+    29792    0.007    0.000    5.241    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:237(<lambda>)
+  1193273    0.248    0.000    4.443    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:179(sub)
+  1193273    3.881    0.000    3.881    0.000 {method 'sub' of 're.Pattern' objects}
+   960571    0.196    0.000    3.253    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:174(search)
+   960571    2.728    0.000    2.728    0.000 {method 'search' of 're.Pattern' objects}
+  3331596    0.612    0.000    0.927    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:280(_compile)
+  1177011    0.246    0.000    0.701    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:169(fullmatch)
+   639926    0.119    0.000    0.584    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:255(escape)
+  2374357    0.538    0.000    0.538    0.000 {method 'lower' of 'str' objects}
+
+

@@ -1,0 +1,381 @@
+{
+  "date": "2026-11-02T04:16:42.550329+00:00",
+  "scope": "独立A股/港股公告财报与有限公开券商研报检索v0.1.0",
+  "url": "http://127.0.0.1:8045/",
+  "docs_url": "http://127.0.0.1:8045/docs",
+  "ai_requests": 0,
+  "purchase_or_login": false,
+  "tests": {
+    "new_service_backend": 34,
+    "new_service_async_ui": 5,
+    "existing_backend": 908,
+    "existing_frontend": 459,
+    "existing_upgrade": 28,
+    "total_passed": 1434,
+    "failed": 0
+  },
+  "browser": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "coverage_note": "定向验证新服务的检索、过滤、分页、来源提示、原文件获取、版本JSON、下载与窄窗口；不冒充整个IDOS全功能回归。",
+    "cases": [
+      {
+        "id": "UI01",
+        "name": "简体名称匹配官方繁体及不同柜台",
+        "status": "通过",
+        "actual": "腾讯控股返回00700和80700，未自动选择"
+      },
+      {
+        "id": "UI02",
+        "name": "腾讯公司披露与有限研报联合查询",
+        "status": "通过",
+        "actual": "明确选择00700后显示当前公司、材料类型、来源状态与分页；覆盖不完整显式提示"
+      },
+      {
+        "id": "UI03",
+        "name": "按发布日期筛选腾讯官方公告及已获取文件状态",
+        "status": "通过",
+        "actual": "2026-04-09返回7条，2025年报标明曾取得PDF、下载时间及仍待审阅"
+      },
+      {
+        "id": "UI04",
+        "name": "日期倒置不返回旧结果且可重试",
+        "status": "通过",
+        "actual": "明确日期错误，旧卡片清除，检索按钮恢复"
+      },
+      {
+        "id": "UI05",
+        "name": "未知公司与前次错误隔离",
+        "status": "通过",
+        "actual": "显示已覆盖目录未找到匹配；旧公司研究区隐藏，不创建猜测公司"
+      },
+      {
+        "id": "UI06",
+        "name": "A股官方年报、摘要、英文版与券商镜像分列",
+        "status": "通过",
+        "actual": "600519在2026-04-17显示26条；摘要明示，东方财富标镜像，年报有143页原文件的上次记录"
+      },
+      {
+        "id": "UI07",
+        "name": "港股英文名称查询",
+        "status": "通过",
+        "actual": "POP MART匹配官方09992泡泡瑪特，旧600519卡片消失"
+      },
+      {
+        "id": "UI08",
+        "name": "加载中修改类型与日期采用新条件",
+        "status": "通过",
+        "actual": "从泡泡玛特旧日期联合检索切到2026年券商研报后，最终仅显示辉立1条，不混入旧公告"
+      },
+      {
+        "id": "UI09",
+        "name": "真实PDF获取、日期冲突和重复点击锁",
+        "status": "通过",
+        "actual": "请求中按钮禁用；取得6页PDF，网页5月28日与封面5月13日并列为冲突候选，待审阅，不自动进入分析"
+      },
+      {
+        "id": "UI10",
+        "name": "逐页折叠展开原文",
+        "status": "通过",
+        "actual": "展开物理第1页可见PHILLIPCAPITAL、9992.HK及13 May 2026，未标为全文解析"
+      },
+      {
+        "id": "UI11",
+        "name": "下载本次核对原PDF",
+        "status": "通过",
+        "actual": "浏览器实际生成report-38c0720aa884.pdf，随后独立校验文件指纹与6页结构"
+      },
+      {
+        "id": "UI12",
+        "name": "实际打开JSON核对版本",
+        "status": "通过",
+        "actual": "新标签显示原文件SHA、来源快照、日期候选及eligible_for_analysis=false"
+      },
+      {
+        "id": "UI13",
+        "name": "刷新后代码匹配与存档保持分离",
+        "status": "通过",
+        "actual": "刷新不自动恢复或选择旧公司；09992精确返回一个官方候选，存档在后续检索显示"
+      },
+      {
+        "id": "UI14",
+        "name": "港交所下一页与上一页",
+        "status": "通过",
+        "actual": "第1页31条→第2页21条→第1页31条；覆盖限制保持可见"
+      },
+      {
+        "id": "UI15",
+        "name": "刷新后再次获取与最终中文核对提示",
+        "status": "通过",
+        "actual": "仍显示上次下载时间；重新获取后生成新核对版本，中文明确主体候选及日期口径差异"
+      },
+      {
+        "id": "UI16",
+        "name": "800像素窄窗口布局",
+        "status": "通过",
+        "actual": "{\"content\":800,\"viewport\":800}"
+      }
+    ]
+  },
+  "live_queries": [
+    {
+      "company": "A:600519",
+      "status": "ok",
+      "items": 26,
+      "elapsed_seconds": 0.268,
+      "sources": [
+        {
+          "source": "cninfo",
+          "name": "巨潮公司披露原文",
+          "status": "ok",
+          "items": 24,
+          "checked_at": "2026-11-02T04:13:02.865480+00:00",
+          "returned_page": 1,
+          "total_reported": 24,
+          "has_more": false,
+          "rejected_records": 0,
+          "coverage_complete": true
+        },
+        {
+          "source": "eastmoney",
+          "name": "东方财富券商研报目录/镜像",
+          "status": "ok",
+          "items": 2,
+          "checked_at": "2026-11-02T04:13:02.800020+00:00",
+          "returned_page": 1,
+          "total_reported": 2,
+          "has_more": false,
+          "rejected_records": 0,
+          "coverage_complete": true,
+          "origin_note": "第三方目录及文件镜像，非券商官网背书。"
+        }
+      ]
+    },
+    {
+      "company": "HK:00700",
+      "status": "ok",
+      "items": 7,
+      "elapsed_seconds": 2.426,
+      "sources": [
+        {
+          "source": "hkex",
+          "name": "港交所公司披露原文",
+          "status": "ok",
+          "items": 7,
+          "checked_at": "2026-11-02T04:13:04.595627+00:00",
+          "returned_page": 1,
+          "total_reported": 7,
+          "has_more": false,
+          "rejected_records": 0,
+          "requires_narrower_window": false,
+          "coverage_complete": true,
+          "limit_note": "港交所每次最多返回500条；需用日期窗口细分查询，不能宣称已覆盖全部历史。"
+        },
+        {
+          "source": "phillip",
+          "name": "辉立证券公开研究页面",
+          "status": "ok",
+          "items": 0,
+          "checked_at": "2026-11-02T04:13:05.028397+00:00",
+          "returned_page": 1,
+          "has_more": false,
+          "coverage_complete": false,
+          "limit_note": "仅辉立官网按公司代码返回的当前公开文章与PDF；非全部港股研报、非全部历史、非高盛等授权研究。"
+        }
+      ]
+    },
+    {
+      "company": "HK:09992",
+      "status": "ok",
+      "items": 31,
+      "elapsed_seconds": 2.948,
+      "sources": [
+        {
+          "source": "hkex",
+          "name": "港交所公司披露原文",
+          "status": "ok",
+          "items": 30,
+          "checked_at": "2026-11-02T04:13:05.813526+00:00",
+          "returned_page": 1,
+          "total_reported": 46,
+          "has_more": true,
+          "rejected_records": 0,
+          "requires_narrower_window": false,
+          "coverage_complete": false,
+          "limit_note": "港交所每次最多返回500条；需用日期窗口细分查询，不能宣称已覆盖全部历史。"
+        },
+        {
+          "source": "phillip",
+          "name": "辉立证券公开研究页面",
+          "status": "ok",
+          "items": 1,
+          "checked_at": "2026-11-02T04:13:05.203391+00:00",
+          "returned_page": 1,
+          "has_more": false,
+          "coverage_complete": false,
+          "limit_note": "仅辉立官网按公司代码返回的当前公开文章与PDF；非全部港股研报、非全部历史、非高盛等授权研究。"
+        }
+      ]
+    }
+  ],
+  "pdf_samples": [
+    {
+      "metadata_snapshot": {
+        "code": "600519",
+        "company_id": "A:600519",
+        "company_name": "贵州茅台",
+        "directory_hash": "b56123e347b6d6c63144a6b9ba09321d5ea7fed4aba000dce53c5a1bceb962bc",
+        "discovery_url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+        "family_id": "4dc8ff501bba34c5c3c1becf73ef38fa30f4260b8884de5e80feaa684b289073",
+        "file_url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+        "id": "b56a4c7c63796c1c90a1bd5009f85d35c73d441d4a75f855c9ecc58aee807791",
+        "language": "unknown",
+        "market": "A",
+        "material_type": "company_disclosure",
+        "origin": "official_disclosure",
+        "published_at": "2026-04-17",
+        "publisher": "贵州茅台",
+        "source": "cninfo",
+        "source_document_key": "1225114741",
+        "source_name": "巨潮公司披露原文",
+        "summary": false,
+        "title": "贵州茅台2025年年度报告"
+      },
+      "file_state": "complete_pdf",
+      "pages_total": 143,
+      "sha256": "474905deeaf0f875fc0a1b097a626c0c7852c427faadc5d7fc7816cbf45ea288",
+      "issuer_check": "official_listing_bound_cover_code_matches",
+      "date_check": "not_stated_or_not_extracted",
+      "cover_date_candidates": [],
+      "issues": [],
+      "eligible_for_analysis": false
+    },
+    {
+      "metadata_snapshot": {
+        "code": "00700",
+        "company_id": "HK:00700",
+        "company_name": "騰訊控股",
+        "directory_hash": "5531f6eef4c7b9d7d360dce67a68a2ca5bd18be7d03c2a63832749f948677b95",
+        "discovery_url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20260409&toDate=20260409&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH",
+        "family_id": "df25caceb14340a41affdd18efa3c353e63795ec830365c2d63be25c5bc0f263",
+        "file_type": "PDF",
+        "file_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901232_c.pdf",
+        "id": "807c8ce50001c0d1a95b5ef5bd50cf29d736caa8c38c54b430732f7741425691",
+        "market": "HK",
+        "material_type": "company_disclosure",
+        "origin": "official_disclosure",
+        "publication_time": "09/04/2026 17:21",
+        "published_at": "2026-04-09",
+        "publisher": "騰訊控股",
+        "source": "hkex",
+        "source_document_key": "12100025",
+        "source_name": "港交所公司披露原文",
+        "summary": false,
+        "title": "2025 年報"
+      },
+      "file_state": "complete_pdf",
+      "pages_total": 282,
+      "sha256": "d19f183452e9b8d0c47bcb7543dcbf435b585b2610759b42c0cba7c13f7361c7",
+      "issuer_check": "official_listing_bound_cover_code_matches",
+      "date_check": "not_stated_or_not_extracted",
+      "cover_date_candidates": [],
+      "issues": [],
+      "eligible_for_analysis": false
+    },
+    {
+      "metadata_snapshot": {
+        "code": "09992",
+        "company_id": "HK:09992",
+        "company_name": "泡泡瑪特",
+        "directory_hash": "3abd8fc52e9b09ddc46255da1b302404e4f21efff8a194a08e0fd953bf95f412",
+        "discovery_url": "https://www1.poems.com.hk/en-us/research-and-analysis/research-report/?codeval=9992",
+        "family_id": "480b01bed686dbb7235dad18258649744d4d0c1339278e8926dd55041c5b6ca5",
+        "file_url": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+        "id": "dab86846280c46fe4a9710f88ee22003374815798fc8e66eb44beb288b0dac1b",
+        "market": "HK",
+        "material_type": "broker_research",
+        "origin": "publisher_linked",
+        "publication_basis": "官网文章日期，尚未核对PDF封面；不是按文件名推定",
+        "published_at": "2026-05-28",
+        "publisher": "Phillip Securities / 辉立证券",
+        "source": "phillip",
+        "source_document_key": "https://research.cyberquote.com.hk/page/htm/kc/researchnews/img/260513e.pdf",
+        "source_name": "辉立证券公开研究页面",
+        "summary": false,
+        "title": "POP MART (9992.HK) - Concentration and operating cost concerns emerge"
+      },
+      "file_state": "complete_pdf",
+      "pages_total": 6,
+      "sha256": "38c0720aa8843c04f0b5aef0e21da76a2d51ea9f97d16c1ce1e9dbc9d1860078",
+      "issuer_check": "cover_code_candidate",
+      "date_check": "conflict_or_different_date_basis",
+      "cover_date_candidates": [
+        {
+          "date": "2026-05-13",
+          "quote": "13 May 2026",
+          "pdf_page": 1
+        }
+      ],
+      "issues": [
+        "目录/官网日期与封面日期候选不同；保留两者，需人工核对，不自动选择其一"
+      ],
+      "eligible_for_analysis": false
+    }
+  ],
+  "remaining": [
+    {
+      "priority": "接入分析前必须完成",
+      "item": "审核与日期口径",
+      "detail": "辉立网页2026-05-28与PDF物理第1页13 May 2026存在不同日期口径。两者都保留；目前没有人工审核提交工作流，所有材料均待审阅且不可自动进入IDOS。"
+    },
+    {
+      "priority": "下一批",
+      "item": "全文解析和引用定位",
+      "detail": "已保存完整响应的PDF原文件，仅提取前3个PDF物理页作封面核对；全文分块、表格、扫描件OCR、印刷页码与财务期间/预测期间识别尚未实现。未自动抽取财务字段。"
+    },
+    {
+      "priority": "下一批",
+      "item": "扩大研报公开与授权渠道",
+      "detail": "A股仅东方财富公开目录/镜像；港股仅辉立官网按代码的当前公开研究。没有全机构/全部历史保证；高盛等客户研究及慧博、萝卜投研授权接口未接入、未采购。"
+    },
+    {
+      "priority": "后续",
+      "item": "来源稳定性与原始目录档案",
+      "detail": "公开网页查询接口无长期SLA保证。本版保留目录字段、查询记录及响应指纹，但不保存每次原始目录响应正文；应增加原始响应档案、来源结构监测、访问许可核对、增量发现和告警。"
+    },
+    {
+      "priority": "后续",
+      "item": "公司实体与证券关系",
+      "detail": "使用当前官方证券目录，不是完整法律实体库。港股目录包含不同柜台及其他证券类型，不合并、不按证券条目数宣称公司数；退市、更名历史及A/H实体关联尚未完善。"
+    },
+    {
+      "priority": "边界",
+      "item": "原IDOS集成",
+      "detail": "本轮新服务、端口、虚拟环境及数据目录均独立，未把材料自动注入旧SWOT/TOWS/IDOS报告；旧系统既有来源缺口不会因此被默认为已修复。"
+    }
+  ],
+  "preservation": {
+    "existing_running_port": 8012,
+    "existing_home_http_status": 200,
+    "new_service_port": 8045,
+    "old_database_used_by_service": false,
+    "old_model_or_calculation_code_modified_by_this_service": false,
+    "previous_changes_preserved": [
+      "idos_app/backend/company_research.py",
+      "idos_app/backend/strategy_research.py",
+      "idos_app/upgrade/documents_worker.py",
+      "IDOS审查报告/2026-11-02-报告生成性能优化验证",
+      "idos_app/backend/tests/test_report_performance.py",
+      "idos_app/backend/tests/fixtures/source_cards_legacy_golden.json"
+    ],
+    "commit_or_push": false
+  },
+  "isolated_fixtures": "新服务单元测试使用TemporaryDirectory、明确构造的PDF与模拟响应；网络超时/缺失EOF/恶意链接/源失败为隔离测试，不是现场真实渠道故障。原项目测试使用临时数据库。浏览器及live-queries/fetch样本使用真实公开来源。",
+  "limitations": "PDF结构可读和目录/封面匹配候选不代表报告观点、预测或财务数字已独立证实；未对财务事实作重新核验。",
+  "report_artifact_validation": {
+    "html_structure_and_local_links": "passed",
+    "browser_file_preview": "blocked: browser allows only http/https; no workaround attempted",
+    "http_service_ui_verified": true
+  }
+}

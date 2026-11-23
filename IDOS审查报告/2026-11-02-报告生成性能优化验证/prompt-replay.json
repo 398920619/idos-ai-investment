@@ -1,0 +1,24 @@
+{
+  "before": {
+    "prompt_count": 4,
+    "prompt_hashes": [
+      "dfe71fdd4ec0dfb367328520e2a81cb31665df229e325abf4a509931e301ea30",
+      "f7705638179285ade2a027ebad6029848361c55d8e71201401d9cad4686d719a",
+      "f1e4844964f20cbff5ad5a36ad19f69bf94e48fdd0518ca83612ca3dfb711370",
+      "ce6d643d2fe864573c28e1b902f1ea15f035c90c760bfd7b6c4aed57afb7a4a1"
+    ],
+    "accepted_rows": 0,
+    "requests": 0
+  },
+  "after": {
+    "prompt_count": 4,
+    "prompt_hashes": [
+      "dfe71fdd4ec0dfb367328520e2a81cb31665df229e325abf4a509931e301ea30",
+      "f7705638179285ade2a027ebad6029848361c55d8e71201401d9cad4686d719a",
+      "f1e4844964f20cbff5ad5a36ad19f69bf94e48fdd0518ca83612ca3dfb711370",
+      "ce6d643d2fe864573c28e1b902f1ea15f035c90c760bfd7b6c4aed57afb7a4a1"
+    ],
+    "accepted_rows": 0,
+    "requests": 0
+  }
+}

@@ -1,0 +1,285 @@
+Browser tab: 3, Title: "IDOS · 报告基础服务", URL: "http://127.0.0.1:8045/".
+0 AXWebArea IDOS · 报告基础服务, URL: 127.0.0.1:8045/
+	1 container
+		2 text ID IDOS 报告基础服务 独立检索 · 原文核对 · 不调用 AI
+	3 container
+		4 heading 先找到原文，再判断内容。, Value: 1
+			5 text 先找到原文，再判断内容。
+		6 text 公司公告、财报与券商研究分开检索。文件、机构、日期和正文状态逐项记录，不以摘要冒充全文。
+		7 container lookup
+			8 container
+				9 text 股票代码或公司名称
+				10 text field (settable) 股票代码或公司名称, Value: 腾讯控股, ID: query
+			11 container
+				12 text 市场
+				13 pop up button (collapsed, settable) 市场, Value: A股＋港股, ID: market, Secondary Actions: Expand
+					14 menu
+						15 (selected) A股＋港股
+						16 A股
+						17 港股
+			18 button 查找公司, ID: lookupButton
+		22 text 找到 2 个匹配候选，请明确选择。 名称和短代码可能对应多家或多个市场，请明确选择；第一版仅当前A股/港股官方目录，未覆盖全部历史更名及退市证券。 目录读取于 2026-11-02T03:53:48.980371+00:00
+		23 container companies
+			24 container
+				25 heading 騰訊控股, Value: 3
+					26 text 騰訊控股
+				27 text HK · 00700
+				28 link Description: 官方目录来源, Value: www1.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json
+				29 button 选择并检索
+			30 container
+				31 heading 騰訊控股－Ｒ, Value: 3
+					32 text 騰訊控股－Ｒ
+				33 text HK · 80700
+				34 link Description: 官方目录来源, Value: www1.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json
+				35 button 选择并检索
+		36 container research
+			37 heading 騰訊控股 · HK:00700, Value: 2, ID: companyTitle
+				38 text 騰訊控股 · HK:00700
+			39 container
+				40 text 材料类型
+				41 pop up button (collapsed, settable) 材料类型, Value: 公司披露＋券商研报, ID: kind, Secondary Actions: Expand
+					42 menu
+						43 (selected) 公司披露＋券商研报
+						44 公司公告／财报
+						45 券商机构研报
+			46 container
+				47 text 发布日起
+				48 date field (settable) 发布日起, Value: 2025-11-02, ID: start
+					49 container
+						50 stepper
+						51 stepper
+						52 stepper
+					53 pop up button 显示日期选择器 显示日期选择器
+			54 container
+				55 text 发布日止
+				56 date field (settable) 发布日止, Value: 2026-11-02, ID: end
+					57 container
+						58 stepper
+						59 stepper
+						60 stepper
+					61 pop up button 显示日期选择器 显示日期选择器
+			62 button 检索材料, ID: searchButton
+			63 text 日期按发布渠道记录筛选，财务期间另行核对；历史预测不当作已实现数据。每次查询均显示覆盖范围。
+			67 container sourceStates
+				68 text 港交所公司披露原文：返回 30 条。港交所每次最多返回500条；需用日期窗口细分查询，不能宣称已覆盖全部历史。
+				69 text 辉立证券公开研究页面：返回 0 条。仅辉立官网按公司代码返回的当前公开文章与PDF；非全部港股研报、非全部历史、非高盛等授权研究。
+			70 text 本页 30 条 · 所选来源查询完成 · 覆盖不完整，请结合分页及来源说明。目录记录尚未取得正文，不代表来源或观点已核验。摘要、镜像、机构文章与报告全文分列；无结果可能是渠道未覆盖或不可用。
+			65 button (disabled) 上一页, ID: previous
+			71 text 第 1 页
+			66 button 下一页, ID: next
+			72 container reports
+				73 container
+					74 heading Value: 3, 於香港聯合交易所有限公司上市之通告 - 根據騰訊控股有限公司最高限額為300億美元之全球中期票據計劃發行將於二零三六年到期的1,300,000,000美元6.10%優先票據及將於二零四六年到期的500,000,000美元6.75%優先票據及將於二零三六年到期的人民幣20,000,000,000元2.40%優先票據及將於二零五六年到期的人民幣6,000,000,000元3.00%優先票據
+						75 text 於香港聯合交易所有限公司上市之通告 - 根據騰訊控股有限公司最高限額為300億美元之全球中期票據計劃發行將於二零三六年到期的1,300,000,000美元6.10%優先票據及將於二零四六年到期的500,000,000美元6.75%優先票據及將於二零三六年到期的人民幣20,000,000,000元2.40%優先票據及將於二零五六年到期的人民幣6,000,000,000元3.00%優先票據
+					76 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-22 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					77 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					78 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200036_c.pdf
+					79 button 获取PDF并核对
+				80 container
+					81 heading 根據全球中期票據計劃完成發行18億美元及人民幣260億元票據, Value: 3
+						82 text 根據全球中期票據計劃完成發行18億美元及人民幣260億元票據
+					83 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-22 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					84 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					85 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200034_c.pdf
+					86 button 获取PDF并核对
+				87 container
+					88 heading Value: 3, 根據騰訊控股有限公司最高限額為300億美元之全球中期票據計劃發行將於二零三六年到期的1,300,000,000美元6.10%優先票據及將於二零四六年到期的500,000,000美元6.75%優先票據及將於二零三六年到期的人民幣20,000,000,000元2.40%優先票據及將於二零五六年到期的人民幣6,000,000,000元3.00%優先票據刊發定價補充文件
+						89 text 根據騰訊控股有限公司最高限額為300億美元之全球中期票據計劃發行將於二零三六年到期的1,300,000,000美元6.10%優先票據及將於二零四六年到期的500,000,000美元6.75%優先票據及將於二零三六年到期的人民幣20,000,000,000元2.40%優先票據及將於二零五六年到期的人民幣6,000,000,000元3.00%優先票據刊發定價補充文件
+					90 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-22 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					91 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					92 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200203_c.pdf
+					93 button 获取PDF并核对
+				94 container
+					95 heading 翌日披露報表, Value: 3
+						96 text 翌日披露報表
+					97 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-15 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					98 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					99 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101500642_c.pdf
+					100 button 获取PDF并核对
+				101 container
+					102 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						103 text 翌日披露報表 - 已發行股份變動及股份購回
+					104 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-14 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					105 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					106 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101400742_c.pdf
+					107 button 获取PDF并核对
+				108 container
+					109 heading 根據全球中期票據計劃對18億美元及人民幣260億元票據進行定價, Value: 3
+						110 text 根據全球中期票據計劃對18億美元及人民幣260億元票據進行定價
+					111 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-14 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					112 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					113 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101400064_c.pdf
+					114 button 获取PDF并核对
+				115 container
+					116 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						117 text 翌日披露報表 - 已發行股份變動及股份購回
+					118 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-13 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					119 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					120 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1013/2026101300432_c.pdf
+					121 button 获取PDF并核对
+				122 container
+					123 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						124 text 翌日披露報表 - 已發行股份變動及股份購回
+					125 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-12 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					126 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					127 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1012/2026101200660_c.pdf
+					128 button 获取PDF并核对
+				129 container
+					130 heading 根據全球中期票據計劃建議發行票據及財務資料摘要, Value: 3
+						131 text 根據全球中期票據計劃建議發行票據及財務資料摘要
+					132 text 公司披露 官方披露入口 摘要文件 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-12 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					133 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					134 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1012/2026101200046_c.pdf
+					135 button 获取PDF并核对
+				136 container
+					137 heading 翌日披露報表, Value: 3
+						138 text 翌日披露報表
+					139 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-09 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					140 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					141 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1009/2026100900650_c.pdf
+					142 button 获取PDF并核对
+				143 container
+					144 heading 翌日披露報表, Value: 3
+						145 text 翌日披露報表
+					146 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-08 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					147 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					148 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800656_c.pdf
+					149 button 获取PDF并核对
+				150 container
+					151 heading 截至二零二六年九月三十日止之股份發行人的證券變動月報表, Value: 3
+						152 text 截至二零二六年九月三十日止之股份發行人的證券變動月報表
+					153 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-07 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					154 link Description: 发现页／目录记录, Value: www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&fromDate=20251102&toDate=20261102&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=30&lang=ZH
+					155 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100701205_c.pdf
+					156 button 获取PDF并核对
+				157 container
+					158 heading 翌日披露報表, Value: 3
+						159 text 翌日披露報表
+					160 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-07 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					161 link Description: 发现页／目录记录, Value: …
+					162 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100701281_c.pdf
+					163 button 获取PDF并核对
+				164 container
+					165 heading 翌日披露報表, Value: 3
+						166 text 翌日披露報表
+					167 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-06 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					168 link Description: 发现页／目录记录, Value: …
+					169 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1006/2026100601042_c.pdf
+					170 button 获取PDF并核对
+				171 container
+					172 heading 翌日披露報表, Value: 3
+						173 text 翌日披露報表
+					174 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-05 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					175 link Description: 发现页／目录记录, Value: …
+					176 link Description: 原文件入口, Value: www1.hkexnews.hk/listedco/listconews/sehk/2026/1005/2026100501627_c.pdf
+					177 button 获取PDF并核对
+				178 container
+					179 heading 翌日披露報表, Value: 3
+						180 text 翌日披露報表
+					181 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-10-02 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					182 link Description: 发现页／目录记录, Value: …
+					183 link Description: 原文件入口, Value: …
+					184 button 获取PDF并核对
+				185 container
+					186 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						187 text 翌日披露報表 - 已發行股份變動及股份購回
+					188 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-30 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					189 link Description: 发现页／目录记录, Value: …
+					190 link Description: 原文件入口, Value: …
+					191 button 获取PDF并核对
+				192 container
+					193 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						194 text 翌日披露報表 - 已發行股份變動及股份購回
+					195 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-29 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					196 link Description: 发现页／目录记录, Value: …
+					197 link Description: 原文件入口, Value: …
+					198 button 获取PDF并核对
+				199 container
+					200 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						201 text 翌日披露報表 - 已發行股份變動及股份購回
+					202 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-28 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					203 link Description: 发现页／目录记录, Value: …
+					204 link Description: 原文件入口, Value: …
+					205 button 获取PDF并核对
+				206 container
+					207 heading 翌日披露報表, Value: 3
+						208 text 翌日披露報表
+					209 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-25 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					210 link Description: 发现页／目录记录, Value: …
+					211 link Description: 原文件入口, Value: …
+					212 button 获取PDF并核对
+				213 container
+					214 heading 翌日披露報表, Value: 3
+						215 text 翌日披露報表
+					216 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-24 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					217 link Description: 发现页／目录记录, Value: …
+					218 link Description: 原文件入口, Value: …
+					219 button 获取PDF并核对
+				220 container
+					221 heading 董事會會議召開日期, Value: 3
+						222 text 董事會會議召開日期
+					223 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-24 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					224 link Description: 发现页／目录记录, Value: …
+					225 link Description: 原文件入口, Value: …
+					226 button 获取PDF并核对
+				227 container
+					228 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						229 text 翌日披露報表 - 已發行股份變動及股份購回
+					230 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-23 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					231 link Description: 发现页／目录记录, Value: …
+					232 link Description: 原文件入口, Value: …
+					233 button 获取PDF并核对
+				234 container
+					235 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						236 text 翌日披露報表 - 已發行股份變動及股份購回
+					237 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-22 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					238 link Description: 发现页／目录记录, Value: …
+					239 link Description: 原文件入口, Value: …
+					240 button 获取PDF并核对
+				241 container
+					242 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						243 text 翌日披露報表 - 已發行股份變動及股份購回
+					244 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-21 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					245 link Description: 发现页／目录记录, Value: …
+					246 link Description: 原文件入口, Value: …
+					247 button 获取PDF并核对
+				248 container
+					249 heading 翌日披露報表, Value: 3
+						250 text 翌日披露報表
+					251 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-18 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					252 link Description: 发现页／目录记录, Value: …
+					253 link Description: 原文件入口, Value: …
+					254 button 获取PDF并核对
+				255 container
+					256 heading 翌日披露報表, Value: 3
+						257 text 翌日披露報表
+					258 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-17 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					259 link Description: 发现页／目录记录, Value: …
+					260 link Description: 原文件入口, Value: …
+					261 button 获取PDF并核对
+				262 container
+					263 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						264 text 翌日披露報表 - 已發行股份變動及股份購回
+					265 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-16 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					266 link Description: 发现页／目录记录, Value: …
+					267 link Description: 原文件入口, Value: …
+					268 button 获取PDF并核对
+				269 container
+					270 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						271 text 翌日披露報表 - 已發行股份變動及股份購回
+					272 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-15 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					273 link Description: 发现页／目录记录, Value: …
+					274 link Description: 原文件入口, Value: …
+					275 button 获取PDF并核对
+				276 container
+					277 heading 翌日披露報表 - 已發行股份變動及股份購回, Value: 3
+						278 text 翌日披露報表 - 已發行股份變動及股份購回
+					279 text 公司披露 官方披露入口 目录记录，尚无完整PDF核对记录 发布者／机构：騰訊控股 · 渠道记录日期：2026-09-14 公司：騰訊控股 · HK:00700 发现渠道：港交所公司披露原文
+					280 link Description: 发现页／目录记录, Value: …
+					281 link Description: 原文件入口, Value: …
+					282 button 获取PDF并核对
+		19 button (collapsed) 当前来源与覆盖边界, Secondary Actions: Expand
+			20 text 当前来源与覆盖边界
+		21 text 第一版独立于现有IDOS。目录记录默认待审阅，来源冲突与失败保留；不自动写入财务字段或报告结论。
+
+The focused UI element is 29 button 选择并检索

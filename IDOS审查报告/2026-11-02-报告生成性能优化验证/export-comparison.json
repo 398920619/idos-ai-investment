@@ -1,0 +1,20 @@
+{
+  "html": {
+    "text_equal_to_previous_export": true,
+    "bytes_equal": true,
+    "final_sha256": "f4bc8690c39753a59a25021bbc85c9abbba523ff41462b83116d426046812c67",
+    "bytes": 110074
+  },
+  "docx": {
+    "text_equal_to_previous_export": true,
+    "bytes_equal": false,
+    "final_sha256": "0d87f1e4f8b4062110c00519f86001c76469d8242e29ee684a76fc88abf94b75",
+    "bytes": 259074
+  },
+  "pdf": {
+    "text_equal_to_previous_export": true,
+    "bytes_equal": false,
+    "final_sha256": "ff9109c733c376749b64d599167d8af2bbef5b9076d15b680afec32b0d1c826d",
+    "bytes": 322889
+  }
+}

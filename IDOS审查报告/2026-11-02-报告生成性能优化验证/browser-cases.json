@@ -1,0 +1,106 @@
+[
+  {
+    "id": "01-isolated-entry",
+    "status": "通过",
+    "note": "真实归档财务/资料＋明确模拟缺材料状态；重新生成按钮存在，AI禁用。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=qa-speed-retry",
+    "evidence": "browser/01-isolated-entry.txt",
+    "screenshot": null
+  },
+  {
+    "id": "02-pending",
+    "status": "通过",
+    "note": "实际点击重新生成，按钮禁用并显示请求状态；无真实模型调用。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=qa-speed-retry",
+    "evidence": "browser/02-pending.txt",
+    "screenshot": null
+  },
+  {
+    "id": "03-generated-result",
+    "status": "通过",
+    "note": "隔离实操已生成并跳转新候选版本；AI未配置状态如实保留，未产生伪造SWOT结论。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=ecb6224619df0d77680cb8784c45dfb522deef828f4e928bb26b7cb4505ad390",
+    "evidence": "browser/03-generated-result.txt",
+    "screenshot": "browser/03-generated-result.png"
+  },
+  {
+    "id": "04-generated-refresh",
+    "status": "通过",
+    "note": "生成的新候选刷新后仍可读，未丢失公司或版本。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=ecb6224619df0d77680cb8784c45dfb522deef828f4e928bb26b7cb4505ad390",
+    "evidence": "browser/04-generated-refresh.txt",
+    "screenshot": null
+  },
+  {
+    "id": "05-old-version",
+    "status": "通过",
+    "note": "重新生成后仍能切回40330fee旧版，五议题、22条引用及旧估值保留。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/05-old-version.txt",
+    "screenshot": null
+  },
+  {
+    "id": "06-exports",
+    "status": "通过",
+    "note": "真实点击下载HTML/PDF/Word；均绑定40330fee版本，内容将与优化前导出逐项比对。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/06-exports.txt",
+    "screenshot": null
+  },
+  {
+    "id": "07-hk-reader",
+    "status": "通过",
+    "note": "实际切换腾讯，既有港股报告正常读取，未混入09992资料。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=00700&version=30512288e859793657441f0cb4680ef65dca3f6cce04eaf3bba1c9d947782f0f",
+    "evidence": "browser/07-hk-reader.txt",
+    "screenshot": null
+  },
+  {
+    "id": "08-a-reader",
+    "status": "通过",
+    "note": "实际切换宁德时代，既有A股报告及CNY口径保留。",
+    "url": "http://127.0.0.1:8043/analysis?tab=report&code=300750&version=5b91161ac092fa777c4f764fe24310959020e9bbf22698af2c10b3e1866bc7a4",
+    "evidence": "browser/08-a-reader.txt",
+    "screenshot": null
+  },
+  {
+    "id": "10-normal-report",
+    "status": "通过",
+    "note": "8012加载优化后仍读取原40330fee报告，财务/资料期间和五议题保持。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/10-normal-report.txt",
+    "screenshot": null
+  },
+  {
+    "id": "09-bank-reader",
+    "status": "通过",
+    "note": "8012实际切换金融机构报告，原有模型适用性、币种和缺口说明保留。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=600036&version=c9a10fd1ec1ae3805b0af71af396e926084b6e3188f6db3b56acf54f5b51f9d6",
+    "evidence": "browser/09-bank-reader.txt",
+    "screenshot": null
+  },
+  {
+    "id": "11-normal-reload",
+    "status": "通过",
+    "note": "切回泡泡玛特并刷新，原版本仍可读，未混入QA生成的候选。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/11-normal-reload.txt",
+    "screenshot": null
+  },
+  {
+    "id": "12-normal-export",
+    "status": "通过",
+    "note": "8012实际下载原版本HTML；与优化前文件做字节一致性比对。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/12-normal-export.txt",
+    "screenshot": null
+  },
+  {
+    "id": "13-normal-final",
+    "status": "通过",
+    "note": "最终日常页面可读、控制台无错误，沿用现有风格。",
+    "url": "http://127.0.0.1:8012/analysis?tab=report&code=09992&version=40330fee02f45c2e3f9b4df346a80281ecfc69a6be7ef75cc303832291b97221",
+    "evidence": "browser/13-normal-final.txt",
+    "screenshot": "browser/13-normal-final.png"
+  }
+]

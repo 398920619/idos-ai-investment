@@ -1,0 +1,22 @@
+{
+  "seconds": [
+    1.8297905839863233,
+    1.7267942920443602,
+    1.7227359589887783
+  ],
+  "median_seconds": 1.7267942920443602,
+  "page_archive_reads": [
+    38,
+    38,
+    38
+  ],
+  "output_hashes": [
+    "5c956a7f32f8182f45e0818ae157a309dc1a19130927d15a8e92cbaa01aad4e9",
+    "5c956a7f32f8182f45e0818ae157a309dc1a19130927d15a8e92cbaa01aad4e9",
+    "5c956a7f32f8182f45e0818ae157a309dc1a19130927d15a8e92cbaa01aad4e9"
+  ],
+  "document_count": 35,
+  "quote_count": 22,
+  "ai_requests": 0,
+  "network_requests": 0
+}

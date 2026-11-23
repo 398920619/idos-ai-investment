@@ -1,0 +1,1071 @@
+- banner:
+  - link "ID IDOS 研究工作台":
+    - /url: /
+    - generic: ID
+    - text: IDOS
+    - generic: 研究工作台
+  - navigation "研究任务与工具":
+    - group "主要研究任务":
+      - link "发现与估值":
+        - /url: /
+      - link "公司研究":
+        - /url: /analysis
+      - link "组合风险":
+        - /url: /studio#risk
+      - link "研究复盘":
+        - /url: /studio#review
+      - link "问题反馈":
+        - /url: /studio#feedback
+    - group "报告、资料与本页工具":
+      - link "已保存报告":
+        - /url: /analysis?tab=report
+      - link "经济预测":
+        - /url: /economy
+      - link "全球政策":
+        - /url: /policy
+      - link "问题诊断":
+        - /url: /studio#upgrades
+      - link "深度分析":
+        - /url: "#analyze"
+      - link "升级 / 支付":
+        - /url: javascript:showPayment()
+  - button "登录"
+  - button "注册"
+- heading "看清价值，也看清风险。" [level=1]
+- textbox "输入股票代码，如 600519（茅台）/ 00700（腾讯）/ AAPL（苹果）": "600036"
+- button "完整（估值+报告+辩论）"
+- button "快速（仅估值）"
+- text: 📎
+- generic: 上传补充材料（财报/笔记）
+- generic "补充研报出处（可选）"
+- button "开始分析"
+- generic: 免费数据源：AKShare（A股/港股基本面）、yfinance（美股）。数据可用性以结果中的来源标注为准。快速模式先查看数学估值；完整模式继续生成研究报告与专家辩论。
+- generic: 贵州茅台 600519
+- generic: 五粮液 000858
+- generic: 宁德时代 300750
+- generic: 招商银行 600036
+- generic: 中国平安 601318
+- generic: 腾讯控股 00700
+- generic: 美团-W 03690
+- generic: 建设银行 00939
+- generic: 大秦铁路 601006
+- generic: 苹果公司 Apple AAPL
+- generic: 微软 Microsoft MSFT
+- generic: 特斯拉 Tesla TSLA
+- paragraph:
+  - link "查看已保存的 IDOS 报告（不调用 AI） →":
+    - /url: /analysis?tab=report
+- button "7 ⑦ IDOS 报告":
+  - generic: "7"
+  - text: ⑦ IDOS 报告
+- text: ⑦ IDOS 公司研究报告
+- generic: 保存版本 · c9a10fd1ec
+- paragraph: 同一份保存报告：关键问题、经营模型、SWOT / TOWS、来源与导出。打开历史版本不更新行情，也不调用 AI。
+- region "选择已保存的公司研究":
+  - text: 已研究的公司
+  - combobox "已研究的公司":
+    - option "泡泡玛特 · 09992 · 10 个版本"
+    - option "宁德时代 · 300750 · 3 个版本"
+    - option "麦格米特 · 002851 · 2 个版本"
+    - option "腾讯控股 · 00700 · 23 个版本"
+    - option "威迈斯 · 688612 · 1 个版本"
+    - option "中金公司 · 601995 · 1 个版本"
+    - option "建设银行 · 601939 · 1 个版本"
+    - option "阿里巴巴-W · 09988 · 9 个版本"
+    - option "紫金矿业 · 601899 · 2 个版本"
+    - option "招商银行 · 600036 · 1 个版本" [selected]
+    - option "华正新材 · 603186 · 1 个版本"
+    - option "崇达技术 · 002815 · 1 个版本"
+    - option "江西铜业 · 600362 · 1 个版本"
+    - option "厦门钨业 · 600549 · 1 个版本"
+    - option "城投控股 · 600649 · 1 个版本"
+  - text: 报告版本
+  - combobox "报告版本":
+    - option "2026-10-26 17:23:07（北京时间） · 仍有缺口 · c9a10fd1ec" [selected]
+  - button "刷新目录"
+- button "最新尝试"
+- generic: 2026-10-26 17:23:07（北京时间） · c9a10fd1ec
+- button "最近可复核版本" [disabled]
+- generic: 尚无符合条件的保存版本
+- paragraph: 最新尝试可能仍有缺口；最近可复核版本可能较早。切换仅阅读保存快照，不刷新数据，不调用 AI。
+- status: 已读取所选保存版本，没有调用 AI。
+- heading "招商银行（600036）" [level=2]
+- paragraph: 财务期间 2025-12-31 · 生成 2026-10-26 17:23:07（北京时间） · 行情 CNY / 估值 CNY
+- paragraph: 本次报告尚未完整：核心章节已具备最低审阅条件。SWOT/TOWS 缺少 ST；请查看材料、引用与复核的具体原因。保留为候选，不能作为已完成研究。
+- paragraph: 已有正文，待审阅 · 策略 7/8 类已有论点 · 观点仍须核验
+- generic "证据质量与决策限制（栏目齐全不代表已证实）"
+- strong: 优先补齐
+- list:
+  - listitem: SWOT / TOWS 尚缺 1 类论点，需核对材料与执行状态。
+- generic "完整日期、币种依据与版本标识"
+- strong: 数据口径：
+- paragraph: 财报金额显示币种 CNY（依据：保存快照声明的财报币种）；行情 CNY；每股估值 CNY/股。总额与每股值不可直接比较，金额单位以各表头和坐标轴为准。
+- paragraph: 财报期间 2025-12-31；数据时点 2026-10-26 16:14:50。未记录汇率依据时，不自行换算。 经营现金流减资本开支不自动等于FCFF；模拟分位数不等于投资胜率。
+- generic "下载与分享这份保存报告"
+- option "主报告 · 八个关键问题" [selected]
+- option "完整报告 · 含核验附录"
+- generic "研究审阅条件与执行状态"
+- generic "补充公开资料与采集状态"
+- generic "与其他保存版本比较（不调用 AI）"
+- region "三个决定性问题":
+  - heading "先看三个决定性问题" [level=2]
+  - heading "增长来自哪里？" [level=3]
+  - paragraph: 招商银行的收入结构以净利息收入为主体，非利息收入占比约三分之一，财富管理与托管是手续费收入修复的主要来源，而银行卡手续费仍在收缩。
+  - link "查看依据与反方":
+    - /url: "#report-business"
+  - heading "优势能否维持？" [level=3]
+  - paragraph: 招商银行资产扩张快于信贷，投资及同业资产增长明显快于贷款，券商将其归因于有效信贷需求偏弱，这构成对资产端增长可持续性的约束。
+  - link "查看依据与反方":
+    - /url: "#report-competition"
+  - heading "什么会推翻判断？" [level=3]
+  - paragraph: 券商测算显示公司零售贷款不良率较上年末上升，其中消费与信用卡贷款不良率上升，报告认为零售风险尚未出现明确拐点。
+  - link "查看依据与反方":
+    - /url: "#report-risk"
+- generic "经营模型 · 商业画布、市场规模与三个 UE 状态"
+- option "新建经营研究（未保存）" [selected]
+- navigation "公司报告目录":
+  - link "1. 核心判断与主要矛盾":
+    - /url: "#report-core"
+  - link "2. 商业模式与增长来源":
+    - /url: "#report-business"
+  - link "3. 产品客户与同行比较":
+    - /url: "#report-competition"
+  - link "4. 管理层决策与资本配置记录":
+    - /url: "#report-management"
+  - link "5. 财务质量与资本配置":
+    - /url: "#report-finance"
+  - link "6. 市场政策与实际业务暴露":
+    - /url: "#report-policy"
+  - link "7. 估值与股价隐含预期":
+    - /url: "#report-valuation"
+  - link "8. 反对证据失效条件与跟踪":
+    - /url: "#report-risk"
+  - link "经营模型":
+    - /url: "#businessWorkspace"
+  - link "SWOT / TOWS":
+    - /url: "#strategy"
+  - link "补充公开资料":
+    - /url: "#materials"
+  - link "来源与核验":
+    - /url: "#appendix"
+- article:
+  - heading "1 核心判断与主要矛盾" [level=2]
+  - paragraph: 哪几个条件决定公司的价值，最强反对意见是什么？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "招商银行当前价值的主要矛盾在资产端定价与零售风险之间：负债成本下降已基本对冲资产收益率下行，使息差降幅收窄，但零售贷款收缩与零售不良上升同时制约资产扩张和信用成本。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 存款成本下行快于贷款收益率下行时息差趋稳；但零售信贷需求弱、零售不良抬升会压低资产增速并推高信用成本，两者共同决定利润弹性。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 息差企稳也可能只是负债端一次性重定价红利，资产端压力尚未出清
+  - paragraph:
+    - strong: 下一观察：
+    - text: 单季净息差环比、零售贷款不良率与关注率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28；2026-09-02
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 假设
+  - heading "券商对招商银行盈利的预测显示营收与归母净利润增速均较上年改善，但这是研究机构预测而非已实现结果，不能据此认定盈利拐点已经确立。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 预测假设息差企稳、中收修复与费用管控延续；若零售风险成本超预期，利润增速可能低于预测。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 预测上调本身可能反映分析师对风险成本假设偏乐观
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续定期报告实际增速与预测偏差
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "2"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=2
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "2 商业模式与增长来源" [level=2]
+  - paragraph: 客户为什么购买，增长来自销量、价格、产品还是地区？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "招商银行的收入结构以净利息收入为主体，非利息收入占比约三分之一，财富管理与托管是手续费收入修复的主要来源，而银行卡手续费仍在收缩。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 利息收入依赖资产负债规模与息差，手续费收入依赖客户资产与市场活跃度，两类收入驱动因素不同，收入结构决定其对利率与资本市场的敏感度。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 非息收入中公允价值变动等一次性因素可能放大占比波动
+  - paragraph:
+    - strong: 下一观察：
+    - text: 净利息收入占比与手续费分项增速
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "零售客户资产规模增长快于贷款增速，被券商解读为客群与产品优势同资本市场改善共同兑现，但该判断来自研究观点，客户选择该行的直接证据尚未取得。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 客户资产留存与增长可支撑财富管理手续费，但需区分市场beta与公司自身获客能力。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: AUM增长可能主要来自市值上涨而非客户净流入
+  - paragraph:
+    - strong: 下一观察：
+    - text: AUM增速与财富管理手续费增速的同步性
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "招商银行财富管理手续费收入增速为手续费分项中最高，代理保险、基金、信托和理财收入均实现增长，显示财富管理是当前中收修复的主要驱动。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 财富管理收入与客户资产规模和市场活跃度相关，增长能否重复取决于客户资产留存与产品供给。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 高增速可能部分来自低基数与市场行情，而非份额提升
+  - paragraph:
+    - strong: 下一观察：
+    - text: 财富管理手续费增速与AUM增速
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+  - heading "3 产品客户与同行比较" [level=2]
+  - paragraph: 竞争优势是否可以与同类公司同口径比较？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "招商银行资产扩张快于信贷，投资及同业资产增长明显快于贷款，券商将其归因于有效信贷需求偏弱，这构成对资产端增长可持续性的约束。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 信贷需求不足时资产扩张转向投资与同业，收益率通常低于贷款，压制资产端定价。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 投资扩张也可能是主动配置选择而非被动替代
+  - paragraph:
+    - strong: 下一观察：
+    - text: 贷款增速与投资资产增速之差
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "招商银行对公贷款不良率下降而零售贷款不良率上升，风险压力从对公向零售转移，零售资产质量尚未出现明确拐点。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 对公风险出清与零售风险暴露并存，信用成本取决于零售不良生成与处置节奏。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 零售不良上升可能部分来自主动确认与处置力度加大
+  - paragraph:
+    - strong: 下一观察：
+    - text: 零售贷款不良率、关注率与逾期率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "4 管理层决策与资本配置记录" [level=2]
+  - paragraph: 管理层做过哪些成功和失败的决策，结果能否合理归因？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "现有材料未提供董事长、行长等关键人物的职责、任期、具体决策及其结果，无法据此评价管理层能力或资本配置回报，这是本研究的主要缺口。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 缺少人物职责、决策背景与结果数据时，任何能力评价都缺乏可核实依据。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 业绩说明会等公开活动不能替代对具体决策与结果的证据
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续公告与年报中高管职责、激励与决策披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610233906593579.html
+    - text: · 资料日期（原记录）：2026-10-23 21:00:00
+  - strong: 证券日报 · 招商银行：关于召开2026年第三季度业绩说明会的公告
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-23 21:00:00
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610233906593579.html
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "招商银行重庆涪陵分行因违反金融统计、账户和数据安全管理规定被处罚，显示分支机构层面存在合规执行问题，但材料未说明整改措施与对整体经营的影响。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 分支机构合规缺陷可能带来罚款与声誉成本，是否影响集团层面取决于整改与内控覆盖。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 单次分支机构处罚不足以推断集团治理水平
+  - paragraph:
+    - strong: 下一观察：
+    - text: 后续同类处罚频次与整改披露
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: http://finance.eastmoney.com/a/202610213902563167.html
+    - text: · 资料日期（原记录）：2026-10-21 14:28:39
+  - strong: 大河财立方 · 涉3项违法，招商银行重庆涪陵分行被罚
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-10-21 14:28:39
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: http://finance.eastmoney.com/a/202610213902563167.html
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "5 财务质量与资本配置" [level=2]
+  - paragraph: 利润如何变成现金，增长需要投入多少资本？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 8 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "接口快照显示经营现金流显著高于合并净利润，但该差额的构成尚未由现金流量表调节项解释，不能据此认定盈利质量优良。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 现金差额若源于负债与营运资金波动，则与规模扩张同步且不稳定。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 差额可能来自折旧摊销等非现金项目，属结构性而非暂时性。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 现金流量表调节项目逐项拆分
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：合并利润的现金实现率；本次财务接口快照（未独立核验） · 资料日期（原记录）：20251231；20251231；20251231
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 财务计算底稿：合并利润的现金实现率
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 本次财务接口快照（未独立核验）
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "券商测算显示公司利润增速低于营收增速，报告将其归因于加大风险处置力度，说明当期利润形成受拨备计提节奏影响。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 加大确认与处置力度使拨备前置，压低当期利润。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 营收结构变化与费用节奏同样影响利润增速。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 信用减值损失增速与拨备覆盖率变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 计算
+  - heading "经营现金流减资本支出为 423,316,000,000.00 CNY。此值不自动等于FCFF。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 支出与经营现金流比较；需拆分维护性与扩张性资本支出
+  - paragraph:
+    - strong: 下一观察：
+    - text: 经营现金流−资本支出
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：本次财报接口快照及原始表 · 资料日期（原记录）：20251231
+  - generic "展开其余 5 条完整研究观点与反证"
+  - heading "利润与现金 · 同期对照" [level=3]
+  - paragraph: 20251231 · CNY · 元。只展示保存输入，不推断历史改善，也不拆造差额原因。
+  - img "同期利润、经营现金流和现金资本支出；元":
+    - generic: "0"
+    - generic: "1.2e+11"
+    - generic: "2.4e+11"
+    - generic: "3.7e+11"
+    - generic: "4.9e+11"
+    - generic: 合并净利润
+    - generic "合并净利润 151,126,000,000 CNY · 元"
+    - generic: 经营现金流
+    - generic "经营现金流 451,457,000,000 CNY · 元"
+    - generic: 现金资本支出
+    - generic "现金资本支出 28,141,000,000 CNY · 元"
+  - generic "查看原始数值与单位"
+  - generic "财务计算数值、公式与解读"
+  - generic "下一步研究问题"
+  - heading "6 市场政策与实际业务暴露" [level=2]
+  - paragraph: 政策如何通过公司的收入、成本、资产或资金来源影响价值？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "券商测算显示公司净息差同比降幅收窄，主要因存款成本率下行基本对冲资产端定价压力。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 存款重定价下行降低计息负债成本，对冲资产端收益率下降。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 资产端收益率若加速下行，对冲效果可能减弱。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 净息差同比降幅与存款成本率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "券商测算显示公司贷款结构延续对公强、零售弱，投资及同业资产扩张快于贷款，报告将其解读为有效信贷需求偏弱。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 信贷需求弱使资金流向投资与同业资产。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 主动的债券配置与流动性管理同样可解释投资扩张。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 贷款同比增速与金融投资同比增速
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic "下一步研究问题"
+  - heading "7 估值与股价隐含预期" [level=2]
+  - paragraph: 当前价格要求什么条件，哪些方法适用，什么假设最敏感？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 2 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "券商报告将公允价值变动收益由负转正归因于债券投资及非货币基金估值损益，并提示该类收益不宜简单外推。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 估值损益随市场波动，不构成稳定收入来源。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 持仓久期与结构变化可能改变波动幅度。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 公允价值变动收益同比变化
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28；2026-09-02
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "多家券商在同一报告期给出方向一致的营收与利润改善判断，但对后续年度收入预测存在差异，反映市场对修复斜率的预期并不统一。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 预测分歧体现对息差与中收修复斜率的不同假设。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 差异也可能源于建模口径而非判断分歧。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 不同机构预测区间
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: ·
+    - link "原始来源 3":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202608311828821668_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28；2026-09-02；2026-08-31
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+  - generic "文件指纹与读取范围"
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "2"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=2
+  - generic "文件指纹与读取范围"
+  - strong: 万联证券 · 点评报告：营收和利润增速持续改善
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-08-31
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202608311828821668_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - heading "各模型情景 · CNY/股" [level=3]
+  - paragraph: 范围连接悲观、基准与乐观条件；菱形为极端压力。情景没有校准概率，不是置信区间，各模型不作简单平均。
+  - generic: ○ 悲观
+  - generic: ● 基准
+  - generic: ○ 乐观
+  - generic: ◆ 极端压力
+  - img "同币种模型情景比较，单位CNY/股":
+    - generic: "0"
+    - generic: "45"
+    - generic: "89"
+    - generic: "134"
+    - generic: "179"
+    - generic: PB-ROE
+    - generic "PB-ROE · 悲观 38.61 CNY/股"
+    - generic "PB-ROE · 基准 54.29 CNY/股"
+    - generic "PB-ROE · 乐观 74.46 CNY/股"
+    - generic "PB-ROE · 极端压力 15.79 CNY/股"
+    - generic: RIM
+    - generic "RIM · 悲观 30.4 CNY/股"
+    - generic "RIM · 基准 44.9 CNY/股"
+    - generic "RIM · 乐观 63.54 CNY/股"
+    - generic "RIM · 极端压力 9.29 CNY/股"
+    - generic: DDM
+    - generic "DDM · 悲观 21.55 CNY/股"
+    - generic "DDM · 基准 32.99 CNY/股"
+    - generic "DDM · 乐观 49.33 CNY/股"
+    - generic "DDM · 极端压力 7.48 CNY/股"
+    - generic: PE
+    - generic "PE · 悲观 72.22 CNY/股"
+    - generic "PE · 基准 114.1 CNY/股"
+    - generic "PE · 乐观 165.5 CNY/股"
+    - generic "PE · 极端压力 17.05 CNY/股"
+    - generic: PEG
+    - generic "PEG · 悲观 54.17 CNY/股"
+    - generic "PEG · 基准 85.57 CNY/股"
+    - generic "PEG · 乐观 124.12 CNY/股"
+    - generic "PEG · 极端压力 12.79 CNY/股"
+    - generic: PB
+    - generic "PB · 悲观 34.75 CNY/股"
+    - generic "PB · 基准 43.43 CNY/股"
+    - generic "PB · 乐观 52.12 CNY/股"
+    - generic "PB · 极端压力 17.37 CNY/股"
+  - generic "逐模型基准情景数值":
+    - paragraph:
+      - strong: PB-ROE
+      - generic: 基准 54.29 CNY/股
+    - paragraph:
+      - strong: RIM
+      - generic: 基准 44.9 CNY/股
+    - paragraph:
+      - strong: DDM
+      - generic: 基准 32.99 CNY/股
+    - paragraph:
+      - strong: PE
+      - generic: 基准 114.1 CNY/股
+    - paragraph:
+      - strong: PEG
+      - generic: 基准 85.57 CNY/股
+    - paragraph:
+      - strong: PB
+      - generic: 基准 43.43 CNY/股
+  - paragraph: 虚线为同币种现价 42.5 CNY/股。
+  - generic "查看逐情景数值"
+  - paragraph: 未绘制：DCF（金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型）；EV/EBITDA（金融机构的负债与现金流属于经营活动，通用企业FCFF及EV/EBITDA不适用；优先权益模型）
+  - text: 敏感性模型
+  - combobox "敏感性模型":
+    - option "PB-ROE · CNY" [selected]
+    - option "RIM · CNY"
+    - option "DDM · CNY"
+    - option "PE · CNY"
+    - option "PEG · CNY"
+    - option "PB · CNY"
+  - heading "PB-ROE · 哪项假设影响更大？" [level=3]
+  - paragraph: 横轴是本次单变量冲击带来的每股估值差额（CNY）。各参数冲击幅度不同，不是统一标准化弹性；其他输入固定。
+  - img "单变量敏感性，每股估值变化CNY":
+    - generic: "-7"
+    - generic: "-4"
+    - generic: "-0.3"
+    - generic: "3"
+    - generic: "6"
+    - generic: 可持续 ROE
+    - generic: +1个百分点
+    - generic "可持续 ROE +1个百分点：每股差额 5.43 CNY"
+    - generic: "+5.43"
+    - generic: 股权资本成本
+    - generic: +1个百分点
+    - generic "股权资本成本 +1个百分点：每股差额 -6.03 CNY"
+    - generic: "-6.03"
+    - generic: 永续增长率
+    - generic: +1个百分点
+    - generic "永续增长率 +1个百分点：每股差额 1.55 CNY"
+    - generic: "+1.55"
+  - generic "查看参数与重算数值"
+  - paragraph: 此保存版本未记录财报更新核对与盈利质量分析；请在当前工作台重新核验，历史结果保持原样。
+  - heading "模型分层 · 条件估值" [level=3]
+  - paragraph: 多个模型可能共用财务输入，不能视为独立验证。
+  - heading "主要方法候选" [level=4]
+  - generic: PB-ROE
+  - strong: "54.29"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: RIM
+  - strong: "44.9"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - heading "条件性参考" [level=4]
+  - generic: DDM
+  - strong: "32.99"
+  - generic: CNY / 股
+  - paragraph: 需有可持续分红及未来派息率依据；留存再投资较多时，股息不能充分代表可分配能力
+  - heading "辅助比较" [level=4]
+  - generic: PE
+  - strong: "114.1"
+  - generic: CNY / 股
+  - paragraph: 根据业务类型初选；数据是否充分及参数依据仍需逐项检查
+  - generic: PEG
+  - strong: "85.57"
+  - generic: CNY / 股
+  - paragraph: 目标PEG及盈利增长期需有依据；短期爆发增长不能直接外推为长期增长
+  - generic: PB
+  - strong: "43.43"
+  - generic: CNY / 股
+  - paragraph: 账面资产对品牌、IP及轻资产业务表达有限；资产型及金融企业更需结合ROE和资产质量
+  - generic "暂不可计算 / 不适用（2 项）"
+  - generic "逐模型：条件估值、隐含预期与固定假设"
+  - generic "下一步研究问题"
+  - heading "8 反对证据失效条件与跟踪" [level=2]
+  - paragraph: 什么结果会推翻判断，下一次应观察哪个指标？
+  - paragraph: 已有材料，论证待审阅
+  - paragraph: 本章 4 条已有材料；事实摘录、机构观点与研究推论分别核对。
+  - generic: 研究推论待核验
+  - heading "券商测算显示公司零售贷款不良率较上年末上升，其中消费与信用卡贷款不良率上升，报告认为零售风险尚未出现明确拐点。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 零售不良上升推高信用成本，压缩利润空间。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 更严格的确认口径同样会推高不良率。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 消费、信用卡与小微贷款不良率
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf
+    - text: ·
+    - link "原始来源 2":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-28；2026-09-02
+  - strong: 太平洋 · 招商银行2026年中报点评：财富管理带动中收提速，息差降幅收窄
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-28
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609281829964281_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "券商报告将合营企业投资收益对营收的增厚描述为高度依赖资本市场和一次性因素，并明确不宜简单外推。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 一次性收益抬高基数，削弱后续同比可比性。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 合营企业经常性盈利也可能贡献部分收益。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 其他非息收入中投资收益贡献
+  - generic "为什么成立／什么会推翻"
+  - paragraph:
+    - text: 依据：
+    - link "原始来源 1":
+      - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf
+    - text: · 资料日期（原记录）：2026-09-02
+  - strong: 东海证券 · 公司简评报告：息差边际趋稳，财富管理修复延续
+  - paragraph:
+    - strong: 发布日：
+    - text: 2026-09-02
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: "1"
+  - link "打开原文与所在页":
+    - /url: https://pdf.dfcfw.com/pdf/H3_AP202609021828933539_1.pdf#page=1
+  - generic "文件指纹与读取范围"
+  - generic "原文摘录与定位"
+  - generic: 研究推论待核验
+  - heading "现有材料未提供利润到经营现金流的逐项调节表、股权激励费用与项目回报数据，相关判断需以原始财报核对为准。" [level=3]
+  - paragraph:
+    - strong: 传导要点：
+    - text: 调节项缺失使现金质量结论无法闭合。
+  - paragraph:
+    - strong: 替代解释（待验证）：
+    - text: 缺口可能只是披露检索范围问题。
+  - paragraph:
+    - strong: 下一观察：
+    - text: 调节表逐项金额与稀释股数
+  - generic "为什么成立／什么会推翻"
+  - paragraph: 依据：财务计算底稿：利润到现金：尚需解释的差额；财务计算底稿：经营现金能否覆盖现金资本支出；本次财务接口快照（未独立核验） · 资料日期（原记录）：20251231；20251231；20251231
+  - strong: 机构未记录 · 财务计算底稿：利润到现金：尚需解释的差额
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 财务计算底稿：经营现金能否覆盖现金资本支出
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - strong: 机构未记录 · 本次财务接口快照（未独立核验）
+  - paragraph:
+    - strong: 发布日：
+    - text: "20251231"
+  - paragraph:
+    - strong: 数据／预测期间：
+    - text: 未单独记录，须核对原文，不能把发布日期当作财务期间
+  - paragraph:
+    - strong: PDF页码：
+    - text: 未定位；网页来源请核对正文位置
+  - generic "原文摘录与定位"
+  - generic "展开其余 1 条完整研究观点与反证"
+  - generic "下一步研究问题"
+- heading "SWOT / TOWS · 论点与行动条件" [level=2]
+- paragraph: 先看四类判断，再点开策略，核对它引用的前提与失效条件。
+- button "S 已有可审阅观点 2条": S · 2条
+- button "W 已有可审阅观点 3条": W · 3条
+- button "O 已有可审阅观点 2条": O · 2条
+- button "T 已有可审阅观点 2条": T · 2条
+- button "SO 已有可审阅观点 1条": SO · 1条
+- button "WO 已有可审阅观点 1条": WO · 1条
+- button "ST 论点与证据不符 0条": ST · 0条
+- button "WT 已有可审阅观点 1条": WT · 1条
+- heading "S · 优势" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: S1
+  - text: 券商报告观察到招商银行零售客户AUM增长明显快于贷款增速，并将其归因于资本市场改善、客户风险偏好修复与自身客群产品优势共同兑现；该归因尚待独立核验。
+  - strong: S2
+  - text: 招商银行活期存款占客户存款比重较上年末上升，活期化程度改善。
+- generic "查看 2 条完整论证与证据"
+- heading "W · 劣势" [level=3]
+- paragraph: 已有可审阅观点 · 3 条
+- list:
+  - strong: W1
+  - text: 招商银行二季度营收受到合营企业投资收益明显增厚，但该收益高度依赖资本市场和一次性因素，不宜简单外推。
+  - strong: W2
+  - text: 券商报告显示招商银行计息负债成本率同比下降30BP至1.05%，下行幅度基本对冲资产端定价压力，其中客户存款成本率同比下降29BP至0.97%，是成本率下行的主要贡献项。
+- generic "查看 3 条完整论证与证据"
+- heading "O · 机会" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: O1
+  - text: 券商观察到零售融资需求尚未明显恢复，预计信贷增量仍以制造业、科技、绿色及普惠等对公领域为主。
+  - strong: O2
+  - text: 券商指出投资及同业资产扩张明显快于贷款，反映有效信贷需求仍然偏弱。
+- generic "查看 2 条完整论证与证据"
+- heading "T · 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 2 条
+- list:
+  - strong: T1
+  - text: 银行业整体受宏观经济、货币政策及监管政策影响较大，经济与相关政策变动将对银行经营产生重要影响。
+  - strong: T2
+  - text: 市场波动会影响投资收益，构成对招商银行经营的风险因素。
+- generic "查看 2 条完整论证与证据"
+- heading "SO · 优势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若零售融资需求尚未明显恢复、信贷增量仍以制造业、科技、绿色及普惠等对公领域为主，同时活期存款占比提升带来的负债成本改善可持续，则可考虑在对公信贷投放中优先配置上述政策支持行业，并以活期存款沉淀能力作为配套条件；该组合能否同时成立尚待检验。"
+- heading "WO · 劣势 × 机会" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若营收中合营企业投资收益的一次性贡献不宜外推，而有效信贷需求偏弱使资产配置向投资及同业倾斜，则可考虑在投资与同业资产扩张中同步建立收益来源与久期的分散约束，以降低营收对单一非经常性收益的依赖；该约束能否奏效尚待检验。"
+- heading "ST · 优势 × 威胁" [level=3]
+- paragraph: 论点与证据不符 · 0 条
+- paragraph: 被引用的SWOT前提未通过终审，不能保留派生策略
+- heading "WT · 劣势 × 威胁" [level=3]
+- paragraph: 已有可审阅观点 · 1 条
+- generic "策略假设：若公司现阶段优先以营收修复加快风险化解、利润弹性释放靠后，而宏观与监管政策变动对经营影响较大，则可考虑将风险化解的资源投入与拨备节奏同政策环境变化挂钩，设置可调整的处置进度安排，以在政策冲击下保留利润缓冲；该挂钩安排的效果尚待检验。"
+- generic "补全未完成策略（调用 AI）"
+- generic "策略候选的审核与退回记录"
+- heading "来源与核验附录" [level=2]
+- generic "来源目录与全文提取状态"
+- generic "原始计算与证据记录"
+- paragraph: 基础报告阅读视图 idos-report-view/1 · 内容摘要 dc3266ccfba55da8bab1dbbfe963f492b437f81b4993cc41da2cea3e5862debc；经营研究另按所选版本保存与组合导出。
+- generic: 研究提示：估值取决于数据口径与预测假设，不构成买卖指令。金融机构优先检查 PB-ROE、RIM、DDM 等权益模型，通用企业 FCFF 不适用。AI 解读和模型模拟不能代替证据核验。
+- link "研究与升级中心 ↗":
+  - /url: /studio
+- button "AI 对话"

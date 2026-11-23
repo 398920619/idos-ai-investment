@@ -1,0 +1,24 @@
+         4614862 function calls (4613422 primitive calls) in 2.293 seconds
+
+   Ordered by: cumulative time
+   List reduced from 132 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    2.293    2.293 /Users/charming/Documents/GitHub/idos-ai-investment/IDOS审查报告/2026-11-02-报告生成性能优化验证/benchmark.py:16(stages)
+        1    0.051    0.051    2.161    2.161 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:181(source_cards)
+    29792    0.037    0.000    1.918    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:232(score)
+   486156    1.410    0.000    1.410    0.000 {method 'search' of 're.Pattern' objects}
+   156618    0.033    0.000    0.998    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:174(search)
+    59769    0.036    0.000    0.944    0.000 {built-in method builtins.sum}
+   595840    0.069    0.000    0.861    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:233(<genexpr>)
+   604472    0.119    0.000    0.844    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:228(matches)
+   604472    0.150    0.000    0.698    0.000 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/strategy_research.py:41(_matches_normalized)
+    10216    0.002    0.000    0.122    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:179(sub)
+    10216    0.118    0.000    0.118    0.000 {method 'sub' of 're.Pattern' objects}
+   169018    0.044    0.000    0.081    0.000 /Users/charming/.pyenv/versions/3.12.6/lib/python3.12/re/__init__.py:280(_compile)
+     2140    0.001    0.000    0.080    0.000 {built-in method builtins.any}
+       22    0.001    0.000    0.059    0.003 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/document_library.py:54(locate)
+       22    0.000    0.000    0.052    0.002 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/research_claims.py:24(continuous_quote)
+       42    0.000    0.000    0.051    0.001 /Users/charming/Documents/GitHub/idos-ai-investment/idos_app/backend/research_claims.py:29(<genexpr>)
+
+

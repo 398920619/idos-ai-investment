@@ -1,0 +1,19 @@
+{
+  "before_records": 4833,
+  "after_records": 4838,
+  "deleted": [],
+  "added": [
+    "e1ed833e0b45a2aa70f9ba2d3f05016d07ba295c3e00a29679997cfd14459b3a",
+    "93c8cef5096bb88e6bf8a4ff559c97ee017986a5cae3e4851393d1b44d4ca034",
+    "e163c4a260bcfc1a49abb23e7fc4d083349d83264aff2b36a7774104d347c9ed",
+    "0fb6f7ca49708180831a2d80c4a823006fc12fe2239224e5e34f0f12e4f15440",
+    "fb66ca93d5921a9607a58f18db39b22da2c49b74bca5b28885ba3cdea71df0d4"
+  ],
+  "added_types": {
+    "raw_evidence": 4,
+    "research_pack": 1
+  },
+  "additional_record_note": "期间另有601939实时底稿4条、研究快照1条生成；不是本轮隔离生成的报告，保留未回滚。",
+  "old_report_financial_records_changed": 0,
+  "refreshed_suggestions": 58
+}

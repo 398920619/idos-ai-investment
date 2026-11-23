@@ -8,6 +8,7 @@ from research_pack import get
 from research_report import build,SECTIONS
 
 BASE=Path(__file__).resolve().parents[1]/'upgrade'
+SOURCE_WORKERS=4
 OFFICIAL_PAGES={'MSFT':'https://www.microsoft.com/investor/', '00700':'https://www.tencent.com/investors/results/','09988':'https://www.alibabagroup.com/en-US/ir-financial-reports-financial-results','AAPL':'https://investor.apple.com/investor-relations/default.aspx','NVDA':'https://investor.nvidia.com/financial-info/financial-reports-and-sec-filings/default.aspx'}
 
 
@@ -101,7 +102,7 @@ def collect(stock):
     if web.info()['configured']:
         tasks['公开网页搜索']=lambda:web.search((stock.get('name') or stock['code'])+' 年报 管理层 经营 风险')['items']
     else:failures.append({'source':'公开网页搜索','reason':'未配置搜索密钥；仍执行独立新闻供应器采集'})
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=SOURCE_WORKERS) as pool:
         pending={name:pool.submit(fn) for name,fn in tasks.items()}
         for name,future in pending.items():
             try:
