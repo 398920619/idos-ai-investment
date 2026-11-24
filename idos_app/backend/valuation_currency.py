@@ -95,6 +95,9 @@ def convert_model(stock, item):
     if item.get('status')=='ok' and fx.get('status')=='converted':
         item['original_value']=item['value']
         item['value']=round(item['value']*fx['rate'],4)
+        if item.get('unfloored_value') is not None:
+            item['original_unfloored_value']=item['unfloored_value']
+            item['unfloored_value']=round(item['unfloored_value']*fx['rate'],4)
         if item.get('baseline_value') is not None:
             item['original_baseline_value']=item['baseline_value']
             item['baseline_value']=round(item['baseline_value']*fx['rate'],4)

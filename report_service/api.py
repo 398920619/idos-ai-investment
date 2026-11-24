@@ -1,4 +1,5 @@
 """Local-only HTTP boundary; deliberately independent of IDOS's database and models."""
+import hashlib
 import os
 from pathlib import Path
 from urllib.parse import urlparse
@@ -33,7 +34,10 @@ def cached_file(identity:str):
  result=service.fetch_result(identity)
  if result['file_state']!='complete_pdf':raise ValueError('该版本尚未确认为完整可读PDF，请打开原来源核对')
  file=service.root/(result['sha256']+'.pdf')
- if not file.exists() or digest(file.read_bytes())!=result['sha256']:raise ValueError('本地原文件缺失或指纹变化，请重新核对；不静默替换旧版')
+ if not file.exists():raise ValueError('本地原文件缺失或指纹变化，请重新核对；不静默替换旧版')
+ with file.open('rb') as stream:
+  actual=hashlib.file_digest(stream,'sha256').hexdigest()
+ if actual!=result['sha256']:raise ValueError('本地原文件缺失或指纹变化，请重新核对；不静默替换旧版')
  return FileResponse(file,media_type='application/pdf',filename='report-'+result['sha256'][:12]+'.pdf',headers={'Cache-Control':'private, no-store'})
 @app.get('/api/sources')
 def sources():

@@ -49,10 +49,11 @@ def solve(model, stock, assumptions, channel, category, calculate):
         result['fixed_ps'] = a['peer_ps']
         key, label = 'implied_revenue', '所需营业收入'
     elif model == 'EV/EBITDA':
-        value = (cap + s['net_debt'] + s.get('equity_bridge_adjustment', 0)) / a['peer_ev_ebitda']
+        bridge = s.get('equity_bridge_adjustment') or 0
+        value = (cap + s['net_debt'] + bridge) / a['peer_ev_ebitda']
         s['ebitda'] = value
         key, label = 'implied_ebitda', '所需 EBITDA'
-        result['equity_bridge_adjustment'] = s.get('equity_bridge_adjustment', 0)
+        result['equity_bridge_adjustment'] = bridge
         result['bridge_note'] = '未提供其他权益扣减时沿用正向模型的零假设，不代表已核验为零。'
     elif model == 'PEG':
         from equity_bridge import ordinary_income

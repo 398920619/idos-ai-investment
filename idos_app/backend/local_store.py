@@ -3,12 +3,15 @@ import json
 import hashlib
 import os
 import sqlite3
+import threading
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 DB = Path(os.environ.get('IDOS_RESEARCH_DB', Path(__file__).resolve().parents[1] / 'upgrade/cache/research.sqlite3'))
+_INITIALIZED_DBS = set()
+_INIT_LOCK = threading.Lock()
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -16,17 +19,30 @@ def now():
 @contextmanager
 def connection():
     DB.parent.mkdir(parents=True, exist_ok=True)
-    c = sqlite3.connect(DB, timeout=15)
+    db_path = Path(DB).resolve()
+    key = str(db_path)
+    c = sqlite3.connect(db_path, timeout=15)
     c.row_factory = sqlite3.Row
+    c.execute('PRAGMA busy_timeout=15000')
     c.execute('PRAGMA foreign_keys=ON')
-    c.executescript('''
-    CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,title TEXT NOT NULL,created_at TEXT,updated_at TEXT);
-    CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY,session_id TEXT REFERENCES sessions(id) ON DELETE CASCADE,payload TEXT NOT NULL,created_at TEXT);
-    CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT,updated_at TEXT);
-    CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,action TEXT,target TEXT,payload TEXT,created_at TEXT);
-    CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,payload TEXT);
-    CREATE TABLE IF NOT EXISTS forecast_requests(request_key TEXT PRIMARY KEY,request_hash TEXT NOT NULL,forecast_id TEXT NOT NULL,created_at TEXT);
-    ''')
+    if key not in _INITIALIZED_DBS or not db_path.exists():
+        with _INIT_LOCK:
+            if key not in _INITIALIZED_DBS or not db_path.exists():
+                try:
+                    c.execute('PRAGMA journal_mode=WAL')
+                except sqlite3.OperationalError:
+                    pass
+                c.executescript('''
+                CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,title TEXT NOT NULL,created_at TEXT,updated_at TEXT);
+                CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY,session_id TEXT REFERENCES sessions(id) ON DELETE CASCADE,payload TEXT NOT NULL,created_at TEXT);
+                CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT,updated_at TEXT);
+                CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,action TEXT,target TEXT,payload TEXT,created_at TEXT);
+                CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,payload TEXT);
+                CREATE TABLE IF NOT EXISTS forecast_requests(request_key TEXT PRIMARY KEY,request_hash TEXT NOT NULL,forecast_id TEXT NOT NULL,created_at TEXT);
+                CREATE INDEX IF NOT EXISTS idx_records_kind_created ON records(kind, created_at DESC);
+                CREATE INDEX IF NOT EXISTS idx_turns_session_created ON turns(session_id, created_at, id);
+                ''')
+                _INITIALIZED_DBS.add(key)
     try:
         yield c
         c.commit()
@@ -76,6 +92,16 @@ def save_turn(sid,p):
 def records(kind):
     with connection() as c:
         return [{**dict(r),'payload':json.loads(r['payload'])} for r in c.execute('SELECT * FROM records WHERE kind=? ORDER BY created_at DESC',(kind,))]
+
+def get_record(kind,rid):
+    with connection() as c:
+        r=c.execute('SELECT * FROM records WHERE kind=? AND id=?',(kind,rid)).fetchone()
+        return {**dict(r),'payload':json.loads(r['payload'])} if r else None
+
+def latest_record(kind):
+    with connection() as c:
+        r=c.execute('SELECT * FROM records WHERE kind=? ORDER BY created_at DESC LIMIT 1',(kind,)).fetchone()
+        return {**dict(r),'payload':json.loads(r['payload'])} if r else None
 
 def add_record(kind,payload,rid=None):
     rid=rid or uuid.uuid4().hex

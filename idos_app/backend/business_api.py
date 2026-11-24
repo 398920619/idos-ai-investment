@@ -101,9 +101,9 @@ def history(code: str = ''):
 def get_version(rid):
     if not re.fullmatch(r'[a-f0-9]{32}', rid):
         raise ValueError('商业研究版本ID无效')
-    for row in local_store.records('business_research'):
-        if row['id'] == rid:
-            return {'id': rid, 'model': row['payload'], 'payload': row['payload'], 'ai_called': False}
+    row = local_store.get_record('business_research', rid)
+    if row:
+        return {'id': rid, 'model': row['payload'], 'payload': row['payload'], 'ai_called': False}
     raise LookupError('商业研究版本不存在')
 
 

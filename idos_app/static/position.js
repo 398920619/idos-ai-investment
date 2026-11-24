@@ -63,7 +63,7 @@ function renderKellyPanel(result){
       for(const row of sizing.sensitivity)out.append(make("p",`${row.label} → 情景仓位 ${row.position_pct.toFixed(2)}%（胜率 ${(row.win_probability*100).toFixed(1)}%，亏损幅度 ${(row.loss*100).toFixed(1)}%）`,"msg"));
       out.append(make("p","依据："+input.basis,"msg"));
       for(const warning of sizing.warnings)out.append(make("p","· "+warning,"msg"));
-      const link=make("a","凯利对数增长推导参考 ↗");link.href=sizing.source;link.target="_blank";link.rel="noopener";out.append(link);
+      const link=make("a","凯利对数增长推导参考 ↗");if(/^https?:\/\//i.test(String(sizing.source||""))){link.href=sizing.source;link.target="_blank";link.rel="noopener noreferrer";out.append(link);}
     }catch(error){if(request===KELLY_REVISION&&CURRENT===snapshot)out.replaceChildren(make("p",error.message,"msg err"));}
   };
 }

@@ -76,11 +76,21 @@ def advanced_value(model, s, a):
             pv=flow/(1+r)**year;total+=pv;detail.append({'year':year,'fcff':flow,'pv':pv,'source':row['source']})
         if flow<=0:raise ValueError('终期必须有正的规范FCFF，不能用负终值伪装稳定经营')
         terminal=flow*(1+g)/(r-g)/(1+r)**len(path)
-        future=p('future_shares',shares)
+        future=p('future_shares',.000001)
         bridge=other_claims
-        value=(total+terminal-st('net_debt')-bridge)/future
-        formula='逐年FCFF现值 + 终值现值 − 当前净债务，除以明确的摊薄股数；融资可得性与稀释为用户假设。亏损不自动禁止DCF。'
-        detail={'years':detail,'terminal_pv':terminal,'net_debt':s.get('net_debt'),'diluted_shares':future,'funding_basis':a['funding_basis']}
+        burn_pv=sum(-row['pv'] for row in detail if row['pv']<0)
+        if a.get('equity_issuance_pv') is not None:
+            issuance_pv=p('equity_issuance_pv',0)
+        elif future>shares and burn_pv>0:
+            # Per Damodaran post-money dilution: when early negative FCFF is funded by
+            # issuing new shares (future_shares > shares), equity-issuance proceeds offset
+            # early cash burn before dividing post-money equity by diluted shares.
+            issuance_pv=burn_pv
+        else:
+            issuance_pv=0
+        value=(total+terminal+issuance_pv-st('net_debt')-bridge)/future
+        formula='(逐年FCFF现值 + 终值现值 + 增发融资覆盖现金消耗现值 − 当前净债务 − 其他权益扣减) / 目标股数；支持股权摊薄或回购假设，避免对股权融资覆盖的前期负现金流重复扣减。'
+        detail={'years':detail,'terminal_pv':terminal,'equity_issuance_pv':issuance_pv,'net_debt':s.get('net_debt'),'diluted_shares':future,'funding_basis':a['funding_basis']}
     elif model in ("Forward PE", "Forward PEG", "终值倒推"):
         n, r = p("forward_years", 1, 15), p("cost_equity", .001, 1)
         if n != int(n): raise ValueError("前瞻年数必须为整数")
@@ -209,7 +219,7 @@ def evidence(s, a, model):
 def shifted(s, a, z):
     """One common stress factor, NOT independent calibrated risk factors."""
     s, a = copy.deepcopy(s), copy.deepcopy(a)
-    scale = max(0, 1+.2*z)
+    scale = max(.05, 1+.2*z)
     for k in ("peer_pe", "peer_ps", "peer_pb", "peer_ev_ebitda", "peer_ev_sales", "target_peg", "forward_profit", "terminal_market", "realizable_assets", "fcff"):
         if a.get(k) is not None: a[k] = max(.00000001, num(a[k], k)*scale)
     for k in ("net_income", "revenue", "ebitda", "fcf", "fcff", "fcff_estimate", "dps"):
@@ -217,14 +227,16 @@ def shifted(s, a, z):
     for row in a.get('fcff_path',[]) or []:
         if isinstance(row,dict) and row.get('fcff') is not None:
             flow=num(row['fcff'],'FCFF')
-            row['fcff']=flow*(scale if flow>=0 else max(0,1-.2*z))
+            row['fcff']=flow*(scale if flow>=0 else max(.05,1-.2*z))
     for k in ("wacc", "cost_equity"):
         if a.get(k) is not None: a[k] = min(1, max(.001, num(a[k], k)-.01*z))
     for k in ("growth", "sustainable_roe", "terminal_roe"):
         if a.get(k) is not None: a[k] = min(1, max(-.5, num(a[k], k)+.02*z))
     for part in a.get("segments", []):
         try:
-            part["amount"] = num(part.get("amount"), "分部EBITDA", 0)*scale
+            # Reported ADJUSTED_EBITA must stay anchored to disclosed figures; stress multiple only.
+            if not (part.get("metric") == "ADJUSTED_EBITA" and part.get("amount_basis") != "forecast"):
+                part["amount"] = num(part.get("amount"), "分部EBITDA", 0)*scale
             part["multiple"] = num(part.get("multiple"), "分部倍数", .001)*max(.01, scale)
         except ValueError:
             pass

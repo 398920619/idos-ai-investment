@@ -50,11 +50,11 @@ def simulate(stock, assumptions=None, channel=None, runs=1000, seed=20260928, di
     rng=random.Random(seed);values=[]
     for _ in range(runs):
         aa=dict(a)
-        for key,sd in [('growth',.02),('sustainable_roe',.02),('wacc',.01),('cost_equity',.01),('peer_pe',a.get('peer_pe',20)*.1)]:
-            if key in aa:aa[key]+=rng.gauss(0,sd)*dispersion
+        for key,sd in [('growth',.02),('sustainable_roe',.02),('wacc',.01),('cost_equity',.01),('peer_pe',(a.get('peer_pe') or 20)*.1)]:
+            if aa.get(key) is not None:aa[key]+=rng.gauss(0,sd)*dispersion
         for key in {'PS':['peer_ps'],'PB':['peer_pb'],'PEG':['target_peg','earnings_growth'],
                     'EV/EBITDA':['peer_ev_ebitda']}.get(preferred['model'],[]):
-            if key in aa:aa[key]+=rng.gauss(0,abs(a[key])*.1)*dispersion
+            if aa.get(key) is not None:aa[key]+=rng.gauss(0,abs(a[key])*.1)*dispersion
         item=evaluate_base(s,aa,channel,locked_route=(base['category'],[preferred['model']]))['models'][0]
         if item['status']=='ok':values.append(item['value'])
     out['simulation']={'runs':runs,'valid':len(values),'invalid':runs-len(values),'seed':seed,'dispersion':dispersion}

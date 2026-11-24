@@ -1,9 +1,12 @@
 import json
+import sys
 import unittest
 from datetime import date
+from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])]
 import a_share_disclosures as filings
 
 

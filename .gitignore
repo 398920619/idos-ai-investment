@@ -10,8 +10,14 @@ idos_app/backend/.workbuddy/
 
 # ===== 数据库（含用户录入/会话/采集数据） =====
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 
 # ===== Python 缓存 =====
 __pycache__/
@@ -22,10 +28,16 @@ __pycache__/
 *.log
 
 # ===== 截图与临时调试产物 =====
+.DS_Store
 idos_app/screenshots/
 _probe.py
 _probe2.py
 _test_report.pdf
+_*.json
+docx_*.txt
+extract_err.txt
+extracted_docs.txt
+new_docs_extract.txt
 
 # ===== 文档抽取测试大文件（非核心代码） =====
 docx_images/

@@ -93,9 +93,9 @@ async def generate_macro_report(request:Request):
 @router.get('/api/economy/report/latest')
 def latest_macro_report():
     import local_store
-    records=local_store.records('macro_report')
-    if not records:raise HTTPException(404,detail='尚无已保存的宏观报告')
-    return records[0]['payload']
+    row=local_store.latest_record('macro_report')
+    if not row:raise HTTPException(404,detail='尚无已保存的宏观报告')
+    return row['payload']
 
 
 def legacy_valuation(data, override=None, industry_overrides=None):

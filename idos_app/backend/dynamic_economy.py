@@ -648,11 +648,25 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
     """
     snap = fetch_macro()
     clock_cn = clock_position(snap, "CN")
-    phase = clock_cn["phase"]
+    baseline_phase = clock_cn["phase"]
     if preset and preset in PRESETS:
         p = PRESETS[preset]
         gdp_delta, cpi_delta = p["gdp_delta"], p["cpi_delta"]
         rate_bp, fx_pct = p["rate_bp"], p["fx_pct"]
+    if gdp_delta < 0 and cpi_delta > 0:
+        phase = "滞胀"
+    elif gdp_delta > 0 and cpi_delta > 0:
+        phase = "过热"
+    elif gdp_delta > 0 and cpi_delta <= 0:
+        phase = "复苏"
+    elif gdp_delta < 0 and cpi_delta <= 0:
+        phase = "衰退"
+    elif cpi_delta > 0:
+        phase = "滞胀" if baseline_phase in ("衰退", "滞胀") else "过热"
+    elif cpi_delta < 0:
+        phase = "衰退" if baseline_phase in ("衰退", "滞胀") else "复苏"
+    else:
+        phase = baseline_phase
     impacts = industry_impacts(gdp_delta, cpi_delta, rate_bp, fx_pct, phase)
     winners = [r["industry"] for r in impacts[:3]]
     losers = [r["industry"] for r in impacts[-3:]][::-1]
@@ -660,6 +674,7 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
         "preset": preset,
         "inputs": {"gdp_delta": gdp_delta, "cpi_delta": cpi_delta,
                    "rate_bp": rate_bp, "fx_pct": fx_pct},
+        "baseline_phase": baseline_phase,
         "phase": phase,
         "phase_label":{"复苏":"增长升／通胀降","过热":"增长升／通胀升","滞胀":"增长降／通胀升","衰退":"增长降／通胀降"}.get(phase,phase), "phase_weights": _phase_weights(phase),
         "industry_impacts": impacts,
@@ -694,13 +709,14 @@ def run_scenario(gdp_delta=0.0, cpi_delta=0.0, rate_bp=0, fx_pct=0.0,
                     "fx": round(b["fx"] * w["fx"] * fx_pct, 2),
                 }
                 impact = round(sum(contrib.values()), 2)
+                wacc_delta = round(rate_bp / 100 * 0.4, 2)  # 折现率联动（利率上行抬升 WACC，久期近似）
                 res["stock"] = {
                     "name": name, "sector": sector, "matched": key,
                     "betas": b, "contribution": contrib,
                     "impact_pct": impact,
-                    "wacc_delta_pp": round(-rate_bp / 100 * 0.4, 2),  # 折现率联动（久期近似）
+                    "wacc_delta_pp": wacc_delta,
                     "interpret": "情景下未来12个月预期超额收益约 %+.1fpp（行业β口径）；"
-                                 "折现率联动约 %+.2fpp，估值端与盈利端叠加观察" % (impact, -rate_bp / 100 * 0.4),
+                                 "折现率联动约 %+.2fpp，估值端与盈利端叠加观察" % (impact, wacc_delta),
                 }
         except Exception as e:
             logger.warning("stock mapping fail: %s", e)

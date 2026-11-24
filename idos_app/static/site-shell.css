@@ -8,7 +8,7 @@
   --idos-control-border: #8192ad;
   --idos-pale: #edf2fc;
 }
-body.idos-readable { color: var(--idos-ink); }
+body.idos-readable { color: var(--idos-ink); padding-bottom: 84px; }
 .idos-readable .idos-shell-header { background: #fff; border-bottom: 1px solid #dce4f1; }
 .idos-readable .idos-shell-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
 .idos-readable .idos-site-nav {

@@ -9,7 +9,7 @@
   ]});
   const allowed=new Set('P BR STRONG EM DEL CODE PRE BLOCKQUOTE UL OL LI H1 H2 H3 H4 H5 H6 HR TABLE THEAD TBODY TR TH TD A SPAN'.split(' '));
   window.renderChatMarkdown=(root,text)=>{
-    const parsed=new DOMParser().parseFromString(parser.parse(String(text)), 'text/html');
+    const parsed=new DOMParser().parseFromString(parser.parse(String(text??'')), 'text/html');
     function clean(source){
       if(source.nodeType===3)return document.createTextNode(source.textContent);
       if(source.nodeType!==1)return document.createTextNode('');
@@ -21,7 +21,8 @@
       }
       if(['TH','TD'].includes(source.tagName)&&['left','right','center'].includes(source.style.textAlign))out.style.textAlign=source.style.textAlign;
       if(source.tagName==='SPAN'&&source.className==='idos-math'){
-        try{katex.render(decodeURIComponent(source.getAttribute('data-math')||''),out,{displayMode:source.getAttribute('data-display')==='true',throwOnError:false,trust:false,maxExpand:1000,maxSize:20,strict:'ignore'});}catch(_){out.textContent='公式：'+source.textContent;}
+        const rawMath=decodeURIComponent(source.getAttribute('data-math')||'');
+        try{if(typeof katex==='undefined')throw new Error('katex unavailable');katex.render(rawMath,out,{displayMode:source.getAttribute('data-display')==='true',throwOnError:false,trust:false,maxExpand:1000,maxSize:20,strict:'ignore'});}catch(_){out.textContent=rawMath?'公式：'+rawMath:'公式';}
       }else for(const child of source.childNodes)out.append(clean(child));
       return out;
     }

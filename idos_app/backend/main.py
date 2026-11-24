@@ -76,14 +76,30 @@ app.include_router(macro_outlook.router)
 
 APP_BUILD='20261029-draft-flow-40'
 
+_VERSION_CACHE = {'key': None, 'revision': None}
+
 @app.get('/api/app-version')
 def app_version():
     import hashlib
-    root=Path(__file__).resolve().parents[1];h=hashlib.sha256()
-    for name in ('static/index.html','static/app.js','static/expert-view.js','static/macro-view.js','static/macro-dashboard.js','static/economy.html','static/economy-page.js','static/economy.css','static/styles.css','static/business-view.js','static/business.css','static/report-charts.js','static/report-charts.css','static/macro-charts.css','static/report-workspace.js','static/report-workspace.css','static/report-route.js','static/company-macro.js','static/chat-context.js','static/site-shell.js','static/site-shell.css','static/valuation-editor.js','static/valuation-progress.js','static/valuation-progress.css','static/research-review.js','static/filing-updates.js','static/integration.js','static/research-review.css','static/valuation-editor.css','static/display-format.js','static/historical-view.js','static/analysis-experience.css','static/reports.html','static/reports.js','static/policy.html','static/policy.js','static/studio.html','static/studio.js','upgrade/index.html','upgrade/app.js'):
-        file=root/name
-        if file.is_file():h.update(name.encode());h.update(file.read_bytes())
-    return JSONResponse({'build':APP_BUILD,'revision':h.hexdigest(),'label':'图形化公司研究与中美经济趋势'},headers={'Cache-Control':'no-store'})
+    root = Path(__file__).resolve().parents[1]
+    tracked = []
+    for folder in ('static', 'upgrade'):
+        base = root / folder
+        if not base.is_dir():
+            continue
+        for file in sorted(base.iterdir()):
+            if file.is_file() and file.suffix in ('.html', '.js', '.css'):
+                stat = file.stat()
+                tracked.append((folder + '/' + file.name, file, stat.st_mtime_ns, stat.st_size))
+    cache_key = tuple((name, mt, sz) for name, _, mt, sz in tracked)
+    if _VERSION_CACHE['key'] != cache_key:
+        h = hashlib.sha256()
+        for name, file, _, _ in tracked:
+            h.update(name.encode())
+            h.update(file.read_bytes())
+        _VERSION_CACHE['key'] = cache_key
+        _VERSION_CACHE['revision'] = h.hexdigest()
+    return JSONResponse({'build': APP_BUILD, 'revision': _VERSION_CACHE['revision'], 'label': '图形化公司研究与中美经济趋势'}, headers={'Cache-Control': 'no-store'})
 
 @app.middleware('http')
 async def fresh_pages(request,call_next):

@@ -1,4 +1,4 @@
-function escapeHtml(value){const e=document.createElement("span");e.textContent=String(value??"");return e.innerHTML;}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* IDOS 投资决策助手 - 前端逻辑（离线可用，ECharts 本地） */
 const API = "";
 let TOKEN = localStorage.getItem("idos_token") || "";
@@ -29,16 +29,16 @@ let VALUATION_EDITOR = null;
 let ANALYSIS_CLOCK = null;
 const ANALYSIS_PENDING = new Map();
 const STEPS = [
-  {label:"① 概览审计", tip:"先看当前结果，再核对数据与财务质量"},
-  {label:"② 估值分布", tip:"检查参数与蒙特卡洛分位"},
-  {label:"③ 压力生存", tip:"反向推演失败路径与行动触发"},
-  {label:"④ 行业认知", tip:"能力圈映射与认知护照"},
-  {label:"⑤ 专家辩论", tip:"多角度观点、分歧与待核验结论"},
-  {label:"⑥ 研究复盘", tip:"市场环境、研究记录与复盘"},
-  {label:"⑦ IDOS 报告", tip:"八个关键问题、经营模型、证据与版本"},
-  {label:"⑧ 独立专家研究", tip:"共享证据的多维研究，流派观点不代表真人评价"},
-  {label:"⑨ 宏观关联", tip:"查看本公司需要核验的宏观问题；完整预测统一在经济预测栏目"},
-  {label:"⑩ 数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"}
+  {label:"概览审计", tip:"先看当前结果，再核对数据与财务质量"},
+  {label:"估值分布", tip:"检查参数与蒙特卡洛分位"},
+  {label:"压力生存", tip:"反向推演失败路径与行动触发"},
+  {label:"行业认知", tip:"能力圈映射与认知护照"},
+  {label:"专家辩论", tip:"多角度观点、分歧与待核验结论"},
+  {label:"研究复盘", tip:"市场环境、研究记录与复盘"},
+  {label:"IDOS 报告", tip:"八个关键问题、经营模型、证据与版本"},
+  {label:"独立专家研究", tip:"共享证据的多维研究，流派观点不代表真人评价"},
+  {label:"宏观关联", tip:"查看本公司需要核验的宏观问题；完整预测统一在经济预测栏目"},
+  {label:"数据记录", tip:"新闻/研报自动采集 + 一手观察与指标手动录入，积累可核对证据链"}
 ];
 
 /* ---------------- 工具 ---------------- */
@@ -593,7 +593,7 @@ async function runRecompute(){
     el('reportSrc').textContent = '待重新生成';
     renderValuation(CURRENT);
     el("recomputeResult").innerHTML = "<span class='msg ok'>✓ 已按新参数重算估值与分布图</span>";
-  }catch(e){ if(!isCurrent()) return; el("recomputeResult").innerHTML = `<span class='msg err'>${e.message}</span>`; }
+  }catch(e){ if(!isCurrent()) return; el("recomputeResult").innerHTML = `<span class='msg err'>${escapeHtml(e.message)}</span>`; }
 }
 function resetParams(){ if(CURRENT){ renderValuation(CURRENT); el("recomputeResult").innerHTML=""; } }
 
@@ -611,13 +611,13 @@ function renderDecisionMap(r){
   const zc=m.zone==='green'?'opt':m.zone==='red'?'pes':'neu';
   el("decisionMap").innerHTML=`
     <div class="card">
-      <div class="decision-banner ${zc}">${m.zone_cn}　|　${m.action}</div>
+      <div class="decision-banner ${zc}">${escapeHtml(m.zone_cn)}　|　${escapeHtml(m.action)}</div>
       <div class="grid cols-3" style="margin-top:12px">
         <div class="scenario-card pes"><div class="name">模拟 P10</div><div class="price">${fmt(m.buy_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 非独立情景预测</div></div>
-        <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(r.data.price)}</div><div class="name">${r.data.currency||''}</div></div>
+        <div class="scenario-card neu"><div class="name">当前价</div><div class="price">${fmt(r.data.price)}</div><div class="name">${escapeHtml(r.data.currency||'')}</div></div>
         <div class="scenario-card opt"><div class="name">模拟 P90</div><div class="price">${fmt(m.sell_line)}</div><div class="name">${escapeHtml(comparison.currency)} · 非独立情景预测</div></div>
       </div>
-      <p class="msg">仓位：<b>${m.suggested_position_pct==null?"待填写下方凯利假设":fmt(m.suggested_position_pct,2)+"%（未校准情景）"}</b>　再平衡：${m.rebalance_rule}</p>
+      <p class="msg">仓位：<b>${m.suggested_position_pct==null?"待填写下方凯利假设":fmt(m.suggested_position_pct,2)+"%（未校准情景）"}</b>　再平衡：${escapeHtml(m.rebalance_rule)}</p>
     </div>`;
 }
 
@@ -627,8 +627,8 @@ function renderSurvival(r){
   if(!s||!s.available){ el("survivalSection").classList.add("hidden"); el("survival").innerHTML=""; return; }
   el("survivalSection").classList.remove("hidden");
   const tl=(s.timeline||[]).map(t=>`
-    <tr><td>第 ${t.month} 月</td><td>${t.trigger}</td><td>${t.chain}</td><td>${t.valuation_effect}</td><td>${t.cumulative_drop_pct}% / ${fmt(t.projected_value)}</td></tr>`).join("");
-  const cb=(s.circuit_breakers||[]).map(c=>`<li class="vwarn">${c}</li>`).join("");
+    <tr><td>第 ${escapeHtml(t.month)} 月</td><td>${escapeHtml(t.trigger)}</td><td>${escapeHtml(t.chain)}</td><td>${escapeHtml(t.valuation_effect)}</td><td>${escapeHtml(t.cumulative_drop_pct)}% / ${fmt(t.projected_value)}</td></tr>`).join("");
+  const cb=(s.circuit_breakers||[]).map(c=>`<li class="vwarn">${escapeHtml(c)}</li>`).join("");
   el("survival").innerHTML=`
     <div class="card">
       <p class="msg">${escapeHtml(s.summary)}　${s.base_kind==='quote'?'基线现价':'基线估值'} ${fmt(s.base_value)} ${escapeHtml(s.currency||r.valuation?.currency||'币种待核验')}</p>
@@ -899,8 +899,8 @@ function startQuiz(){
   el("quizIndustry").textContent = q.industry||"";
   let html="";
   q.questions.forEach((item,idx)=>{
-    const opts = item.options.map((o,oi)=>`<label class="quiz-opt"><input type="radio" name="q${item.id}" value="${oi}"/> ${o}</label>`).join("");
-    html+=`<div class="quiz-q"><div class="q-text">${idx+1}. ${item.q} <span class="tag" style="font-size:10px">${item.dim}</span></div><div class="quiz-opts">${opts}</div></div>`;
+    const opts = item.options.map((o,oi)=>`<label class="quiz-opt"><input type="radio" name="q${escapeHtml(item.id)}" value="${oi}"/> ${escapeHtml(o)}</label>`).join("");
+    html+=`<div class="quiz-q"><div class="q-text">${idx+1}. ${escapeHtml(item.q)} <span class="tag" style="font-size:10px">${escapeHtml(item.dim)}</span></div><div class="quiz-opts">${opts}</div></div>`;
   });
   el("quizBody").innerHTML=html;
   el("quizResult").innerHTML="";
@@ -921,15 +921,15 @@ async function gradeQuiz(){
     if(!resp.ok) throw new Error("评分失败");
     const g=await resp.json();
     const radar=g.radar||{};
-    const radarHtml=Object.keys(radar).map(d=>`<span class="chip">${d} ${radar[d].toFixed(0)}%</span>`).join("");
+    const radarHtml=Object.keys(radar).map(d=>`<span class="chip">${escapeHtml(d)} ${Number(radar[d]||0).toFixed(0)}%</span>`).join("");
     el("quizResult").innerHTML=`<div class="quiz-grade ${g.blocked_below_60?'grade-block':'grade-pass'}">
-      <div class="price" style="font-size:20px">准确度 ${g.accuracy_pct}%　能力圈评分 ${g.ability_circle_score}/10</div>
-      <p>弱项维度：${g.weak_dims&&g.weak_dims.length?g.weak_dims.join('、'):'无'}　测验分数不能直接推导仓位</p>
+      <div class="price" style="font-size:20px">准确度 ${escapeHtml(g.accuracy_pct)}%　能力圈评分 ${escapeHtml(g.ability_circle_score)}/10</div>
+      <p>弱项维度：${g.weak_dims&&g.weak_dims.length?g.weak_dims.map(escapeHtml).join('、'):'无'}　测验分数不能直接推导仓位</p>
       <p>维度雷达：${radarHtml}</p>
-      <p>${g.note||''}</p>
+      <p>${escapeHtml(g.note||'')}</p>
       ${g.blocked_below_60?'<p class="msg err">⛔ 能力圈拦截：分数低于 60，建议先补课再深入该行业。</p>':''}
     </div>`;
-  }catch(e){ el("quizResult").innerHTML=`<p class='msg err'>错误：${e.message}</p>`; }
+  }catch(e){ el("quizResult").innerHTML=`<p class='msg err'>错误：${escapeHtml(e.message)}</p>`; }
 }
 
 /* ---------------- ⑩ 数据记录中心 ---------------- */
@@ -1174,15 +1174,15 @@ function renderDebate(r){
   let grid="";
   (p.roles||[]).forEach(role=>{
     const sb = role.stance==='看涨'?'<span class="badge red">看涨</span>': role.stance==='看空'?'<span class="badge green">看空</span>': role.stance==='风控'?'<span class="badge gray">风控</span>':'<span class="badge gray">中性</span>';
-    grid+=`<div class="role-card"><div class="role-name">${role.name}</div><div class="stance">${sb}</div><div class="arg markdown">${mdToHtml(role.argument)}</div></div>`;
+    grid+=`<div class="role-card"><div class="role-name">${escapeHtml(role.name)}</div><div class="stance">${sb}</div><div class="arg markdown">${mdToHtml(role.argument)}</div></div>`;
   });
   el("debate").innerHTML = grid;
 
   const arb = p.arbitrator||{};
   const cd = arb.consensus_distribution||{};
-  const bull = cd.bullish_pct!=null?cd.bullish_pct:0;
-  const bear = cd.bearish_pct!=null?cd.bearish_pct:0;
-  const diverg = (arb.key_divergences||[]).map(d=>`<li>${d}</li>`).join("") || "<li>—</li>";
+  const bull = Math.max(0, Math.min(100, Number(cd.bullish_pct)||0));
+  const bear = Math.max(0, Math.min(100, Number(cd.bearish_pct)||0));
+  const diverg = (arb.key_divergences||[]).map(d=>`<li>${escapeHtml(d)}</li>`).join("") || "<li>—</li>";
   el("arbitrator").innerHTML = `
     <div class="markdown">${mdToHtml(arb.summary)}</div>
     <div class="consensus-dist">
@@ -1197,7 +1197,7 @@ function renderDebate(r){
     <div class="wv-row"><span class="wv-label">看涨</span><div class="wv-bar"><div class="wv-fill bull" style="width:${(wv.bullish||0)/maxv*100}%"></div></div><b>${fmt(wv.bullish,2)}</b></div>
     <div class="wv-row"><span class="wv-label">看空</span><div class="wv-bar"><div class="wv-fill bear" style="width:${(wv.bearish||0)/maxv*100}%"></div></div><b>${fmt(wv.bearish,2)}</b></div>
     <div class="wv-row"><span class="wv-label">中性/风控</span><div class="wv-bar"><div class="wv-fill neu" style="width:${(wv.neutral||0)/maxv*100}%"></div></div><b>${fmt(wv.neutral,2)}</b></div>
-    <p class="msg">${wv.note||''}</p>`;
+    <p class="msg">${escapeHtml(wv.note||'')}</p>`;
 }
 
 /* ---------------- 研究跟踪与复盘 ---------------- */
@@ -1211,21 +1211,21 @@ function renderLearning(r){
   const reg = L.regime||{};
   const boost = reg.leverage_risk_boost ? ` <span class="badge red">⚠ 高杠杆风险权重上调</span>` : '';
   const strat = L.recommended_strategy;
-  const stratHtml = strat ? `<div class="scenario-card neu"><div class="name">当前 Regime 推荐策略</div><div class="price" style="font-size:16px">${strat.name}</div><div class="name">人工反馈命中 ${strat.win_rate==null?"未结算":(strat.win_rate*100).toFixed(0)+"%"} · 结算 ${strat.settled_count||0} · 展示 ${strat.use_count} 次</div></div>` : `<p class="msg">无推荐策略。</p>`;
+  const stratHtml = strat ? `<div class="scenario-card neu"><div class="name">当前 Regime 推荐策略</div><div class="price" style="font-size:16px">${escapeHtml(strat.name)}</div><div class="name">人工反馈命中 ${strat.win_rate==null?"未结算":(strat.win_rate*100).toFixed(0)+"%"} · 结算 ${escapeHtml(strat.settled_count||0)} · 展示 ${escapeHtml(strat.use_count)} 次</div></div>` : `<p class="msg">无推荐策略。</p>`;
   const alerts = (L.threshold_alerts||[]).map(a=>{
     const cls = a.level==='danger'?'vwarn':a.level==='warn'?'vwarn':'vok';
-    return `<li class="${cls}"><b>${a.metric}</b>：${a.msg}</li>`;
+    return `<li class="${cls}"><b>${escapeHtml(a.metric)}</b>：${escapeHtml(a.msg)}</li>`;
   }).join("") || '<li class="vok">当前未触发核心预警阈值。</li>';
-  const strRows = (L.strategies||[]).map(s=>`<tr><td>${s.name}</td><td>${s.regime_tag}</td><td>${s.win_rate==null?"未结算":(s.win_rate*100).toFixed(0)+"%"}</td><td>${s.use_count}</td></tr>`).join("");
+  const strRows = (L.strategies||[]).map(s=>`<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.regime_tag)}</td><td>${s.win_rate==null?"未结算":(s.win_rate*100).toFixed(0)+"%"}</td><td>${escapeHtml(s.use_count)}</td></tr>`).join("");
   const qc = L.quarterly_recompute||{};
   const diff = qc.diff;
-  const diffHtml = diff ? `P50 ${fmt(diff.prev_p50)} → ${fmt(diff.cur_p50)}（${diff.p50_change_pct>0?'+':''}${diff.p50_change_pct}%）` : '首次分析，暂无历史快照可对比。';
+  const diffHtml = diff ? `P50 ${fmt(diff.prev_p50)} → ${fmt(diff.cur_p50)}（${diff.p50_change_pct>0?'+':''}${escapeHtml(diff.p50_change_pct)}%）` : '首次分析，暂无历史快照可对比。';
   const fs = L.feedback_stats||{};
   el("learning").innerHTML = `
     <div class="card">
       <div class="kpis">
-        <div class="kpi"><div class="label">宏观 Regime</div><div class="val" style="font-size:15px">${reg.label||'—'}${boost}</div></div>
-        <div class="kpi"><div class="label">Regime 风险备注</div><div class="val" style="font-size:12px;font-weight:600">${reg.risk_note||'—'}</div></div>
+        <div class="kpi"><div class="label">宏观 Regime</div><div class="val" style="font-size:15px">${escapeHtml(reg.label||'—')}${boost}</div></div>
+        <div class="kpi"><div class="label">Regime 风险备注</div><div class="val" style="font-size:12px;font-weight:600">${escapeHtml(reg.risk_note||'—')}</div></div>
       </div>
       <p class="msg">${stratHtml}</p>
       <div class="grid cols-2" style="margin-top:6px">
@@ -1234,9 +1234,9 @@ function renderLearning(r){
       </div>
       <div class="grid cols-2" style="margin-top:12px">
         <div class="scenario-card neu"><div class="name">季度重算对比</div><div class="price" style="font-size:14px">${diffHtml}</div></div>
-        <div class="scenario-card neu"><div class="name">决策反馈统计</div><div class="price" style="font-size:14px">样本 ${fs.total||0} · 标签一致率 ${fs.win_rate!=null?(fs.win_rate*100).toFixed(0)+'%':'—'} · 均收益 ${fs.avg_pnl!=null?fmt(fs.avg_pnl,1)+'%':'—'}</div></div>
+        <div class="scenario-card neu"><div class="name">决策反馈统计</div><div class="price" style="font-size:14px">样本 ${escapeHtml(fs.total||0)} · 标签一致率 ${fs.win_rate!=null?(fs.win_rate*100).toFixed(0)+'%':'—'} · 均收益 ${fs.avg_pnl!=null?fmt(fs.avg_pnl,1)+'%':'—'}</div></div>
       </div>
-      <p class="msg">${qc.note||''}</p>
+      <p class="msg">${escapeHtml(qc.note||'')}</p>
     </div>`;
 }
 
@@ -1350,7 +1350,7 @@ async function downloadPdf(){
     const a=document.createElement("a");
     a.href=url; a.download=`IDOS_${downloadCode}${selected?'_'+selected.version.slice(0,12):''}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
     toast("PDF 已生成并开始下载");
   }catch(e){ toast("错误："+e.message); }
   finally{ btn.textContent=old; btn.disabled=false; }
@@ -1359,7 +1359,13 @@ async function downloadPdf(){
 async function loadSamples(){
   try{
     const r=await fetch(API+"/api/samples"); const j=await r.json();
-    el("samples").innerHTML = j.samples.map(s=>`<span class="sample-chip" onclick="el('codeInput').value='${s.code}'">${s.name} ${s.code}</span>`).join("");
+    const box=el("samples"); box.replaceChildren();
+    for(const s of (j.samples||[])){
+      const chip=document.createElement("span"); chip.className="sample-chip";
+      chip.textContent=`${s.name||""} ${s.code||""}`.trim();
+      chip.addEventListener("click",()=>{ el("codeInput").value=String(s.code||""); });
+      box.append(chip);
+    }
   }catch(e){}
 }
 
@@ -1395,10 +1401,12 @@ async function submitAuth(){
   const u=el("authUser").value.trim(), p=el("authPwd").value;
   if(!u||!p){ el("authMsg").className="msg err"; el("authMsg").textContent="请输入用户名与密码"; return; }
   const fd=new FormData(); fd.append("username",u); fd.append("password",p);
-  const resp=await fetch(API+"/api/auth/"+tab,{method:"POST",body:fd});
-  const j=await resp.json();
-  if(j.ok){ TOKEN=j.token; localStorage.setItem("idos_token",TOKEN); el("authMsg").className="msg ok"; el("authMsg").textContent="成功！"; updateAuthUI(); setTimeout(closeAuth,600); }
-  else { el("authMsg").className="msg err"; el("authMsg").textContent=j.msg||"失败"; }
+  try{
+    const resp=await fetch(API+"/api/auth/"+encodeURIComponent(tab),{method:"POST",body:fd});
+    let j={}; try{ j=await resp.json(); }catch(_){}
+    if(resp.ok && j.ok){ TOKEN=j.token; localStorage.setItem("idos_token",TOKEN); el("authMsg").className="msg ok"; el("authMsg").textContent="成功！"; updateAuthUI(); setTimeout(closeAuth,600); }
+    else { el("authMsg").className="msg err"; el("authMsg").textContent=j.msg||j.detail||`失败（HTTP ${resp.status}）`; }
+  }catch(e){ el("authMsg").className="msg err"; el("authMsg").textContent="网络异常："+(e.message||"请稍后重试"); }
 }
 function logout(){ TOKEN=""; localStorage.removeItem("idos_token"); updateAuthUI(); toast("已退出"); }
 function updateAuthUI(){
@@ -1413,9 +1421,17 @@ async function showPayment(){
   el("payQr").innerHTML="<p class='loading'>生成二维码中…</p>";
   try{
     const resp=await fetch(API+"/api/payment/qrcode",{headers:TOKEN?{"Authorization":"Bearer "+TOKEN}:{}});
+    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const j=await resp.json();
-    el("payQr").innerHTML = `<img alt="pay qr" src="${j.qr_svg}" style="width:220px;height:220px;border:1px solid var(--line);border-radius:10px"/>` || j.qr_svg;
-    el("payNote").textContent=j.note;
+    const box=el("payQr"); box.replaceChildren();
+    if(typeof j.qr_svg==="string" && /^data:image\/(svg\+xml|png|jpeg|webp);/i.test(j.qr_svg)){
+      const img=document.createElement("img"); img.alt="pay qr"; img.src=j.qr_svg;
+      img.style.cssText="width:220px;height:220px;border:1px solid var(--line);border-radius:10px";
+      box.append(img);
+    }else{
+      const p=document.createElement("p"); p.className="msg"; p.textContent="二维码暂不可用"; box.append(p);
+    }
+    el("payNote").textContent=j.note||"";
   }catch(e){ el("payQr").innerHTML="<p class='msg err'>生成失败</p>"; }
 }
 function closePay(){ el("payModal").classList.remove("show"); }
@@ -1539,7 +1555,7 @@ function renderExperts(j){
   el("expAnalysts").innerHTML = Object.entries(analysts).map(([k,a])=>{
     const v = a.verdict || "?";
     const c = v==="BUY" ? "#8b78b9" : v==="SELL"||v==="AVOID" ? "#4169d8" : "#ca8a04";
-    const models = (a.models_used||[]).join(" / ");
+    const models = (a.models_used||[]).map(escapeHtml).join(" / ");
     return `<div class="debate-card">
       <h4>${escapeHtml(a.role||roleMap[k]||k)}</h4>
       <p>研究状态：${escapeHtml(v)} · 已定位论证 ${(a.evidence_chain||[]).length}</p>${(a.missing_questions||[]).length?"<p>关键资料缺口："+a.missing_questions.map(escapeHtml).join("；")+"</p>":""}
@@ -1570,17 +1586,19 @@ function renderExperts(j){
 
   // 交易员
   const tr = j.trader || {};
+  const tpNum = tr.take_profit_pct==null ? null : Number(tr.take_profit_pct);
+  const tpText = Number.isFinite(tpNum) ? tpNum.toFixed(1)+"%" : (tr.take_profit_pct==null ? "未推导" : escapeHtml(tr.take_profit_pct));
   el("expTrader").innerHTML = `
-    <p>行动：<b style="color:#1e40af;font-size:16px">${tr.action||"?"}</b> · 仓位 ${tr.position_size||"?"}</p>
+    <p>行动：<b style="color:#1e40af;font-size:16px">${escapeHtml(tr.action||"?")}</b> · 仓位 ${escapeHtml(tr.position_size||"?")}</p>
     <div class="markdown" style="font-size:12px">${mdToHtml(tr.thesis)}</div>
     ${renderDerivation(tr)}
     ${renderChain(tr.evidence_chain)}
-    <p style="font-size:11px;color:#94a3b8">⛔ 止损 ${tr.stop_loss_pct==null?"未推导":tr.stop_loss_pct+"%"} · 🎯 止盈 ${tr.take_profit_pct==null?"未推导":tr.take_profit_pct.toFixed(1)+"%"}</p>`;
+    <p style="font-size:11px;color:#94a3b8">⛔ 止损 ${tr.stop_loss_pct==null?"未推导":escapeHtml(tr.stop_loss_pct)+"%"} · 🎯 止盈 ${tpText}</p>`;
 
   // 风控
   const rk = j.risk_debate || {};
   const renderRisk = (o,col)=>(o?`
-    <div class="risk-row markdown"><b style="color:${col}">${o.verdict || '?'} ·</b> ${mdToHtml(o.thesis)}</div>
+    <div class="risk-row markdown"><b style="color:${col}">${escapeHtml(o.verdict || '?')} ·</b> ${mdToHtml(o.thesis)}</div>
     ${renderChain(o.evidence_chain)}`:'<div class="risk-row">—</div>');
   el("expRisk").innerHTML = `
     ${renderRisk(rk.aggressive, "#4169d8")}
@@ -1592,7 +1610,7 @@ function renderExperts(j){
   const v = d.research_status || (d.confidence===0?'研究未完成':d.verdict) || "研究未完成";
   const c = v==="BUY" ? "#9580c6" : v==="SELL"||v==="AVOID" ? "#6889e7" : "#fbbf24";
   el("expDecision").innerHTML = `
-    <h2 style="color:${c};font-size:36px;margin:0">${v}</h2>
+    <h2 style="color:${c};font-size:36px;margin:0">${escapeHtml(v)}</h2>
     <p style="font-size:18px">预测概率：尚不可评估 · 仓位：由组合风险预算单独计算</p>
     <div class="markdown" style="font-size:14px;line-height:1.6;margin-top:12px">${mdToHtml(d.thesis)}</div>
     ${renderDerivation(d)}

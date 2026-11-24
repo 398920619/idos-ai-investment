@@ -208,7 +208,7 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                 multiple = p("peer_pe", .001, 500) if model == "PE" else p("target_peg", .001, 10) * p("earnings_growth", .000001, 1) * 100
                 item["effective_inputs"] = {"每股盈利": eps, "采用PE": multiple}
                 value = eps * multiple
-                formula = "每股盈利 × 参考 PE" if model == "PE" else "每股盈利 × 目标 PEG × 盈利增长百分数（20% 输入 0.20）"
+                formula = "每股盈利 × 参考 PE" if model == "PE" else "每股盈利 × 目标 PEG × 盈利增长率（工作台按百分比输入，如 20% 填 20；JSON/API 口径为小数 0.20）"
             elif model == "PS":
                 item["effective_inputs"] = {"每股收入": s("revenue", .000001)/s("shares", .000001), "采用PS": p("peer_ps", .001, 100)}
                 value = s("revenue", .000001) / s("shares", .000001) * p("peer_ps", .001, 100)
@@ -276,7 +276,7 @@ def evaluate_base(stock, assumptions=None, channel=None, locked_route=None):
                     item['enterprise_value']=explicit+terminal
                     item['terminal_share']=terminal/(explicit+terminal) if explicit+terminal else None
                     item['forecast_cashflows']=[{'year':t,'cashflow':base*(1+g)**t,'present_value':base*(1+g)**t/(1+r)**t} for t in range(1,n+1)]
-                    item['equity_bridge']={'enterprise_value':explicit+terminal,'net_debt':stock.get('net_debt'),'other_claims':stock.get('equity_bridge_adjustment',0),'shares':stock.get('shares'),'note':'净债务或股数未核验时仅展示假设下的企业价值，不将其冒充每股价值。'}
+                    item['equity_bridge']={'enterprise_value':explicit+terminal,'net_debt':stock.get('net_debt'),'other_claims':stock.get('equity_bridge_adjustment') or 0,'shares':stock.get('shares'),'note':'净债务或股数未核验时仅展示假设下的企业价值，不将其冒充每股价值。'}
                 bridge=claims(stock) if model=='DCF' else 0
                 value = (explicit + terminal - s("net_debt")-bridge) / s("shares", .000001) if model == "DCF" else explicit + terminal
                 if check:

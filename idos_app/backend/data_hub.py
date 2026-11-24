@@ -80,10 +80,34 @@ CREATE TABLE IF NOT EXISTS collect_log (
 """
 
 
+from contextlib import contextmanager
+import threading
+
+_HUB_WAL_INIT = set()
+_HUB_WAL_LOCK = threading.Lock()
+
+@contextmanager
 def _conn():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
-    return conn
+    conn.execute("PRAGMA busy_timeout=15000")
+    key = os.path.abspath(str(DB_PATH))
+    if key not in _HUB_WAL_INIT:
+        with _HUB_WAL_LOCK:
+            if key not in _HUB_WAL_INIT:
+                try:
+                    conn.execute("PRAGMA journal_mode=WAL")
+                except sqlite3.OperationalError:
+                    pass
+                _HUB_WAL_INIT.add(key)
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_db():

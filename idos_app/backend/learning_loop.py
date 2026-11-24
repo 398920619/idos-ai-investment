@@ -15,9 +15,25 @@ logger = logging.getLogger("idos.learning")
 DB_PATH = config.DB_PATH
 
 
+import threading
+
+_LL_WAL_INIT = set()
+_LL_WAL_LOCK = threading.Lock()
+
+
 def _conn():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=15000")
+    key = os.path.abspath(str(DB_PATH))
+    if key not in _LL_WAL_INIT:
+        with _LL_WAL_LOCK:
+            if key not in _LL_WAL_INIT:
+                try:
+                    conn.execute("PRAGMA journal_mode=WAL")
+                except sqlite3.OperationalError:
+                    pass
+                _LL_WAL_INIT.add(key)
     return conn
 
 

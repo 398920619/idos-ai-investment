@@ -187,8 +187,14 @@ def industry_card(data: dict, valuation: dict):
     comparison = display_currency_context(data)
     fx = comparison.get('fx_conversion', {})
     valid = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    derived_eps = False
+    if not valid(eps) and not valid(data.get("pe_ttm")):
+        ni, sh = data.get("net_income"), data.get("shares")
+        if valid(ni) and valid(sh) and ni > 0 and sh > 0:
+            eps = ni / sh
+            derived_eps = True
     eps_display = eps * fx['rate'] if valid(eps) and fx.get('status') == 'converted' else eps
-    use_eps = bool(valid(eps_display) and eps_display and valid(price) and price > 0 and comparison['price_comparable'])
+    use_eps = bool(valid(eps_display) and eps_display > 0 and valid(price) and price > 0 and comparison['price_comparable'])
     pe = round(price / eps_display, 1) if use_eps else data.get("pe_ttm")
     if not valid(pe): pe = None
     pe_band = prof["pe_band"]

@@ -53,7 +53,7 @@
   <div class="rw-version-choices" data-rw="version-choices"></div>
   <p class="rw-status" data-rw="status" role="status" aria-live="polite"></p>
   <section class="rw-wait" data-rw="wait" hidden aria-label="当前请求状态"><h3 data-rw="wait-title"></h3><p data-rw="wait-stage"></p><p data-rw="wait-elapsed" role="status" aria-live="polite"></p><div data-rw="wait-choices" hidden><p>等待时间较长。可以继续等待，也可以离开等待继续阅读；离开不会取消服务端任务，请勿重复提交。</p><button data-rw="wait-continue" type="button">继续等待</button><button data-rw="wait-leave" type="button">离开等待，继续阅读</button></div></section>
-  <section class="rw-empty" data-rw="empty" hidden><h3>当前没有可读取的保存报告</h3><p>可以先在公司分析中生成研究；已有报告请选择公司及版本。不会自动生成或切换到其他公司。</p></section>
+  <section class="rw-empty" data-rw="empty" hidden><h3>当前没有可读取的保存报告</h3><p>可以先在公司分析中生成研究；已有报告请选择公司及版本。不会自动生成或切换到其他公司。</p><p><button data-rw="standalone-business" type="button">独立打开经营模型 / UE 计算器（不调用 AI）</button></p><details data-rw="standaloneBusinessWorkspace" hidden></details></section>
   <div data-rw="workspace" hidden>
    <section class="rw-overview"><h2 data-rw="report-title"></h2><p class="rw-muted" data-rw="identity"></p><p class="rw-notice" data-rw="notice"></p><div class="rw-readiness" data-rw="readiness"></div><details class="rw-meta"><summary>完整日期、币种依据与版本标识</summary><p data-rw="identity-detail"></p><p class="rw-muted" data-rw="method"></p></details>
     <div class="rw-basis" data-rw="basis"></div>
@@ -144,6 +144,17 @@
   $('wait-continue').onclick=()=>{waitReminder=Date.now()+30000;updateWait();};
   $('wait-leave').onclick=()=>{detachedJob=watchedJob;stopWait();$('wait').hidden=true;status('已离开等待，可以继续阅读。服务端任务没有取消；完成后可刷新目录查看结果，请勿重复提交。');};
   const business=global.IDOSBusinessWorkspace?.mount($('businessWorkspace'),{exportScope:()=>$('export-scope').value,onSelect:value=>{businessVersion=value;notify();}});
+  let standaloneBusiness=null;
+  const standaloneBtn=$('standalone-business'),standaloneHost=$('standaloneBusinessWorkspace');
+  if(standaloneBtn&&standaloneHost){
+   standaloneBtn.onclick=async()=>{
+    standaloneHost.hidden=false;standaloneHost.open=true;
+    if(!standaloneBusiness&&global.IDOSBusinessWorkspace){
+     standaloneBusiness=global.IDOSBusinessWorkspace.mount(standaloneHost,{exportScope:()=>'main'});
+    }
+    if(standaloneBusiness)await standaloneBusiness.load('','');
+   };
+  }
   function navigate(value,scroll=true){
    section=sectionName(value);let target=container.querySelector('[data-rw-section="'+section+'"]');
    if(section==='report-swot'||section==='report-tows'||section==='appendix')target=section==='appendix'?container.querySelector('[data-rw-section="appendix"]'):$('strategy-section');
@@ -389,7 +400,7 @@
   container.querySelectorAll('[data-rw-format]').forEach(button=>button.onclick=async()=>{if(!selected)return;const selection=getSelection(),request=sequence,format=button.dataset.rwFormat,scope=$('export-scope').value;button.disabled=true;try{const response=await fetch('/api/report-center/export?'+selectionQuery(selection,format,scope));if(!response.ok){const payload=await response.json();throw Error(payload.detail||'导出失败');}const blob=await response.blob();if(!current(request))return;const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='IDOS_'+selection.code+'_'+selection.version.slice(0,12)+'_'+scope+'.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status('已导出当前选择的冻结报告'+(selection.businessVersion?'及所选经营版本':'')+'，没有重新生成观点。');}catch(error){if(current(request))status(error.message);}finally{if(current(request))button.disabled=false;}});
   $('company').onchange=()=>{section='';return versions($('company').value);};$('version').onchange=()=>load($('company').value,$('version').value);$('reload').onclick=()=>refresh(getSelection()||{});
   const ready=refresh(options);
-  return {ready,open(selection={}){return refresh(selection);},refresh(){return refresh(getSelection()||{});},navigate,getSelection,destroy(){destroyed=true;sequence++;catalogSequence++;jobListeners.delete(syncJobs);clearSelection();business?.destroy();container.replaceChildren();}};
+  return {ready,open(selection={}){return refresh(selection);},refresh(){return refresh(getSelection()||{});},navigate,getSelection,destroy(){destroyed=true;sequence++;catalogSequence++;jobListeners.delete(syncJobs);clearSelection();business?.destroy();standaloneBusiness?.destroy();container.replaceChildren();}};
  }
  global.IDOSReportWorkspace={mount,strategyEntries,selectionQuery,sectionName,strategyReference};
  if(typeof module!=='undefined'&&module.exports)module.exports=global.IDOSReportWorkspace;

@@ -42,7 +42,22 @@ class ResearchV3Tests(unittest.TestCase):
         self.assertIn('本次资料采集',r['audit_markdown'])
 
     def test_cycle_uses_direction_instead_of_above_average(self):
-        snap={'usa':{'gdp':5,'gdp_hist':[10,9,8,7,6,5],'gdp_periods':['2025Q1','2025Q2','2025Q3','2025Q4','2026Q1','2026Q2'],'cpi_yoy':3,'cpi_hist':[1,1,1,2,2,3],'cpi_periods':['2026-03','2026-04','2026-05','2026-06','2026-07','2026-08']}}
+        from datetime import date
+        today=date.today()
+        months=[]
+        y,m=today.year,today.month
+        for _ in range(6):
+            m-=1
+            if m==0:m=12;y-=1
+            months.append(f'{y}-{m:02d}')
+        months.reverse()
+        q=(today.month-1)//3+1;qy=today.year;quarters=[]
+        for _ in range(6):
+            q-=1
+            if q==0:q=4;qy-=1
+            quarters.append(f'{qy}Q{q}')
+        quarters.reverse()
+        snap={'usa':{'gdp':5,'gdp_hist':[10,9,8,7,6,5],'gdp_periods':quarters,'cpi_yoy':3,'cpi_hist':[1,1,1,2,2,3],'cpi_periods':months}}
         r=dynamic_economy.clock_position(snap,'US')
         self.assertLess(r['growth_change_pp'],0);self.assertGreater(r['inflation_change_pp'],0)
         self.assertEqual(r['phase_label'],'增长下行／通胀上行')

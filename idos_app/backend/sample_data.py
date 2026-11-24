@@ -7,10 +7,13 @@ SAMPLE_STOCKS = {
     # ---------------- A 股 ----------------
     "600519": {
         "code": "600519", "name": "贵州茅台", "market": "A", "currency": "CNY",
-        "price": 1680.0, "shares": 1.256e9, "fcf": 70.0e9, "dps": 30.0,
+        "financial_currency": "CNY", "report_date": "2025-12-31",
+        "price": 1680.0, "shares": 1.256e9, "fcf": 70.0e9, "fcff": 70.0e9, "dps": 30.0,
         "payout_ratio": 0.52, "roe": 30.0, "net_debt": -50.0e9,  # 净现金
         "sector": "白酒/消费", "is_financial": False,
-        "revenue": 150.0e9, "net_income": 75.0e9,
+        "revenue": 150.0e9, "net_income": 75.0e9, "ebitda": 103.0e9,
+        "equity": 250.0e9, "total_assets": 295.0e9, "total_liab": 45.0e9,
+        "eps": 59.7134,
         "note": "高ROE、高分红、净现金，DDM/DCF皆适用",
     },
     "000858": {

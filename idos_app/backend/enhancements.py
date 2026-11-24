@@ -359,20 +359,38 @@ def survival_timeline(data: dict, valuation: dict) -> dict:
     base = p50 if use_valuation else price if context['quote_currency'] != 'UNKNOWN' else None
     base_currency = context['currency'] if use_valuation else context['quote_currency']
 
-    timeline = [
-        {"month": 1, "trigger": "毛利率下降 2pct",
-         "chain": "毛利压缩直接侵蚀净利率与自由现金流（FCF）。",
-         "valuation_effect": "估值中枢下修约 -5%~-8%"},
-        {"month": 3, "trigger": "FCF 转弱，研发投入被迫削减",
-         "chain": "现金流紧张 → 砍研发/资本开支，中长期竞争力受损。",
-         "valuation_effect": "成长假设下修，估值再下修约 -8%~-12%"},
-        {"month": 6, "trigger": "核心产品 / 产能延期",
-         "chain": "交付不及预期，市场预期恶化，戴维斯双杀启动。",
-         "valuation_effect": "估值下修约 -15%~-25%"},
-        {"month": 12, "trigger": "盈利证伪 / 股价腰斩",
-         "chain": "逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。",
-         "valuation_effect": "累计下修可达 -40%~-55%"},
-    ]
+    net_debt = _safe(data.get("net_debt"))
+    is_net_cash = net_debt is not None and net_debt < 0
+    if is_net_cash:
+        timeline = [
+            {"month": 1, "trigger": "终端需求走弱 / 渠道动销放缓",
+             "chain": "渠道库存累积压制批价，毛利率与预收/合同负债承压。",
+             "valuation_effect": "估值中枢下修约 -5%~-8%"},
+            {"month": 3, "trigger": "盈利预期下调，提价逻辑受阻",
+             "chain": "净现金结构提供财务缓冲，但增长中枢下移导致估值倍数回落。",
+             "valuation_effect": "成长假设下修，估值再下修约 -8%~-12%"},
+            {"month": 6, "trigger": "核心单品量价承压 / 资本配置效率下降",
+             "chain": "业绩增速不及预期，市场重新定价长期 ROE 与分红持续性，触发戴维斯双杀。",
+             "valuation_effect": "估值下修约 -15%~-25%"},
+            {"month": 12, "trigger": "高增长叙事证伪 / 估值向成熟低增长回归",
+             "chain": "虽无债务违约链条，但盈利与估值双杀仍可能导致较大回撤。",
+             "valuation_effect": "累计下修可达 -40%~-55%"},
+        ]
+    else:
+        timeline = [
+            {"month": 1, "trigger": "毛利率下降 2pct",
+             "chain": "毛利压缩直接侵蚀净利率与自由现金流（FCF）。",
+             "valuation_effect": "估值中枢下修约 -5%~-8%"},
+            {"month": 3, "trigger": "FCF 转弱，研发投入被迫削减",
+             "chain": "现金流紧张 → 砍研发/资本开支，中长期竞争力受损。",
+             "valuation_effect": "成长假设下修，估值再下修约 -8%~-12%"},
+            {"month": 6, "trigger": "核心产品 / 产能延期",
+             "chain": "交付不及预期，市场预期恶化，戴维斯双杀启动。",
+             "valuation_effect": "估值下修约 -15%~-25%"},
+            {"month": 12, "trigger": "盈利证伪 / 股价腰斩",
+             "chain": "逻辑崩塌，融资能力丧失，最坏情形触发债务连锁。",
+             "valuation_effect": "累计下修可达 -40%~-55%"},
+        ]
 
     # 累计下修（取中位路径）
     cum_drop = [0.07, 0.17, 0.35, 0.50]

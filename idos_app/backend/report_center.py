@@ -67,7 +67,7 @@ def supplement(report, business_version=None):
         return report
     if not isinstance(business_version, str) or not re.fullmatch(r'[a-f0-9]{32}', business_version):
         raise ValueError('经营研究版本无效')
-    row = next((r for r in local_store.records('business_research') if r['id'] == business_version), None)
+    row = local_store.get_record('business_research', business_version)
     if not row:
         raise LookupError('所选经营研究版本不存在')
     model = row['payload']
