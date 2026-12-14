@@ -17,6 +17,50 @@ from sample_data import SAMPLE_STOCKS
 
 router = APIRouter()
 
+
+@router.get('/api/research/competition')
+def competition_at(code: str, as_of: str):
+    """Valuation snapshots use only evidence available on the selected date."""
+    import re
+    from datetime import date
+    from competition_analysis import build
+    try:
+        if not re.fullmatch(r'[A-Za-z0-9.-]{1,24}', code):
+            raise ValueError('公司代码格式不正确')
+        cutoff = date.fromisoformat(as_of)
+        if cutoff.isoformat() != as_of:
+            raise ValueError('请输入 YYYY-MM-DD 格式的研究日期')
+        return build(code.upper(), as_of)
+    except ValueError as exc:
+        raise HTTPException(400, detail=str(exc))
+
+@router.get('/data', include_in_schema=False)
+def research_data_page():
+    return FileResponse(APP_DIR/'static/research-data.html')
+
+
+@router.get('/api/research-data')
+def research_data_query(q: str = '', as_of: str = None, series: str = None):
+    from research_data import search
+    if len(q) > 100 or len(series or '') > 60:
+        raise HTTPException(400, detail='搜索词过长')
+    try:
+        return {'observations': search(q, as_of, series)}
+    except ValueError:
+        raise HTTPException(400, detail='请输入有效的历史日期')
+
+
+@router.get('/api/research-data/{identity}')
+def research_data_detail(identity: str, as_of: str = None):
+    from research_data import detail
+    try:
+        return detail(identity, as_of)
+    except ValueError:
+        raise HTTPException(400, detail='请输入有效的历史日期')
+    except LookupError as exc:
+        raise HTTPException(404, detail=str(exc))
+
+
 @router.get('/policy')
 def policy_page():
     return FileResponse(APP_DIR/'static/policy.html')
@@ -25,6 +69,29 @@ def policy_page():
 def policy_latest():
     from global_policy import latest
     return latest()
+
+
+@router.get('/api/policy/debt')
+def policy_debt():
+    from policy_debt import snapshot
+    return snapshot()
+
+
+@router.post('/api/policy/debt/maturity/refresh')
+async def refresh_policy_maturity(request: Request):
+    require_local_origin(request)
+    import requests
+    from policy_maturity import refresh
+    try:
+        return await run_in_threadpool(refresh)
+    except (ValueError, KeyError, TypeError, OSError, requests.RequestException):
+        raise HTTPException(502, detail='财政部逐券数据暂未更新，保留上次已核对结果。')
+
+
+@router.get('/api/policy/ai')
+def policy_ai():
+    from policy_ai import briefing
+    return briefing()
 
 @router.get('/api/policy/history')
 def policy_history(country:str='',category:str=''):

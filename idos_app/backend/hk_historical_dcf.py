@@ -9,7 +9,7 @@ import math
 from copy import deepcopy
 
 from financial_derivation import derive
-from historical_research import verified_document
+from historical_research import verified_document, DISCLOSURES as POPMART
 from upgrade.engine import evaluate_base
 import historical_fx
 import hk_dcf_facts
@@ -43,12 +43,13 @@ def _row(code, disclosure, facts):
     d = disclosure
     period = d.get('report_date', f"{d['year']}-12-31")
     inputs, provenance = {}, {}
+    multiplier, unit = (1000,'人民币千元') if code=='09992' else (1000000,'人民币百万元')
     for key, f in facts.items():
         if not finite(f.get('value')) or not isinstance(f.get('page'), int) or f['page'] < 1:
             continue
-        inputs[key] = f['value'] * 1e6
+        inputs[key] = f['value'] * multiplier
         provenance[key] = {**f, 'value': inputs[key], 'original_value': f['value'],
-            'original_unit': '人民币百万元', 'unit': '元', 'currency': 'CNY',
+            'original_unit': unit, 'unit': '元', 'currency': 'CNY',
             'scope': '合并', 'observation_period': period, 'published_at': d['published_at'],
             'source': d['url'] + '#page=' + str(f['page']), 'content_hash': d['hash']}
     capital_audit = None
@@ -61,16 +62,26 @@ def _row(code, disclosure, facts):
         # equity readiness; missing publication-date trust shares cannot create
         # a spurious gap in an otherwise verified year-end share ledger.
     gaps = list(capital_audit['blockers'] if capital_audit else BRIDGE_GAPS)
-    capex_keys = ('ppe_cash', 'intangible_cash', 'land_cash') if code == '00700' else ('ppe_land_cash', 'intangible_cash')
+    capex_keys = {'00700': ('ppe_cash','intangible_cash','land_cash'),
+                  '09992': ('ppe_cash','intangible_cash'),
+                  '09988': ('ppe_land_cash','intangible_cash')}[code]
     capex = sum(inputs[k] for k in capex_keys) if all(k in inputs for k in capex_keys) else None
     fcff, calculation = None, None
-    if code == '00700':
-        absent = [k for k in REQUIRED if k not in inputs]
+    if code in ('00700','09992'):
+        working = WORKING
+        da = ('depreciation','amortization')
+        required = REQUIRED
+        if code=='09992':
+            working = hk_dcf_facts.POP_WORKING + (('wc_restricted',) if d['year']==2025 else ())
+            da += ('rou_depreciation',)
+            required = ('operating_ebit','pretax_profit','income_tax_expense','cash_generated_operations',
+                        'right_of_use_additions',*capex_keys,*da,*working)
+        absent = [k for k in required if k not in inputs]
         if absent:
             gaps.insert(0, '原始FCFF输入未齐：' + '、'.join(absent))
         else:
-            derived = {'capex': capex, 'depreciation_amortization': inputs['depreciation'] + inputs['amortization'],
-                       'working_capital_before': inputs['cash_generated_operations'] - sum(inputs[k] for k in WORKING)}
+            derived = {'capex': capex, 'depreciation_amortization': sum(inputs[k] for k in da),
+                       'working_capital_before': inputs['cash_generated_operations'] - sum(inputs[k] for k in working)}
             for key, value in derived.items():
                 provenance[key] = {'kind': 'DERIVED', 'value': value, 'currency': 'CNY', 'unit': '元',
                     'scope': '合并', 'observation_period': period, 'source': d['url'],
@@ -113,22 +124,27 @@ def _row(code, disclosure, facts):
         'missing': list(dict.fromkeys(gaps)),
         'basis': ('仅按原始报表经营利润和当期有效税率推导研究起点；一次性损益、现金税及营运资金需规范化。'
                   '股权激励保留为经营费用，不加回；租赁按融资处理，扣新增使用权资产，土地付款单列，负值为退款。'
-                  if code == '00700' else '只展示原始报表已核验字段；混合折旧项与纯折旧分开，不硬凑FCFF。'),
+                  if code == '00700' else
+                  '以各年合并年报本年栏为准，原表人民币千元转元。按经营利润及当期有效税率估算，股权激励保留费用，'
+                  '折旧摊销含使用权折旧，另扣新增使用权资产。营运资金按当年附注现金影响逐项求和，2025 年包含单列的受限制存款。未规范化一次性项目。'
+                  if code=='09992' else '只展示原始报表已核验字段；混合折旧项与纯折旧分开，不硬凑FCFF。'),
         'model_role': '固定假设下的企业价值实验，不是普通股每股价值、历史目标价或买卖信号'}
 
 
 def reconstruct(code, years=8, as_of=None):
-    if code not in ('00700', '09988'):
+    if code not in ('00700', '09988', '09992'):
         raise ValueError('该港股尚无逐年核验的历史DCF底稿')
     if isinstance(years, bool) or not isinstance(years, int) or not 1 <= years <= 20:
         raise ValueError('历史研究范围必须为1至20年的整数')
     today = as_of or dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
     if isinstance(today, str):
         today = dt.date.fromisoformat(today)
-    fiscal_end = (12, 31) if code == '00700' else (3, 31)
+    fiscal_end = (3, 31) if code == '09988' else (12, 31)
     last_year = today.year if (today.month, today.day) >= fiscal_end else today.year - 1
-    documents = {d['year']: d for d in (TENCENT if code == '00700' else ALIBABA)}
-    ledger = hk_dcf_facts.TENCENT if code == '00700' else hk_dcf_facts.ALIBABA
+    sources,ledger = {'00700':(TENCENT,hk_dcf_facts.TENCENT),
+                      '09988':(ALIBABA,hk_dcf_facts.ALIBABA),
+                      '09992':(POPMART,hk_dcf_facts.POPMART)}[code]
+    documents = {d['year']: d for d in sources}
     rows, skipped = [], []
     for year in range(last_year - years + 1, last_year + 1):
         d = documents.get(year)

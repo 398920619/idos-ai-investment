@@ -132,15 +132,26 @@ def china(kind):
         freq='quarterly';source='国家统计局，经 AKShare macro_china_gdp 聚合'
     else:
         df=ak.macro_china_cpi();rows=[]
+        monthly_change = {}
         for _,r in df.iterrows():
             found=re.search(r'(\d{4})\D+(\d{1,2})',str(r.get('月份','')))
             if not found:continue
+            period = f'{found[1]}-{int(found[2]):02}'
+            try:
+                change = float(r['全国-环比增长'])
+                if math.isfinite(change):
+                    monthly_change[period] = {'period': period, 'value': change, 'published_at': None}
+            except (ValueError, TypeError, KeyError):
+                pass
             try:v=float(r['全国-同比增长'])
             except (ValueError,TypeError,KeyError):continue
-            if math.isfinite(v):rows.append({'period':f'{found[1]}-{int(found[2]):02}','value':v,'published_at':None})
+            if math.isfinite(v):rows.append({'period':period,'value':v,'published_at':None})
         freq='monthly';source='国家统计局，经 AKShare macro_china_cpi 聚合'
     unique={r['period']:r for r in rows}
-    return {'rows':[unique[k] for k in sorted(unique)][-180:],'source':source,'frequency':freq,'vintage':'本次下载历史；历史发布版本未核验','fetched_at':datetime.now(timezone.utc).isoformat()}
+    series = {'rows':[unique[k] for k in sorted(unique)][-180:],'source':source,'frequency':freq,'vintage':'本次下载历史；历史发布版本未核验','fetched_at':datetime.now(timezone.utc).isoformat()}
+    if kind != 'GDP':
+        series['monthly_change'] = [monthly_change[k] for k in sorted(monthly_change)][-180:]
+    return series
 
 def backtest(n_test=8,min_train=24):
     from dynamic_economy import forecast_indicator

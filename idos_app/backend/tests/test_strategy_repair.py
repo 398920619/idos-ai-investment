@@ -249,6 +249,19 @@ class StrategyRepairTests(unittest.TestCase):
         self.assertEqual(len(calls),2);self.assertEqual(len(repaired),8)
         self.assertEqual([e['claim'] for e in repaired if e.get('swot_type')],[e['claim'] for e in existing])
 
+    def test_only_cross_business_options_do_not_consume_a_request(self):
+        rows=[{'swot_type':k,'claim':quote,'supporting_quote':quote,'source':self.doc['url'],'evidence_ids':['D-source']}
+              for k,quote in [('S','光伏产品渠道能力'),('W','集团现金流观察'),('O','半导体材料客户需求回升')]]
+        rows[1]['strategy_read_only']=True
+        with patch.object(ai_client,'structured_chat',side_effect=AssertionError('no viable premise pair')) as api:
+            kept,diag=strategy.draft_strategy(self.pack,self.collection,Run(self.pack,self.collection),requested=(),existing=rows)
+        api.assert_not_called()
+        self.assertEqual([e['claim'] for e in kept],[e['claim'] for e in rows])
+        self.assertEqual(diag['quadrants']['W']['evidence_count'],0)
+        self.assertEqual(diag['quadrants']['WO']['status'],'not_run')
+        self.assertEqual(diag['quadrants']['SO']['status'],'semantic_rejected')
+        self.assertIn('业务范围',diag['quadrants']['SO']['reason'])
+
     def test_local_material_merge_is_company_bound_and_metadata_not_substantive(self):
         local_store.add_record('free_materials',{'code':'OTHER','collection':{'documents':[{**self.doc,'id':'wrong'}]}})
         same={**self.doc,'id':'new','url':'https://example.com/new','content_hash':'new-hash'}

@@ -1,0 +1,53 @@
+/* Loaded after research.css on the company and workbench pages. */
+.general-chat [hidden],.chat-selection[hidden]{display:none!important}
+.general-chat{max-height:calc(100dvh - 100px);padding:16px 18px;gap:7px;overscroll-behavior:contain}
+.general-chat>*,.general-chat .chat-turn{min-width:0}
+.general-chat .research-chat-head h2{color:#243b63;font-size:17px;font-weight:650}
+.general-chat .research-chat-head button,.general-chat .chat-actions button{margin:0}
+.general-chat>.research-note{font-size:12px;line-height:1.55}
+.general-chat>details{margin:0;max-height:min(28dvh,210px);padding:0 2px;overscroll-behavior:contain}
+.general-chat>details summary{display:list-item;line-height:1.65;font-weight:600}
+.general-chat>details label{display:flex;align-items:flex-start;gap:5px;margin:6px 0}
+.general-chat>details input[type=checkbox]{width:15px;height:15px;flex-shrink:0;margin:1px 3px 0}
+.general-chat .chat-sessions{padding:5px 0;align-items:center;gap:4px}
+.general-chat .chat-sessions button{margin:0;padding:6px 8px}
+.general-chat .chat-sessions select{margin:0;max-width:100%;flex:1 1 152px}
+.general-chat .chat-context{padding:7px 10px;border-radius:10px;color:#395b95;background:#eef4ff;overflow-wrap:anywhere}
+.general-chat .research-chat-log{min-height:0;flex:1 1 14rem;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-behavior:auto;overflow-anchor:none;padding:10px 6px 10px 0}
+.general-chat .research-user{width:fit-content;max-width:90%;margin-left:auto;background:#edf2ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;border-radius:16px 16px 3px 16px}
+.general-chat .chat-turn{padding:2px 6px 12px;margin:8px 0 16px;background:none;border:0;border-bottom:1px solid #e6ecf6;border-radius:0}
+.general-chat .chat-turn>.research-note{margin:0 0 6px;font-size:12px;color:#667999}
+.general-chat .chat-markdown,.general-chat .chat-markdown p{font-size:15px;line-height:1.75;color:#263957}
+.general-chat .chat-markdown p{margin:0 0 .85em}
+.general-chat .chat-markdown blockquote{margin:12px 0;padding-left:12px;border-left:3px solid #b6c8ed;color:#516489}
+.general-chat .chat-tail{white-space:pre-wrap;overflow-wrap:anywhere}
+.general-chat .chat-tail::after{display:inline-block;content:'';background:#617ed4;width:6px;height:13px;border-radius:1px;margin-left:4px;vertical-align:baseline}
+.general-chat .chat-latest{align-self:center;flex-shrink:0;margin:0;padding:5px 14px;border-radius:18px;font-size:12px}
+.general-chat form{background:white}
+.general-chat textarea{margin:0 0 6px;padding:10px 12px;max-height:min(140px,20dvh);min-height:60px;font-size:15px;line-height:1.45;resize:vertical;border-radius:12px}
+.general-chat .chat-actions{align-items:center;gap:6px}
+.general-chat .chat-actions button{font-size:13px;padding:8px 12px}
+.general-chat .chat-copy-actions{display:flex;gap:12px}
+.general-chat .chat-copy-actions button{margin:0;padding:4px 0;color:#435e93;font-size:12px;line-height:1.55;border:none;background:none}
+.general-chat .chat-copy-actions button:hover{text-decoration:underline}
+.general-chat .chat-actions .chat-report-only[aria-pressed=true]{color:#284684;border-color:#94adee;background:#e6eeff}
+.general-chat .chat-report-only[aria-pressed=true]::before{content:'✓ '}
+.general-chat .chat-save-state{flex:1 1 110px;text-align:right;line-height:1.4;overflow-wrap:anywhere}
+.general-chat .chat-quote{display:flex;align-items:center;gap:4px;margin:0 0 8px;padding:6px 10px;border-left:3px solid #8a9bda;border-radius:5px;background:#f2f5fc;color:#495f88;font-size:13px}
+.general-chat .chat-quote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45;flex:1}
+.general-chat .chat-quote button{margin:0;line-height:1;padding:6px 8px;font-size:16px}
+.chat-selection{position:fixed;z-index:1100;display:flex;gap:4px;padding:4px;border:1px solid #d5e0f6;background:#fff;box-shadow:0 6px 22px #273a6b26;border-radius:12px}
+.chat-selection button{font:500 13px/1.5 system-ui,sans-serif;color:#32528e;background:#f0f4ff;border:0;padding:6px 10px;cursor:pointer;border-radius:8px;margin:0}
+.chat-selection button:hover,.chat-selection button:focus-visible{background:#e2ebff}
+@media(max-width:600px),(max-height:610px){
+ .general-chat{right:6px;bottom:6px;width:min(660px,calc(100vw - 12px));height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);padding:10px 12px max(env(safe-area-inset-bottom),10px);gap:5px;border-radius:16px}
+ .general-chat textarea{font-size:16px}
+ .general-chat .chat-actions button{font-size:12px;padding:7px}
+ .general-chat .chat-save-state{font-size:11px}
+}
+@media(max-height:500px){
+ .general-chat{overflow:auto}
+ .general-chat .research-chat-log{min-height:94px}
+ .general-chat textarea{height:56px;min-height:44px}
+ .general-chat .chat-quote span{-webkit-line-clamp:1}
+}

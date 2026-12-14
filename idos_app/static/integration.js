@@ -17,6 +17,7 @@ function renderIndustryModels(result){
       if(m.role||m.suitability_reason)row.append(make('p',[m.role,m.suitability_reason].filter(Boolean).join(' · ')));
       row.append(make('p',m.status==='ok'?(m.basis||m.formula||'查看模型参数及来源'):(m.reason||'条件尚不完整')));
       if(m.status!=='not_applicable'){
+        window.IDOSValuationProgress?.renderBasis?.(row,m);
         const button=make('button',m.status==='ok'?'调整本次假设':'查看缺口与补充字段','btn sm');button.type='button';button.onclick=()=>openValuationEditor(m.model,m.status==='ok'?'assumptions':'fields');row.append(button);
       }
       const source=make('button','核对原始数据','btn sm');source.type='button';source.onclick=showDataSources;row.append(source);list.append(row);

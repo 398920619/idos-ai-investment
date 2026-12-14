@@ -178,7 +178,8 @@ def advanced_value(model, s, a):
     return {"status": "ok", "value": round(max(0, value), 4), "unfloored_value": round(value, 4), "formula": formula, "effective_inputs": detail, "basis": "前瞻输入由用户提供，非已核验机构共识；权益负值按有限责任下限 0 展示，负的桥接结果另列"}
 
 
-def evidence(s, a, model):
+def evidence(s, a, model, base_stock=None, base_assumptions=None):
+    from valuation_review import parameter_evidence
     sk, ak = MODEL_KEYS.get(model, ([], []))
     if model in ("PB-ROE", "RIM") and s.get("ordinary_bvps") is not None: sk = ["ordinary_bvps"]
     if model == "DCF" and a.get("fcff") is not None: sk = ["shares", "net_debt"]
@@ -199,20 +200,18 @@ def evidence(s, a, model):
         if meta.get('source') and s.get('data_source')!='sample':rows[-1]['source']=meta['source']
         rows[-1]['as_of']=meta.get('observation_period') or meta.get('period') or (s.get('as_of') if k=='shares' else rows[-1]['as_of'])
         if k=='shares':rows[-1]['reason']='该字段日期对应的股数；需区分期末已发行、当前快照与加权平均，不默认与利润表同期间。'
+        rows[-1]['input_type'] = 'financial'
+        if changed or meta.get('user_supplied'):
+            rows[-1].update(kind='用户改写，未核验', source='工作台输入' if changed else meta.get('source') or '用户补充')
+        if base_stock is not None and base_stock.get(k) != s.get(k):
+            rows[-1].update(kind='情景调整',source='基准财务数值已按情景变动',as_of='情景模拟')
     supplied = a.get("evidence", {})
     if not isinstance(supplied, dict): raise ValueError("evidence 必须为对象")
     for k in ak:
         note = supplied.get(k, {})
         if not isinstance(note, dict): raise ValueError("参数证据必须为对象")
-        default = s.get("default_assumptions", {}).get(k)
-        origin = "默认研究假设" if k in s.get("default_assumptions", {}) and a.get(k) == default else "用户输入假设"
-        reason = "未取得同行样本、统计日期与口径，不能称为行业均值或合理倍数"
-        if k == "sustainable_roe" and a.get(k) == default:
-            reason = "以标注年度普通股 ROE 为研究起点；历史 ROE 不保证未来可持续" if s.get('bank_model_source') else "未校准的研究假设；不自动使用期间不明的接口 ROE"
-        elif k == "growth" and a.get(k) == default: reason = "默认研究情景，未经公司预测校准；不以 ROE×留存率替代企业现金流增长，需核验再投资和资本回报"
-        elif not k.startswith("peer_"): reason = "研究者假设；需以财报、预测或资本成本估计单独论证"
-        historical_bank_roe = k == "sustainable_roe" and a.get(k) == default and s.get("bank_model_source")
-        rows.append({"key": k, "value": a.get(k), "kind": origin, "source": str(note.get("source") or (s["bank_model_source"]+"；仅支持历史ROE，不证明未来可持续" if historical_bank_roe else "无外部取值证据")), "as_of": str(note.get("as_of") or (s.get("bank_model_report_date") if historical_bank_roe else "未提供")), "reason": str(note.get("reason") or reason), "verification": "用户填写来源仅作记录，系统未独立核验" if note else "unverified"})
+        stressed = base_assumptions is not None and base_assumptions.get(k) != a.get(k)
+        rows.append(parameter_evidence(s, k, a.get(k), note, scenario=stressed))
     return rows
 
 
@@ -259,6 +258,8 @@ def enrich(s, a, channel, calculate):
         if set(override.get("assumptions", {})) & {"scenarios", "scenario_probabilities", "simulate_tail"}: raise ValueError("情景不能递归定义情景或概率")
     center = configs.get("base", {})
     s.update(center.get("stock", {})); a.update(center.get("assumptions", {}))
+    if center.get("stock") and isinstance(s.get("user_overrides", []),list):
+        s["user_overrides"] = list(dict.fromkeys([*s.get("user_overrides", []), *center["stock"]]))
     a.setdefault("cashflow_factor", 1)
     a.setdefault("cashflow_basis", "strict")
     if "simulate_tail" in a and not isinstance(a["simulate_tail"], bool): raise ValueError("simulate_tail 必须为布尔值")
@@ -287,7 +288,7 @@ def enrich(s, a, channel, calculate):
         m["scenarios"] = []
         for key, label, result, ss, aa in outcomes:
             item = next((x for x in result["models"] if x["model"] == m["model"]), {})
-            m["scenarios"].append({"key": key, "label": label, "currency": item.get("currency"), "calculation_currency":item.get("calculation_currency"), "fx_conversion":item.get("fx_conversion"), "original_value":item.get("original_value"), "value": item.get("value"), "status": item.get("status", "missing"), "reason": item.get("reason"), "effective_inputs": item.get("effective_inputs"), "probability": weights.get(key) if weights else None, "inputs": evidence(ss, aa, m["model"])})
+            m["scenarios"].append({"key": key, "label": label, "currency": item.get("currency"), "calculation_currency":item.get("calculation_currency"), "fx_conversion":item.get("fx_conversion"), "original_value":item.get("original_value"), "value": item.get("value"), "status": item.get("status", "missing"), "reason": item.get("reason"), "effective_inputs": item.get("effective_inputs"), "probability": weights.get(key) if weights else None, "inputs": evidence(ss, aa, m["model"], s, a)})
         regular = m["scenarios"][:3]
         if all(x["status"] == "ok" for x in regular) and not regular[0]["value"] <= regular[1]["value"] <= regular[2]["value"]:
             base["warnings"].append(m["model"]+" 情景值未按悲观≤中性≤乐观排列：请检查联动假设；系统保留真实计算值，不强行排序标签")

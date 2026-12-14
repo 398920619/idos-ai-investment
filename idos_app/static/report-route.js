@@ -17,7 +17,7 @@
     let section = '';
     try { section = decodeURIComponent(url.hash.slice(1)); } catch { return {error: '报告章节链接无效。'}; }
     return {code: code.toUpperCase(), version, businessVersion,
-      section: /^(?:report-[a-z-]+|businessWorkspace|appendix|strategy|materials)$/.test(section) ? section : ''};
+      section: /^(?:report-[a-z-]+|businessWorkspace|appendix|strategy|materials|industry|industry-competition)$/.test(section) ? section : ''};
   }
   function updateUrl(selection) {
     if (opening || (!readonly && !node('pageReport')?.classList.contains('active'))) return;

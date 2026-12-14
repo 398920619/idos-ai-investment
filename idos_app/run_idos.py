@@ -17,6 +17,7 @@ def main(argv=None):
         return 1
     # Set this before importing the app so its CORS/origin policy uses this port.
     os.environ['IDOS_PORT'] = str(args.port)
+    os.environ['IDOS_SUPERVISED'] = '1' if args.supervised else '0'
     import uvicorn
     from main import app
     print(f"Starting IDOS: {service_url(args.port)}/analysis", flush=True)

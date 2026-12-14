@@ -27,12 +27,18 @@ def catalog():
             row = grouped.setdefault(code, {'code': code, 'name': c.get('name') or code, 'versions': []})
             if any(v['version'] == version for v in row['versions']):
                 continue
+            progress=research_quality.strategy_progress(report)
+            gate=research_quality.display_gate(report,progress)
             row['versions'].append({
                 'version': version, 'created_at': report.get('created_at'),
                 'created_at_display':display_date(report.get('created_at')),
                 'financial_period': c.get('report_date'), 'as_of': c.get('as_of'),
                 'currency': c.get('currency'), 'record_kind': kind,
-                'status': report.get('quality_gate', {}).get('status', '历史快照'),
+                'status': gate.get('status', '历史快照'),
+                'core_status': gate.get('core_status'),
+                'strategy_status': gate.get('strategy_status'),
+                'strategy_usable_groups': progress['usable_groups'] if progress['diagnosed'] else None,
+                'strategy_visible_groups': progress['visible_groups'],
                 'reviewable': research_quality.complete(report) and not report.get('ai',{}).get('can_resume'),
                 'can_resume': bool(report.get('ai', {}).get('can_resume')),
                 'pipeline_version': report.get('ai', {}).get('pipeline_version', '旧流程'),
@@ -42,6 +48,7 @@ def catalog():
         row['latest_at'] = row['versions'][0].get('created_at')
         row['version_count'] = len(row['versions'])
         row['latest_attempt_version']=row['versions'][0]['version']
+        row['latest_core_version']=next((v['version'] for v in row['versions'] if v['core_status']=='ready_for_review'),None)
         row['latest_reviewable_version']=next((v['version'] for v in row['versions'] if v['reviewable']),None)
     return {'companies': sorted(grouped.values(), key=lambda r: r.get('latest_at') or '', reverse=True),
             'note': '此目录直接读取本机已保存的报告，打开和导出不会更新数据或调用 AI。'}
@@ -197,7 +204,29 @@ def compare_saved(code: str, version: str, baseline: str):
 def report_detail(code: str, version: str = None, business_version: str = None):
     try:
         report = supplement(selected(code, version), business_version)
-        return {'view': frozen_view(report), 'report': report}
+        from cash_review import review
+        result={'view': frozen_view(report), 'report': report}
+        try:
+            comparison=review(report)
+            if comparison:result['cash_review']=comparison
+        except (ValueError,TypeError,KeyError,AttributeError,ArithmeticError):
+            # Optional comparisons must never prevent access to the saved report.
+            result['cash_review_notice']='本版未取得可比的现金流量表。'
+        return result
+    except ValueError as exc:
+        raise HTTPException(400, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(404, detail=str(exc))
+
+
+@router.get('/api/report-center/source-review')
+def report_source_review(code: str, version: str):
+    from research_freshness import affected, announcements, cutoff
+    try:
+        report = selected(code, version)
+        releases, status = announcements(report['company']['code'])
+        return {'cutoff': cutoff(report).isoformat(), 'status': status,
+                'reviews': affected(report, frozen_view(report)['chapters'], releases)}
     except ValueError as exc:
         raise HTTPException(400, detail=str(exc))
     except LookupError as exc:
@@ -225,3 +254,39 @@ async def report_download(code: str, version: str, format: str, scope: str = 'ma
     return Response(content, media_type=media,
                     headers={'Content-Disposition': 'attachment; filename="' + filename + '"',
                              'Cache-Control': 'no-store'})
+
+
+@router.post('/api/report-center/industry-correction')
+async def industry_correction(request: Request):
+    from discovery_api import require_local_origin
+    import json
+    require_local_origin(request)
+    raw = await request.body()
+    if len(raw) > 2048:
+        raise HTTPException(413, detail='行业补正请求过大')
+    def run(data):
+        if not isinstance(data,dict) or not data.get('version'):
+            raise ValueError('请先选择基础报告版本')
+        base = selected(data.get('code'),data['version'])
+        report = save_industry_correction(base)
+        return {'code':base['company']['code'],'version':report['version'],'ai_called':False}
+    try:
+        return await run_in_threadpool(run,json.loads(raw))
+    except ValueError as exc:
+        raise HTTPException(400, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(404, detail=str(exc))
+
+
+def save_industry_correction(base):
+    import json
+    from industry_panorama import corrected
+    report = corrected(base, frozen_view(base)['chapters'])
+    if report['version'] != base['version']:
+        # The identity is based on frozen content and the base version.
+        kind = 'report' if research_quality.complete(base) else 'report_candidate'
+        stamp = report['created_at']
+        with local_store.connection() as connection:
+            connection.execute('INSERT OR IGNORE INTO records VALUES(?,?,?,?,?)',
+                ('industry-'+report['version'],kind,json.dumps(report,ensure_ascii=False,allow_nan=False),stamp,stamp))
+    return report

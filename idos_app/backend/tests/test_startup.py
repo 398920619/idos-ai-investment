@@ -18,6 +18,33 @@ import run_idos
 
 
 class StartupTests(unittest.TestCase):
+    @unittest.skipUnless(os.name=='nt','Windows venv launcher')
+    def test_windows_venv_redirector_only_trusted_by_supervised_server(self):
+        from datetime import datetime,timezone
+        with tempfile.TemporaryDirectory() as temp,patch.object(settings,'ROOT',Path(temp)):
+            file=Path(temp)/'upgrade/cache/service-state.json'
+            file.parent.mkdir(parents=True)
+            file.write_text(json.dumps({'updated_at':datetime.now(timezone.utc).isoformat(),
+                                        'child_pid':os.getppid(),'health_verified':True}))
+            for value,expected in [('1','active'),('0','unconfirmed')]:
+                with patch.dict(os.environ,IDOS_SUPERVISED=value):
+                    self.assertEqual(settings.service_status()['monitor'],expected)
+
+    def test_status_never_uses_an_old_process_or_stale_heartbeat(self):
+        from datetime import datetime,timezone,timedelta
+        with tempfile.TemporaryDirectory() as temp,patch.object(settings,'ROOT',Path(temp)):
+            file=Path(temp)/'upgrade/cache/service-state.json'
+            file.parent.mkdir(parents=True)
+            for pid,age,expected in [(os.getpid()+1,1,'unconfirmed'),(os.getpid(),101,'stale'),(os.getpid(),5,'active')]:
+                file.write_text(json.dumps({'updated_at':(datetime.now(timezone.utc)-timedelta(seconds=age)).isoformat(),
+                                            'child_pid':pid,'health_verified':True}))
+                self.assertEqual(settings.service_status()['monitor'],expected)
+
+    def test_status_never_starts_a_process(self):
+        with patch.object(launcher,'healthy',return_value=False),patch.object(launcher.subprocess,'Popen') as launch:
+            self.assertEqual(launcher.main(['--port','8011','--status']),1)
+            launch.assert_not_called()
+
     def test_port_validation(self):
         for value in ('0', '-1', '65536', 'foo', '8012.5'):
             with self.assertRaises(argparse.ArgumentTypeError):

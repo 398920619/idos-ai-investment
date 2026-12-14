@@ -1,6 +1,6 @@
 """Dated, reproducible rolling macro forecasts. No LLM, no trade decisions.
 
-The deliberately small AR(1) model is evaluated at the horizon displayed.
+AR(1) and the last observed rate are evaluated at the horizon displayed.
 Latest-vintage retrospective validation is kept separate from forecasts
 actually saved before a subsequent observation became available locally.
 """
@@ -16,7 +16,9 @@ import numpy as np
 import local_store
 from dated_macro import next_period
 
-MODEL_VERSION = 'damped-ar1-rolling/20261020.2'
+MODEL_VERSION = 'horizon-ar1-or-last/20261214.1'
+MIN_PAIRS = 8
+METHOD_LABELS = {'ar1': '阻尼 AR(1)', 'naive': '上期增速不变'}
 FORECAST_KIND = 'macro_rolling_forecast'
 OBSERVATION_KIND = 'macro_observation_vintage'
 HORIZONS = {'quarterly': 12, 'monthly': 36}
@@ -69,7 +71,16 @@ def _rows(data, frequency, as_of, levels=False):
     for row in raw:
         period = _canonical(row.get('period'), frequency)
         value = _number(row.get('value'))
-        if period and value is not None and _bounds(period, frequency)[1] <= as_of:
+        if row.get('published_at'):
+            try:
+                released = datetime.fromisoformat(str(row['published_at']).replace('Z', '+00:00'))
+                if released.tzinfo:
+                    released = released.astimezone(ZoneInfo('Asia/Shanghai'))
+                if released.date() > as_of:
+                    continue
+            except ValueError:
+                continue
+        if period and value is not None and (not levels or value > 0) and _bounds(period, frequency)[1] <= as_of:
             unique[period] = {'period': period, 'value': value, 'published_at': row.get('published_at')}
     return [unique[p] for p in sorted(unique)]
 
@@ -108,39 +119,74 @@ def _fit_path(values, steps, periods=None, frequency=None):
             'method': '固定阻尼AR(1)：用最近最多60个观察中的日历相邻对估计持续性，限制为0—0.95，向同窗口样本均值回归；非经济结构模型'}
 
 
+def _choose(pairs):
+    """Same target periods for both competitors. Ties favour persistence."""
+    if len(pairs) < MIN_PAIRS:
+        return 'naive', f'同跨度可比样本少于{MIN_PAIRS}期，暂用上期增速'
+    ar_loss = sum((p['forecast']-p['actual'])**2 for p in pairs)
+    last_loss = sum((p['naive']-p['actual'])**2 for p in pairs)
+    if ar_loss < last_loss and not math.isclose(ar_loss, last_loss, abs_tol=1e-12):
+        return 'ar1', '同跨度历史误差较小，采用阻尼 AR(1)'
+    return 'naive', '同跨度 AR 误差未低于上期不变，采用简单基准'
+
+
 def validate_horizons(rows, frequency, max_horizon=None, n_test=12):
-    """Evaluate the exact fixed model at each horizon using prior slices only."""
+    """Compare AR and persistence, replaying the rule without unresolved targets."""
     max_horizon = max_horizon or HORIZONS[frequency]
     minimum = 24 if frequency == 'quarterly' else 36
     out = []; values = [r['value'] for r in rows]
+    periods = [r['period'] for r in rows]
+    fits = {}
     target_lookup = {r['period']: r for r in rows}
     for horizon in range(1, max_horizon + 1):
-        details = []
-        candidates=[]
-        for cutoff in range(minimum, len(rows)):
-            target_period=next_period(rows[cutoff-1]['period'],horizon,frequency)
-            if target_period in target_lookup:candidates.append((cutoff,target_period))
-        for cutoff,target_period in candidates[-n_test:]:
-            fit = _fit_path(values[:cutoff], horizon, [r['period'] for r in rows[:cutoff]], frequency)
+        pairs = []
+        for cutoff in range(len(rows)-1, minimum-1, -1):
+            target_period = next_period(periods[cutoff-1], horizon, frequency)
+            if target_period not in target_lookup:
+                continue
+            if cutoff not in fits:
+                fits[cutoff] = _fit_path(values[:cutoff], max_horizon, periods[:cutoff], frequency)
+            fit = fits[cutoff]
             if not fit:
                 continue
-            prediction, actual = fit['values'][-1], target_lookup[target_period]['value']
-            details.append({'training_last_period': rows[cutoff-1]['period'],
+            prediction, actual = fit['values'][horizon-1], target_lookup[target_period]['value']
+            pairs.append({'training_last_period': periods[cutoff-1],
                 'target_period': target_period, 'horizon': horizon,
                 'forecast': prediction, 'actual': actual, 'naive': values[cutoff-1],
                 'status': 'retrospective_latest_vintage'})
+            if len(pairs) >= 2*n_test+horizon:
+                break
+        pairs.reverse()
+        details = pairs[-n_test:]
+        # A previous origin's outcome can still be unknown at this origin
+        # for multi-step forecasts. Never score it until its target has passed.
+        for point in details:
+            known = [p for p in pairs if p['target_period'] <= point['training_last_period']][-n_test:]
+            method, _ = _choose(known)
+            point.update(replay_method=method,
+                         replay_forecast=point['forecast' if method == 'ar1' else 'naive'],
+                         selection_points=len(known),
+                         selection_last_target=known[-1]['target_period'] if known else None)
+        selected, reason = _choose(details)
         row = {'horizon': horizon, 'frequency': frequency, 'points': len(details), 'details': details,
+               'selected_model': selected, 'method_label': METHOD_LABELS[selected],
+               'selection_reason': reason, 'selection_min_points': MIN_PAIRS,
                'status': 'evaluated' if len(details) >= 3 else 'insufficient_history',
-               'note': '仅检验此期限、同一固定算法；最新修订历史回测，不是当时可见数据验证'}
+               'note': '按指标和跨度独立比较。回放逐期按当时已到期的样本选法，使用最新修订历史，仍可能有修订偏差。'}
         if details:
             errors = np.asarray([p['actual']-p['forecast'] for p in details])
             naive_errors = np.asarray([p['actual']-p['naive'] for p in details])
+            replay_errors = np.asarray([p['actual']-p['replay_forecast'] for p in details])
             rmse = float(np.sqrt(np.mean(errors**2))); naive = float(np.sqrt(np.mean(naive_errors**2)))
             row.update(rmse_model=rmse, rmse_naive=naive, mae_model=float(np.mean(abs(errors))),
+                       bias_model=-float(errors.mean()), bias_naive=-float(naive_errors.mean()),
+                       high_count=int(np.sum(errors < -1e-10)), low_count=int(np.sum(errors > 1e-10)),
+                       closer_count=int(np.sum(abs(errors)+1e-10 < abs(naive_errors))),
+                       rmse_replay=float(np.sqrt(np.mean(replay_errors**2))), bias_replay=-float(replay_errors.mean()),
                        beat_naive=rmse < naive, skill_score=1-rmse/naive if naive > 1e-12 else None)
-            if len(details) >= 8:
-                row['error_range'] = [float(np.quantile(errors, .1)), float(np.quantile(errors, .9))]
-                row['interval_note'] = '同期限历史误差的10%—90%分位示意；样本有限且未做独立覆盖率校准，不是置信区间'
+            if len(details) >= MIN_PAIRS:
+                row['error_range'] = np.quantile(replay_errors, [.1, .9]).tolist()
+                row['interval_note'] = '点值加同跨度逐期回放误差（实际减预测）的10%和90%分位，未校准覆盖率，不是置信区间'
         out.append(row)
     return out
 
@@ -240,7 +286,8 @@ def _series_forecast(series, as_of):
     frequency = series['frequency']; horizon = HORIZONS[frequency]
     rows = series['training_rows']; actual = {r['period']: r['value'] for r in series['input_rows']}
     values = dict(actual); levels = {r['period']: r['value'] for r in series['level_rows']}
-    actual_periods = set(actual); fit = None
+    actual_periods = set(levels) if series['id'] in ('us_gdp','us_cpi') else set(actual)
+    fit = None
     reasons = []
     if series['data_status'] in ('stale_cache', 'fallback', 'unavailable'):
         reasons.append('当前数据不可用、已过期或仅为内置回退；保留观察值，暂停新预测')
@@ -251,10 +298,29 @@ def _series_forecast(series, as_of):
         if not fit:reasons.append('日历相邻的有效训练对不足，未跨越缺期伪造滞后关系')
     validation = validate_horizons(rows, frequency) if fit else []
     path = []
+    # A level may be published even when its growth rate is unknowable.
+    # Retain this explanation even after later observations arrive or a
+    # source becomes stale, and never overwrite a published level with a fit.
+    missing_rates = {}
+    if levels and series['id'] in ('us_cpi', 'us_gdp'):
+        lag = -12 if series['id'] == 'us_cpi' else -1
+        metric = '同比' if series['id']=='us_cpi' else '环比折年率'
+        subject = '指数' if series['id']=='us_cpi' else 'GDP 水平'
+        for period in levels:
+            if period in actual or int(period[:4]) != as_of.year:
+                continue
+            prior = next_period(period, lag, frequency)
+            missing_rates[period] = f'{subject}已取得，缺少{prior}基期，无法计算{metric}'
+            reasons.append(period+' '+missing_rates[period])
     if fit:
         last = rows[-1]['period']
-        for h, prediction in enumerate(fit['values'], 1):
+        for h, raw in enumerate(fit['values'], 1):
+            score = validation[h-1]
+            use_ar = score['selected_model'] == 'ar1'
+            prediction = raw if use_ar else rows[-1]['value']
             period = next_period(last, h, frequency); v = prediction
+            if period in levels:
+                continue
             if series['id'] == 'us_gdp':
                 base = levels.get(next_period(period, -1, frequency))
                 if base and base > 0 and prediction > -100:
@@ -262,7 +328,12 @@ def _series_forecast(series, as_of):
                 else:
                     reasons.append('实际GDP水平衔接不完整，停止水平外推'); break
             elif series['id'] == 'us_cpi':
-                base = levels.get(next_period(period, -12, frequency))
+                prior = next_period(period, -12, frequency)
+                base = levels.get(prior)
+                if levels and not base and _bounds(period,frequency)[1] <= as_of:
+                    missing_rates[period] = f'缺少{prior}基期，已结束月份不再生成同比估计'
+                    reasons.append(period+' '+missing_rates[period])
+                    continue
                 if base and base > 0 and prediction > -100:
                     levels[period] = base*(1+prediction/100)
                 elif '上年同月指数缺失：继续同比路径，但该月指数和依赖它的年度平均不可计算' not in reasons:
@@ -272,19 +343,31 @@ def _series_forecast(series, as_of):
                      'status_label': STATUS_LABELS[_status(period, frequency, as_of)]}
             if period in levels:
                 point['level'] = levels[period]
-            score = validation[h-1] if len(validation) >= h else {}
-            point.update(validation_points=score.get('points', 0), validation_rmse=score.get('rmse_model'),
+            point.update(raw_forecast=raw, naive_forecast=rows[-1]['value'],
+                         selected_model=score['selected_model'], method_label=score['method_label'],
+                         selection_reason=score['selection_reason'],
+                         validation_points=score['points'], validation_rmse=score.get('rmse_model' if use_ar else 'rmse_naive'),
+                         replay_rmse=score.get('rmse_replay'),
                          validation_naive_rmse=score.get('rmse_naive'), validation_status=score.get('status', 'insufficient_history'))
             if score.get('error_range'):
                 point.update(lo=v+score['error_range'][0], hi=v+score['error_range'][1], interval_note=score['interval_note'])
             path.append(point)
     current_year = []
+    by_period = {p['period']: p for p in path}
     count = 4 if frequency == 'quarterly' else 12
     for i in range(1, count+1):
         period = f'{as_of.year}Q{i}' if frequency == 'quarterly' else f'{as_of.year}-{i:02}'
         status = _status(period, frequency, as_of, period in actual) if period in values else 'unavailable'
-        current_year.append({'period': period, 'value': values.get(period), 'status': status, 'status_label': STATUS_LABELS[status]})
+        current_year.append({'period': period, 'value': values.get(period), 'status': status, 'status_label': missing_rates.get(period, STATUS_LABELS[status]),
+                             'method_label': by_period.get(period, {}).get('method_label')})
     annual = [_annual(series, values, levels, actual_periods, y) for y in range(as_of.year, as_of.year+3)]
+    for row in annual:
+        if row['status'] != 'forecast':
+            continue
+        periods = [f"{row['year']}Q4"] if series['id'] == 'cn_gdp' else row.get('input_periods', [])
+        row['forecast_inputs'] = [{'period': p, 'method_label': by_period[p]['method_label']}
+                                  for p in periods if p in by_period]
+        row['method_label'] = '、'.join(dict.fromkeys(p['method_label'] for p in row['forecast_inputs']))
     # Conditional sensitivity is explicit, fixed and separate from validation.
     # It does not pretend a hand-set shock is an optimistic/pessimistic probability.
     shock = 1.0 if series['metric'] == 'GDP' else .5
@@ -309,8 +392,8 @@ def _series_forecast(series, as_of):
                 if 'december_yoy' in recomputed:sensitivity[direction+'_december_yoy'] = recomputed['december_yoy']
     result.update(current_year=current_year, path=path, annual=annual,
                   validation=validation, parameters=fit['parameters'] if fit else None,
-                  method=fit['method'] if fit else None,
-                  limitations=reasons+['单变量统计基准；不解释消费、投资或政策的因果贡献。远期主要向样本均值收敛，属于条件研究路径。',
+                  method=(f'每个指标按跨度分别比较最近最多12个同目标期的均方根误差。至少{MIN_PAIRS}组且 AR 严格胜出才采用，否则维持最近一期增速。'+fit['method']) if fit else None,
+                  limitations=reasons+['单变量统计对照。上期不变指增速不变，水平仍可变化。不同跨度可能采用不同方法，路径转折不代表经济拐点。',
                     '回测使用本次可取得的最新修订历史，原始历史发布版本尚未接入；不能声称没有修订前视偏差。',
                     '不将模型范围称为置信区间，不将一年期回测成绩用于证明三年期预测可靠。'])
     if series['id'] == 'cn_gdp':
@@ -387,8 +470,11 @@ def _compare(new_series, previous):
             if key in old:
                 changes.append({'series_id': key[0], 'period': key[1], 'previous': old[key], 'latest': point['value'],
                                 'change_pp': point['value']-old[key]})
+    old_version = previous['payload'].get('model_version')
     return {'previous_id': previous['id'], 'previous_generated_at': previous['payload'].get('generated_at'),
-            'changes': changes, 'note': '同目标期数值差；由输入修订/新增观察和固定模型重估引起。尚不具备消费、投资等因果归因能力。'}
+            'previous_model_version': old_version, 'model_changed': old_version != MODEL_VERSION,
+            'changes': changes, 'note': ('预测规则已变更，变化可能同时来自选法和数据更新。' if old_version != MODEL_VERSION else
+                '同一规则下比较同目标期，差异可能来自修订或新增观察。')+'未做消费、投资等因果归因。'}
 
 
 def build(snap, persist=True, as_of=None):
@@ -420,7 +506,7 @@ def build(snap, persist=True, as_of=None):
               'history_comparison': _compare(series, previous_records[0] if previous_records else None),
               'update_policy': '沿用6小时采集缓存；加载或巡检取得新增/修订数据后保存新一轮。相同输入和模型不重复保存。仅本地服务运行时执行，电脑关闭时不会更新。',
               'cost_note': '采集、重算、验证与保存均为本地规则和数学计算，不调用AI；更换模型规则需另行验收。',
-              'validation_note': '逐期、同跨度回测。年度汇总是水平路径的计算结果，其年度误差尚未独立回测，不继承季度模型的准确率。'}
+              'validation_note': '按指标和跨度比较阻尼 AR 与上期增速不变。逐期选法回放只使用各起点已到期的样本。年度误差尚未独立回测，不继承季度模型的准确率。'}
     if persist:
         _observation_record(inputs, input_hash, generated)
         result['realized_evaluation'] = _evaluate_saved(inputs, previous_records, local_store.records(OBSERVATION_KIND))
@@ -460,8 +546,10 @@ def current_validation(snap=None):
             details = score['details']
             if len(details) < 3:
                 continue
-            indicators.append({**score, 'name': series['name']+' · '+str(score['horizon'])+('季后' if series['frequency']=='quarterly' else '月后'),
+            target = next((p['period'] for p in series['path'] if p['horizon'] == score['horizon']), None)
+            indicators.append({**score, 'name': series['name']+' · '+(target or '历史检验')+' · 提前'+str(score['horizon'])+('季' if series['frequency']=='quarterly' else '个月'),
                 'dates': [p['target_period'] for p in details], 'actual': [p['actual'] for p in details],
+                'target_period': target, 'replay_pred': [p['replay_forecast'] for p in details],
                 'pred': [p['forecast'] for p in details], 'naive': [p['naive'] for p in details],
                 'source': series['source'], 'vintage': series['source_vintage'], 'model_version': MODEL_VERSION})
     return {'as_of': result['generated_at'], 'indicators': indicators,

@@ -21,10 +21,10 @@
     if(typeof DISPLAYED_REPORT!=='undefined'&&DISPLAYED_REPORT?.version&&reportSurface){
       const report=DISPLAYED_REPORT,company=report.company||{},saved=report.snapshot?.stock||{};
       const stock=pick({...saved,code:company.code,name:company.name,report_date:company.report_date,as_of:company.as_of});
-      return{surface:'saved_report',stock,assumptions:{},channel:{},dirty:true,revision:report.version,captured_at:new Date().toISOString(),
-        error:'当前是冻结历史报告，不能按实时行情重估；如需最新估值，请先查询实时数据。',
-        legacy:{report_version:report.version,created_at:report.created_at,notice:'冻结历史研究，原文定位与模型复核均不等于独立证实',
-          sections:(report.sections||[]).map(section=>({title:section.title,evidence:(section.evidence||[]).slice(0,3).map(e=>({claim:e.claim,source:e.source,as_of:e.as_of,mechanism:e.mechanism,falsifier:e.falsifier}))}))}};
+      // dirty protects older valuation consumers. The chat transport only sends the
+      // archive identity and retrieves evidence from the exact stored version.
+      return{surface:'saved_report',stock,assumptions:{},channel:{},dirty:true,frozen:true,revision:report.version,captured_at:new Date().toISOString(),
+        error:'当前是冻结历史报告，不能按实时行情重估；如需最新估值，请先查询实时数据。'};
     }
     if(typeof CURRENT!=='undefined'&&CURRENT?.data){
       const editor=typeof VALUATION_EDITOR!=='undefined'?VALUATION_EDITOR?.getContext?.():null;

@@ -13,6 +13,7 @@ IDOS 动态经济模型 —— 「可交互 · 可推演 · 可触发」的经�
 """
 import math
 import re
+import sqlite3
 import time
 import logging
 import datetime
@@ -260,6 +261,11 @@ def fetch_macro(force=False):
     snap["china"] = c
     snap["usa"] = u
     snap["as_of"] = datetime.date.today().isoformat()
+    try:
+        from research_data import ingest_us_cpi
+        ingest_us_cpi(snap)
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as exc:
+        logger.warning("macro research index unavailable: %s", exc)
     _CACHE["data"] = snap
     _CACHE["at"] = now
     return snap
@@ -486,9 +492,10 @@ def build_forecasts(snap, rolling=None):
         out.append({'name':series['name'],'current':series['input_rows'][-1]['value'] if series.get('input_rows') else None,
             'observation_period':series.get('last_observation'),'target_period':point.get('period'),
             'forecast':point.get('value'),'lo':point.get('lo'),'hi':point.get('hi'),
-            'horizon':1,'freq':'季度' if series['frequency']=='quarterly' else '月','basis':series['basis'],
+            'horizon':point.get('horizon',1),'freq':'季度' if series['frequency']=='quarterly' else '月','basis':series['basis'],
             'source':series.get('source'),'data_status':series.get('data_status'),
-            'family':'固定阻尼AR(1)；完整期限路径见年度预测','note':'；'.join(series.get('limitations',[])[:1]),
+            'family':point.get('method_label','固定阻尼AR(1)' if point else '暂停预测')+' · 完整期限路径见年度预测',
+            'note':'。'.join(filter(None,[point.get('selection_reason'),*series.get('limitations',[])[:1]])),
             'interval_note':point.get('interval_note','同期限误差样本不足时不显示范围')})
     specs=[('中国 PMI','china','pmi','pmi_hist',1,'monthly'),
            ('中国 10Y 国债%','china','bond10y','bond10y_hist',1,'trading_day'),
@@ -511,17 +518,19 @@ def build_forecasts(snap, rolling=None):
         out.append(row)
     for name,country,key,history,h,freq in specs:
         p=snap.get('field_provenance',{}).get(country+'.'+key,{})
-        append(name,snap[country].get(history) or [],h,freq,p.get('observation_period'),p.get('source'),p.get('status'))
+        append(name,snap.get(country,{}).get(history) or [],h,freq,p.get('observation_period'),p.get('source'),p.get('status'))
     for name,spec in FRED.items():
         if name in ('美国实际GDP（季调环比折年率）','美国总体CPI（未季调同比）'):continue
         d=snap.get('dated_us',{}).get(name,{});rows=d.get('rows',[])
         status='stale_cache' if d.get('status')=='stale_cache' else 'retrieved_unverified' if rows else 'unavailable'
         append(name+'%', [r['value'] for r in rows],1,spec[1],rows[-1]['period'] if rows else None,d.get('source','FRED/BEA/BLS'),status,d.get('warning') or d.get('error'))
     fxp=snap.get('field_provenance',{}).get('fx.usdcny',{})
-    if all(snap.get('field_provenance',{}).get(k,{}).get('status')=='retrieved_unverified' for k in ('fx.usdcny','china.bond10y','usa.bond10y')):
+    fx = snap.get('fx',{}).get('usdcny')
+    if (fx is not None and all(snap.get(country,{}).get('bond10y_hist') for country in ('china','usa'))
+            and all(snap.get('field_provenance',{}).get(k,{}).get('status')=='retrieved_unverified' for k in ('fx.usdcny','china.bond10y','usa.bond10y'))):
         fxr=_fx_forecast(snap)
-    else:fxr={'forecast':None,'note':'汇率或利差包含回退数据，不计算当前预测'}
-    fxr.update(name='USDCNY',freq='月',family='利差情景规则（非LSTM/XGBoost）',current=snap['fx']['usdcny'],observation_period=fxp.get('observation_period'),target_period=None,interval_note='人为波动假设，未经概率校准')
+    else:fxr={'forecast':None,'note':'汇率或利差缺失或包含回退数据，不计算当前预测'}
+    fxr.update(name='USDCNY',freq='月',family='利差情景规则（非LSTM/XGBoost）',current=fx,observation_period=fxp.get('observation_period'),target_period=None,interval_note='人为波动假设，未经概率校准')
     out.append(fxr)
     return out
 
@@ -883,7 +892,7 @@ def dashboard():
                 "CPI 同比%": snap["usa"]["cpi_yoy"],
                 "10Y 国债%": snap["usa"].get("bond10y"),
             },
-            "汇率": {"USDCNY": snap["fx"]["usdcny"]},
+            "汇率": {"USDCNY": snap.get("fx",{}).get("usdcny")},
         },
         "clock": [clock_position(snap, "CN"), clock_position(snap, "US")],
         "forecasts": build_forecasts(snap, rolling),
@@ -893,7 +902,7 @@ def dashboard():
         "shock_map": SHOCK_MAP,
         "presets": {k: {"desc": v["desc"], "inputs": {kk: vv for kk, vv in v.items() if kk != "desc"}}
                     for k, v in PRESETS.items()},
-        "baseline_note": "宏观β为研究性映射，非统计回归值；GDP/CPI采用固定阻尼AR(1)完整期限路径及同期限验证，辅助指标保留一步集成研究预测。",
+        "baseline_note": "宏观β为研究性映射，非统计回归值。GDP/CPI 按指标与跨度比较阻尼 AR(1) 和上期增速不变，另列逐期回放误差。辅助指标单独估算。",
     }
 
 

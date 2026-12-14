@@ -34,6 +34,14 @@ class ServiceRecoveryTests(unittest.TestCase):
         self.assertEqual(supervisor.restart_delay([1, 2, 3, 4, 5], 606), 1)
         self.assertEqual(supervisor.restart_delay([1, 2, 3], 4), 4)
 
+    def test_healthy_status_refreshes_and_write_error_does_not_stop_child(self):
+        child=mock.Mock(pid=12345)
+        child.poll.side_effect=[None,None,None,0]
+        with mock.patch.object(supervisor.time,'monotonic',side_effect=[0,5,15,65]),mock.patch.object(supervisor.time,'sleep'),mock.patch('start_background.healthy',return_value=True),mock.patch.object(Path,'replace',side_effect=PermissionError('locked')) as write,mock.patch('sys.stderr'):
+            supervisor.watch_child(child,8011)
+        self.assertEqual(write.call_count,2)
+        child.kill.assert_not_called()
+
     def test_lock_rejects_second_owner_and_is_released(self):
         with supervisor.service_lock() as first:
             self.assertTrue(first)

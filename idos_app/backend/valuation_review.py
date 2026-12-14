@@ -1,5 +1,102 @@
 """Review conditions supplement arithmetic; missing claims are never verified zero."""
+from datetime import date
+from math import isclose, isfinite
+from statistics import median
+
+DEFAULTS = {"years": 5, "growth": .08, "terminal_growth": .02, "wacc": .09,
+            "cost_equity": .10, "sustainable_roe": .12, "terminal_roe": .10,
+            "peer_pe": 20, "peer_ps": 3, "peer_pb": 1, "target_peg": 1,
+            "earnings_growth": .15, "peer_ev_ebitda": 10, "cashflow_basis": "derived"}
 GROWTH_NOTE='预测增长默认 8% 是未校准的研究情景，不从 ROE×留存率自动推导 FCFF；WACC、权益成本、参考倍数同样需要独立依据。用户填写或保存版本中的假设按原值重算。'
+
+RATIONALE = {
+    'growth':'对照销量、份额、利润率和再投资。行业增长不能直接当作现金流或股息增长。',
+    'terminal_growth':'核对长期可持续增长与再投资能力，须低于相应折现率。',
+    'wacc':'核对估值币种、同期无风险利率、风险溢价、债务成本与资本结构。',
+    'cost_equity':'核对估值币种、无风险利率、市场风险溢价和权益风险暴露。',
+    'sustainable_roe':'对照跨周期普通股回报率、资产质量及资本约束。',
+    'terminal_roe':'核对竞争优势能维持多久以及长期资本回报率。',
+    'years':'明确高增长能持续多久，并用披露期或行业周期验证。',
+    'earnings_growth':'需同口径盈利预测，剔除一次性损益和低基数影响。',
+    'target_peg':'需核对同业盈利增长期限和风险，PEG 等于 1 也不证明合理。',
+    'fcff':'手工现金流优先于自动推导值，需核对与净债务、税率和再投资的口径。',
+}
+
+
+def _number(value):
+    return type(value) in (float, int) and abs(value) < 1e100 and isfinite(value)
+
+
+def _peer_median(stock, note, value):
+    """Recheck arithmetic, never certify the external provenance of client data."""
+    members = note.get('members')
+    if not isinstance(members,list) or not 3 <= len(members) <= 5 or not _number(value):
+        return None
+    try:
+        end = date.fromisoformat(str(note.get('as_of')))
+    except ValueError:
+        return None
+    if (end.month,end.day)!=(12,31) or end.isoformat()!=stock.get('report_date'):
+        return None
+    seen = {str(stock.get('code','')).strip().upper()}
+    sample = []
+    for member in members:
+        if not isinstance(member,dict): return None
+        code = str(member.get('code') or '').strip().upper()
+        multiple = member.get('value')
+        if (not code or code in seen or member.get('report_date') != end.isoformat()
+                or not _number(multiple) or multiple <= 0):
+            return None
+        seen.add(code)
+        sample.append({'code':code,'value':multiple,'quote_time':member.get('quote_time')})
+    if isclose(value, median(row['value'] for row in sample), rel_tol=1e-8):
+        return sample
+    return None
+
+
+def parameter_evidence(stock, key, value, note, *, scenario=False):
+    """Bind the explanation to the actual input, including a changed scenario."""
+    row = dict(key=key, value=value, input_type='assumption', verification='unverified',
+               source='无外部取值证据', as_of='未提供')
+    reason = ('未取得可比样本、统计日期与口径，不能称为行业均值或合理倍数'
+              if key.startswith('peer_') else RATIONALE.get(key,'单独核对预测期间、计算依据和业务适用性。'))
+    if value is None:
+        return dict(row, origin='absent',kind='未提供',reason='该项未填入，实际使用项见计算明细。')
+    if scenario:
+        return dict(row, origin='scenario',kind='情景假设',reason='相对基准已变动，基准来源不能证明此压力情景。')
+    if key in ('cashflow_basis','funding_basis') or (key=='cashflow_factor' and value==1):
+        return dict(row,origin='method',kind='计算设置',reason='仅说明算术处理方式。')
+    if 'value' in note and note['value'] != value:
+        return dict(row, origin='stale',kind='依据与取值不符',reason='原记录对应另一数值，已停止引用。'+reason)
+    if key.startswith('peer_') and 'members' in note:
+        members = _peer_median(stock,note,value)
+        if not members:
+            return dict(row,origin='stale',kind='样本待重选',reason='检查同年末样本、重复代码和中位数。'+reason)
+        return dict(row,origin='peer_median',kind='所选样本中位数',members=members,
+                    source='、'.join(r['code'] for r in members),as_of=note['as_of'],
+                    reason='仅复算所选样本中位数。报价时点、同业可比性及财务口径未独立核验，不能称为行业均值。')
+    source = str(note.get('source') or '').strip()
+    if source and 'value' in note:
+        return dict(row,origin='company_note' if note.get('basis')=='company' else 'user_note',
+                    kind='公司资料推演（用户提供）' if note.get('basis')=='company' else '用户提供依据',
+                    source=source[:600],as_of=str(note.get('as_of') or '未提供')[:32],
+                    reason=str(note.get('reason') or reason)[:600], verification='用户填写来源仅作记录，系统未独立核验')
+    if source:
+        return dict(row,origin='unbound',kind='旧依据未绑定数值',source=source[:600],
+                    as_of=str(note.get('as_of') or '未提供')[:32],reason='须核对该来源是否支持本次取值。'+reason)
+    roe = stock.get('bank_model_roe')
+    proof = (stock.get('field_provenance') or {}).get('bank_model_roe') or {}
+    if (key=='sustainable_roe' and _number(roe) and value==round(roe/100,6)
+            and proof.get('status')=='official_reference' and proof.get('source')
+            and not proof.get('user_supplied') and key not in stock.get('user_overrides',[])
+            and 'bank_model_roe' not in stock.get('user_overrides',[])
+            and proof.get('observation_period')==stock.get('report_date') and stock.get('report_date')):
+        return dict(row,origin='dated_reference',kind='历史普通股 ROE 参考',source=proof['source'],
+                    as_of=stock['report_date'],reason='仅支持历史 ROE，不证明未来可持续。'+reason)
+    defaults = stock.get('default_assumptions') or {}
+    if DEFAULTS.get(key)==value and defaults.get(key,value)==value:
+        return dict(row,origin='default',kind='默认研究假设',reason=reason)
+    return dict(row,origin='custom',kind='自定义假设，待核验',reason=reason)
 
 
 def bridge(stock, model):
@@ -62,7 +159,8 @@ def report_review(report):
     assumption_gaps={}
     for model in (report.get('valuation') or {}).get('models',[]):
         for row in model.get('evidence') or []:
-            if '假设' in str(row.get('kind')) and (not row.get('source') or row['source']=='无外部取值证据'):
+            if row.get('origin') in ('method','absent') or row.get('key') in ('cashflow_basis','funding_basis'):continue
+            if row.get('origin') in ('stale','unbound') or ('假设' in str(row.get('kind')) and (not row.get('source') or row['source']=='无外部取值证据')):
                 key=str(row.get('key'));assumption_gaps.setdefault(key,[]).append(model['model'])
     for key,models in assumption_gaps.items():
         issues.append({'title':'参数 '+key+'（'+ '、'.join(dict.fromkeys(models))+'）','missing':['外部取值依据'],

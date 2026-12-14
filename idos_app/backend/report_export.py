@@ -32,11 +32,26 @@ def _inline_html(text):
 def _business_figures(report):
     """Only the explicitly selected supplement supplies frozen chart data."""
     from business_charts import png
+    if panorama := report.get('industry_panorama'):
+        from industry_panorama import figure, trend_specs
+        caption='行业全景图 · '+panorama['scope']+' · 长期 '+panorama['long_stage']+' · 短期 '+panorama['short_cycle']
+        try:
+            yield caption,figure(panorama)
+        except (OSError,ValueError):
+            yield caption+' · 证据与范围见行业全景正文。',None
+        for chart in trend_specs(panorama):
+            caption = chart['title']+' · '+chart['currency']+'。'+chart['note']
+            try:
+                yield caption, png(chart)
+            except (OSError, ValueError):
+                yield caption,None
     business=report.get('business_research') or {}
     for chart in business.get('charts') or []:
         from business_charts import finite
         number=lambda v:format(v,',.2f').rstrip('0').rstrip('.') if finite(v) else '缺失/不可计算'
-        if chart['kind']=='cash':
+        if chart['kind']=='trend':
+            values='各年行业规模、历史/预测性质、币种与来源见正文数值表。'
+        elif chart['kind']=='cash':
             last=chart['rows'][-1]
             values='末行 '+str(last['month'])+'：现金余额 '+number(last.get('cash_balance'))+'；累计项目现金 '+number(last.get('cumulative_project_cash'))+'。'
         else:values='期间 '+str(chart.get('period') or '未记录')+'；现金经营利润 '+number(chart['bars'][-1]['value'])+'。'

@@ -17,10 +17,7 @@ from sample_data import SAMPLE_STOCKS
 
 CCB_SOURCE = "https://ebank.ccb.com/chn/home/investor/summary/cwzy/index.shtml"
 CCB_REPORT = "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032701092.pdf"
-DEFAULTS = {"years": 5, "growth": .08, "terminal_growth": .02, "wacc": .09,
-            "cost_equity": .10, "sustainable_roe": .12, "terminal_roe": .10,
-            "peer_pe": 20, "peer_ps": 3, "peer_pb": 1, "target_peg": 1,
-            "earnings_growth": .15, "peer_ev_ebitda": 10, "cashflow_basis": "derived"}
+from valuation_review import DEFAULTS
 
 
 def resolve(query):

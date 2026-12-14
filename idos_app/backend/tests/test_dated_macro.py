@@ -2,6 +2,7 @@ import io
 from types import SimpleNamespace
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -42,5 +43,37 @@ class DatedMacroTests(unittest.TestCase):
         self.assertEqual(out['indicators'],[])
         self.assertEqual(len(out['errors']),7)
         self.assertTrue(all(x['status']=='unavailable' for x in out['errors']))
+
+    def test_clock_separates_october_cpi_momentum_and_unavailable_yoy(self):
+        import macro_trend as mt
+
+        def series(first_month, values):
+            return {'frequency': 'monthly', 'rows': [
+                {'period': f'2026-{month:02}', 'value': value}
+                for month, value in enumerate(values, first_month)]}
+
+        yoy = series(4, [3.81, 4.25, 3.53, 3.36, 3.40, 3.74])
+        yoy['level_rows'] = series(9, [336.940, 337.511])['rows']
+        mom = series(5, [.10, .01, .01, .43, .61, .35])
+        snap = {'usa': {'gdp': 3.4, 'gdp_hist': [2.2, 3.4], 'gdp_periods': ['2026Q2', '2026Q3'],
+                        'cpi_yoy': 3.74, 'cpi_hist': [r['value'] for r in yoy['rows']],
+                        'cpi_periods': [r['period'] for r in yoy['rows']]},
+                'dated_us': {mt.US_CPI_YOY: yoy, mt.US_CPI_MOM: mom}}
+        real_trend = mt.trend
+        with patch.object(mt, 'trend', side_effect=lambda s: real_trend(s, today=date(2026, 11, 23))):
+            clock = mt.clock(snap, 'US')
+        self.assertAlmostEqual(clock['growth_change_pp'], 1.2)
+        self.assertAlmostEqual(clock['inflation_change_pp'], -.3633333, places=5)
+        self.assertIn('同比／环比动量分化', clock['phase_label'])
+        self.assertEqual(clock['inflation_yoy_gap']['base_period'], '2025-10')
+        readings = {r['label']: r for r in clock['observations']}
+        self.assertEqual(readings['总体CPI未季调同比']['period'], '2026-09')
+        self.assertEqual(readings['总体CPI季调环比']['period'], '2026-10')
+
+    def test_clock_band_includes_values_at_the_threshold(self):
+        from macro_trend import trend
+        rows = [{'period': '2026Q2', 'value': 4.7}, {'period': '2026Q3', 'value': 4.6}]
+        reading = trend({'frequency': 'quarterly', 'rows': rows}, today=date(2026, 11, 23))
+        self.assertEqual(reading['direction'], '横盘')
 
 if __name__=='__main__':unittest.main()

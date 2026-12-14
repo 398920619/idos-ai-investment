@@ -99,6 +99,128 @@ class RollingForecastTests(unittest.TestCase):
                     self.assertEqual(point['horizon'],score['horizon'])
             self.assertEqual(series['path'][-1]['validation_points'],series['validation'][-1]['points'])
 
+    def test_persistent_slowdown_uses_last_growth_and_keeps_raw_errors(self):
+        data = fixture(last_quarter=3)
+        for i, row in enumerate(data['dated_china']['GDP']['rows']):
+            row['value'] = 7-i*.05
+        cn = self.build(data, persist=False)['series'][0]
+        score, point = cn['validation'][0], cn['path'][0]
+        self.assertEqual((score['points'], score['high_count'], score['low_count']), (12,12,0))
+        self.assertGreater(score['bias_model'], 0)
+        self.assertEqual(point['selected_model'], 'naive')
+        self.assertAlmostEqual(point['value'], 4.3)
+        self.assertGreater(point['raw_forecast'], point['value'])
+        self.assertAlmostEqual(point['validation_rmse'], .05)
+        self.assertEqual(cn['annual'][0]['value'], point['value'])
+        self.assertEqual(cn['annual'][0]['method_label'], point['method_label'])
+        self.assertEqual(cn['current_year'][-1]['value'], point['value'])
+
+    def test_selection_replays_only_resolved_targets_even_for_long_horizons(self):
+        source = fixture()['dated_china']['GDP']
+        rows = rolling._rows(source, 'quarterly', date(2026,10,20))
+        scores = rolling.validate_horizons(rows, 'quarterly')
+        self.assertTrue(any(v['selected_model']=='ar1' for v in scores))
+        self.assertTrue(any(v['selected_model']=='naive' for v in scores))
+        for score in scores:
+            for d in score['details']:
+                if d['selection_last_target']:
+                    self.assertLessEqual(d['selection_last_target'],d['training_last_period'])
+        last = scores[5]['details'][-1]
+        changed = copy.deepcopy(rows)
+        for r in changed:
+            if r['period'] > last['training_last_period']:
+                r['value'] = 999
+        replay = rolling.validate_horizons(changed, 'quarterly')[5]['details'][-1]
+        self.assertEqual(replay['actual'], 999)
+        for key in ('forecast','naive','replay_forecast','replay_method','selection_last_target'):
+            self.assertEqual(last[key],replay[key])
+
+    def test_weak_evidence_and_tie_do_not_override_naive(self):
+        few = [{'forecast':1.,'naive':2.,'actual':1.}]*(rolling.MIN_PAIRS-1)
+        self.assertEqual(rolling._choose(few)[0], 'naive')
+        self.assertEqual(rolling._choose(few*2)[0], 'ar1')
+        ties = [{'forecast':1.,'naive':3.,'actual':2.}]*rolling.MIN_PAIRS
+        self.assertEqual(rolling._choose(ties)[0], 'naive')
+        short = fixture()
+        short['dated_china']['GDP']['rows'] = short['dated_china']['GDP']['rows'][-25:]
+        first = self.build(short,persist=False)['series'][0]['path'][0]
+        self.assertEqual(first['selected_model'], 'naive')
+        self.assertNotIn('lo',first)
+
+    def test_later_release_is_filtered_in_shanghai_time(self):
+        source = fixture(last_quarter=3)['dated_china']['GDP']
+        source['rows'][-1].update(value=99,published_at='2026-10-20T16:01:00Z')
+        cn = self.build({'dated_china':{'GDP':source}},persist=False)['series'][0]
+        self.assertEqual(cn['last_observation'],'2026Q2')
+        self.assertNotIn(99,[p['value'] for p in cn['input_rows']])
+
+    def test_model_change_stores_new_version_without_rewriting_history(self):
+        with patch.object(rolling,'MODEL_VERSION','fixture-v1'):
+            old = self.build()
+        saved = rolling.get_record(old['record_id'])
+        latest = self.build()
+        self.assertTrue(latest['history_comparison']['model_changed'])
+        self.assertEqual(latest['input_hash'],old['input_hash'])
+        self.assertNotEqual(latest['record_id'],old['record_id'])
+        self.assertEqual(rolling.get_record(old['record_id']),saved)
+
+    def test_known_index_without_base_is_not_a_yoy_forecast(self):
+        data = fixture()
+        source = data['dated_us']['美国总体CPI（未季调同比）']
+        source['level_rows'] = [r for r in source['level_rows'] if r['period'] != '2025-10']
+        source['level_rows'].append({'period':'2026-10','value':133.})
+        cpi = rolling.build(data,persist=False,as_of='2026-11-30')['series'][3]
+        self.assertIsNone(cpi['current_year'][9]['value'])
+        self.assertIn('2025-10',cpi['current_year'][9]['status_label'])
+        self.assertEqual(cpi['path'][0]['period'],'2026-11')
+        self.assertEqual(cpi['path'][0]['horizon'],2)
+        self.assertIsNone(cpi['annual'][0]['value'])
+        self.assertAlmostEqual(cpi['path'][11]['level'],133*(1+cpi['path'][11]['value']/100))
+
+    def test_october_gap_is_still_explained_after_november_observation(self):
+        data = fixture()
+        source = data['dated_us']['美国总体CPI（未季调同比）']
+        source['level_rows'] = [r for r in source['level_rows'] if r['period'] != '2025-10']
+        source['level_rows'].extend([{'period':'2026-10','value':133.},{'period':'2026-11','value':134.}])
+        series = rolling.build(data,persist=False,as_of='2026-12-14')['series'][3]
+        self.assertIn('2025-10',series['current_year'][9]['status_label'])
+        self.assertEqual(series['current_year'][10]['status'],'observed')
+        self.assertEqual(series['path'][0]['period'],'2026-12')
+        self.assertNotIn('2026-10',[p['period'] for p in series['path']])
+
+    def test_ended_month_missing_both_levels_is_not_a_new_yoy_estimate(self):
+        data = fixture()
+        source = data['dated_us']['美国总体CPI（未季调同比）']
+        source['level_rows'] = [r for r in source['level_rows'] if r['period'] != '2025-10']
+        result = rolling.build(data,persist=False,as_of='2026-11-30')
+        series = result['series'][3]
+        self.assertIsNone(series['current_year'][9]['value'])
+        self.assertIn('2025-10',series['current_year'][9]['status_label'])
+        self.assertNotIn('2026-10',[p['period'] for p in series['path']])
+        data.update(china={},usa={},fx={})
+        summary = dynamic_economy.build_forecasts(data,result)[3]
+        self.assertEqual((summary['target_period'],summary['horizon']),('2026-11',2))
+        self.assertIn(series['path'][0]['method_label'],summary['family'])
+
+    def test_report_and_validation_use_the_same_rule_and_preserve_inputs(self):
+        import macro_report
+        data = fixture(last_quarter=3)
+        result = self.build(data)
+        with patch.object(rolling,'today',return_value=date(2026,10,20)):
+            validation = rolling.current_validation(data)
+        self.assertEqual(validation['forecast_id'],result['record_id'])
+        point = result['series'][0]['path'][0]
+        score = validation['indicators'][0]
+        self.assertEqual(score['target_period'],point['period'])
+        self.assertEqual(score['method_label'],point['method_label'])
+        self.assertAlmostEqual(score['rmse_replay'],
+            (sum((x-y)**2 for x,y in zip(score['replay_pred'],score['actual']))/score['points'])**.5)
+        old = copy.deepcopy(result)
+        report = macro_report.build({'rolling_forecast':result},{'rows':[],'years':[2026]})
+        for field in [rolling.MODEL_VERSION,'逐期回放RMSE',point['period'],point['method_label'],'AR / 上期不变']:
+            self.assertIn(field,report['markdown'])
+        self.assertEqual(result,old)
+
     def test_gap_and_future_data_not_compressed_or_marked_actual(self):
         data=fixture()
         china=data['dated_china']['GDP']['rows']

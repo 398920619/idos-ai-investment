@@ -5,17 +5,28 @@ import hashlib
 from typing import Optional
 from openai import OpenAI
 import config
+import local_deepseek
 
 logger = logging.getLogger("idos.ai")
 
 
 def has_key():
-    return bool(config.DEEPSEEK_API_KEY)
+    return any(p["name"] == "deepseek" for p in _providers())
 
 
 def _providers(model: Optional[str] = None):
     """返回按优先级排序的 provider 列表（可扩展为配置文件）"""
     providers = []
+    try:
+        local = local_deepseek.read()
+    except (OSError, ValueError):
+        logger.warning("本机 DeepSeek 凭据不可读，请在密钥设置窗口重新验证")
+        return []
+    if local:
+        # Pin the endpoint and account. A failed trial must not bill a fallback provider.
+        key, selected = local
+        return [{"name": "deepseek", "api_key": key, "base_url": local_deepseek.BASE,
+                 "model": model or selected}]
     # 1) 主用 DeepSeek
     if config.DEEPSEEK_API_KEY:
         providers.append({
@@ -67,9 +78,9 @@ def chat(system, user, max_tokens=2200, temperature=0.3, json_mode=False, model:
             return text
         except Exception as e:
             last_err = e
-            logger.warning("Provider %s/%s 调用失败：%s", p["name"], p["model"], e)
+            logger.warning("Provider %s/%s 调用失败：%s", p["name"], p["model"], type(e).__name__)
             continue
-    logger.warning("所有 AI provider 均失败：%s", last_err)
+    logger.warning("所有 AI provider 均失败：%s", type(last_err).__name__)
     return None
 
 

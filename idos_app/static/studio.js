@@ -155,5 +155,17 @@ async function memories(){
  for(const r of rows){const n=item('已确认 · '+r.updated_at,r.payload.text);for(const kind of ['编辑','删除']){const b=el('button',kind);b.onclick=()=>inputAction(b,kind==='删除'?{title:'删除长期记忆',description:'删除这条长期记忆？删除后无法恢复。',fields:[],submitText:'确认删除',onSubmit:async()=>{await api('/records/memory/'+r.id,{delete:true});await memories();}}:{title:'修改长期记忆',description:'仅在你确认保存后更新；不会自动发送给 AI。',fields:[{key:'text',label:'记忆内容',value:r.payload.text,multiline:true,maxLength:8000}],submitText:'确认保存',onSubmit:async({text})=>{await api('/records/memory/'+r.id,{text,confirmed:true});await memories();}});n.append(b);}$('memories').append(n);}
 }
 try{const handoff=JSON.parse(sessionStorage.getItem('idos-report-input')||'null');if(handoff){$('reportInput').value=JSON.stringify(handoff,null,2);$('reportSource').textContent='来自研究页面的发送时输入快照，请核对后生成。';sessionStorage.removeItem('idos-report-input');}}catch(_){}
+async function checkLocalService(){
+ const target=$('localHealth');if(!target)return;
+ try{
+  const res=await fetch('/api/health',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+  if(!res.ok)throw Error('offline');
+  const data=await res.json(),s=data.service||{};
+  const login=s.login_shortcut==null?'':s.login_shortcut?' · 已检测到 Windows 登录启动快捷方式':' · 未检测到登录启动快捷方式';
+  const watch=s.monitor==='active'?'最近健康检查 '+localTime(s.last_check):s.monitor==='stale'?'健康检查记录已过期':'尚未确认后台监测';
+  target.textContent='本机服务可连接 · '+watch+login+'。关闭电脑后停止运行。';
+ }catch{target.textContent='暂时无法连接本机服务。请先保留输入，稍后重试。若未恢复，可双击 start_idos.cmd 启动。';}
+}
+checkLocalService();setInterval(()=>{if(!document.hidden)checkLocalService();},60000);
 Promise.allSettled([upgrades(),forecasts(),memories(),reportHistory()]).then(rs=>{const bad=rs.find(r=>r.status==='rejected');if(bad)$('notice').textContent=bad.reason.message;});
 })();

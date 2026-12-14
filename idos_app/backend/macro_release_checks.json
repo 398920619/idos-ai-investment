@@ -1,0 +1,11 @@
+{
+  "schema": "macro-release-checks/1",
+  "scope": "逐项查阅官方原文的定点核对。GDP单季同比与环比是对应季度累计同比之外的补充读数。",
+  "checks": [
+    {"field": "china.gdp_yoy", "period": "2026Q3", "value": 4.6, "basis": "前三季度实际GDP累计同比，非第三季度单季同比", "published_at": "2026-10-19", "checked_at": "2026-10-26", "source_url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html", "locator": "正文第二段及主要指标表：前三季度GDP、不变价格、同比4.6%；单季第三季度4.5%另列"},
+    {"field": "china.gdp_single_yoy", "period": "2026Q3", "value": 4.5, "basis": "实际GDP单季同比", "published_at": "2026-10-19", "checked_at": "2026-11-23", "source_url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html", "locator": "主要指标数据表，国内生产总值三季度同比"},
+    {"field": "china.gdp_qoq", "period": "2026Q3", "value": 1.2, "basis": "实际GDP季调季度环比", "published_at": "2026-10-19", "checked_at": "2026-11-23", "source_url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html", "locator": "正文第二段及环比修订表，2026年三季度GDP环比"},
+    {"field": "china.cpi_yoy", "period": "2026-09", "value": 0.9, "basis": "全国居民消费价格2026年9月同比，非环比", "published_at": "2026-10-14", "checked_at": "2026-10-26", "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261014_1965477.html", "locator": "正文第一段及主要数据表的同比涨跌幅列"},
+    {"field": "china.pmi", "period": "2026-09", "value": 50.1, "basis": "中国制造业采购经理指数，非非制造业指数", "published_at": "2026-09-30", "checked_at": "2026-10-26", "source_url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202609/t20260930_1965449.html", "locator": "一、中国制造业采购经理指数运行情况；表1的2026年9月PMI列"}
+  ]
+}

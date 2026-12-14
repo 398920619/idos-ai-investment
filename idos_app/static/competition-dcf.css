@@ -1,0 +1,8 @@
+#competitionValuation { margin: 12px 0; }
+#competitionValuation[hidden] { display: none; }
+#competitionValuation summary, .competition-dcf > summary { color: #304c75; font-weight: 650; cursor: pointer; }
+.competition-dcf { margin: 12px 0; padding: 12px; border: 1px solid #d6dfed; border-radius: 9px; background: #fafbfe; }
+.cc-dcf-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 9px 14px; margin: 12px 0; }
+.cc-dcf-inputs label { display: grid; gap: 4px; color: #43546c; }
+.cc-dcf-inputs input { width: 100%; min-width: 0; box-sizing: border-box; padding: .4em; border: 1px solid #c0cee0; border-radius: 5px; background: #fff; color: #243854; }
+.competition-dcf output { display: block; font-weight: 650; margin-top: 12px; color: #32498b; }

@@ -3,9 +3,11 @@ import json
 import re
 import os
 import uuid
+from threading import Lock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / 'upgrade/cache/public-disclosures'
+_ARCHIVE_LOCKS = tuple(Lock() for _ in range(64))
 
 
 def path(digest):
@@ -16,6 +18,13 @@ def path(digest):
 
 def archive(reader, digest):
     target = path(digest)
+    # Concurrent requests for the same document can race os.replace on Windows.
+    # Check for an existing index inside the lock, before extracting any pages.
+    with _ARCHIVE_LOCKS[int(digest[:2], 16) % len(_ARCHIVE_LOCKS)]:
+        return _archive(reader, digest, target)
+
+
+def _archive(reader, digest, target):
     if target.exists():
         saved = json.loads(target.read_text(encoding='utf-8'))
         if saved.get('schema') == 1 and saved.get('pages_total') == len(reader.pages):

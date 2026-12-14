@@ -94,7 +94,7 @@ $("fetchPeers").onclick=async()=>{
    if(stat.usable&&r.mode==="live"){
     const b=node("button","将所选样本中位数带入 "+stat.label);b.type="button";b.onclick=()=>{
      if(currentStock!==selected){box.textContent="公司已切换，请重新核验";return;}
-     try{const a=$("advancedParams").value.trim()?JSON.parse($("advancedParams").value):{};if(!a||Array.isArray(a)||typeof a!=="object")throw Error("高级参数必须为对象");a[key]=stat.median;a.evidence={...(a.evidence||{}),[key]:{source:"原接口所选样本："+stat.members.map(x=>x.code).join(","),as_of:r.report_date,reason:`所选${stat.count}个有效样本中位数；不是全行业平均；`+r.note,members:stat.members}};$("advancedParams").value=JSON.stringify(a,null,2);$("a_"+key).value=stat.median;revision++;invalidate();}catch(e){box.append(node("p",e.message));}
+     try{const a=$("advancedParams").value.trim()?JSON.parse($("advancedParams").value):{};if(!a||Array.isArray(a)||typeof a!=="object")throw Error("高级参数必须为对象");a[key]=stat.median;a.evidence={...(a.evidence||{}),[key]:{value:stat.median,source:"原接口所选样本："+stat.members.map(x=>x.code).join(","),as_of:r.report_date,reason:`所选${stat.count}个有效样本中位数；不是全行业平均；`+r.note,members:stat.members}};$("advancedParams").value=JSON.stringify(a,null,2);$("a_"+key).value=stat.median;revision++;invalidate();}catch(e){box.append(node("p",e.message));}
     };box.append(b);
    }
   }

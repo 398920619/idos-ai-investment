@@ -8,3 +8,7 @@
 .model-progress th:first-child,.model-progress td:first-child{text-align:left}
 .model-progress th{background:#edf2fb;color:#34496f;font-weight:600}
 .model-progress a{color:#3556a3;text-decoration:underline}
+.valuation-basis{margin:12px 0;padding:10px 12px;border:1px solid #d8e2f5;border-radius:10px;background:#f6f9ff;color:#344867;font-size:13px;overflow-wrap:anywhere;line-height:1.6}
+.valuation-basis>summary{cursor:pointer;display:block!important;white-space:normal!important;color:#305195;font-weight:600;line-height:1.6}
+.valuation-basis>summary:before{content:'＋ ';color:#536db1}.valuation-basis[open]>summary:before{content:'－ '}
+.valuation-basis dl{display:block;margin:10px 0}.valuation-basis dt{padding-top:8px;border-top:1px solid #dfe8f8;font-weight:700;font-variant-numeric:tabular-nums}.valuation-basis dd{margin:4px 0 10px}.valuation-basis a{color:#37589c}.valuation-basis p{font-size:12px;margin:6px 0}

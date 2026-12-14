@@ -47,7 +47,7 @@ def analytical_rows(stock):
                         mechanism='同年度口径同比推导，不能由同比单独判断增长持续性',variable=key,indicator='分部增长、一次性损益',falsifier='出现重述、合并范围或口径改变')
     return rows
 
-def build(p):
+def build(p, *, freeze_industry=True):
     stock=p.get('stock'); assumptions=p.get('assumptions',{})
     if not isinstance(stock,dict) or not stock.get('code') or not isinstance(assumptions,dict):raise ValueError('需要公司数据与假设对象')
     evidence=p.get('evidence',[])
@@ -83,6 +83,10 @@ def build(p):
         if name=='来源、假设与版本':status='保留本次快照、来源及假设，支持复查'
         sections.append({'title':name,'evidence':rows,'status':status,'questions':MANAGEMENT if name=='管理层与公司治理' else QUESTIONS.get(name,[])})
     report={'schema':'idos-report/2','created_at':datetime.now(timezone.utc).isoformat(),'company':{k:stock.get(k) for k in ('code','name','currency','data_source','report_date','as_of')},'sections':sections,'valuation':result,'snapshot':{'stock':stock,'assumptions':assumptions,'channel':p.get('channel',{})},'note':'结构化研究报告；未提供证据的章节保持未知。用户填写的来源不代表已独立核验。投资流派是分析框架，不代表真实人物评价。'}
+    if freeze_industry:
+        from industry_panorama import attach_competition
+        from report_reader import frozen_view
+        report['industry_panorama'] = attach_competition(frozen_view(report)['industry_panorama'], report)
     report['version']=hashlib.sha256(json.dumps(report,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     def cell(v):
         text=str(v if v is not None else '未提供').replace('|','／').replace('\n',' ')

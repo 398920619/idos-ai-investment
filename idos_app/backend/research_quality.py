@@ -2,8 +2,95 @@
 import hashlib,json,re
 import local_store
 KEYS=('S','W','O','T','SO','ST','WO','WT')
+
+_REPAIR_STEPS={
+    'S':'查分部披露中的客户、产品或成本优势，并与同口径同行比较。',
+    'W':'核对分产品毛利率、客户依赖或资金约束，区分公司弱点与全行业波动。',
+    'O':'寻找相同产品、客户和地区的外部需求或准入变化，不能用公司扩产计划替代需求。',
+    'T':'核对受影响业务、竞争替代、政策适用范围及生效日。',
+}
+
+def strategy_progress(report):
+    """Keep displayed observations distinct from eligible premises, without rewriting snapshots."""
+    from strategy_research import sourced_premise, business_conflict
+    sections=[s for s in report.get('sections') or [] if s.get('title')=='SWOT 与 TOWS']
+    rows=[e for section in sections for e in section.get('evidence') or [] if e.get('claim')]
+    diagnostics=(report.get('strategy_diagnostics') or {}).get('quadrants') or {}
+    coverage=report.get('strategy_coverage') or {}
+    candidates=(report.get('ai') or {}).get('candidate_claims') or []
+    groups={}
+    linked={}
+    for key in KEYS:
+        label='swot_type' if len(key)==1 else 'tows_type'
+        items=[e for e in rows if e.get(label)==key]
+        pending=[e for e in candidates if isinstance(e,dict) and e.get(label)==key and e.get('section') in (None,'SWOT 与 TOWS')]
+        failed=sum(e.get('review_status')=='revision_citation_failed' for e in pending)
+        visible=len(items) if sections else (coverage.get(key) or {}).get('count',0)
+        diagnostic=diagnostics.get(key) or {}
+        blocked=diagnostic.get('status') not in (None,'available')
+        cap=diagnostic.get('evidence_count')
+        cap=min(visible, max(0,cap)) if type(cap) is int else visible
+        eligible=[]
+        explanation=''
+        for i,e in enumerate(items,1):
+            if e.get('review_status') in ('awaiting_review','revision_citation_failed','strategy_hypothesis') or e.get('final_review_decision')=='reject' or e.get('review_decision')=='reject':
+                continue
+            if len(key)==1:
+                if not sourced_premise(e):
+                    explanation='本地观察保留供阅读，缺少可引用的原文、来源或证据编号。'
+                    continue
+                ref=e.get('strategy_ref') or key+str(i)
+                if not isinstance(ref,str) or not re.fullmatch(key+r'[1-9]\d*',ref) or ref in linked:
+                    explanation='前提编号冲突，需核对原始证据。'
+                    continue
+                if not blocked and len(eligible)<cap:
+                    linked[ref]=e
+            else:
+                refs=e.get('strategy_refs') or []
+                quotes=e.get('premise_quotes') or {}
+                if (not isinstance(refs,list) or len(refs)!=2 or not all(isinstance(r,str) and r in linked for r in refs)
+                        or {r[0] for r in refs}!=set(key)
+                        or (quotes and (not isinstance(quotes,dict) or any(quotes.get(r)!=linked[r]['supporting_quote'] for r in refs)))):
+                    explanation='策略引用缺失、前提未通过或原文已不匹配。'
+                    continue
+                explanation=business_conflict(*(linked[r] for r in refs))
+                if explanation:continue
+            eligible.append(i)
+        usable=0 if blocked else min(len(eligible),cap)
+        reason=diagnostic.get('reason') or ''
+        action=''
+        if not usable:
+            missing=[x for x in key if x in groups and not groups[x]['usable_count']]
+            if missing:action='先补足 '+ '、'.join(missing)+' 的可引用前提，再检验 '+key+' 的传导、成本和停止条件。'
+            elif len(key)==1:action=_REPAIR_STEPS[key]
+            else:action='核对 '+key[0]+' 和 '+key[1]+' 是否来自同一业务，跨业务须补充客户、产品或渠道可转移的证据。'
+            if diagnostic.get('status')=='available':reason=''
+            if failed:reason=f'{failed} 条候选修订后未通过引文或数字校验，需回到原表核对。'
+            reason=' '.join(s for s in [explanation,reason] if s) or '缺少可复核的原文或策略引用。'
+        status='available' if usable else diagnostic.get('status') if blocked else 'needs_review' if visible else 'not_run'
+        if not usable and explanation.startswith('业务范围'):status='semantic_rejected'
+        groups[key]={'visible_count':visible,'usable_count':usable,'eligible_rows':eligible[:usable],
+                     'candidate_count':len(pending),'citation_failed_count':failed,
+                     'status':status,'reason':reason,'action':action,'needs_repair':not usable}
+    missing=[k for k,g in groups.items() if g['needs_repair']]
+    rejected=[k for k in missing if len(k)==2 and groups[k]['status']=='semantic_rejected']
+    return {'groups':groups,'missing':missing,'visible_groups':sum(bool(g['visible_count']) for g in groups.values()),
+            'usable_groups':len(KEYS)-len(missing),
+            'repair_quadrants':[k for k in KEYS[:4] if k in missing or any(k in pair for pair in rejected)],
+            'diagnosed':bool(diagnostics)}
+
+
+def display_gate(report,progress=None):
+    gate=report.get('quality_gate') or {}
+    if not (report.get('strategy_diagnostics') or {}).get('quadrants'):return gate
+    missing=(progress or strategy_progress(report))['missing']
+    return {**gate,'strategy_missing':missing,'strategy_status':'incomplete' if missing else 'ready_for_review',
+            'status':'incomplete' if missing else gate.get('status','历史快照')}
+
+
 def complete(report):
-    gate=report.get('quality_gate',{})
+    gate=display_gate(report)
+    if gate.get('strategy_missing'):return False
     if gate.get('schema')=='research-quality/2':
         return gate.get('status')=='ready_for_review'
     coverage=report.get('strategy_coverage',{})
@@ -26,7 +113,7 @@ def readiness(report):
         (m.get('status')=='ok' and m.get('value') is not None and bool(m.get('evidence')))
         or (m.get('status')!='ok' and bool(m.get('reason'))) for m in models)})
     missing=[c['name'] for c in checks if not c['passed']]
-    matrix_missing=[k for k in KEYS if not report.get('strategy_coverage',{}).get(k,{}).get('count')]
+    matrix_missing=strategy_progress(report)['missing']
     return {'schema':'research-quality/2','status':'incomplete' if missing or matrix_missing else 'ready_for_review',
             'core_status':'incomplete' if missing else 'ready_for_review',
             'strategy_status':'incomplete' if matrix_missing else 'ready_for_review',
@@ -69,6 +156,12 @@ def attach(report,collection):
     from free_research import coverage
     report['source_coverage']=coverage(collection)
     report['evidence_cards']=evidence_cards(collection.get('documents',[]))
+    # The initial report was composed before the model diagnostics were attached.
+    if report.get('strategy_diagnostics') and report.get('sections') and report.get('strategy_markdown'):
+        from report_reader import compose
+        previous=report['reader_markdown']+'\n\n'+report['strategy_markdown']
+        report['reader_markdown'],report['strategy_coverage']=compose(report)
+        report['markdown']=report['markdown'].replace(previous,report['reader_markdown']+'\n\n'+report['strategy_markdown'],1)
     report['quality_gate']=readiness(report)
     missing=report['quality_gate']['missing']
     strategy_missing=report['quality_gate']['strategy_missing']
@@ -121,7 +214,7 @@ def _saved(code):
 def history(code):
     return [{'version':r.get('version'),'created_at':r.get('created_at'),'record_kind':r['record_kind'],
              'pipeline_version':r.get('ai',{}).get('pipeline_version','旧流程'),
-             'complete':complete(r),'status':r.get('quality_gate',{}).get('status','历史快照'),
+             'complete':complete(r),'status':display_gate(r).get('status','历史快照'),
              'can_resume':r.get('ai',{}).get('can_resume',False)} for r in _saved(code) if r.get('version')]
 
 

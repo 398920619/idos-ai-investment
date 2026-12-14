@@ -12,6 +12,7 @@ def financial_scope(stock):
 
 def reusable_fragments(code, documents, stock):
     from research_quality import _saved
+    from strategy_research import business_conflict
     from research_claims import continuous_quote
     current = {d['content_hash']:d for d in documents if d.get('content_hash') and not d.get('metadata_only')}
     if not current or not stock.get('report_date') or not stock.get('financial_currency'):
@@ -95,6 +96,7 @@ def reusable_fragments(code, documents, stock):
             quotes=(item or {}).get('premise_quotes') or {}
             if not item or len(refs)!=2 or set(x[0] for x in refs if isinstance(x,str) and x)!=set(kind):continue
             if any(ref not in local or quotes.get(ref)!=local[ref].get('supporting_quote') for ref in refs):continue
+            if business_conflict(*(local[ref] for ref in refs)):continue
             if any((local[ref]['swot_type'],local[ref]['claim']) in used_quotes and used_quotes[(local[ref]['swot_type'],local[ref]['claim'])]!=quotes[ref] for ref in refs):continue
             remap={ref:add_premise(local[ref]) for ref in refs}
             item.update(strategy_refs=[remap[ref] for ref in refs],premise_quotes={remap[ref]:quotes[ref] for ref in refs})

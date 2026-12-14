@@ -261,13 +261,14 @@ function renderAnalysisSummary(r){
   const box=el('analysisSummary');if(!box)return;
   const d=r.data||{},v=r.valuation||{},models=r.industry_valuation?.models||v.industry_valuation?.models||[];
   const available=models.filter(m=>m.status==='ok'),missing=models.filter(m=>!['ok','not_applicable'].includes(m.status));
-  const computed=!!v.scenarios,status=computed?(d.data_status==='partial'?'部分数据可用 · 已完成可算部分':'估值已完成'):'估值条件待补';
+  const computed=!!v.scenarios,status=computed?(d.data_status==='partial'?'部分数据可用 · 条件估值':'已完成条件估值'):'估值条件待补';
+  const basisCaption=window.IDOSValuationProgress?.caption?.(available.find(m=>m.model===v.model));
   const comparison=priceComparison(r),currency=v.currency||d.financial_currency;
   const p50=v.scenarios?.p50??v.scenarios?.neutral_p50;
   box.innerHTML=`<div class="summary-heading"><div><p class="summary-eyebrow">本次分析 · ${escapeHtml(CURRENT_DISPLAYED_AT)}</p><h2>${escapeHtml(d.name||d.code)} <span class="badge gray">${escapeHtml(d.code)}</span></h2></div><span class="summary-state">${status}</span></div>
     <p class="summary-context">财务期间 ${escapeHtml(d.report_date||d.report_year||'未取得')} · 行情时点 ${escapeHtml(d.as_of||'未取得')} · ${d.snapshot_recovery?'已保存快照，本次刷新未完成':d.data_source==='sample'?'离线样例':d.data_source==='live'?'接口数据，来源仍需核验':'来源待核验'}</p>
     <div class="summary-values"><div class="summary-value"><span class="label">当前报价</span><strong>${escapeHtml(displayMoney(d.price,d.currency,true))}</strong><small>以报价时点为准</small></div>
-    <div class="summary-value"><span class="label">${escapeHtml(v.model||'未选模型')} · 确定性基准</span><strong>${escapeHtml(displayMoney(v.deterministic_value,currency,true))}</strong><small>当前假设下的模型结果</small></div>
+    <div class="summary-value"><span class="label">${escapeHtml(v.model||'未选模型')} · 条件估值</span><strong>${escapeHtml(displayMoney(v.deterministic_value,currency,true))}</strong><small>${escapeHtml(basisCaption||'当前假设下的模型结果')}</small></div>
     <div class="summary-value"><span class="label">模拟中位数 P50</span><strong>${escapeHtml(displayMoney(p50,currency,true))}</strong><small>参数模拟，未经收益概率校准</small></div></div>
     <p class="summary-context">${available.length?'可计算模型：'+available.map(m=>escapeHtml(m.model)).join('、'):'模型状态与缺口见下方。'}${comparison.comparable?'': ' '+escapeHtml(comparison.reason)}</p>
     ${missing.length||!computed?'<p class="summary-gap">'+escapeHtml(missing.length?'待补条件：'+missing.map(m=>m.model).join('、')+'。可展开模型说明，按来源补充缺失字段。':(v.selection?.reasons||['请核对数据来源和模型所需条件。']).join('；'))+'</p>':''}
@@ -335,8 +336,14 @@ function renderOverview(r){
   selHtml+=`</ul></div>`;
   el("selection").innerHTML=selHtml;
 
-  // 历史回测：仅美股开放
+  // Follow the displayed model only when dated reconstruction exists.
   const canBT = d.market==='US' || d.market==='HK';
+  const selector=el('btModel');
+  if(selector){
+    selector.disabled=false;
+    selector.value=d.market==='US'||(d.market==='HK'&&['00700','09988','09992'].includes(d.code)&&v.model==='DCF')?'DCF':'';
+    for(const opt of selector.options||[])if(opt.value==='DDM')opt.disabled=d.market==='US';
+  }
   const btBtn=el("btBtn"), btCard=el("backtestCard");
   if(btBtn) btBtn.style.display = canBT? "" : "none";
   if(btCard) btCard.style.display = canBT? "" : "none";
@@ -406,6 +413,7 @@ function renderFragility(r){
 
 /* ---------------- 估值与蒙特卡洛 ---------------- */
 function renderValuation(r,settings={}){
+  window.IDOSCompetitionDCF?.valuation(el('competitionValuation'),r.data);
   if(r.valuation?.unified){renderUnifiedSimulation(r,settings);return;}
   if(VALUATION_EDITOR){VALUATION_EDITOR.destroy();VALUATION_EDITOR=null;}
   if(el('recomputeBtn')?.parentElement)el('recomputeBtn').parentElement.hidden=false;

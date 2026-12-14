@@ -7,7 +7,7 @@
   ];
   const secondaryLinks = [
     ['已保存报告', '/analysis?tab=report'], ['经济预测', '/economy'],
-    ['全球政策', '/policy'], ['问题诊断', '/studio#upgrades'],
+    ['全球政策', '/policy'], ['数据查询', '/data'], ['问题诊断', '/studio#upgrades'],
   ];
   function currentTask(href) {
     const url = new URL(href, 'http://localhost');

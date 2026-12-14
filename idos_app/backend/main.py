@@ -74,7 +74,7 @@ app.include_router(business_api.router)
 import macro_outlook
 app.include_router(macro_outlook.router)
 
-APP_BUILD='20261029-draft-flow-40'
+APP_BUILD='20261214-research-v3'
 
 _VERSION_CACHE = {'key': None, 'revision': None}
 
@@ -99,7 +99,7 @@ def app_version():
             h.update(file.read_bytes())
         _VERSION_CACHE['key'] = cache_key
         _VERSION_CACHE['revision'] = h.hexdigest()
-    return JSONResponse({'build': APP_BUILD, 'revision': _VERSION_CACHE['revision'], 'label': '图形化公司研究与中美经济趋势'}, headers={'Cache-Control': 'no-store'})
+    return JSONResponse({'build': APP_BUILD, 'revision': _VERSION_CACHE['revision'], 'label': '报告追问、估值依据与预测核验'}, headers={'Cache-Control': 'no-store'})
 
 @app.middleware('http')
 async def fresh_pages(request,call_next):
@@ -200,8 +200,10 @@ def _read_upload_text(file: UploadFile):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "ai_ready": bool(config.DEEPSEEK_API_KEY),
-            "data_mode": config.DATA_MODE}
+    from service_config import service_status
+    from ai_client import has_key
+    return {"status": "ok", "ai_ready": has_key(),
+            "data_mode": config.DATA_MODE, "service": service_status()}
 
 
 @app.get("/api/samples")
@@ -537,6 +539,8 @@ async def api_backtest(request: Request):
     try:
         import backtest as bt
         res = await run_in_threadpool(bt.run_backtest, norm, market=market, years=years, margin=margin, model=model)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as e:
         logger.exception("backtest failed")
         raise HTTPException(status_code=500, detail=f"回测失败：{e}")

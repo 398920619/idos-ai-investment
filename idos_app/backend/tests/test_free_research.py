@@ -31,9 +31,10 @@ class FreeResearchTests(unittest.TestCase):
         self.assertEqual(len(rows),1);self.assertEqual(f.select_reports(rows),[])
         self.assertIn('仅评级目录',rows[0]['状态'])
     def test_selection_diversifies_and_preserves_deep_report(self):
+        from datetime import date
         rows=[{'机构':org,'日期':day,'报告名称':title,'报告PDF链接':'https://example.com/'+str(i)} for i,(org,day,title) in enumerate([
             ('A','2025-03-01','点评'),('A','2025-02-28','点评'),('B','2025-02-20','点评'),('C','2025-02-10','点评'),('A','2025-01-01','深度报告')])]
-        out=f.select_reports(rows)
+        out=f.select_reports(rows, as_of=date(2025, 3, 10))
         self.assertEqual(len(out),4);self.assertEqual(len({d['provider'] for d in out}),3);self.assertIn('深度报告',[d['title'] for d in out])
     def test_material_status_does_not_claim_directory_was_read(self):
         c=f.coverage({'documents':[{'title':'失败PDF','metadata_only':True,'text':'读取失败'}], 'research_directory':[{'报告名称':'另一条','状态':'仅目录'}]})

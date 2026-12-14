@@ -1,14 +1,17 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="idos-build" content="20261029-draft-flow-40"><title>IDOS · 全球政策研究</title>
-<link rel="stylesheet" href="/static/policy.css?v=20261029-draft-flow-40"></head>
+<meta name="idos-build" content="20261214-research-v3"><title>IDOS · 全球政策研究</title>
+<link rel="stylesheet" href="/static/policy.css?v=20261123-topics"></head>
 <body><header class="site-head"><a class="brand" href="/">IDOS</a><nav data-idos-nav aria-label="主导航"></nav></header>
 <main><div class="intro"><div><p class="eyebrow">政策 → 业务条件 → 市场预期 → 验证</p><h1>全球政策研究</h1><p>把政策原文变成可核对的研究问题。先确认决定与生效时间，再追踪需求、成本、融资和公司实际暴露。</p></div><button id="refresh">更新官方资料</button></div>
 <p id="status" class="status" role="status"></p>
-<section class="desk-controls"><div><label for="country">研究国家</label><select id="country"><option value="">全部国家</option></select></div><div><label for="question">本次研究问题</label><input id="question" maxlength="2000" placeholder="例如：融资成本变化会影响哪些企业？需要核对哪些条件？"></div><p class="muted">更新目录和打开已保存研究不调用 AI；阅读新文件并研究会调用网站已配置的 AI 服务。</p></section>
+<nav class="policy-topic-links" aria-label="政策专题"><a href="#sovereign-debt">主权债务</a><a href="#ai-economy">AI 经济与产业</a><a href="#policy-documents">官方政策目录</a></nav>
+<section class="policy-topic" id="sovereign-debt"><h2>美国主权债务</h2><div id="debt-topic-content"><p>正在读取财政数据…</p></div></section>
+<section class="policy-topic" id="ai-economy"><h2>AI 经济与产业</h2><div id="ai-topic-content"><p>正在读取政策研究…</p></div></section>
+<section class="desk-controls" id="policy-documents"><div><label for="country">研究国家</label><select id="country"><option value="">全部国家</option></select></div><div><label for="question">本次研究问题</label><input id="question" maxlength="2000" placeholder="例如：融资成本变化会影响哪些企业？需要核对哪些条件？"></div><p class="muted">更新目录和打开已保存研究不调用 AI；阅读新文件并研究会调用网站已配置的 AI 服务。</p></section>
 <div class="tabs" role="tablist" aria-label="政策类型"><button role="tab" data-kind="货币" aria-selected="true">货币政策</button><button role="tab" data-kind="产业" aria-selected="false">产业政策</button><button role="tab" data-kind="待分类" aria-selected="false">其他待分类</button></div>
 <section class="history-panel"><div class="section-head"><div><p class="eyebrow">已保存研究</p><h2 id="history-title">直接打开，不重复调用 AI</h2></div><span id="history-count" class="pill"></span></div><div id="examples" class="examples"></div><div id="history"></div></section>
 <section id="result" class="analysis" hidden aria-live="polite"></section>
 <section><div class="section-head"><div><p class="eyebrow">官方文件</p><h2 id="source-title">货币政策原文与采集状态</h2></div></div><p class="muted">文件目录只是线索。具体研究会读取正文、定位引文；没有前次同口径原文时，不宣称政策转向。</p><div id="sources" class="source-grid"></div></section>
 <details class="ranking"><summary>国家研究优先级与 GDP 依据</summary><p id="basis" class="muted"></p><div id="countries" class="scroll"></div><p class="muted">美中日固定关注，其余按同年度 GDP 排序。此处权重用于国家研究优先级，不代替公司地区收入、产地、融资或供应链暴露。</p></details>
-</main><script src="/static/policy.js?v=20261029-draft-flow-40"></script><script src="/static/site-shell.js?v=20261029-draft-flow-40"></script></body></html>
+</main><script src="/static/policy.js?v=20261029-draft-flow-40"></script><script src="/static/policy-topics.js?v=20261123-topics"></script><script src="/static/site-shell.js?v=20261123-research-data"></script></body></html>

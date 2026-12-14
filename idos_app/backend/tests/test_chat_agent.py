@@ -1,5 +1,6 @@
 import asyncio
 import json
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -9,6 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import chat_agent as chat
+import local_store
+import company_evidence
 from upgrade.data_bridge import sample_stock
 
 P = [{"name":"test","model":"test-model","api_key":"not-real","base_url":"https://example.invalid"}]
@@ -106,6 +109,131 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_provider_is_error_not_template(self):
         with patch.object(chat,'_providers',return_value=[]): events=[e async for e in chat.stream_reply(self.request())]
         self.assertEqual([e['type'] for e in events],['error'])
+
+    def frozen(self, **overrides):
+        root=tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        store=patch.object(local_store,'DB',Path(root.name)/'research.db')
+        store.start()
+        self.addCleanup(store.stop)
+        prefix={'company':{'code':'09992','name':'泡泡玛特'},'version':'v1','created_at':'2026-01-02'}
+        local_store.add_record('report_candidate',{**prefix,
+            'snapshot':{'stock':{'price':95,'memo':'PRIVATE'}},
+            'sections':[{'title':'业务分析','evidence':[
+                {'claim':'所选版本海外销售','source':'年报','evidence_ids':['D-public']},
+                {'claim':'PRIVATE','evidence_ids':['U-note']},
+                {'claim':'PRIVATE','evidence_ids':['D-public'],'counter_evidence_ids':['U-note']},
+                {'claim':'PRIVATE','source':'旧版无来源编号'},
+                {'claim':'REJECTED','evidence_ids':['D-public'],'final_review_decision':'reject'}]}],
+            'collection':{'documents':[
+                {'id':'D-public','title':'年度披露','text':'[PDF页 12]\n海外销售收入100万元'},
+                {'id':'U-note','user_research':True,'text':'海外销售 PRIVATE'}]}})
+        local_store.add_record('report',{**prefix,'version':'v2','created_at':'2026-06-05',
+            'snapshot':{'stock':{'price':900}},
+            'collection':{'documents':[{'id':'D-new','text':'海外销售 NEWER'}]}})
+        local_store.add_record('report',{**prefix,'company':{'code':'00700'},
+            'collection':{'documents':[{'id':'D-other','text':'海外销售 OTHER_COMPANY'}]}})
+        page={'surface':'saved_report','stock':{'code':'09992','price':900},'revision':'v1',
+              'dirty':True,'legacy':{'claim':'FORGED'}}
+        return self.request(**{'action':'report_question','message':'海外销售如何？','page':page,**overrides})
+
+    async def test_report_context_is_bound_before_generation_and_reviewed_before_output(self):
+        request=self.frozen(use_memory=True)
+        self.assertFalse(request['use_memory'])
+        client=Client([Stream([chunk('按报告分析',finish='stop')])])
+        events=await self.collect(client,request)
+        self.assertEqual([e['type'] for e in events],['meta','tool_start','tool_result','delta','done'])
+        self.assertEqual(len(client.requests),1)
+        sent=client.requests[0]
+        self.assertEqual({t['function']['name'] for t in sent['tools']},{'current_page','company_evidence'})
+        context=json.loads(sent['messages'][-1]['content'])
+        self.assertEqual(context['stock']['price'],95)
+        self.assertEqual(context['saved_research']['record_kind'],'report_candidate')
+        self.assertEqual(context['report_version'],'v1')
+        body=json.dumps(sent,ensure_ascii=False)
+        self.assertIn('所选版本海外销售',body)
+        self.assertNotRegex(body,'PRIVATE|REJECTED|FORGED|OTHER_COMPANY|NEWER')
+        self.assertIsNone(context['result'])
+        self.assertIn('error',chat.execute_tool('value_stock',{'current':True},request))
+        self.assertIn('error',chat.execute_tool('web_search',{'query':'海外销售'},request))
+
+    async def test_missing_report_never_uses_another_snapshot_or_model_completion(self):
+        request=self.frozen(page={'surface':'saved_report','stock':{'code':'09992'},'revision':'unavailable'})
+        client=Client([])
+        events=await self.collect(client,request)
+        self.assertEqual(events[-1]['type'],'error')
+        self.assertIn('未读取其他版本',events[-1]['message'])
+        self.assertEqual(client.requests,[])
+        self.assertEqual(chat.execute_tool('company_evidence',{'query':'09992','question':'销售'},request)['items'],[])
+        with self.assertRaises(ValueError):
+            self.request(page={'surface':'saved_report','stock':{'code':'09992'}})
+        with self.assertRaises(ValueError):
+            self.request(action='report_question')
+
+    async def test_general_mode_on_frozen_report_uses_exact_version_when_relevant(self):
+        request=self.frozen(action='ask')
+        client=Client([Stream([chunk('分析',finish='stop')])],read_page=True)
+        events=await self.collect(client,request)
+        self.assertEqual(len(client.requests),2)
+        self.assertEqual(events[2]['result']['report_version'],'v1')
+        self.assertIn('error',chat.execute_tool('value_stock',{'current':True},request))
+        self.assertNotIn('FORGED',json.dumps(client.requests))
+
+    def test_follow_up_only_reads_selected_reports_public_archive_and_keeps_pages(self):
+        request=self.frozen()
+        chat.execute_tool('current_page',{},request)
+        with patch.object(company_evidence,'_read_archive',side_effect=AssertionError('already pinned')):
+            result=chat.execute_tool('company_evidence',{'query':'泡泡玛特','question':'海外销量'},request)
+            self.assertEqual(result['report_version'],'v1')
+            self.assertEqual([row['pdf_page'] for row in result['items']],[12])
+            self.assertNotRegex(json.dumps(result),'PRIVATE|NEWER|OTHER_COMPANY')
+            other=chat.execute_tool('company_evidence',{'query':'00700','question':'海外销量'},request)
+            self.assertEqual(other['status'],'different_company')
+            self.assertEqual(other['items'],[])
+
+    def test_uses_same_document_index_when_available_but_never_mismatched_hash(self):
+        request=self.frozen()
+        document=company_evidence.frozen_report(request)['collection']['documents'][0]
+        document['content_hash']='a'*64
+        index={'schema':1,'pages_total':1,'pages':[{'page':47,'text':'归档海外销售额'}]}
+        for digest,expected in [('a'*64,47),('b'*64,12)]:
+            with patch('document_library.load',return_value={**index,'content_hash':digest}):
+                result=chat.execute_tool('company_evidence',{'query':'09992','question':'海外销量'},request)
+                self.assertEqual(result['items'][0]['pdf_page'],expected)
+
+    def test_compound_chinese_question_recovers_passages_without_full_sentence_match(self):
+        request=self.frozen()
+        document=company_evidence.frozen_report(request)['collection']['documents'][0]
+        document['text']='[PDF页 3]\n本期市场情况。\n[PDF页 9]\n光伏组件产能同比提升，分部毛利率下降。'
+        result=chat.execute_tool('company_evidence',{'query':'09992','question':'光伏产能及毛利率如何'},request)
+        self.assertEqual([x['pdf_page'] for x in result['items']],[9])
+
+    def test_search_does_not_replace_disclosures_with_stale_or_future_research(self):
+        request=self.frozen()
+        documents=company_evidence.frozen_report(request)['collection']['documents']
+        for year in (2023,2027):
+            documents.append({'id':str(year),'kind':'券商研究','published_at':str(year)+'-02-01',
+                              'text':'海外销售收入'*100})
+        def find(question):
+            return chat.execute_tool('company_evidence',{'query':'09992','question':question},request)['items']
+        self.assertEqual([r['source_id'] for r in find('海外销售收入')],['D-public'])
+        self.assertEqual(find('2023年海外销售收入')[0]['freshness'],'historical')
+        self.assertNotIn('2027',[r['source_id'] for r in find('2027年海外销售收入')])
+
+    async def test_rewrite_sends_only_selected_material_without_history_or_tools(self):
+        request=self.request(message='改为短文',selection='年度收入100万元。',action='rewrite',
+                             history=[{'role':'user','content':'PRIVATE'}],use_memory=True,
+                             page={'stock':{'name':'PRIVATE'}})
+        client=Client([Stream([chunk('年度收入100万元。',finish='stop')])])
+        events=await self.collect(client,request)
+        self.assertEqual([e['type'] for e in events],['meta','delta','done'])
+        self.assertEqual(len(client.requests),1)
+        sent=client.requests[0]
+        self.assertNotIn('tools',sent)
+        self.assertEqual(len(sent['messages']),2)
+        self.assertIn('年度收入100万元。',sent['messages'][-1]['content'])
+        self.assertNotIn('PRIVATE',json.dumps(sent))
+        with self.assertRaises(ValueError):self.request(action='rewrite',selection=' ')
 
     async def test_truncated_answer_not_done(self):
         events=await self.collect(Client([Stream([chunk('未完成',finish='length')])]))

@@ -10,6 +10,13 @@ import local_store
 router = APIRouter(prefix='/api/business')
 
 
+@router.get('/industry-reference')
+def industry_reference(code: str = ''):
+    from industry_growth import public_reference
+    return {'input': public_reference(code.strip()), 'ai_called': False,
+            'note': '当前公开资料参考，须明确选择引入；不代表所选历史报告时点已经可得，未写入数据库。'}
+
+
 def _report(code, version=None):
     if not code:
         if version:

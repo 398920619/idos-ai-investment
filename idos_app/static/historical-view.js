@@ -54,6 +54,11 @@
         amount(r.inputs?.ocf),amount(r.capex),amount(r.fcff),r.status==='conditional_enterprise'?'可做条件性企业价值实验；每股值待补':'FCFF口径未齐；未生成估值']));
       const available=rows.filter(r=>r.status==='conditional_enterprise');
       if(available.length){
+        if(available.some(r=>Number.isFinite(r.original_enterprise_scenarios?.['中性']))){
+          box.append(make('h4','按各年公开财报重建的企业价值（百万 CNY，非每股价格）'));
+          table(box,['财年','悲观','中性','乐观','压力'],available.map(r=>[
+            r.report_date||r.year,...['悲观','中性','乐观','压力'].map(k=>amount(r.original_enterprise_scenarios?.[k]))]));
+        }
         box.append(make('h4','条件性企业价值（百万 HKD，非每股价格）'));
         table(box,['财年','悲观','中性','乐观','压力','披露前历史参考汇率'],available.map(r=>{
           const fx=r.fx||{};return [r.report_date||r.year,...['悲观','中性','乐观','压力'].map(k=>amount(r.enterprise_scenarios?.[k])),

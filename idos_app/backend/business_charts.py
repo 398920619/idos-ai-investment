@@ -7,8 +7,17 @@ def finite(v):return type(v) in (int,float) and math.isfinite(v)
 
 def specs(model):
     detail=model.get('operating_detail') or {}
-    if not detail or detail.get('status')=='not_applicable':return []
     result=[]
+    growth=model.get('industry_growth') or {};data=growth.get('input') or {}
+    series=[]
+    for kind,label in [('actual','历史实际'),('historical_estimate','机构历史估算'),('forecast','外部预测')]:
+        rows=[{'year':r['year'],'value':r['value']} for r in data.get('points',[]) if r['kind']==kind and finite(r.get('value'))]
+        if rows:series.append({'label':label,'rows':rows,'dashed':kind=='forecast'})
+    for s in (growth.get('scenarios') or {}).values():
+        if s['rows']:series.append({'label':s['label'],'rows':[{'year':r['year'],'value':r['market']} for r in s['rows']], 'dashed':True})
+    if series:result.append({'kind':'trend','title':'行业规模与增长情景','currency':data.get('currency',''),'series':series,
+                            'note':'虚线为外部预测或条件情景；缺年不连线；来源与口径详见数值表。'})
+    if not detail or detail.get('status')=='not_applicable':return result
     for key,title in NAMES.items():
         check=(detail.get('stages') or {}).get(key) or {}
         rows=check.get('reconciliation') or []
@@ -50,6 +59,8 @@ def png(spec):
     text(65,25,spec['title']+' · '+spec['currency']+' '+str(spec.get('period') or ''),32)
     if spec['kind']=='waterfall':
         bars=spec['bars'];values=[v for b in bars for v in (b['start'],b['end'])]
+    elif spec['kind']=='trend':
+        values=[v for s in spec['series'] for r in s['rows'] for v in (r['value'],r.get('low'),r.get('high')) if finite(v)]
     else:values=[r[k] for r in spec['rows'] for k in ('cash_balance','cumulative_project_cash') if finite(r.get(k))]
     lo=min(0,*values);hi=max(1,*values);y=lambda v:490-(v-lo)/(hi-lo)*340
     draw.line((100,y(0),1420,y(0)),fill='#bac8df',width=2)
@@ -58,6 +69,31 @@ def png(spec):
             x=155+i*260;top=min(y(b['start']),y(b['end']));bottom=max(top+2,max(y(b['start']),y(b['end'])))
             draw.rectangle((x,top,x+150,bottom),fill='#5479c9' if i==0 else '#8b6bb1' if i==4 else '#a5b9dd')
             text(x+75,top-35,number(b['value']),anchor='ma');text(x+75,520,b['label'],23,anchor='ma')
+    elif spec['kind']=='trend':
+        years=sorted({r['year'] for s in spec['series'] for r in s['rows']});x=lambda v:140+(v-years[0])*1240/max(1,years[-1]-years[0])
+        colors=['#456bc1','#8b6bb1','#647b92','#b48135','#7093a8','#6572ae']
+        text(65,95,number(hi),23);text(65,495,number(lo),23)
+        for i,s in enumerate(spec['series']):
+            color=colors[i%len(colors)];previous=None
+            for r in s['rows']:
+                if not finite(r['value']):
+                    if finite(r.get('low')) and finite(r.get('high')):
+                        at=x(r['year'])-10
+                        draw.line((at,y(r['low']),at,y(r['high'])),fill=color,width=8)
+                    previous=None
+                    continue
+                point=(x(r['year']),y(r['value']))
+                if previous and not spec.get('discrete') and r['year']==previous[0]+1:
+                    a=previous[1]
+                    if s['dashed']:
+                        for k in range(0,20,2):draw.line((a[0]+(point[0]-a[0])*k/20,a[1]+(point[1]-a[1])*k/20,a[0]+(point[0]-a[0])*(k+1)/20,a[1]+(point[1]-a[1])*(k+1)/20),fill=color,width=4)
+                    else:draw.line((*a,*point),fill=color,width=4)
+                draw.ellipse((point[0]-5,point[1]-5,point[0]+5,point[1]+5),fill=color);previous=(r['year'],point)
+            if spec.get('discrete'):
+                text(100+440*(i%3),550+32*(i//3),s['label'],23,fill=color)
+            else:
+                text(140+i*205,565,s['label'],23,fill=color)
+        for year in years:text(x(year),525,spec.get('axis_labels',{}).get(year,str(year)),23,anchor='ma')
     else:
         rows=spec['rows'];x=lambda i:140+i*1240/max(1,len(rows)-1)
         text(65,95,number(hi),23);text(65,495,number(lo),23)
@@ -69,5 +105,5 @@ def png(spec):
                 if previous is not None:draw.line((*previous,*point),fill=color,width=5)
                 draw.ellipse((point[0]-6,point[1]-6,point[0]+6,point[1]+6),fill=color);previous=point
         if rows:text(140,530,rows[0]['month'],23);text(1380,530,rows[-1]['month'],23,anchor='ra')
-    text(65,610,spec['note'],23)
+    text(65,630 if spec.get('discrete') else 610,spec['note'],23)
     out=io.BytesIO();image.save(out,format='PNG');return out.getvalue()

@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../../upgrade/app.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../../upgrade/app.js'),'utf8').replace(/\r\n/g,'\n');
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
 function harness(handler){
  const elements={},renders=[],loads=[];
@@ -10,7 +10,11 @@ function harness(handler){
   jsonRequest:handler,renderCards(){},renderCompanyReader:(out,r)=>{out.textContent=r.text;renders.push(r);},
   restoreHandoff:async()=>false,load:async code=>loads.push(code),URLSearchParams,location:{search:'?code=600519'}};
  vm.createContext(c);
- const run=(start,end)=>vm.runInContext(source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start))),c);
+ const run=(start,end)=>{
+  const first=source.indexOf(start),last=source.indexOf(end,first);
+  assert.ok(first>=0&&last>first,'工作台测试片段无法定位 '+start+' / '+end);
+  return vm.runInContext(source.slice(first,last),c);
+ };
  return{c,loads,renders,run};
 }
 test('radar failure does not prevent the requested company from loading',async()=>{

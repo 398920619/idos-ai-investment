@@ -5,6 +5,7 @@ import json
 import math
 import copy
 from datetime import datetime, timedelta, timezone
+from research_quality import strategy_progress, display_gate
 
 STRATEGY_STATES = {'available':'已有观点，仍待独立核验', 'needs_materials':'需定向补证',
                    'citation_failed':'引文核验失败', 'semantic_rejected':'复核拒绝',
@@ -12,10 +13,15 @@ STRATEGY_STATES = {'available':'已有观点，仍待独立核验', 'needs_mater
                    'not_run':'尚未完成此项研究'}
 
 def _strategy_gap(report, key, fallback):
-    diagnostic = (report.get('strategy_diagnostics') or {}).get('quadrants', {}).get(key)
+    diagnostic = (report.get('strategy_progress') or {}).get('groups',{}).get(key) or (report.get('strategy_diagnostics') or {}).get('quadrants', {}).get(key)
     if not diagnostic:
         return fallback
     return STRATEGY_STATES.get(diagnostic.get('status'), '状态待核对')+'；'+str(diagnostic.get('reason') or '请检查逐阶段研究记录。')
+
+
+def _strategy_label(group,key):
+    candidates=' · 另有 '+str(group['candidate_count'])+' 条待核候选' if group.get('candidate_count') else ''
+    return '展示 '+str(group['visible_count'])+' 条 · '+('可引用前提' if len(key)==1 else '可审阅策略')+' '+str(group['usable_count'])+' 条'+candidates
 
 def detailed_compose(report):
     sections={s['title']:s for s in report['sections']}
@@ -42,11 +48,13 @@ def detailed_compose(report):
     for e in rows('SWOT 与 TOWS'):
         for field in ['swot_type','tows_type']:
             if e.get(field) in matrix:matrix[e[field]].append(e)
+    groups=strategy_progress(report)['groups']
     lines+=['\n## SWOT：内部能力与外部环境']
     for key,label in [('S','内部优势'),('W','内部弱点'),('O','外部机会'),('T','外部威胁')]:
         lines.append('### '+key+' · '+label)
         for i,e in enumerate(matrix[key]):lines+=['- '+key+str(i+1)+'：'+e['claim'],'  依据：'+source(e)]
-        if not matrix[key]:lines.append(_strategy_gap(report,key,'证据不足，需专项检索；不能将空白解释为不存在该因素。'))
+        lines.append(_strategy_label(groups[key],key))
+        if groups[key]['needs_repair']:lines.extend([groups[key]['reason'],groups[key]['action']])
     lines+=['\n## TOWS：企业策略与验证条件','以下讨论企业经营选择，不能直接转化为投资者买卖指令。']
     for key in ['SO','ST','WO','WT']:
         lines.append('### '+key)
@@ -54,7 +62,8 @@ def detailed_compose(report):
             refs=e.get('strategy_refs') or []
             lines+=['- '+e['claim'],'  关联：'+(' × '.join(refs) if refs else '交叉证据关联待核验'),'  传导：'+str(e.get('mechanism') or '待补'),'  观察指标：'+str(e.get('indicator') or '待补'),'  失效条件：'+str(e.get('falsifier') or '待补')]
             lines+=['  代价与反对意见：'+str(e.get('counterargument') or '待补'),'  依据：'+source(e)]
-        if not matrix[key]:lines.append(_strategy_gap(report,key,'待补交叉证据与策略论证；不自动拼接通用建议。'))
+        lines.append(_strategy_label(groups[key],key))
+        if groups[key]['needs_repair']:lines.extend([groups[key]['reason'],groups[key]['action']])
     lines+=['\n## 估值如何依赖经营判断','各模型的参数是研究假设；不同方法不能简单平均为目标价。']
     for m in report['valuation']['models']:
         lines.append('- '+m['model']+'：'+(str(m['value'])+' '+str(m.get('currency') or report['valuation']['currency'])+'/股' if m.get('value') is not None else str(m.get('reason') or m['status']))+'；'+str(m.get('suitability_reason') or ''))
@@ -62,7 +71,8 @@ def detailed_compose(report):
     indicators=list(dict.fromkeys(str(e['indicator']) for s in report['sections'] for e in s['evidence'] if e.get('indicator')))
     lines.extend('- '+x for x in indicators[:8])
     lines.append('模型参数、计算明细、原文摘录和来源完整性见核验附录。')
-    return '\n\n'.join(lines),{key:{'count':len(value),'status':'已有论证待核验' if value else _strategy_gap(report,key,'待补证据')} for key,value in matrix.items()}
+    return '\n\n'.join(lines),{key:{'count':len(value),'usable_count':groups[key]['usable_count'],
+        'status':groups[key]['reason'] if groups[key]['needs_repair'] else '已有论证待核验'} for key,value in matrix.items()}
 
 
 def compose(report):
@@ -109,7 +119,7 @@ def compose(report):
     follow=select('跟踪指标与下一步研究',3)
     lines.extend(describe(e) for e in follow)
     if not follow:lines.append('优先补齐上述决定性问题，再评估是否需要调整估值假设。')
-    missing=[k for k,v in coverage.items() if not v['count']]
+    missing=[k for k,v in coverage.items() if not v['usable_count']]
     lines.append('SWOT/TOWS：'+('缺少 '+ '、'.join(missing)+'；原因与已有内容可展开核对。' if missing else '各类研究观点已形成，证据和策略关联可展开核对。'))
     return '\n\n'.join(lines),coverage
 
@@ -305,6 +315,22 @@ def frozen_view(report):
         'legacy_strategy': '' if sections else report.get('strategy_markdown') or '',
         'method_note': '本视图重新组织已保存材料，不补写未知事实，不更新财务数据。原文定位仅验证摘录存在，不验证研究推论；计算依赖输入，假设必须分别核对。',
     }
+    from industry_panorama import build as industry_panorama
+    view['industry_panorama'] = report.get('industry_panorama') or industry_panorama(report, chapters)
+    from research_freshness import cutoff, source_status
+    evidence_date = cutoff(report)
+    for chapter in chapters:
+        for item in chapter.get('items', []):
+            for detail in item.get('source_details', []):
+                detail.update(source_status(documents[detail['id']], evidence_date, detail.get('observation_period')))
+    for detail in view['sources']:
+        doc = documents.get(detail['id'])
+        if doc:
+            detail.update(source_status(doc, evidence_date))
+    view['research_cutoff'] = evidence_date.isoformat()
+    from industry_panorama import COMPETITION_PILOTS
+    if view['company'].get('code') in COMPETITION_PILOTS and not view['industry_panorama'].get('competition'):
+        view['industry_panorama'] = {**view['industry_panorama'], 'review_available':True}
     if report.get('business_research'):
         view['business_research'] = report['business_research']
     if report.get('source_enrichment'):
@@ -318,6 +344,15 @@ def frozen_view(report):
     # preserves its diagnostics and per-claim review in the same frozen export.
     if report.get('strategy_diagnostics') is not None:
         view['strategy_diagnostics'] = copy.deepcopy(report['strategy_diagnostics'])
+        progress=strategy_progress(report)
+        view['strategy_progress']=progress
+        view['quality_gate']=display_gate(report,progress)
+        if 'W' in progress['missing']:
+            from strategy_evidence import margin_lead
+            lead=margin_lead(report)
+            if lead:view['strategy_margin_lead']=lead
+        if progress['missing'] and view['quality_gate'].get('core_status')=='ready_for_review':
+            view['notice']='正文可审阅。策略尚缺可用证据或引用的栏目有 '+ '、'.join(progress['missing'])+'。保留原始快照，观点仍需独立核验。'
     if report.get('strategy_audit') is not None:
         view['strategy_audit'] = copy.deepcopy(report['strategy_audit'])
     view['view_hash'] = hashlib.sha256(json.dumps(view, sort_keys=True, ensure_ascii=False,
@@ -335,6 +370,9 @@ def frozen_markdown(view, include_appendix=True):
              '财务币种依据：'+context['financial_currency_basis'],
              view['notice'], view['method_note']]
     if context['currency_note']:lines.append('币种口径：'+context['currency_note'])
+    if view.get('industry_panorama'):
+        from industry_panorama import markdown as panorama_markdown
+        lines.extend(panorama_markdown(view['industry_panorama']))
     if view.get('source_enrichment'):
         enrichment = view['source_enrichment']
         lines.extend(['原文补充的基础报告版本：'+str(enrichment['base_version']),
@@ -375,8 +413,19 @@ def frozen_markdown(view, include_appendix=True):
     if view.get('strategy_diagnostics'):
         diagnostics = view['strategy_diagnostics']
         lines += ['## 综合研究状态', diagnostics.get('note') or '逐条模型复核仍须独立核验。']
-        for key, diagnostic in diagnostics.get('quadrants', {}).items():
-            lines.append('- '+key+'：'+STRATEGY_STATES.get(diagnostic.get('status'), '状态待核对')+'；'+str(diagnostic.get('reason') or ''))
+        progress=view.get('strategy_progress') or {}
+        if progress:
+            lines.append('有内容 '+str(progress['visible_groups'])+'/8 类 · 可用 '+str(progress['usable_groups'])+'/8 类。保留的本地观察不自动成为策略前提。')
+        for key, diagnostic in (progress.get('groups') or diagnostics.get('quadrants', {})).items():
+            label=_strategy_label(diagnostic,key)+' · ' if progress else ''
+            lines.append('- '+key+'：'+label+STRATEGY_STATES.get(diagnostic.get('status'), '状态待核对')+'；'+str(diagnostic.get('reason') or ''))
+            if diagnostic.get('action'):lines.append(diagnostic['action'])
+            if key=='W' and view.get('strategy_margin_lead'):
+                lead=view['strategy_margin_lead']
+                lines.append('分产品毛利率复算线索（未计入 W） · '+lead['title']+' PDF 第 '+str(lead['page'])+' 页 · '+lead['url'])
+                lines.extend(f"- {row['product']} 毛利率 {row['margin']:.2f}%，同比 {row['change_pp']:+.2f} 个百分点" for row in lead['rows'])
+                lines.append(lead['note'])
+                if include_appendix:lines.append(lead['quote'])
             if not include_appendix:
                 for item in view['strategy'].get(key, [])[:1]:
                     lines += ['  '+item['claim']]
@@ -423,7 +472,7 @@ def _item_markdown(item):
     lines.append('依据：'+(source or '未记录')+'；期间：'+str(item['period'] or '未记录'))
     for detail in item.get('source_details') or []:
         pages = '、'.join(str(page) for page in detail.get('pages') or []) or '未定位'
-        lines.append('出处：'+str(detail.get('provider') or '机构未记录')+' ｜ '+str(detail.get('title') or '标题未记录')+' ｜ 发布日 '+str(detail.get('published_at') or '未核验')+' ｜ PDF页 '+pages+' ｜ 数据/预测期间 '+str(detail.get('observation_period') or '未单独记录')+' ｜ 文件指纹 '+str(detail.get('content_hash') or '未记录'))
+        lines.append('出处：'+str(detail.get('provider') or '机构未记录')+' ｜ '+str(detail.get('title') or '标题未记录')+' ｜ 发布日 '+str(detail.get('published_at') or '未核验')+' ｜ PDF页 '+pages+' ｜ 数据/预测期间 '+str(detail.get('observation_period') or '未单独记录')+' ｜ 文件指纹 '+str(detail.get('content_hash') or '未记录')+(' ｜ '+detail['freshness_label'] if detail.get('freshness_label') else ''))
         if detail.get('printed_pages'):
             lines.append('印刷页码：'+'、'.join(str(page) for page in detail['printed_pages']))
         if detail.get('measurement_scope'):
@@ -442,6 +491,17 @@ def _valuation_markdown(valuation):
         lines.append('**'+str(model.get('model') or '未标注模型')+'**')
         lines.append('条件估值：'+(str(model['value'])+' '+str(model.get('currency') or valuation.get('currency') or '')+'/股' if model.get('value') is not None else str(model.get('reason') or '未能计算')))
         lines.append('适用性：'+str(model.get('suitability_reason') or model.get('role') or model.get('basis') or '须核对业务与参数条件'))
+        if model.get('status')!='not_applicable':
+            for entry in model.get('evidence') or []:
+                key=entry.get('key')
+                if key not in PARAMETER_LABELS or entry.get('value') is None:continue
+                if not (entry.get('input_type')=='assumption' or '假设' in str(entry.get('kind'))):continue
+                label,unit=PARAMETER_LABELS[key]
+                value=entry['value']
+                shown=(format(value*100,',.3f').rstrip('0').rstrip('.')+'%' if unit=='%' and isinstance(value,(int,float)) else str(value)+unit)
+                kind=entry.get('kind') if entry.get('origin') else '历史假设，来源待核对'
+                lines.append('取值依据 '+label+' '+shown+' · '+str(kind)+' · '+str(entry.get('source') or '未提供出处')+
+                             ' · '+str(entry.get('as_of') or '日期待核对')+'。'+str(entry.get('reason') or '需独立核验'))
         reverse = model.get('reverse_valuation') or {}
         if reverse.get('explanation'):
             lines.append('股价隐含条件：'+str(reverse['explanation']))
@@ -482,4 +542,10 @@ PARAMETER_LABELS = {
     'earnings_growth': ('盈利增长率','%'), 'peer_ps': ('参考市销率','倍'),
     'peer_pb': ('参考市净率','倍'), 'sustainable_roe': ('可持续 ROE','%'),
     'peer_ev_ebitda': ('参考 EV/EBITDA','倍'),
+    'terminal_roe':('期末 ROE','%'),'peer_ev_sales':('参考 EV/Sales','倍'),
+    'forward_years':('前瞻年数','年'),'market_share':('终期市场份额','%'),'net_margin':('终期净利率','%'),
+    'fcff':('手填 FCFF','（原币）'),'forward_profit':('前瞻归母净利润','（原币）'),
+    'terminal_market':('终期市场规模','（原币）'),'future_shares':('终期摊薄股数','股'),
+    'holding_discount':('控股折价','%'),'corporate_cost_pv':('总部成本现值','（原币）'),
+    'realizable_assets':('可变现资产','（原币）'),'total_claims':('优先索偿','（原币）'),
 }

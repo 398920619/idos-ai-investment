@@ -1,0 +1,186 @@
+{
+  "description": "Public Tencent2025 frozen provider rows and official annual-report page extracts. Annual PDF downloaded2026-10-25; facts are regression inputs, not investment forecasts.",
+  "stock": {
+    "code": "00700",
+    "market": "HK",
+    "name": "腾讯控股",
+    "report_date": "2025-12-31",
+    "as_of": "2026/10/23 16:08:14",
+    "financial_currency": "CNY",
+    "valuation_currency": "CNY",
+    "currency": "HKD",
+    "shares": 9092644829.0,
+    "price": 386.0,
+    "net_income": 224842000000.0,
+    "net_income_consolidated": 229801000000.0,
+    "revenue": 743689000000.0,
+    "equity": 1154152000000.0,
+    "operating_ebit": 241562000000.0,
+    "pretax_profit": 277249000000.0,
+    "income_tax_expense": 47448000000.0,
+    "depreciation_amortization": 66028000000.0,
+    "capex": 112875000000.0,
+    "ocf": 303052000000.0,
+    "cash": 141041000000.0,
+    "lease_current": 5386000000.0,
+    "lease_noncurrent": 13280000000.0,
+    "minority_equity": 86913000000.0,
+    "working_capital_before": 331267000000.0,
+    "cash_generated_operations": 347751000000.0,
+    "cashflow_derivation_method": "hk_operating",
+    "dividend_annual": {
+      "fiscal_year": "2025",
+      "status": "available",
+      "amount": 5.3,
+      "currency": "HKD",
+      "events": [
+        {
+          "fiscal_year": "2025",
+          "type": "年度分配",
+          "plan": "每股派港币5.3元",
+          "amount": 5.3,
+          "currency": "HKD",
+          "paid_at": "2026-06-01",
+          "ex_date": "2026-05-15",
+          "announced_at": "2026-05-13"
+        }
+      ],
+      "special_events": [],
+      "issues": []
+    },
+    "dps": 5.31477437,
+    "dps_currency": "HKD",
+    "dps_ttm": 5.31477437,
+    "dps_ttm_currency": "HKD",
+    "net_debt": null
+  },
+  "tables": {
+    "利润表": [
+      {
+        "STD_ITEM_CODE": "004001001",
+        "STD_ITEM_NAME": "营业额",
+        "AMOUNT": 743689000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004001999",
+        "STD_ITEM_NAME": "营运收入",
+        "AMOUNT": 751766000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004010999",
+        "STD_ITEM_NAME": "经营溢利",
+        "AMOUNT": 241562000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004011999",
+        "STD_ITEM_NAME": "除税前溢利",
+        "AMOUNT": 277249000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004012001",
+        "STD_ITEM_NAME": "税项",
+        "AMOUNT": 47448000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004012999",
+        "STD_ITEM_NAME": "除税后溢利",
+        "AMOUNT": 229801000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004025002",
+        "STD_ITEM_NAME": "股东应占溢利",
+        "AMOUNT": 224842000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      }
+    ],
+    "现金流量表": [
+      {
+        "STD_ITEM_CODE": "001009",
+        "STD_ITEM_NAME": "加:折旧及摊销",
+        "AMOUNT": 66028000000,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "001999",
+        "STD_ITEM_NAME": "营运资金变动前经营溢利",
+        "AMOUNT": 331267000000,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "002999",
+        "STD_ITEM_NAME": "经营产生现金",
+        "AMOUNT": 347751000000,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      }
+    ],
+    "资产负债表": [
+      {
+        "STD_ITEM_CODE": "004002010",
+        "STD_ITEM_NAME": "现金及等价物",
+        "AMOUNT": 141041000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004011002",
+        "STD_ITEM_NAME": "应付票据",
+        "AMOUNT": 10542000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004011006",
+        "STD_ITEM_NAME": "融资租赁负债(流动)",
+        "AMOUNT": 5386000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004011010",
+        "STD_ITEM_NAME": "短期贷款",
+        "AMOUNT": 42618000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004020001",
+        "STD_ITEM_NAME": "长期贷款",
+        "AMOUNT": 208369000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004020005",
+        "STD_ITEM_NAME": "融资租赁负债(非流动)",
+        "AMOUNT": 13280000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004020018",
+        "STD_ITEM_NAME": "应付票据(非流动)",
+        "AMOUNT": 126204000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      },
+      {
+        "STD_ITEM_CODE": "004027999",
+        "STD_ITEM_NAME": "少数股东权益",
+        "AMOUNT": 86913000000.0,
+        "REPORT_DATE": "2025-12-31 00:00:00"
+      }
+    ]
+  },
+  "document": {
+    "title": "腾讯控股 2025年报",
+    "url": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+    "content_hash": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+    "issuer_code": "00700",
+    "issuer_verified": true,
+    "period_verified": true,
+    "official_source": true,
+    "report_period": "2025-12-31",
+    "report_kind": "annual",
+    "published_at": null,
+    "text": "[PDF页 130]\nAnnual Report 2025\n129\nConsolidated Income Statement\nFor the year ended 31 December 2025\nYear ended 31 December\n2025 2024\nNote RMB’Million RMB’Million\nRevenues\n Value-added Services 369,281 319,168\n Marketing Services 144,973 121,374\n FinTech and Business Services 229,435 211,956\n Others 8,077 7,759\n  \n6 751,766 660,257\nCost of revenues 7 (329,173) (311,011)\n  \nGross profit 422,593 349,246\nSelling and marketing expenses 7 (41,727) (36,388)\nGeneral and administrative expenses 7 (136,127) (112,761)\nOther gains/(losses), net 8 (3,177) 8,002\n  \nOperating profit 241,562 208,099\nNet gains/(losses) from investments and others 9 10,168 4,187\nInterest income 10 16,909 16,004\nFinance costs 11 (15,130) (11,981)\nShare of profit/(loss) of associates and joint ventures, net 23,740 25,176\n  \nProfit before income tax 277,249 241,485\nIncome tax expense 12(a) (47,448) (45,018)\n  \nProfit for the year 229,801 196,467\n  \nAttributable to:\n Equity holders of the Company 224,842 194,073\n Non-controlling interests 4,959 2,394\n  \n229,801 196,467\n  \nEarnings per share for profit attributable to equity holders \n of the Company (RMB per share)\n – basic 13(a) 24.749 20.938\n  \n – diluted 13(b) 24.153 20.486\n  \nThe notes on pages 140 to 272 are an integral part of these consolidated financial statements.\n\n[PDF页 132]\nAnnual Report 2025\n131\nConsolidated Statement of Financial Position\nAs at 31 December 2025\nAs at 31 December\n2025 2024\nNote RMB’Million RMB’Million\nASSETS\nNon-current assets\n Property, plant and equipment 17 149,905 80,185\n Land use rights 18 22,339 23,117\n Right-of-use assets 19 17,367 17,679\n Construction in progress 20 9,670 12,302\n Investment properties 950 801\n Intangible assets 21 205,999 196,127\n Investments in associates 22 342,409 290,343\n Investments in joint ventures 23 6,303 7,072\n Financial assets at fair value through profit or loss 25 207,157 204,999\n Financial assets at fair value through other comprehensive income 26 356,640 302,360\n Prepayments, deposits and other assets 27 24,540 42,828\n Other financial assets 28 1,327 1,076\n Deferred income tax assets 29 28,618 28,325\n Term deposits 30 70,302 77,601\n  \n1,443,526 1,284,815\n  \nCurrent assets\n Inventories 530 440\n Accounts receivable 31 49,930 48,203\n Prepayments, deposits and other assets 27 111,270 101,044\n Other financial assets 28 4,201 4,750\n Financial assets at fair value through profit or loss 25 35,929 9,568\n Financial assets at fair value through other comprehensive income 26 8,781 3,345\n Term deposits 30 236,801 192,977\n Restricted cash 32 6,977 3,334\n Cash and cash equivalents 32 141,041 132,519\n  \n595,460 496,180\n  \nTotal assets 2,038,986 1,780,995\n  \n\n[PDF页 133]\nTencent Holdings Limited\n132\nConsolidated Statement of Financial Position\nAs at 31 December 2025\nAs at 31 December\n2025 2024\nNote RMB’Million RMB’Million\nEQUITY\nEquity attributable to equity holders of the Company\n Share capital 33 – –\n Share premium 33 63,796 43,079\n Treasury shares 33 (3,450) (3,597)\n Shares held for share award schemes 33 (7,124) (5,093)\n Other reserves 34 90,494 47,129\n Retained earnings 1,010,436 892,030\n  \n1,154,152 973,548\nNon-controlling interests 86,913 80,348\n  \nTotal equity 1,241,065 1,053,896\n  \nLIABILITIES\nNon-current liabilities\n Borrowings 36 208,369 146,521\n Notes payable 37 126,204 130,586\n Long-term payables 38 10,544 10,201\n Other financial liabilities 39 2,879 4,203\n Deferred income tax liabilities 29 21,684 18,546\n Lease liabilities 13,280 13,897\n Deferred revenue 6(c)(i) 2,210 6,236\n  \n385,170 330,190\n  \n\n[PDF页 134]\nAnnual Report 2025\n133\nConsolidated Statement of Financial Position\nAs at 31 December 2025\nAs at 31 December\n2025 2024\nNote RMB’Million RMB’Million\nCurrent liabilities\n Accounts payable 40 121,127 118,712\n Other payables and accruals 41 96,496 84,032\n Borrowings 36 42,618 52,885\n Notes payable 37 10,542 8,623\n Current income tax liabilities 18,558 16,586\n Other tax liabilities 3,723 4,038\n Other financial liabilities 39 3,992 6,336\n Lease liabilities 5,386 5,600\n Deferred revenue 6(c)(i) 110,309 100,097\n  \n412,751 396,909\n  \nTotal liabilities 797,921 727,099\n  \nTotal equity and liabilities 2,038,986 1,780,995\n  \nThe notes on pages 140 to 272 are an integral part of these consolidated financial statements.\nThe consolidated financial statements on pages 129 to 272 were approved by the board of directors of the Company (the \n“Board”) on 18 March 2026 and were signed on its behalf:\nMa Huateng Yang Siu Shun\nDirector Director\n\n[PDF页 139]\nTencent Holdings Limited\n138\nConsolidated Statement of Cash Flows\nFor the year ended 31 December 2025\nYear ended 31 December\n2025 2024\nNote RMB’Million RMB’Million\nCash flows from operating activities\nCash generated from operations 43(a) 347,751 304,705\nIncome tax paid (44,699) (46,184)\n  \nNet cash flows generated from operating activities 303,052 258,521\n  \nCash flows from investing activities\nPayments for business combinations, net of cash acquired (11,541) (7,847)\n(Outflow)/inflow of cash from disposals of investments \n in subsidiaries, net of cash disposed of (97) 1\nPurchase of/prepayments for property, plant and equipment, \n construction in progress and investment properties (87,482) (62,927)\nProceeds from disposal of property, plant and equipment 152 203\nPurchase of/prepayments for intangible assets (25,399) (26,394)\nRefund from/(payments for) land use rights 6 (6,727)\nPayments for acquisition of investments in associates (24,637) (1,967)\nProceeds from disposal of investments in associates 1,549 4,627\nPayments for acquisition of investments in joint ventures (10) (22)\nProceeds from disposal of investments in joint ventures 19 267\nPayments for acquisition of financial assets at fair value through \n other comprehensive income (73,517) (14,022)\nProceeds from disposal of financial assets at fair value through \n other comprehensive income 70,033 25,490\nPayments for acquisition of financial assets at fair value through profit or loss (131,087) (66,603)\nProceeds from disposal of financial assets at fair value through profit or loss 96,904 69,562\nPayments for acquisition/settlement of other financial instruments (3,219) (3,564)\nNet inflow from acquisition/settlement of other financial instruments 2,176 1,724\nPayments for loans to investees and others (755) (630)\nLoans repayments from investees and others 1,025 485\nReceipt from maturity of term deposits with initial terms of over three months 241,403 248,446\nPlacement of term deposits with initial terms of over three months (282,289) (300,723)\nInterest received 14,534 14,913\nDividends received 6,500 3,521\n  \nNet cash flows used in investing activities (205,732) (122,187)\n  \n\n[PDF页 218]\nAnnual Report 2025\n217\nNotes to the Consolidated Financial Statements\nFor the year ended 31 December 2025\n19 LEASES (EXCLUDING LAND USE RIGHTS)\n(a) Amounts recognised in consolidated statement of financial position\nMovement of right-of-use assets (excluding land use rights, disclosed in Note 18) is analysed as follows:\n2025 2024\nRMB’Million RMB’Million\nOpening net book amount 17,679 20,464\nBusiness combinations 73 49\nAdditions 6,839 4,482\nDepreciation (6,219) (6,198)\nImpairment provisions (27) (87)\nReduction (Note) (948) (1,161)\nCurrency translation differences (30) 130\n  \nClosing net book amount 17,367 17,679\n  \nNote:\nThe reduction of right-of-use assets during the years ended 31 December 2025 and 2024 mainly arose from early termination \nand modification of lease contracts.\n\n[PDF页 240]\nAnnual Report 2025\n239\nNotes to the Consolidated Financial Statements\nFor the year ended 31 December 2025\n30 TERM DEPOSITS\nAn analysis of the Group’s term deposits by currency is as follows:\nAs at 31 December\n2025 2024\nRMB’Million RMB’Million\nIncluded in non-current assets:\n RMB term deposits 51,919 58,161\n Other currencies term deposits 18,383 19,440\n  \n70,302 77,601\n  \nIncluded in current assets:\n USD term deposits 216,032 122,181\n RMB term deposits 20,455 70,509\n Other currencies term deposits 314 287\n  \n236,801 192,977\n  \n307,103 270,578\n  \nAs at 31 December 2025 and 2024, term deposits with initial terms of over three months were neither past due nor \nimpaired. As at 31 December 2025 and 2024, the carrying amounts of the term deposits with initial terms of over three \nmonths approximated their fair values.\n\n[PDF页 264]\nAnnual Report 2025\n263\nNotes to the Consolidated Financial Statements\nFor the year ended 31 December 2025\n43 NOTE TO CONSOLIDATED STATEMENT OF CASH FLOWS (continued)\n(b) Net cash/(debt) reconciliation\nThis section sets out an analysis of net cash/(debt) and the movements in net cash/(debt) for each of the years \npresented.\nNet cash/(debt) As at 31 December\n2025 2024\nRMB’Million RMB’Million\nCash and cash equivalents 141,041 132,519\nTerm deposits and others 353,837 282,894\nBorrowings – repayable within one year (42,618) (52,885)\nBorrowings – repayable after one year (208,369) (146,521)\nNotes payable – repayable within one year (10,542) (8,623)\nNotes payable – repayable after one year (126,204) (130,586)\n  \nNet cash 107,145 76,798\n  \nCash and \ncash \nequivalents \nRMB’Million\nTerm \ndeposits \nand others \nRMB’Million\nBorrowings\n- repayable \nwithin \none year \nRMB’Million\nBorrowings\n- repayable \nafter one year \nRMB’Million\nNotes payable\n- repayable \nwithin \none year \nRMB’Million\nNotes payable\n- repayable \nafter one year \nRMB’Million\nTotal \nRMB’Million\nNet cash as at 1 January 2025 132,519 282,894 (52,885) (146,521) (8,623) (130,586) 76,798\nCash flows 10,165 74,418 12,195 (64,520) 8,587 (8,968) 31,877\nExchange impacts (1,643) (4,728) 259 834 268 2,592 (2,418)\nOther non-cash movements (Note) – 1,253 (2,187) 1,838 (10,774) 10,758 888\n       \nNet cash as at 31 December 2025 141,041 353,837 (42,618) (208,369) (10,542) (126,204) 107,145\n       \nNet cash as at 1 January 2024 172,320 231,038 (41,537) (155,819) (14,161) (137,101) 54,740\nCash flows (40,160) 48,106 16,031 (15,924) 14,213 – 22,266\nExchange impacts 359 2,068 (403) (1,538) (178) (1,917) (1,609)\nOther non-cash movements (Note) – 1,682 (26,976) 26,760 (8,497) 8,432 1,401\n       \nNet cash as at 31 December 2024 132,519 282,894 (52,885) (146,521) (8,623) (130,586) 76,798\n       \nNote:\nOther non-cash movements mainly resulted from the reclassification from non-current to current and assets/liabilities arising from \nbusiness combinations."
+  }
+}

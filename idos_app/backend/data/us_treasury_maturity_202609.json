@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-09-30",
+  "source": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/detail-of-treasury-securities-outstanding/",
+  "count": 463,
+  "buckets": [
+    {
+      "label": "0–12 个月",
+      "amount": 10640.155
+    },
+    {
+      "label": "12–24 个月",
+      "amount": 4002.016
+    },
+    {
+      "label": "24–36 个月",
+      "amount": 2823.504
+    },
+    {
+      "label": "36 个月以上",
+      "amount": 14365.551
+    }
+  ],
+  "basis": "MSPD 表3可交易证券逐券剩余期限，含少量政府账户持有。余额单位十亿美元，按券号去重，排除已到期和无法定位的项目。"
+}

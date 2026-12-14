@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="idos-build" content="20261029-draft-flow-40">
+<head><meta name="idos-build" content="20261214-research-v3">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>IDOS 投资决策助手 · 防御型基本面分析</title>
 <link rel="stylesheet" href="/static/styles.css?v=20261029-p2-42"/>
 <link rel="stylesheet" href="/static/business.css?v=20261101-business-recovery-60"/>
-<link rel="stylesheet" href="/static/report-workspace.css?v=20261101-strategy-synthesis-65"/>
+<link rel="stylesheet" href="/static/report-workspace.css?v=20261214-research-v3"/>
 <link rel="stylesheet" href="/static/report-charts.css?v=20261029-draft-flow-40"/>
-<link rel="stylesheet" href="/static/macro-charts.css?v=20261029-draft-flow-40"/>
+<link rel="stylesheet" href="/static/macro-charts.css?v=20261214-research-v3"/>
 <link rel="stylesheet" href="/static/fresh.css?v=20261029-draft-flow-40"/>
-<link rel="stylesheet" href="/static/analysis-experience.css?v=20261029-draft-flow-40"><link rel="stylesheet" href="/static/valuation-editor.css?v=20261029-draft-flow-40"><script src="/static/display-format.js?v=20261029-draft-flow-40"></script>
-<link rel="stylesheet" href="/static/research.css?v=20261101-display-56"><script src="/static/research.js?v=20261030-public-research-54"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20261029-draft-flow-40"></script><script src="/static/chat-context.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/input-dialog.css?v=20261029-dialog-risk-44"><script src="/static/input-dialog.js?v=20261029-dialog-risk-44"></script><script src="/static/chat.js?v=20261029-dialog-risk-44"></script><link rel="stylesheet" href="/static/valuation-progress.css?v=20261029-draft-flow-40"><link rel="stylesheet" href="/static/research-review.css?v=20261029-draft-flow-40"><script src="/static/research-review.js?v=20261029-draft-flow-40"></script></head>
+<link rel="stylesheet" href="/static/analysis-experience.css?v=20261029-draft-flow-40"><link rel="stylesheet" href="/static/valuation-editor.css?v=20261214-research-v3"><script src="/static/display-format.js?v=20261029-draft-flow-40"></script>
+<link rel="stylesheet" href="/static/research.css?v=20261101-display-56"><link rel="stylesheet" href="/static/chat.css?v=20261214-research-v3"><script src="/static/research.js?v=20261030-public-research-54"></script><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><script src="/static/vendor/marked/marked.umd.js"></script><script src="/static/vendor/katex/katex.min.js"></script><script src="/static/chat-markdown.js?v=20261029-draft-flow-40"></script><script src="/static/chat-context.js?v=20261214-research-v3"></script><link rel="stylesheet" href="/static/input-dialog.css?v=20261029-dialog-risk-44"><script src="/static/input-dialog.js?v=20261029-dialog-risk-44"></script><script src="/static/chat.js?v=20261214-research-v3"></script><link rel="stylesheet" href="/static/valuation-progress.css?v=20261214-research-v3"><link rel="stylesheet" href="/static/research-review.css?v=20261029-draft-flow-40"><script src="/static/research-review.js?v=20261029-draft-flow-40"></script><link rel="stylesheet" href="/static/research-data.css?v=20261123"><link rel="stylesheet" href="/static/competition-dcf.css?v=1"><script src="/static/competition-dcf.js?v=1"></script></head>
 <body>
 <header class="topbar">
   <div class="inner">
@@ -87,6 +87,7 @@
         <div class="wizard-page" data-step="1" id="pageValuation">
           <div class="page-title">② 估值与蒙特卡洛分布 <span class="tag">模型参数透明 · 可即时纠偏</span></div>
           <div id="valSummary"></div>
+          <div class="card" id="competitionValuation" hidden></div>
           <div class="val-layout">
             <div class="val-left">
               <div class="card" id="valuationEditorCard">
@@ -411,16 +412,16 @@
 <div class="toast" id="toast"></div>
 
 <script src="/static/echarts.min.js"></script>
-<script src="/static/historical-view.js?v=20261029-draft-flow-40"></script>
+<script src="/static/historical-view.js?v=20261214-research-v3"></script>
 <script src="/static/report-controls.js?v=20261029-draft-flow-40"></script>
-<script src="/static/business-drafts.js?v=20261101-business-recovery-60"></script><script src="/static/business-detail-view.js?v=20261101-business-recovery-60"></script><script src="/static/business-view.js?v=20261101-business-recovery-60"></script>
+<script src="/static/business-drafts.js?v=20261101-business-recovery-60"></script><script src="/static/business-detail-view.js?v=20261101-business-recovery-60"></script><script src="/static/industry-growth-view.js?v=20261105-growth-1"></script><script src="/static/business-view.js?v=20261105-growth-1"></script>
 <script src="/static/report-charts.js?v=20261029-draft-flow-40"></script>
-<script src="/static/valuation-progress.js?v=20261029-draft-flow-40"></script><script src="/static/report-workspace.js?v=20261101-strategy-synthesis-65"></script>
-<script src="/static/report-route.js?v=20261029-draft-flow-40"></script>
-<script src="/static/macro-dashboard.js?v=20261029-draft-flow-40"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261101-display-56"></script><script src="/static/app.js?v=20261030-p2-async-52"></script>
-<script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261030-p1-data-lock-50"></script>
-<script src="/static/integration.js?v=20261029-draft-flow-40"></script>
+<script src="/static/valuation-progress.js?v=20261214-research-v3"></script><script src="/static/research-data.js?v=20261123"></script><script src="/static/competition-view.js?v=20261124-competition"></script><script src="/static/report-workspace.js?v=20261214-research-v3"></script>
+<script src="/static/report-route.js?v=20261124-competition"></script>
+<script src="/static/macro-dashboard.js?v=20261123-clock-evidence"></script><script src="/static/company-macro.js?v=20261029-draft-flow-40"></script><script src="/static/expert-view.js?v=20261101-display-56"></script><script src="/static/app.js?v=20261214-research-v3"></script>
+<script src="/static/field-drafts.js?v=20261029-draft-flow-40"></script><script src="/static/valuation-editor.js?v=20261214-research-v3"></script>
+<script src="/static/integration.js?v=20261214-research-v3"></script>
 <script src="/static/position.js?v=20261029-draft-flow-40"></script>
 <a class="studio-link" href="/studio">研究与升级中心 ↗</a>
-<script src="/static/site-shell.js?v=20261029-draft-flow-40"></script></body>
+<script src="/static/site-shell.js?v=20261123-research-data"></script></body>
 </html>

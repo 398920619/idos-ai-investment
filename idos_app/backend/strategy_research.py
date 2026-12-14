@@ -13,7 +13,7 @@ SWOT = ('S', 'W', 'O', 'T')
 TOWS = ('SO', 'ST', 'WO', 'WT')
 TERMS = {
     'S': ('品牌','產品','产品','設計','设计','渠道','能力','供應鏈','供应链','products','brand','distribution','capabilities','infrastructure','efficiency'),
-    'W': ('依賴','依赖','集中','授權','授权','存貨','存货','成本','租賃','投入','concentration','dependence','dependency','dependent','inventory','prepayments','constraint','bottleneck','talent management','investments','capital expenditures'),
+    'W': ('依賴','依赖','集中','授權','授权','存貨','存货','成本','租賃','投入','毛利率','外部融资','资金压力','concentration','dependence','dependency','dependent','inventory','prepayments','constraint','bottleneck','talent management','investments','capital expenditures'),
     'O': ('需求','滲透','渗透','市場','市场','消費','消费','opportunity','demand','market','industry'),
     'T': ('競爭','竞争','監管','监管','未成年人','關稅','关税','風險','风险','規範','规范','tariffs','regulatory','risks','competition','competitors','export controls'),
 }
@@ -49,10 +49,44 @@ def term_matches(term, quote):
 
 
 def sourced_premise(row):
-    return (isinstance(row.get('supporting_quote'),str) and bool(row['supporting_quote'].strip())
+    return (not row.get('strategy_read_only') and row.get('review_status') not in ('awaiting_review','revision_citation_failed')
+            and row.get('review_decision')!='reject' and row.get('final_review_decision')!='reject'
+            and isinstance(row.get('supporting_quote'),str) and bool(row['supporting_quote'].strip())
             and isinstance(row.get('source'),str) and bool(row['source'].strip())
             and isinstance(row.get('evidence_ids'),list) and bool(row['evidence_ids'])
             and all(isinstance(x,str) and x.strip() for x in row['evidence_ids']))
+
+
+_BUSINESS_PATTERNS={
+    '光伏':r'光伏(?!储能|儲能)|光電組件|太[阳陽]能[电電]池|photovoltaic|solar modules?',
+    '半导体':r'半[导導][体體]|芯片|晶片|晶[圆圓]|semiconductors?',
+    '云计算':r'[云雲](?:智能|[计計]算|服[务務]|[业業][务務])|cloud (?:intelligence|computing|services?)',
+    '电商':r'[电電]子商[务務]|[电電]商|天[猫貓]|淘[宝寶]|tmall|taobao|e-commerce',
+    '游戏':r'[游遊][戏戲][业業][务務]|手[游遊]|[网網][络絡][游遊][戏戲]|online games?',
+    '动力电池':r'[动動]力[电電]池|traction batter(?:y|ies)',
+    '储能电池':r'[储儲]能[电電]池|energy storage batter(?:y|ies)',
+}
+
+
+def _business_units(row):
+    quote=re.sub(r'\s+',' ',str(row.get('supporting_quote') or ''))
+    compact=re.sub(r'(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])','',quote)
+    labels={label for label,pattern in _BUSINESS_PATTERNS.items() if re.search(pattern,compact,re.I)}
+    # A single cited statement can include multiple products. Only narrow its
+    # scope to a product explicitly present in both the premise and the quote.
+    if len(labels)>1:
+        selected={label for label in labels if re.search(_BUSINESS_PATTERNS[label], str(row.get('claim') or ''),re.I)}
+        if len(selected)==1:labels=selected
+    names=set(re.findall(r'\b(?:[A-Z][a-z]+ ){1,3}(?:Group|Division|Segment)\b',quote))
+    return labels,names
+
+
+def business_conflict(a,b):
+    """Block clear conflicts only. Ambiguous or group-wide passages still need review."""
+    left,right=(_business_units(row)[0] for row in (a,b))
+    if len(left)==len(right)==1 and left.isdisjoint(right):
+        return '业务范围不一致（'+next(iter(left))+' / '+next(iter(right))+'），缺少同业务证据或明确的跨业务传导依据。'
+    return ''
 
 
 def same_business_pairs(linked, pairs):
@@ -61,17 +95,19 @@ def same_business_pairs(linked, pairs):
     Keep the original IDs. A group-wide working-capital aggregate has no named
     unit and must not outrank a pair explicitly referring to the same business.
     """
-    def units(row):
-        quote=re.sub(r'\s+',' ',str(row.get('supporting_quote') or ''))
-        return set(re.findall(r'\b(?:[A-Z][a-z]+ ){1,3}(?:Group|Division|Segment)\b',quote))
+    units={ref:_business_units(row) for ref,row in linked.items()}
     options=[]
     for pair in pairs:
         for left,a in linked.items():
             if not left.startswith(pair[0]):continue
             for right,b in linked.items():
                 if not right.startswith(pair[1]):continue
-                shared=units(a)&units(b)
-                if shared:options.append({'tows_type':pair,'strategy_refs':[left,right],'shared_verbatim_business':sorted(shared)})
+                labels_a,names_a=units[left];labels_b,names_b=units[right]
+                shared=names_a&names_b
+                option={'tows_type':pair,'strategy_refs':[left,right]}
+                if shared:options.append({**option,'shared_verbatim_business':sorted(shared)})
+                elif len(labels_a)==1 and labels_a==labels_b:
+                    options.append({**option,'shared_business_hint':sorted(labels_a)})
     return options
 
 
@@ -110,6 +146,9 @@ def _tows_validator(linked,pairs,diagnostics):
                 if valid_refs and any(not sourced_premise(linked[x]) for x in refs):
                     issue('missing_premise_evidence','所选前提缺少原文、来源或证据编号；本地计算观察不能冒充引文')
                     valid_refs=False
+                if valid_refs:
+                    conflict=business_conflict(*(linked[x] for x in refs))
+                    if conflict:issue('business_scope_mismatch',conflict)
                 required=('claim','mechanism','variable','indicator','falsifier','counterargument')
                 missing=[k for k in required if not isinstance(row.get(k),str) or not row[k].strip()]
                 if missing:issue('missing_fields','缺少非空策略字段：'+'、'.join(missing),fields=missing)
@@ -183,6 +222,7 @@ def source_cards(documents, requested=SWOT):
     from document_library import full_text
     from research_claims import substantive_documents
     from research_dossier import retrieval_terms
+    from strategy_evidence import product_tables
     all_cards = []
     for doc in substantive_documents(documents):
         text = full_text(doc)
@@ -199,7 +239,10 @@ def source_cards(documents, requested=SWOT):
                 page = int(found[1]); continue
             # Prefer a short, continuous sentence over whole paragraphs. Long
             # tables are bounded verbatim blocks, never synthesized quotations.
-            chunks = []
+            # Keep a reconciled table's original column headers with the rows.
+            # Arbitrary 700-character cuts in a filing can omit the headers.
+            tables = {t['quote'] for t in product_tables(part)} if 'W' in requested and doc.get('issuer_code') else set()
+            chunks = sorted(tables)
             for sentence in re.split(r'''(?<=[。！？!?；;])|(?<=[.!?])\s+(?=["“'A-Z])|\n(?=[h•]\s+[A-Z])|\n{2,}''', part):
                 # validate_claims accepts at most 800 characters. Never offer a
                 # server-created card that its own citation checker must reject.
@@ -215,7 +258,7 @@ def source_cards(documents, requested=SWOT):
                 all_cards.append({'id':'SC-'+digest,'document_id':doc['id'],'title':doc.get('title'),
                     'source':doc.get('url') or doc.get('title'),'as_of':doc.get('published_at'),
                     'kind':doc.get('kind'),'provider':doc.get('provider'),'published_full_pdf':bool(doc.get('pdf_file_complete')),
-                    **search_metadata,
+                    **search_metadata, **({'reconciled_product_table':True} if quote in tables else {}),
                     'page':page,'quote':quote,'retrieval_topics':[],
                     'source_notice':str(doc.get('source_notice') or '')+' 原文披露，不等于独立证实；同行事实不能当本公司事实',
                     'statistics_basis':doc.get('statistics_basis')})
@@ -236,6 +279,10 @@ def source_cards(documents, requested=SWOT):
             # "product / cost / risk" hits but do not establish business strengths.
             if re.search(r'performance obligation|transaction price|stand-alone selling price|revenue recognition|accounting polic|key audit matters|audit procedures|adoption of IFRS|會計政策|会计政策|履約義務|履约义务',card['quote'],re.I):value-=8
             if quadrant=='W' and re.search(r'impairment assessment|recoverable amount|significant judg[e]?ment|减值测试|減值測試',card['quote'],re.I):value-=4
+            if quadrant=='W':
+                if card.get('reconciled_product_table'):value+=12
+                if re.search(r'所有者投入|投入资本|权益工具持有者|报表预测摘要|报表预测汇总|资产负债表预测',re.sub(r'\s+','',card['quote'])):value-=12
+                if re.search(r'需要持续增加投资|资金压力|依赖.+供应商',card['quote']):value+=3
             if re.search(r'CORPORATE INFORMATION|CONTENTS|independent non.executive director|board diversity|remuneration committee',card['quote'],re.I):value-=8
             if re.search(r'CONSOLIDATED STATEMENT|OPERATING INFORMATION|Notes to the Interim|recognised as income|amortisation of intangible|Effective for annual periods|is set out in',card['quote'],re.I):value-=5
             if quadrant=='S' and re.search(r'\busers?\b|\bcustomers?\b|engagement|retention|distribution network|用户|用戶|客户|客戶',card['quote'],re.I):value+=2
@@ -472,7 +519,15 @@ def draft_strategy(pack,collection,run,*,requested=None,existing=None,repair_con
                 run.incomplete('strategy_review','复核存在未处理候选，等待逐条恢复')
     elif requested:
         draft_reason='没有可用的相关原文卡；需补一手披露或外部行业/政策材料'
-    accepted=list({(e.get('swot_type'),e['claim']):e for e in accepted}.values())
+    # A new quotation with the same wording as a saved observation still
+    # needs its own review. Keep a previously usable premise and its bindings.
+    by_claim={}
+    for row in accepted:
+        identity=(row.get('swot_type'),row['claim'])
+        if identity in by_claim and sourced_premise(by_claim[identity]):continue
+        if identity in by_claim:protected.discard(identity)
+        by_claim[identity]=row
+    accepted=list(by_claim.values())
     accepted,class_audit=conservative_classification(accepted)
     audit.extend(class_audit)
     # Settle the factual premises before proposing actions. Otherwise a rejected
@@ -488,14 +543,25 @@ def draft_strategy(pack,collection,run,*,requested=None,existing=None,repair_con
     for row in existing:
         if row.get('tows_type') not in TOWS:continue
         refs=row.get('strategy_refs')
-        if (isinstance(refs,list) and len(refs)==2 and all(isinstance(x,str) and x in linked for x in refs)
+        if (not row.get('strategy_read_only') and isinstance(refs,list) and len(refs)==2 and all(isinstance(x,str) and x in linked for x in refs)
                 and set(x[0] for x in refs)==set(row['tows_type'])
-                and (not row.get('premise_quotes') or all(row['premise_quotes'].get(x)==linked[x].get('supporting_quote') for x in refs))
+                and not business_conflict(*(linked[x] for x in refs))
+                and (not row.get('premise_quotes') or isinstance(row['premise_quotes'],dict) and all(row['premise_quotes'].get(x)==linked[x].get('supporting_quote') for x in refs))
                 and not any(e['tows_type']==row['tows_type'] for e in strategies)):
             strategies.append(row);protected.add((row['tows_type'],row['claim']))
         else:
-            audit.append({**row,'stage':'existing_dependency','decision':'reject','reason':'原有策略编号不再对应当前两类SWOT前提，保留排除记录并重新研究该类型'})
+            conflict=business_conflict(*(linked[x] for x in refs)) if isinstance(refs,list) and len(refs)==2 and all(isinstance(x,str) and x in linked for x in refs) else ''
+            audit.append({**row,'stage':'existing_dependency','decision':'reject','reason':conflict or '原有策略编号不再对应当前两类SWOT前提，保留排除记录并重新研究该类型'})
     pairs=[k for k in pairs if not any(e['tows_type']==k for e in strategies)]
+    # Do not pay for a request whose every possible pair would be rejected
+    # by the scope validator. Keep unclassified pairs for normal review.
+    for pair in list(pairs):
+        conflicts=[business_conflict(a,b) for left,a in linked.items() if left.startswith(pair[0])
+                   for right,b in linked.items() if right.startswith(pair[1])]
+        if conflicts and all(conflicts):
+            audit.append({'stage':'business_scope','tows_type':pair,'decision':'reject',
+                          'reason':' '.join(dict.fromkeys(conflicts))})
+            pairs.remove(pair)
     if pairs:
         validate_tows=_tows_validator(linked,pairs,tows_validation)
         result=run.call('strategy_tows','TOWS有条件策略',
@@ -537,7 +603,7 @@ claim必须以“策略假设：”开头，写若…可考虑…；机制必须
     strategies=[e for e in final_rows if e.get('tows_type') in TOWS]
     diagnostics={}
     for key in SWOT:
-        count=sum(e.get('swot_type')==key for e in accepted)
+        count=sum(e.get('swot_type')==key and sourced_premise(e) for e in accepted)
         relevant=[e for e in audit if e.get('swot_type')==key]
         failed=[e for e in rejected if e.get('swot_type')==key]
         if count:status,reason='available','已有来源观点；逐条复核状态见条目，不等于独立证实'
@@ -650,7 +716,8 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
         if not source:raise LookupError('恢复任务的基础报告版本不存在')
         version=bound
     current_rows=[e for s in source.get('sections',[]) if s.get('title')=='SWOT 与 TOWS' for e in s.get('evidence',[])]
-    requested=tuple(k for k in SWOT if not any(e.get('swot_type')==k for e in current_rows)) if quadrants is None else tuple(quadrants)
+    progress=quality.strategy_progress(source)
+    requested=tuple(progress['repair_quadrants']) if quadrants is None else tuple(quadrants)
     # A semantic rejection often means unsuitable premises, not a transient
     # transport failure. Default repair may supplement those premises; an
     # explicitly empty scope remains a TOWS-only request.
@@ -681,7 +748,17 @@ def repair_strategy_report(code,version,quadrants=None,resume_run_id=None):
         run.save()
         # Existing accepted/source-backed rows are never erased by a failed new
         # attempt, even when that quadrant was explicitly selected for review.
-        old=[e for e in current_rows if (e.get('swot_type') in SWOT or e.get('tows_type') in TOWS) and e.get('review_status') not in ('awaiting_review','revision_citation_failed')]
+        old=[];seen={}
+        for e in current_rows:
+            kind=e.get('swot_type') or e.get('tows_type')
+            if kind not in progress['groups'] or not e.get('claim'):continue
+            seen[kind]=seen.get(kind,0)+1
+            if e.get('review_status') in ('awaiting_review','revision_citation_failed'):continue
+            if progress['diagnosed'] and seen[kind] not in progress['groups'][kind]['eligible_rows']:
+                # Preserve the row and its ordinal for display only. Reusing an
+                # old run must not silently promote a rejected or blocked row.
+                e={**e,'strategy_read_only':True}
+            old.append(e)
         rows,diag=draft_strategy(pack,collection,run,requested=requested,existing=old,repair_context=repair_context)
         for section in report['sections']:
             if section['title']=='SWOT 与 TOWS':

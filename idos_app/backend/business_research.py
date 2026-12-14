@@ -41,7 +41,7 @@ LABELS = {'volume': '期间销量', 'unit_price': '单位净收入', 'variable_c
 METRIC_LABELS = {'unit_contribution': '单位贡献利润', 'contribution_margin': '贡献利润率',
     'breakeven_volume': '盈亏平衡销量', 'breakeven_within_capacity': '盈亏平衡是否在产能上限内',
     'revenue': '期间净收入', 'expansion_steps': '所需扩张台阶数', 'step_fixed_cost': '扩张新增固定成本',
-    'operating_profit': '期间经营利润', 'period_cash_proxy': '期间经营现金近似',
+    'operating_profit': '期间现金经营利润', 'period_cash_proxy': '期间经营现金近似',
     'cash_payback_years': '静态现金回本期（年）', 'TAM': '潜在市场 TAM', 'SAM': '可服务市场 SAM',
     'demand_SOM': '目标份额假设对应收入', 'SOM': '受供给约束的可获得市场 SOM',
     'implied_share_of_SAM': '可获得市场占可服务市场比例'}
@@ -165,6 +165,9 @@ def _normalize(payload):
     if payload.get('operating_detail') is not None:
         from business_detail import normalize
         result['operating_detail'] = normalize(payload['operating_detail'])
+    if payload.get('industry_growth') is not None:
+        from industry_growth import normalize
+        result['industry_growth'] = normalize(payload['industry_growth'])
     # Immutable reference facts are reconstructed server-side by the API; callers
     # cannot promote arbitrary "reference_facts" into saved report facts.
     return result
@@ -452,6 +455,9 @@ def build(payload):
     if 'operating_detail' in normalized:
         from business_detail import analyse
         result['operating_detail'] = analyse(normalized)
+    if 'industry_growth' in normalized:
+        from industry_growth import analyse
+        result['industry_growth'] = analyse(normalized['industry_growth'], normalized['company']['template'] == 'financial')
     result['content_hash'] = hashlib.sha256(json.dumps(normalized, ensure_ascii=False,
         sort_keys=True, allow_nan=False).encode()).hexdigest()
     return result
@@ -562,6 +568,11 @@ def render_summary(model):
         lines.append('- '+METRIC_LABELS[key]+'：'+_display(market.get('metrics',{}).get(key)))
     if market.get('reason'):lines.append(market['reason'])
     if market.get('warnings'):lines.append('约束：'+'；'.join(market['warnings']))
+    if model.get('industry_growth'):
+        growth=model['industry_growth'];lines.append('### 行业增长推导摘要')
+        for s in growth['scenarios'].values():
+            if s['rows']:lines.append(s['label']+'：行业CAGR '+_display(s['market_cagr'],True)+'；公司收入CAGR '+_display(s['revenue_cagr'],True)+'；条件企业价值 '+_display(s['enterprise_value']))
+        lines.append('行业边界：'+growth['input']['boundary']+'；全部年度、来源与FCFF输入见完整经营报告。')
     lines.append('### 数据与假设状态')
     for key in STAGES:
         data=model['input']['stages'][key]
@@ -650,4 +661,7 @@ def render_markdown(model):
     if model.get('operating_detail'):
         from business_detail import markdown
         lines.append(markdown(model))
+    if model.get('industry_growth'):
+        from industry_growth import markdown
+        lines.append(markdown(model['industry_growth']))
     return '\n\n'.join(lines)

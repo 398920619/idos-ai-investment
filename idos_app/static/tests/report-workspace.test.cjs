@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 
 class Element{
- constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.attributes={};this.value='';this.hidden=false;this.disabled=false;this.className='';this.classList={add:()=>{}};this._text='';}
+ constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.attributes={};this.style={};this.value='';this.hidden=false;this.disabled=false;this.className='';this.classList={add:()=>{}};this._text='';}
  set textContent(value){this._text=String(value??'');this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent).join(' ');}
  set innerHTML(html){this.children=[];const stack=[this];for(const token of html.match(/<[^>]+>|[^<]+/g)||[]){if(token.startsWith('</')){stack.pop();continue;}if(token.startsWith('<')){const m=token.match(/^<([\w-]+)/);if(!m)continue;const e=new Element(m[1]);for(const a of token.matchAll(/([\w-]+)(?:="([^"]*)")?/g)){if(a.index===1)continue;const key=a[1],v=a[2]??'';e.attributes[key]=v;if(key.startsWith('data-'))e.dataset[key.slice(5).replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]=v;if(key==='hidden')e.hidden=true;if(key==='disabled')e.disabled=true;if(key==='value')e.value=v;}stack.at(-1).append(e);if(!['INPUT','BR','HR','META','LINK'].includes(e.tagName)&&!token.endsWith('/>'))stack.push(e);}else stack.at(-1)._text+=token;}}
  append(...items){for(const item of items){this.children.push(item);item.parent=this;if(this.tagName==='SELECT'&&this.children.length===1)this.value=item.value;}}
@@ -17,6 +17,34 @@ const deferred=()=>{let resolve;return {promise:new Promise(r=>resolve=r),resolv
 const report=(code,version)=>({company:{code,name:code+'公司'},version,quality_gate:{status:'ready'},ai:{},strategy_diagnostics:{quadrants:{T:{status:'call_failed',reason:'调用超时，未完成威胁审核'}}}});
 function detail(code,version){const r=report(code,version);return {report:r,view:{company:r.company,report_version:version,context:{},quality_gate:r.quality_gate,resume:{},chapters:[],strategy:{S:[{claim:'已定位的优势',classification:'条件推论',source_parts:[{url:'javascript:bad()',text:'不可执行来源'}]}],W:[],O:[],T:[],SO:[],ST:[],WO:[],WT:[]},sources:[],schema:'test',view_hash:'frozen-'+version}};}
 const catalog=(...rows)=>({companies:rows.map(([code,versions])=>({code,name:code,version_count:versions.length,versions:versions.map(version=>({version,created_at:'2026-10-20',reviewable:false}))}))});
+
+test('competition charts preserve cutoff, cited ranges, missing quarters and links for every calculation input', async()=>{
+ const fixture=detail('09992','saved');
+ fixture.view.industry_panorama={
+  scope:'中国',cutoff:'2026-11-23',selected_phases:[],segments:[],rows:[],
+  competition:{
+   as_of:'2026-11-23',scope:'品牌样本',summary:'收入同比区间',
+   headline:[{question:'谁拿利润？',answer:'需要核对品牌毛利率'}],
+   sources:[{id:'a',name:'公告 A',period:'2026Q3'},{id:'b',name:'公告 B',period:'2025Q3'}],
+   horizontal:{title:'同行份额与盈利',status:'样本比较',rows:[{label:'同比差',value:'推导值',observation_ids:['a','b']}]},
+   charts:[{section:'horizontal',title:'同行样本',unit:'%',scope:'季度同比',periods:['2026Q1','2026Q2','2026Q3'],
+    series:[{label:'品牌',points:[{period:'2026Q1',value:0,observation_ids:['b']},{period:'2026Q3',low:-50,high:-45,observation_ids:['a']}]}]}]
+  }
+ };
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['saved']]):fixture));
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../competition-view.js'),'utf8'),env.context);
+ const viewer=env.api.mount(env.host,{code:'09992',version:'saved'});await viewer.ready;
+ const region=env.host.querySelector('[data-rw-section="industry-competition"]');
+ assert.ok(region);assert.match(region.textContent,/谁拿利润/);
+ assert.match(region.textContent,/0 %/);assert.match(region.textContent,/缺数/);assert.match(region.textContent,/-50 至 -45 %/);
+ const nodes=e=>[e,...e.children.flatMap(nodes)];
+ const links=nodes(region).filter(e=>e.tagName==='A');
+ for(const a of links)assert.equal(new URL(a.href,'http://localhost').searchParams.get('as_of'),'2026-11-23');
+ const range=links.find(a=>a.textContent==='-50 至 -45 %');assert.match(range.href,/id=a/);
+ const derivation=nodes(region).find(e=>e.tagName==='DETAILS'&&e.children[0]?.textContent==='推导值');
+ assert.equal(derivation.children.filter(e=>e.tagName==='A').length,2);
+ assert.ok(env.calls.every(c=>!c.options.method));
+});
 function setup(fetcher){const body=new Element('body'),downloads=[],calls=[],businessLoads=[];const context={window:{IDOSBusinessWorkspace:{mount(host,options){return {load:async(code,version,s={})=>{businessLoads.push({code,version,...s});options.onSelect(s.businessVersion||null);},destroy(){}};} }},URL:class extends URL{static createObjectURL(){return 'blob:test';}static revokeObjectURL(){}},URLSearchParams,setTimeout:()=>0,document:{body,createElement(tag){const e=new Element(tag);if(tag==='a')e.click=()=>downloads.push({href:e.href,download:e.download});return e;}},fetch:async(url,options={})=>{calls.push({url:String(url),options});return fetcher(String(url),options);}};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../report-workspace.js'),'utf8'),context);const host=new Element('div');return {api:context.window.IDOSReportWorkspace,context,host,calls,downloads,businessLoads};}
 
 for(const [name,anchors,visible] of [['document-page mapping',{'D-original':[1,221]},true],['legacy page array',[1,221],true],['empty mapping',{},false],['empty array',[],false],['missing location',undefined,false],['invalid legacy text','221',false]]){
@@ -228,6 +256,27 @@ test('semantic TOWS rejection selects its premise categories while retaining exi
  const controller=env.api.mount(env.host,{code:'00700',version:'old'});await controller.ready;const repair=env.host.querySelector('[data-rw="strategy-repair"]');await repair.children.at(-1).onclick();const sent=JSON.parse(env.calls.find(x=>x.options.method==='POST').options.body);assert.deepEqual(sent.quadrants,['S','T']);assert.equal(controller.getSelection().version,'old');assert.match(repair.textContent,/结合退回原因补证/);
 });
 
+test('a visible unquoted W still needs repair and extracted margins remain leads',async()=>{
+ const item=detail('TEST','one'),v=item.view;
+ v.strategy.W=[{claim:'本地观察'}];v.strategy.O=[{claim:'客户需求'}];v.strategy.T=[{claim:'行业竞争'}];
+ v.strategy_progress={usable_groups:3,repair_quadrants:['S','W','O'],groups:{
+   W:{usable_count:0,candidate_count:2,eligible_rows:[],needs_repair:true,reason:'修订后校验失败',action:'核对产品成本'},
+   SO:{status:'semantic_rejected',usable_count:0,needs_repair:true,reason:'业务范围不一致'}}};
+ v.strategy_margin_lead={page:16,title:'半年报',url:'https://example.com/doc.pdf',quote:'表格原文',note:'本期毛利率复算',
+   rows:[{product:'产品甲',margin:-10.04,change_pp:2.33}]};
+ const env=setup(url=>response(url==='/api/report-center'?catalog(['TEST',['one']]):item));
+ const reader=env.api.mount(env.host,{code:'TEST',version:'one'});await reader.ready;
+ const area=env.host.querySelector('[data-rw="strategy"]');
+ assert.match(area.textContent,/可引用前提 0 条 · 另有 2 条待核候选/);
+ assert.match(area.textContent,/仅供阅读 · 本地观察/);
+ assert.match(area.textContent,/未计入 W/);assert.match(area.textContent,/-10.04%/);assert.match(area.textContent,/\+2.33/);
+ const walk=n=>[n,...n.children.flatMap(walk)],nodes=walk(area);
+ assert.ok(nodes.some(n=>n.href==='https://example.com/doc.pdf#page=16'));
+ const checks=walk(env.host.querySelector('[data-rw="strategy-repair"]')).filter(n=>n.type==='checkbox'&&n.checked);
+ assert.deepEqual(checks.map(n=>n.value),['S','W','O']);
+ assert.ok(env.calls.every(call=>!call.options.method));
+});
+
 test('latest attempt and latest reviewable are explicit read-only choices',async()=>{
  const data=catalog(['09988',['new','good']]);data.companies[0].versions[1].reviewable=true;
  const env=setup(url=>response(url==='/api/report-center'?data:detail('09988',new URL(url,'http://local').searchParams.get('version'))));
@@ -341,4 +390,18 @@ test('failed original verification is retryable and keeps the current report',as
 });
 test('superseded multi-source judgments visibly retain their frozen premise basis',async()=>{
  const d=sourceReady();d.view.strategy_synthesis={superseded:true,method:'候选',cutoff:'2026-10-30',source_counts:{},premises:[{id:'S1',claim:'历史前提内容',alternative:'旧边界'}],topics:[],actions:[],evidence:[],source_limits:[],retired:[]};const env=setup(url=>response(url==='/api/report-center'?catalog(['09992',['old']]):d));await env.api.mount(env.host,{code:'09992',version:'old'}).ready;assert.match(env.host.textContent,/不能把其中编号套用/);assert.match(env.host.textContent,/历史前提内容/);
+});
+test('cash review compares raw evidence and retains separate edits when switching draft styles',async()=>{
+ const fixture=detail('002129','saved');
+ fixture.cash_review={title:'现金缺口缩小',why:'支出下降',current:'2026年前三季度',previous:'2025年前三季度',lead:'数据',basis:'来源',limit:'仅限现金覆盖',
+ rows:[0,1,2].map(n=>({label:'金额',before:'1.00',now:'2.00',change:'1.00',raw:['100000000','200000000']})),
+ sources:[{label:'三季报',url:'https://example.com/doc.pdf'}],notes:[],drafts:{雪球短评:'短稿',公众号开头:'长稿'}};
+ const e=setup(url=>response(url==='/api/report-center'?catalog(['002129',['saved']]):fixture));
+ await e.api.mount(e.host,{code:'002129',version:'saved'}).ready;
+ const card=e.host.querySelector('[data-rw-cash]');assert.match(card.textContent,/现金缺口缩小/);
+ const walk=n=>[n,...n.children.flatMap(walk)],nodes=walk(card);
+ const text=nodes.find(x=>x.tagName==='TEXTAREA');
+ assert.equal(text.value,'短稿');text.value='短稿修改';
+ nodes.find(n=>n.textContent==='公众号开头').onclick();assert.equal(text.value,'长稿');
+ nodes.find(n=>n.textContent==='雪球短评').onclick();assert.equal(text.value,'短稿修改');
 });

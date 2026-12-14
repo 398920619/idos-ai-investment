@@ -2,6 +2,76 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const view=require('../macro-view.js');
 
+test('switches 4/8/12 period windows and horizons without changing saved forecasts',()=>{
+  const series={id:'cn_cpi',country:'中国',name:'中国CPI同比',metric:'CPI',frequency:'monthly',last_observation:'2026-12',
+    validation:[1,2].map(horizon=>({horizon,details:Array.from({length:12},(_,i)=>({
+      training_last_period:new Date(Date.UTC(2026,i-horizon,1)).toISOString().slice(0,7),
+      target_period:new Date(Date.UTC(2026,i,1)).toISOString().slice(0,7),actual:0,forecast:i<8?0:horizon*2,naive:1,
+      replay_forecast:1,replay_method:'naive'}))}))};
+  const before=JSON.stringify(series);
+  const buttons=[4,8,12].map(n=>({dataset:{auditWindow:String(n)},setAttribute(k,v){this[k]=v;},addEventListener(k,v){this[k]=v;}}));
+  const select={value:'1',addEventListener(k,v){this[k]=v;}},output={};
+  const widget={querySelector:key=>key==='[data-audit-horizon]'?select:output,querySelectorAll:()=>buttons};
+  const container={querySelector:key=>key==='[data-macro-audit]'?widget:null,querySelectorAll:()=>[]};
+  view.render(container,{display_year:2026,series:[series]},{});
+  assert.match(container.innerHTML,/近 4 期[\s\S]*近 8 期[\s\S]*近 12 期/);
+  assert.match(container.innerHTML,/胜过上期不变 8 \/ 12 期/);
+  assert.match(container.innerHTML,/不调用 AI，不产生费用/);
+  buttons[0].click();
+  assert.match(output.innerHTML,/2026-09 至 2026-12/);
+  assert.match(output.innerHTML,/2.00<\/strong><small>胜过上期不变 0 \/ 4 期/);
+  assert.match(output.innerHTML,/胜过AR 4 \/ 4 期/);
+  assert.match(output.innerHTML,/逐期选法回放/);
+  assert.equal(buttons[0]['aria-pressed'],'true');
+  buttons[1].click();
+  assert.match(output.innerHTML,/1.41<\/strong><small>胜过上期不变 4 \/ 8 期/);
+  select.value='2';select.change();
+  assert.match(output.innerHTML,/2.83<\/strong><small>胜过上期不变 4 \/ 8 期/);
+  buttons[2].click();
+  assert.match(output.innerHTML,/胜过上期不变 8 \/ 12 期/);
+  assert.equal(buttons[0]['aria-pressed'],'false');
+  assert.equal(JSON.stringify(series),before);
+});
+
+test('review does not fill a missing quarter, score a tie as a win, or fabricate an older replay',()=>{
+  const details=['2025Q3','2025Q4','2026Q1','2026Q2','2026Q3'].map((start,i)=>({training_last_period:start,
+    target_period:['2025Q4','2026Q1','2026Q2','2026Q3','2026Q4'][i],actual:1,forecast:0,naive:2}));
+  details[2].actual=null;details[3].training_last_period='2026Q1';
+  const html=view.reviewWindow({frequency:'quarterly',last_observation:'2026Q4',validation:[{horizon:1,details}]},1,4);
+  assert.match(html,/近 4 期中有 2 组可比数据/);
+  assert.match(html,/胜过上期不变 0 \/ 2 期/);
+  assert.match(html,/本窗口没有完整回放记录/);
+  assert.doesNotMatch(html,/逐期选法回放|2025Q3/);
+});
+
+test('method card explains historical bias, horizon choice and replay limits',()=>{
+  const series={id:'cn_gdp',name:'中国GDP累计同比',country:'中国',metric:'GDP',basis:'Q4累计同比',frequency:'quarterly',
+    last_observation:'2026Q3',current_year:[],annual:[],method:'逐期选法',
+    path:[{period:'2026Q4',horizon:1,value:4.6,status:'current_estimate',status_label:'当期估计',method_label:'上期增速不变',
+      selected_model:'naive',selection_reason:'同跨度 AR 未胜出',raw_forecast:5.35,naive_forecast:4.60}],
+    validation:[{horizon:1,points:12,rmse_model:.771,rmse_naive:.204,rmse_replay:.454,bias_model:.753,
+      selected_model:'naive',high_count:12,low_count:0,beat_naive:false,details:[{training_last_period:'2026Q2',
+      target_period:'2026Q3',forecast:5.4,naive:4.7,replay_forecast:4.7,actual:4.6,selection_last_target:'2026Q2'}]}]};
+  const before=JSON.stringify(series);
+  const html=view.renderSaved({display_year:2026,model_version:'sample-v2',series:[series]});
+  for(const text of ['2026Q4 统计对照 4.60%','上期增速不变','AR 平均偏差 0.75','偏高 12 期','逐期选法回放 0.45',
+    '没有胜过始终沿用上期增速','5.35 / 4.60','提前 1 个季度','选法样本截至','sample-v2'])assert.ok(html.includes(text),text);
+  assert.equal(JSON.stringify(series),before);
+});
+
+test('missing base stays a dated gap and the next forecast shows its real horizon',()=>{
+  const s={id:'us_cpi',country:'美国',metric:'CPI',name:'美国CPI同比',frequency:'monthly',last_observation:'2026-09',
+    current_year:[{period:'2026-10',value:null,status:'unavailable',status_label:'缺少2025-10基期'}],
+    path:[{period:'2026-11',horizon:2,value:3.1,selected_model:'ar1',method_label:'阻尼 AR(1)'}],
+    validation:[{horizon:1,points:12,bias_model:9},{horizon:2,points:12,bias_model:.04}]};
+  const html=view.renderSaved({display_year:2026,series:[s]},{},{},{country:'美国',metric:'CPI'});
+  assert.match(html,/2026-11 统计对照 3.10%/);
+  assert.match(html,/提前 2 个月/);
+  assert.match(html,/AR 平均偏差 0.04/);
+  assert.match(html,/2026-10<\/h4><strong>—<\/strong><small>缺少2025-10基期/);
+  assert.doesNotMatch(html,/AR 平均偏差 9.00/);
+});
+
 test('macro reader keeps dates, actual versus forecast, three annual years and disclosed gaps',()=>{
   const series={name:'中国GDP累计同比',basis:'Q4累计同比即全年',frequency:'quarterly',data_status:'live',last_observation:'2026Q3',
     current_year:[{period:'2026Q3',value:5,status:'observed',status_label:'已取得公布值'},{period:'2026Q4',value:4.8,status:'current_estimate',status_label:'当期估计'}],

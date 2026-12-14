@@ -133,10 +133,13 @@ def company_report(p):
             if isinstance(meta.get(key),str) and meta[key]:doc[target]=meta[key][:1500]
         doc['kind']='用户提交研报材料，出处信息由用户填写，尚未独立核验；仅提取部分文字'
     collection['_request']={k:p[k] for k in ('assumptions','channel','research_mode') if k in p}
+    from research_freshness import cutoff, for_current_claims
+    active_collection = for_current_claims(collection, cutoff({'company': stock}))
+    collection['research_cutoff'] = active_collection['research_cutoff']
     # Financial values always remain in the frozen pack, outside the model response.
     if p.get('use_ai') is True:
         from research_claims import draft
-        evidence,ai=draft(pack,collection)
+        evidence,ai=draft(pack,active_collection)
     # Keep a useful, traceable reading entry when a chapter has no valid AI claim.
     for section,words in {'商业模式与价值链':['主要从事','主营业务','经营模式','業務回顧','BUSINESS REVIEW'],
                           '行业、竞争与市场边界':['核心竞争力','竞争优势','競爭優勢','IP運營'],
@@ -144,7 +147,7 @@ def company_report(p):
                           '管理层与公司治理':['关联交易','股权激励','董事长','企業管治','薪酬','股份獎勵']}.items():
         if any(e['section']==section for e in evidence):continue
         found=False
-        for doc in collection['documents']:
+        for doc in active_collection['documents']:
             if doc.get('metadata_only') or not doc.get('content_hash'):continue
             text=str(doc.get('text',''))
             for word in words:
@@ -164,16 +167,19 @@ def company_report(p):
 def assemble_report(pack,p,collection,evidence,ai):
     """Pure report assembly plus versioned save; reusable without additional AI calls."""
     stock=pack['stock']
-    report=build({'stock':stock,'assumptions':p.get('assumptions',stock.get('default_assumptions',{})),'channel':p.get('channel',{}),'evidence':evidence})
+    report=build({'stock':stock,'assumptions':p.get('assumptions',stock.get('default_assumptions',{})),'channel':p.get('channel',{}),'evidence':evidence}, freeze_industry=False)
     from research_dossier import question_coverage
-    report['question_coverage']=question_coverage(collection)
+    from research_freshness import cutoff, for_current_claims, recency
+    at = cutoff(report)
+    report['question_coverage']=question_coverage(for_current_claims(collection, at))
     report.update(research_pack_id=pack['id'],collection=collection,ai={k:v for k,v in ai.items() if k!='output'},collection_note=collection['note'])
     for key in ('strategy_diagnostics','strategy_audit','strategy_source_cards'):
         if key in ai:report[key]=ai[key]
     directory=collection.get('research_directory',[])
     report['research_comparison']=[{'institution':r.get('机构'),'published_at':r.get('日期'),'title':r.get('报告名称'),
         'url':r.get('报告PDF链接'),'forecasts':{k:v for k,v in r.items() if '盈利预测' in k},
-        'status':'预测仅供比较，未到期与已到期预测须分开回测；尚未评价研究质量'} for r in directory[:10] if r.get('机构') and any('盈利预测' in k for k in r)]
+        'status':'预测仅供比较，未到期与已到期预测须分开回测；尚未评价研究质量'} for r in directory[:10]
+        if r.get('机构') and recency(r.get('日期'), at) in ('preferred','supplement') and any('盈利预测' in k for k in r)]
     if report['research_comparison']:
         block='\n### 机构预测原始对照\n报告发布时间与预测年份分别列出。历史预测不是当前一致预期；不按评级给机构排名，也不将预测写成已实现财务数据。\n'
         block+='接口按当前年度命名的预测列，可能与历史研报的预测年度不一致；以下保留原列名，未逐项对齐原文前不横向比较、不计算一致预期。\n'
@@ -188,6 +194,9 @@ def assemble_report(pack,p,collection,evidence,ai):
     for reason in ai.get('validation_exclusions',[]):report['markdown']+='\n- 已排除：'+reason
     from research_quality import attach
     attach(report,collection)
+    from report_reader import frozen_view
+    from industry_panorama import attach_competition
+    report['industry_panorama'] = attach_competition(frozen_view(report)['industry_panorama'], report)
     if report.get('display_notice'):
         report['reader_markdown']='> '+report['display_notice']+'\n\n'+report['reader_markdown']
     previous_version=report['version']

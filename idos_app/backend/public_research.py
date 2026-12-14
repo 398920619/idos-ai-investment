@@ -26,6 +26,11 @@ POPMART_REPORTS = (
          url='https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf',
          discovery_source='https://pdf.dfcfw.com/pdf/H3_AP202408011638816429_1.pdf',
          expected_sha256='f99a2642a1c0f61779550b7a5ee67908d82cde2cb3d98d33fd6b6acf0fa73e81'),
+    dict(title='轻工行业2026年中期投资策略：AI消费刚启幕，周期修复正当时',
+         provider='国金证券', published_at='2026-06-09', language='zh',
+         research_scope='行业策略，第5.3节包含泡泡玛特', observation_period='报告含2026Q1观察及后续预测',
+         url='https://pdf.dfcfw.com/pdf/H3_AP202606101823410851_1.pdf',
+         expected_sha256='0d0c14c1028ee0749612d71608308a258dc64c3f95c48961107e13f7a3b7631e'),
 )
 
 ACCESS_REQUIREMENTS = (
@@ -49,7 +54,7 @@ def collect(stock):
 
     def read(item):
         item = {**item, 'publication_basis': '原PDF封面日期与机构，绑定SHA256；并非根据网址猜测',
-                'catalog_verified_at': '2026-10-30',
+                'catalog_verified_at': '2026-11-23',
                 'kind': '公开券商研报原文；机构观点与预测，未独立核验；仅代表报告时点，不替代当前财务数据',
                 'rights_note': '原机构保留版权；仅本机研究与短引溯源，不提供全文再分发。'}
         try:

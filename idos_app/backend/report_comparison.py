@@ -24,17 +24,21 @@ def _identity(report):
 
 
 def compare_reports(current, baseline):
+    from research_quality import strategy_progress
     code = str((current.get('company') or {}).get('code') or '').upper()
     if not code or code != str((baseline.get('company') or {}).get('code') or '').upper():
         raise ValueError('只能比较同一公司的明确保存版本')
     if not current.get('version') or not baseline.get('version'):
         raise ValueError('比较双方必须有保存版本标识')
     now, old = _matrix(current), _matrix(baseline)
+    active,previous=strategy_progress(current),strategy_progress(baseline)
     rows = []
     for key in KEYS:
         # Exact saved wording only: no semantic equivalence or validity inference.
         a, b = set(now[key]), set(old[key])
         rows.append({'key': key, 'current_count': len(now[key]), 'baseline_count': len(old[key]),
+                     'current_usable':active['groups'][key]['usable_count'] if active['diagnosed'] else None,
+                     'baseline_usable':previous['groups'][key]['usable_count'] if previous['diagnosed'] else None,
                      'added': list(dict.fromkeys(x for x in now[key] if x not in b)),
                      'not_listed': list(dict.fromkeys(x for x in old[key] if x not in a)),
                      'retained_wording_count': len(a & b)})
@@ -52,4 +56,6 @@ def compare_reports(current, baseline):
             'current': identities[0], 'baseline': identities[1], 'basis': basis, 'strategy': rows,
             'current_covered': sum(bool(now[k]) for k in KEYS),
             'baseline_covered': sum(bool(old[k]) for k in KEYS),
+            'current_usable':active['usable_groups'] if active['diagnosed'] else None,
+            'baseline_usable':previous['usable_groups'] if previous['diagnosed'] else None,
             'note': '只比较保存版本的栏目数量与原文措辞。新增不等于成立，不再列出不等于被证伪；措辞修改可能同时计入新增与不再列出。底稿比较包含资料与说明元数据，底稿不同不等于计算数值必然改变。不合并观点、不更新行情、不调用AI。'}

@@ -10,33 +10,97 @@
   const signed=v=>typeof v==='number'&&Number.isFinite(v)?(v>0?'+':'')+number(v):'未取得';
 
   const finite=v=>typeof v==='number'&&Number.isFinite(v);
-  const periods=t=>(t?.rows||[]).map(r=>r.period).filter(Boolean).join('、')||'观察期未取得';
+  const endPeriod=t=>t.rows?.at(-1)?.period||'观察期未取得';
+  const percent=(metric, value)=>finite(value)?value.toFixed(metric.digits??2)+(metric.label.includes('指数')?'':'%'):'未取得';
+  function observationHtml(metric){
+    const previous=metric.previous_period&&finite(metric.previous_value)
+      ? `<small>前值 ${escape(metric.previous_period)} · ${percent(metric,metric.previous_value)}</small>` : '';
+    return `<div class="macro-clock-reading"><span>${link(metric.source,metric.label)}</span>
+      <b>${percent(metric,metric.value)}</b><small>${escape(metric.period||'观察期未取得')}${metric.status==='stale_cache'?' · 缓存':''}${metric.published_at?' · 发布 '+escape(metric.published_at):''}</small>${previous}</div>`;
+  }
+  function evidenceHtml(signal){
+    const change=finite(signal.change_pp)
+      ? `<p>前窗口 ${number(signal.previous_mean)}% → 后窗口 ${number(signal.recent_mean)}%，变化 ${signed(signal.change_pp)} 个百分点。</p>` : '';
+    return `<p>${escape(signal.reason||signal.method||'方法未取得')} · ${link(signal.source,'数据来源')}</p>${change}
+      ${signal.rows?.length?table(['观察期','数值'],signal.rows.map(r=>`<tr><td>${escape(r.period)}</td><td>${number(r.value)}%</td></tr>`)):''}`;
+  }
+  function monthlyHeadline(c, mom){
+    const general=c.observations?.find(row=>row.label==='总体CPI季调环比');
+    if(general?.status==='stale_cache'||!/^\d{4}-\d{2}$/.test(general?.period||'')||!finite(general.value))return '';
+    const month=Number(general.period.slice(-2));
+    const level=general.value>0?'物价继续上涨':general.value<0?'物价环比下降':'物价环比持平';
+    const previous=general.previous_value;
+    const slowdown=general.value>0&&finite(previous)&&previous>general.value?'，单月涨幅放缓':'';
+    const trend=mom?.status==='available'&&mom.change_pp>.1?'，近三个月平均涨速回升':'';
+    return month+' 月'+level+slowdown+trend;
+  }
+  function axisReading(axis, label, valid, change){
+    const value=valid?`<button type="button" class="macro-axis-reading" data-clock-evidence="${axis}"
+      aria-label="查看${escape(label)} ${signed(change)} 个百分点的计算依据">${signed(change)}</button>`:'<b>未取得有效值</b>';
+    return `<span>${axis==='gdp'?'横轴':'纵轴'} ${value} 个百分点</span>`;
+  }
   function clockChartHtml(c={},options={}){
     const g=c.trend_evidence?.gdp||{},i=c.trend_evidence?.cpi||{};
-    const region=String(c.region||''),growthBasis=['中国','CN'].includes(region)?'GDP累计同比':['美国','US'].includes(region)?'实际GDP季度环比折年率':'GDP（口径未记录）';
-    const endPeriod=t=>t.rows?.at(-1)?.period||'观察期未取得';
-    const levels=`<div class="macro-clock-levels"><span>保存水平 · ${escape(growthBasis)} <b>${finite(c.growth)?number(c.growth)+'%':'未取得'}</b> · ${escape(endPeriod(g))}</span><span>CPI同比 <b>${finite(c.inflation)?number(c.inflation)+'%':'未取得'}</b> · ${escape(endPeriod(i))}（窗口末月）</span></div>`;
+    const region=String(c.region||'');
+    const growthBasis=c.growth_basis||(['中国','CN'].includes(region)?'GDP累计同比':['美国','US'].includes(region)?'实际GDP季度环比折年率':'GDP（口径未记录）');
+    const inflationBasis=c.inflation_basis||'CPI同比';
+    const gap=c.inflation_yoy_gap;
+    const levels=c.observations?.length ?
+      `<div class="macro-clock-levels macro-clock-readings">${c.observations.map(observationHtml).join('')}</div>` :
+      `<div class="macro-clock-levels"><span>保存水平 · ${escape(growthBasis)} <b>${finite(c.growth)?number(c.growth)+'%':'未取得'}</b> · ${escape(endPeriod(g))}</span><span>CPI同比 <b>${finite(c.inflation)?number(c.inflation)+'%':'未取得'}</b> · ${escape(endPeriod(i))}（窗口末月）</span></div>`;
     const growthValid=g.status==='available'&&finite(c.growth_change_pp),inflationValid=i.status==='available'&&finite(c.inflation_change_pp);
     const proposedExtent=Math.max(.5,...[c.growth_change_pp,c.inflation_change_pp].filter(finite).map(Math.abs))*1.25;
     const scaleValid=finite(proposedExtent),extent=scaleValid?proposedExtent:.625;
     const valid=growthValid&&inflationValid&&scaleValid;
     const threshold=.1,band=threshold/extent*100;
     const top=valid?50-c.inflation_change_pp/extent*50:50;
-    const point=valid?`<span class="macro-clock-point" data-clock-point data-clock-label-position="${top<25?'below':'above'}" style="left:${50+c.growth_change_pp/extent*50}%;top:${top}%" title="${escape(c.region)}：增长变化 ${signed(c.growth_change_pp)}；通胀变化 ${signed(c.inflation_change_pp)} 个百分点"><span>${escape(c.region)}</span></span>`:'';
-    const reason=valid?'当前位置由本次可用窗口计算；未保存可比历史位置时不补画移动轨迹。':!scaleValid?'变化数值超出可稳定绘图范围，请核对原始输入。':[!growthValid?'增长：'+(g.reason||(g.status==='available'?'变化不是有效有限数值':'日期完整的有效资料未取得')):'',!inflationValid?'通胀：'+(i.reason||(i.status==='available'?'变化不是有效有限数值':'日期完整的有效资料未取得')):''].filter(Boolean).join('；');
-    return `<figure class="macro-clock-figure${options.compact?' macro-clock-compact':''}" data-clock-valid="${valid}" aria-label="${escape(c.region||'地区')}增长与通胀动量。${valid?'增长变化'+signed(c.growth_change_pp)+'，通胀变化'+signed(c.inflation_change_pp)+'个百分点。':'缺少有效资料，未定位。'}"><figcaption><b>${escape(c.region||'地区')}</b><span>${escape(valid?(c.phase_label||c.phase||'方向待核对'):'资料不足，暂不定位')}</span></figcaption><div class="macro-clock-y-label">通胀动能变化 ↑</div><div class="macro-clock-plot"><span class="macro-quadrant q-top-left">增长下行<br>通胀上行</span><span class="macro-quadrant q-top-right">增长上行<br>通胀上行</span><span class="macro-quadrant q-bottom-left">增长下行<br>通胀下行</span><span class="macro-quadrant q-bottom-right">增长上行<br>通胀下行</span><span class="macro-clock-band macro-clock-band-x" style="left:${50-band/2}%;width:${band}%"></span><span class="macro-clock-band macro-clock-band-y" style="top:${50-band/2}%;height:${band}%"></span><span class="macro-clock-axis axis-x"></span><span class="macro-clock-axis axis-y"></span><span class="macro-clock-limit limit-positive">+${number(extent)}</span><span class="macro-clock-limit limit-negative">−${number(extent)}</span><span class="macro-clock-origin">0</span>${point}${valid?'':'<span class="macro-clock-unavailable">未定位</span>'}</div><div class="macro-clock-x-label">← 增长减速　增长动能变化（百分点）　增长加速 →</div><div class="macro-clock-values"><span>增长 <b>${growthValid&&scaleValid?signed(c.growth_change_pp):'未取得有效值'}</b> 个百分点</span><span>通胀 <b>${inflationValid&&scaleValid?signed(c.inflation_change_pp):'未取得有效值'}</b> 个百分点</span></div>${levels}<p class="macro-viz-caption">灰色带：±0.1个百分点描述性横盘区，并非统计显著性。</p><details class="macro-clock-evidence"><summary>观察窗口与定位依据</summary><p>增长：${escape(periods(g))}<br>${escape(g.method||'方法未取得')}；${link(g.source,'来源')}</p><p>通胀：${escape(periods(i))}<br>${escape(i.method||'方法未取得')}；${link(i.source,'来源')}</p><p>${escape(reason)}</p></details></figure>`;
+    const point=valid?`<span class="macro-clock-point" data-clock-point data-clock-label-position="${top<25?'below':'above'}" style="left:${50+c.growth_change_pp/extent*50}%;top:${top}%" title="${escape(growthBasis)}变化 ${signed(c.growth_change_pp)} 个百分点，${escape(inflationBasis)}动量 ${signed(c.inflation_change_pp)} 个百分点"><span>${escape(c.region)}</span></span>`:'';
+    const reason=valid?'':!scaleValid?'变化数值超出可绘图范围。':[g.reason,i.reason].filter(Boolean).join('。');
+    const mom=c.trend_evidence?.[c.inflation_mom_key];
+    const headline=monthlyHeadline(c,mom);
+    const momChange=mom?.status==='available' && finite(mom.change_pp)
+      ? `<p class="macro-clock-context">CPI环比动量截至 ${escape(endPeriod(mom))} <b>${signed(mom.change_pp)} 个百分点</b>。最近三个月平均环比 ${number(mom.recent_mean)}%，此前三个月 ${number(mom.previous_mean)}%。</p>` : '';
+    return `<figure class="macro-clock-figure${options.compact?' macro-clock-compact':''}" data-clock-valid="${valid}" aria-label="${escape(c.region||'地区')} GDP与CPI趋势">
+      <figcaption><b>${escape(c.region||'地区')}</b><span>${escape(valid?(c.phase_label||'方向待核对'):'资料不足，暂不定位')}</span></figcaption>
+      ${headline?`<p class="macro-clock-context macro-clock-headline"><strong>${escape(headline)}</strong></p>`:''}
+      <div class="macro-clock-y-label">↑ 纵轴 · ${escape(inflationBasis)}动量（百分点） · 截至 ${escape(endPeriod(i))}</div>
+      <div class="macro-clock-plot">
+        <span class="macro-quadrant q-top-left">GDP增速放缓<br>CPI同比涨幅走高</span>
+        <span class="macro-quadrant q-top-right">GDP增速加快<br>CPI同比涨幅走高</span>
+        <span class="macro-quadrant q-bottom-left">GDP增速放缓<br>CPI同比涨幅回落</span>
+        <span class="macro-quadrant q-bottom-right">GDP增速加快<br>CPI同比涨幅回落</span>
+        <span class="macro-clock-band macro-clock-band-x" style="left:${50-band/2}%;width:${band}%"></span>
+        <span class="macro-clock-band macro-clock-band-y" style="top:${50-band/2}%;height:${band}%"></span>
+        <span class="macro-clock-axis axis-x"></span><span class="macro-clock-axis axis-y"></span>
+        <span class="macro-clock-limit limit-positive">+${number(extent)}</span><span class="macro-clock-limit limit-negative">−${number(extent)}</span><span class="macro-clock-origin">0</span>${point}${valid?'':'<span class="macro-clock-unavailable">未定位</span>'}
+      </div>
+      <div class="macro-clock-x-label">横轴 · ${escape(growthBasis)}变化（百分点） · 截至 ${escape(endPeriod(g))} →</div>
+      <div class="macro-clock-values">
+        ${axisReading('gdp',growthBasis,growthValid&&scaleValid,c.growth_change_pp)}
+        ${axisReading('cpi',inflationBasis,inflationValid&&scaleValid,c.inflation_change_pp)}
+      </div>
+      ${levels}
+      ${gap?`<p class="macro-clock-context">${escape(gap.reason)}。同比纵轴截至 ${escape(endPeriod(i))}。 ${link(gap.source,'查看来源')}</p>`:''}
+      ${momChange}
+      <p class="macro-viz-caption">灰色带 · ±0.1个百分点为描述性横盘区，并非统计显著性。</p>
+      <details class="macro-clock-evidence"><summary>观察窗口与定位依据</summary>
+        <h4 tabindex="-1" data-clock-section="gdp">${escape(growthBasis)}</h4>${evidenceHtml(g)}
+        <h4 tabindex="-1" data-clock-section="cpi">${escape(inflationBasis)}</h4>${evidenceHtml(i)}
+        ${mom?`<h4>${escape(mom.label||'CPI环比')}</h4>${evidenceHtml(mom)}`:''}
+        ${reason?`<p>${escape(reason)}</p>`:''}
+      </details></figure>`;
   }
 
   function clocksHtml(data){
     const clocks=(data.clock||[]).map(c=>clockChartHtml(c)).join('');
-    return `<h2>中美经济时钟 · 增长 × 通胀动量</h2><p class="macro-viz-caption">两国按各自口径并排观察，不比较点的远近。增长放缓不等于衰退，通胀回落不等于物价下降。</p><div class="macro-clock-grid">${clocks||'<p>本次没有可用的趋势资料，未生成位置。</p>'}</div>`;
+    return `<h2>中美经济时钟 · 增长 × 通胀动量</h2><p class="macro-viz-caption">两国按各自口径并排观察，不比较点的远近。同比看去年同期，环比看上一期。增速仍为正时，即使涨幅回落，水平仍比对应基期高。</p><div class="macro-clock-grid">${clocks||'<p>本次没有可用的趋势资料，未生成位置。</p>'}</div>`;
   }
 
   function observationsHtml(data){
     const snapshots=Object.entries(data.snapshot||{}).map(([region,values])=>'<section><h3>'+escape(region)+'</h3>'+Object.entries(values).map(([name,value])=>'<p>'+escape(name)+'：<b>'+number(value)+'</b></p>').join('')+'</section>').join('');
     const rows=Object.entries(data.field_provenance||{}).map(([name,p])=>'<tr>'+[name,link(p.source,p.source||'未提供'),p.observation_period||'未提供',p.published_at||'未提供',p.fetched_at||'未提供',state(p.status)].map((v,i)=>'<td>'+(i===1?v:escape(v))+'</td>').join('')+'</tr>');
     const clocks=(data.clock||[]).map(c=>{
-      const evidence=Object.entries(c.trend_evidence||{}).map(([name,t])=>`<details><summary>${escape(name)} · ${escape(t.direction||'无法判断')}</summary><p>${escape(t.reason||t.method)} · ${escape(t.threshold_note||'')}</p><p>前窗口均值 ${number(t.previous_mean)}%；后窗口均值 ${number(t.recent_mean)}%；变化 ${signed(t.change_pp)} 个百分点。</p>${table(['目标观察期','数值'],(t.rows||[]).map(r=>'<tr><td>'+escape(r.period)+'</td><td>'+number(r.value)+'%</td></tr>'))}<p>来源：${link(t.source,t.source||'未提供')}</p></details>`).join('');
+      const evidence=Object.entries(c.trend_evidence||{}).map(([name,t])=>`<details><summary>${escape(t.label||name)} · ${escape(t.direction||'无法判断')}</summary>${evidenceHtml(t)}</details>`).join('');
       return `<details><summary>${escape(c.region)} · 趋势计算明细</summary><p>${escape(c.logic||'历史不足，不能判断趋势')}</p><p class="muted">${escape(c.method||'方法未提供')}</p>${evidence}</details>`;
     }).join('');
     const p=data.us_policy||{};
@@ -65,5 +129,13 @@
     document.getElementById('macroTransmission').innerHTML=transmissionHtml(data);
   }
   root.IDOSMacroDashboard={render,observationsHtml,transmissionHtml,scenarioHtml,betaClass,clockChartHtml,clocksHtml};
+  if(typeof document!=='undefined')document.addEventListener('click',event=>{
+    const button=event.target.closest?.('[data-clock-evidence]');
+    if(!button)return;
+    const evidence=button.closest('figure')?.querySelector('.macro-clock-evidence');
+    if(!evidence)return;
+    evidence.open=true;
+    evidence.querySelector('[data-clock-section="'+button.dataset.clockEvidence+'"]')?.focus();
+  });
   if(typeof module!=='undefined'&&module.exports)module.exports=root.IDOSMacroDashboard;
 })(typeof window!=='undefined'?window:globalThis);

@@ -118,7 +118,9 @@ class HKHistoricalTests(unittest.TestCase):
         with patch('hk_historical_dcf.reconstruct',return_value={'dcf':True}) as call:
             self.assertEqual(backtest.run_backtest('00700','HK',model='DCF'),{'dcf':True})
             call.assert_called_once_with('00700',years=8)
-        with self.assertRaises(ValueError):backtest.run_backtest('09992','HK',model='DCF')
+        with patch('hk_historical_dcf.reconstruct',return_value={'dcf':True}) as call:
+            self.assertEqual(backtest.run_backtest('09992','HK',model='DCF'),{'dcf':True})
+            call.assert_called_once_with('09992',years=8)
         with patch('us_historical.reconstruct',return_value={'sentinel':True}) as call:
             self.assertEqual(backtest.run_backtest('aapl','US'),{'sentinel':True});call.assert_called_once_with('AAPL',years=8)
         with patch.object(h,'reconstruct',return_value={'hk':True}) as call:

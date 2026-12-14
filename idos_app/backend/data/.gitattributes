@@ -1,0 +1,5 @@
+# Preserve byte-exact checksums of the four reviewed Tencent evidence files on Windows.
+tencent_option_cohorts.json text eol=lf
+tencent_umg_afm_20250525.json text eol=lf
+tencent_umg_afm_20250525.txt text eol=lf
+tencent_year_end_market.json text eol=lf

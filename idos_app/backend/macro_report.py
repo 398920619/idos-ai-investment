@@ -31,7 +31,7 @@ def build(snapshot=None, outlook=None):
     generated = datetime.now(timezone.utc).isoformat()
     lines = ['# 中美经济观察与年度展望', '报告生成时间：'+generated,
              '## 年度展望与判断状态', str(outlook.get('primary_note')),
-             '机构预测不是已实现数据。本机固定AR路径仅为统计对照；年度能力尚未独立验证。',
+             '机构预测不是已实现数据。本机路径仅为统计对照，年度能力尚未独立验证。',
              '机构来源版本：'+str(outlook.get('catalog_version'))+'；核对时间：'+str(outlook.get('checked_at')),
              str(outlook.get('refresh_policy')), str(outlook.get('missing_year_note'))]
     for sid, name in [('cn_gdp', '中国GDP'), ('us_gdp', '美国GDP'), ('cn_cpi', '中国CPI全年平均'), ('us_cpi', '美国CPI全年平均')]:
@@ -43,7 +43,7 @@ def build(snapshot=None, outlook=None):
             cited = '；'.join(r['institution']+' '+_number(r['value'])+'%（发布 '+r['published_at']+('；较旧出版物，并非最新观点' if r.get('freshness')=='older_publication' else '')+'）' for r in refs)
             rows.append([str(year)+'年', cited or '本版未收录可核对机构原值',
                          _number(a.get('value'))+'%' if a.get('value') is not None else '不可计算',
-                         a.get('basis', '观察口径待补齐')+('；另列十二月同比 '+_number(a['december_yoy'])+'%，不是全年平均' if a.get('december_yoy') is not None else '')])
+                         a.get('basis', '观察口径待补齐')+(' · '+a['method_label'] if a.get('method_label') else '')+('；另列十二月同比 '+_number(a['december_yoy'])+'%，不是全年平均' if a.get('december_yoy') is not None else '')])
         lines += ['### '+name, _table(['目标年份', '机构预测（非实际值）', '本机统计对照（非主判断）', '口径与缺口'], rows)]
     lines += ['## 机构出处与定位', str(outlook.get('note'))]
     seen = set()
@@ -63,10 +63,18 @@ def build(snapshot=None, outlook=None):
         if clock:
             lines += ['研究象限：'+str(clock.get('phase_label') or clock.get('phase')),
                       '判断依据：'+str(clock.get('logic')),
-                      '增长变化 '+str(clock.get('growth_change_pp', '未计算'))+'，通胀变化 '+str(clock.get('inflation_change_pp', '未计算'))+' 个百分点。',
+                      (clock.get('growth_basis') or '增长')+'变化 '+_number(clock.get('growth_change_pp'))+' 个百分点，'+
+                      (clock.get('inflation_basis') or '通胀')+'动量 '+_number(clock.get('inflation_change_pp'))+' 个百分点。',
                       str(clock.get('method') or '历史不足，不作周期判断')]
+            for reading in clock.get('observations', []):
+                value = (format(reading['value'], f".{reading['digits']}f")
+                         if reading['value'] is not None else '本次未取得')
+                unit = '' if '指数' in reading['label'] or reading['value'] is None else '%'
+                lines.append('- '+reading['label']+' '+value+unit+' · '+(reading['period'] or '观察期未取得'))
+            if gap := clock.get('inflation_yoy_gap'):
+                lines.append(gap['reason']+'。'+('[官方与原始数据来源]('+gap['source']+')' if gap.get('source') else ''))
             for title, evidence in clock.get('trend_evidence', {}).items():
-                lines += ['#### '+title+'趋势依据', str(evidence.get('reason') or evidence.get('method')),
+                lines += ['#### '+(evidence.get('label') or title)+'趋势依据', str(evidence.get('reason') or evidence.get('method')),
                           _table(['观察期', '数值'], [(r['period'], r['value']) for r in evidence.get('rows', [])])]
     policy = snapshot.get('us_policy', {})
     lines += ['## 美国政策事实', str(policy.get('published_at') or '日期未取得')+' · '+str(policy.get('action') or '待核对'),
@@ -81,13 +89,18 @@ def build(snapshot=None, outlook=None):
               '## 季度与月份统计对照、历史能力']
     if rolling:
         lines += ['统计快照版本：'+str(rolling.get('record_id'))+'；生成时间：'+str(rolling.get('generated_at')),
+                  '选用规则版本 '+str(rolling.get('model_version') or '旧版未标注'),
                   str(rolling.get('update_policy')), str(rolling.get('cost_note')), str(rolling.get('validation_note'))]
         for series in rolling.get('series', []):
-            lines += ['### '+str(series['name']), str(series['basis']),
+            lines += ['### '+str(series['name']), str(series['basis']), str(series.get('method') or '本期未生成路径'),
                       _table(['当年目标期间', '数值%', '状态'], [(p['period'], _number(p.get('value')), p.get('status_label')) for p in series.get('current_year', [])]),
-                      _table(['未来目标期', '统计对照%', '状态'], [(p['period'], _number(p.get('value')), p.get('status_label')) for p in series.get('path', [])]),
-                      _table(['历史预测跨度', '样本', '模型RMSE', '上一期不变RMSE', '本样本比较'],
-                             [(str(v['horizon'])+('季' if series['frequency']=='quarterly' else '月'), v['points'], _number(v.get('rmse_model')), _number(v.get('rmse_naive')), '优于基准' if v.get('beat_naive') else '未优于基准或历史不足')
+                      _table(['未来目标期', '统计对照%', '状态', '采用方法', 'AR / 上期不变（%）'],
+                             [(p['period'], _number(p.get('value')), p.get('status_label'), p.get('method_label'),
+                               _number(p.get('raw_forecast'))+' / '+_number(p.get('naive_forecast')))
+                              for p in series.get('path', [])]),
+                      '误差单位为百分点。偏差按预测减实际计算，正值表示高估。回放在各历史起点重新选法，使用最新修订数据，未验证实际发布版本。',
+                      _table(['历史预测跨度', '样本', 'AR误差RMSE', '上一期不变RMSE', 'AR平均偏差', '逐期回放RMSE'],
+                             [(str(v['horizon'])+('季' if series['frequency']=='quarterly' else '月'), v['points'], _number(v.get('rmse_model')), _number(v.get('rmse_naive')), _number(v.get('bias_model')), _number(v.get('rmse_replay')))
                               for v in series.get('validation', []) if v['horizon'] in (1, 2, 4, 8, 12, 24, 36)]),
                       '限制：'+'；'.join(series.get('limitations', []))]
     else:

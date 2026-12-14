@@ -6,7 +6,7 @@ const shell = require('../site-shell.js');
 test('task navigation points to the actual research pages and studio sections', () => {
   assert.deepEqual(shell.primaryLinks.map(([label]) => label), ['发现与估值', '公司研究', '组合风险', '研究复盘', '问题反馈']);
   const pages = {'/': '../../upgrade/index.html', '/analysis': '../index.html', '/studio': '../studio.html',
-    '/economy': '../economy.html', '/policy': '../policy.html'};
+    '/economy': '../economy.html', '/policy': '../policy.html', '/data': '../research-data.html'};
   for (const [, href] of [...shell.primaryLinks, ...shell.secondaryLinks]) {
     const target = new URL(href, 'http://localhost');
     assert.ok(pages[target.pathname], `unknown page ${href}`);

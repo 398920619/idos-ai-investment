@@ -53,7 +53,9 @@ idos_app/upgrade/.venv/bin/python idos_app/start_background.py --open
 - 政策分析：`http://127.0.0.1:8011/policy`
 - 研究流程与升级建议：`http://127.0.0.1:8011/studio`
 
-停止服务：Windows 双击 `idos_app/stop_idos.cmd`；macOS 双击 `idos_app/stop_idos.command`，或使用同一 Python 运行 `idos_app/service_supervisor.py --stop`。进程异常退出后有限次自动恢复，持续崩溃会停止重试。电脑关机后不会继续运行，重新开机需再次启动。默认仅监听本机地址。
+停止服务：Windows 双击 `idos_app/stop_idos.cmd`；macOS 双击 `idos_app/stop_idos.command`，或使用同一 Python 运行 `idos_app/service_supervisor.py --stop`。进程异常退出后有限次自动恢复，持续崩溃会停止重试。电脑关机后不会继续运行。默认仅监听本机地址。
+
+Windows 可选择在当前用户登录后启动。在项目根目录运行 `./idos_app/login_startup.ps1 -Action Enable` 创建启动快捷方式，用 `-Action Status` 查看，用 `-Action Disable` 删除本项目的登录快捷方式。停止当前服务和取消下次登录启动是两个独立操作。登录不会自动调用聊天模型或打开浏览器。已登录的用户可以在“问题诊断”查看上次服务检查的时间。
 
 固定端口可传 `--port 8012`，或设置环境变量 `IDOS_PORT=8012`；指定端口被占用时会明确报错，不会关闭其他应用。前台调试使用 `python3 idos_app/run_idos.py --port 8012`（使用已安装依赖的 Python），停止时按 Ctrl+C。启动日志保存在 `idos_app/upgrade/cache/service-logs/`。
 

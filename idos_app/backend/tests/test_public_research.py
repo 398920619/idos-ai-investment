@@ -36,14 +36,14 @@ class PublicResearchTests(unittest.TestCase):
                 self.assertEqual(public.collect({'code': code}), {'documents': [], 'failures': []})
             read.assert_not_called()
 
-    def test_bounded_four_routes_preserve_dates_publishers_and_original_stock(self):
+    def test_bounded_routes_preserve_dates_publishers_and_original_stock(self):
         stock = {'code': '09992', 'currency': 'HKD', 'net_income': None}
         original = copy.deepcopy(stock)
         with patch('upgrade.documents_worker.extract_document', side_effect=extracted) as read:
             result = public.collect(stock)
-        self.assertEqual(read.call_count, 4)
+        self.assertEqual(read.call_count, len(public.POPMART_REPORTS))
         self.assertEqual(stock, original)
-        self.assertEqual(len({d['provider'] for d in result['documents']}), 4)
+        self.assertEqual(len({d['provider'] for d in result['documents']}), len(public.POPMART_REPORTS))
         self.assertTrue(all(d['pdf_file_complete'] and d['text_extraction_complete'] for d in result['documents']))
         self.assertEqual(result['failures'], [])
         self.assertTrue(all(d['expected_sha256'] == d['content_hash'] for d in result['documents']))
@@ -74,7 +74,7 @@ class PublicResearchTests(unittest.TestCase):
         self.assertTrue(missing['metadata_only'])
         self.assertFalse(missing['pdf_file_complete'])
         self.assertEqual(missing['text'], '')
-        self.assertEqual(sum(d.get('text_extraction_complete', False) for d in result['documents']), 3)
+        self.assertEqual(sum(d.get('text_extraction_complete', False) for d in result['documents']), len(public.POPMART_REPORTS)-1)
         self.assertEqual(evidence_cards([missing]), [])
         self.assertEqual(chapter_materials([missing], ['SWOT 与 TOWS']), [])
 

@@ -1,4 +1,4 @@
-"""Bounded restart of this launcher's own local API child; no OS autostart."""
+"""Bounded restart of the local API child. Windows login setup is separate."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -35,8 +35,12 @@ def state(status, port=DEFAULT_PORT, **extra):
         **extra,
     }
     temp = STATE.with_suffix('.tmp')
-    temp.write_text(json.dumps(payload), encoding='utf-8')
-    temp.replace(STATE)
+    try:
+        temp.write_text(json.dumps(payload), encoding='utf-8')
+        temp.replace(STATE)
+    except OSError as exc:
+        # A file reader or virus scanner can briefly block replacement on Windows.
+        print(f'Could not write service status: {exc}', file=sys.stderr, flush=True)
 
 
 @contextmanager
@@ -45,8 +49,8 @@ def service_lock():
     with LOCK.open('a+b') as lock:
         if os.name == 'nt':
             import msvcrt
-            lock.seek(0)
-            if not lock.read(1):
+            # Windows forbids even reading a byte locked by a competing process.
+            if lock.seek(0, 2) == 0:
                 lock.write(b'0')
                 lock.flush()
             lock.seek(0)
@@ -122,17 +126,17 @@ def wait_for_stop(timeout=30):
 def watch_child(child,port):
     """A live process can outlast its HTTP server while worker threads finish."""
     from start_background import healthy
-    started=time.monotonic();next_probe=started+5;failures=0;verified=False
+    started=time.monotonic();next_probe=started+5;failures=0;next_heartbeat=started
     while child.poll() is None and not STOP.exists():
         time.sleep(1)
         current=time.monotonic()
         if current<next_probe:continue
         next_probe=current+10
         if healthy(port):
-            failures=0
-            if not verified:
+            if failures or current>=next_heartbeat:
                 state('process_running',port=port,child_pid=child.pid,health_verified=True)
-                verified=True
+                next_heartbeat=current+60
+            failures=0
         elif current-started>=30:
             failures+=1
             if failures>=3:

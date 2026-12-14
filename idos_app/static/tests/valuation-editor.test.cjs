@@ -26,6 +26,19 @@ test('percentage UI round-trip sends 9 as 0.09 and defaults to current model',as
  await env.control('apply').onclick();assert.equal(env.calls[0].body.assumptions.wacc,.09);assert.equal(env.calls[0].body.model,'DCF');
  assert.equal(env.calls[0].body.research_pack_id,'pack-a');assert.equal(env.applied.length,1);assert.equal(env.controller.isDirty(),false);
 });
+test('company notes apply only to the exact input and editing a rate detaches the old basis',async()=>{
+ const env=environment();
+ const change=(name,value)=>{const input=find(env.host,'veBasis','growth-'+name);input.value=value;input.oninput();};
+ change('basis','company');change('source','年报 p.23');change('as_of','2025-12-31');
+ change('reason','历史销量与新增产能');
+ await env.control('apply').onclick();
+ assert.deepEqual(env.calls[0].body.assumptions.evidence.growth,{value:.08,basis:'company',source:'年报 p.23',as_of:'2025-12-31',reason:'历史销量与新增产能'});
+ change('source','原始来源');
+ const growth=env.param('growth');growth.value='6';growth.oninput();
+ assert.equal(find(env.host,'veBasis','growth-source').value,'');
+ await env.control('apply').onclick();
+ assert.equal(env.calls[1].body.assumptions.evidence.growth,undefined);
+});
 test('same snapshot updates preserve unapplied drafts and errors',async()=>{
  const env=environment(()=>({ok:false,json:async()=>({detail:'未完成'})}));env.param('growth').value='12';env.param('growth').oninput();
  env.controller.update(result());assert.equal(env.controller.getContext().assumptions.growth,.12);

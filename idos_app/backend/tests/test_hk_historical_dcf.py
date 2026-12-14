@@ -96,4 +96,33 @@ class HistoricalDcfTests(unittest.TestCase):
         before=deepcopy(facts.TENCENT);self.reconstruct();self.assertEqual(facts.TENCENT,before)
         for years in (True,0,21,1.5):
             with self.assertRaises(ValueError):h.reconstruct('00700',years=years)
-        with self.assertRaises(ValueError):h.reconstruct('09992')
+        with self.assertRaises(ValueError):h.reconstruct('09993')
+
+    def test_popmart_native_thousands_lease_and_restricted_deposits(self):
+        result=self.reconstruct('09992',fx=False)
+        self.assertEqual(result['coverage']['enterprise_values'],3)
+        self.assertEqual(result['coverage']['per_share_values'],0)
+        self.assertEqual(result['coverage']['strategy_eligible_years'],0)
+        expected=[
+            (2023,1230646,326984,1415755,668565,392466,407785,138560),
+            (2024,4154272,1057467,4365812,862823,516690,699560,245573),
+            (2025,16890474,4024580,17036622,1117965,1171537,2419286,-3549872)]
+        for r,(yr,ebit,tax,pbt,da,capex,lease,change) in zip(result['operating_history'],expected,strict=True):
+            self.assertEqual(r['year'],yr)
+            self.assertEqual(r['field_provenance']['operating_ebit']['original_unit'],'人民币千元')
+            self.assertAlmostEqual(r['fcff']/1000,ebit*(1-tax/pbt)+da-capex-lease+change)
+            self.assertEqual(r['fcff_calculation']['inputs']['delta_nwc_cashflow'],-change*1000)
+            self.assertIsNone(r['enterprise_scenarios']['中性'])
+            self.assertGreater(r['original_enterprise_scenarios']['中性'],0)
+            self.assertIsNone(r['dcf_scenarios']['中性'])
+            self.assertEqual('wc_restricted' in r['inputs'],yr==2025)
+
+    def test_popmart_disclosure_cutoff_fingerprint_and_missing_fields(self):
+        early=self.reconstruct('09992',as_of=dt.date(2026,4,20))
+        self.assertEqual([r['year'] for r in early['operating_history']],[2023,2024])
+        self.assertEqual(self.reconstruct('09992',source=False)['operating_history'],[])
+        ledger=deepcopy(facts.POPMART);ledger[2025].pop('wc_restricted')
+        with patch.object(facts,'POPMART',ledger):
+            r=self.reconstruct('09992',years=1)['operating_history'][0]
+        self.assertIsNone(r['fcff'])
+        self.assertIn('wc_restricted',' '.join(r['missing']))

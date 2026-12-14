@@ -10,6 +10,37 @@ def fact(value, page, label):
     return {'value': value, 'page': page, 'label': label}
 
 
+# POP MART consolidated annual reports. Original RMB THOUSANDS per current-year
+# column only. In FY25 the issuer separately presented restricted deposits.
+# Do not recast FY24 prepayments using the FY25 comparative column.
+POP_WORKING = ('wc_inventory','wc_receivables','wc_prepaid','wc_payables',
+               'wc_other_payables','wc_contracts')
+POPMART = {}
+for year, income, cash, lease, note, values in [
+    (2023,181,188,259,299,(1230646,1415755,326984,1990596,2143208,324179,68287,
+                           407785,233291,86884,348390,-29546,-122727,-20058,167441,120104,23346)),
+    (2024,189,196,271,313,(4154272,4365812,1057467,4954220,5415453,372668,144022,
+                           699560,286481,124024,452318,-634245,-157982,-118182,715141,364407,76434)),
+    (2025,219,226,300,343,(16890474,17036622,4024580,10865152,14704780,985250,186287,
+                           2419286,398202,127050,592713,-3932264,-442970,-821231,917857,758209,203801,-233274)),
+]:
+    fields = [
+        ('operating_ebit',income,'经营利润'),('pretax_profit',income,'税前利润'),
+        ('income_tax_expense',income,'所得税费用'),('ocf',cash,'经营活动现金净额'),
+        ('cash_generated_operations',cash,'经营所得现金（税前）'),
+        ('ppe_cash',cash,'购建物业、厂房、设备'),('intangible_cash',cash,'购买无形资产'),
+        ('right_of_use_additions',lease,'新增使用权资产'),('depreciation',note,'物业厂房设备折旧'),
+        ('amortization',note,'无形资产摊销'),('rou_depreciation',note,'使用权资产折旧'),
+        ('wc_inventory',note,'存货现金影响'),('wc_receivables',note,'贸易应收现金影响'),
+        ('wc_prepaid',note,'预付及其他应收现金影响'),
+        ('wc_payables',note,'贸易应付现金影响' if year==2023 else '贸易应付及授权费现金影响'),
+        ('wc_other_payables',note,'其他应付现金影响'),('wc_contracts',note,'合约负债现金影响'),
+    ]
+    if year==2025:
+        fields.append(('wc_restricted',note,'受限制银行存款现金影响'))
+    POPMART[year]={k:fact(v,page,label) for (k,page,label),v in zip(fields,values,strict=True)}
+
+
 TENCENT = {}
 for year, income_page, cash_page, lease_page, note_page, amounts in [
     (2024, 124, 133, 210, 255,

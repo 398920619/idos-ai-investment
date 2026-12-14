@@ -25,6 +25,20 @@ test('a missing or stale clock axis never yields a position, NaN geometry or a f
  for(const item of cases){const html=dashboard.clockChartHtml(item);assert.match(html,/data-clock-valid="false"/);assert.doesNotMatch(html,/data-clock-point(?:\s|>)/);assert.doesNotMatch(html,/NaN|Infinity/);assert.match(html,/未取得有效值/);}
 });
 
+test('US clock shows September yoy window and October mom reading with explicit missing base',()=>{
+ const c={...clock(1.2,-.36),region:'美国',growth_basis:'实际GDP季调环比折年率',inflation_basis:'总体CPI未季调同比',
+   phase_label:'CPI同比／环比动量分化',inflation_mom_key:'mom',
+   inflation_yoy_gap:{reason:'2026-10 总体 CPI 同比官方未发布，缺少 2025-10 基期指数'},
+   observations:[{label:'总体CPI季调环比',value:.351,digits:1,period:'2026-10',previous_value:.613,previous_period:'2026-09'}]};
+ c.trend_evidence.mom={status:'available',change_pp:.42,previous_mean:.04,recent_mean:.47,rows:[{period:'2026-10',value:.351}]};
+ const html=dashboard.clockChartHtml(c);
+ assert.match(html,/纵轴 · 总体CPI未季调同比动量（百分点） · 截至 2026-09/);
+ assert.match(html,/横轴 · 实际GDP季调环比折年率变化/);
+ assert.match(html,/总体CPI季调环比<\/span>\s*<b>0\.4%/);
+ assert.match(html,/官方未发布，缺少 2025-10 基期指数/);
+ assert.match(html,/CPI环比动量截至 2026-10 <b>\+0\.42 个百分点/);
+});
+
 test('clock labels near the upper edge move below the point and comparison keeps national definitions separate',()=>{
  const html=dashboard.clockChartHtml(clock(.1,1));assert.match(html,/data-clock-label-position="below"/);
  const both=dashboard.clocksHtml({clock:[clock(),{...clock(),region:'美国'}]});

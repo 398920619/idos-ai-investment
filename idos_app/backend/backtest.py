@@ -175,10 +175,9 @@ def run_backtest(code: str, market: str = "US", years: int = 8,
         from us_historical import reconstruct
         return reconstruct(code.upper(),years=years)
     if market=='HK' and code in ('00700','09992','09988'):
-        if model=='DCF' and code in ('00700','09988'):
+        if model=='DCF':
             from hk_historical_dcf import reconstruct
             return reconstruct(code,years=years)
-        if model!='DDM':raise ValueError('已核验港股历史材料当前支持DDM重建；不会用DDM替代DCF，历史DCF输入仍待补齐')
         from historical_research import reconstruct
         return reconstruct(code,years=years)
     if market == "HK":

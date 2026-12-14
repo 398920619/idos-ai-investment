@@ -63,7 +63,7 @@ def background_options():
 def show_ready(port, open_browser=False):
     url = service_url(port) + '/analysis'
     print('IDOS is running in the background: ' + url)
-    print('You can close this window. Run the launcher again after restarting your computer.')
+    print('You can close this window. Running this launcher again reuses the active service.')
     if open_browser:
         import webbrowser
         webbrowser.open(url)
@@ -73,7 +73,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=parse_port, default=os.environ.get('IDOS_PORT'))
     parser.add_argument('--open', action='store_true', help='Open the analysis page after the health check succeeds')
+    parser.add_argument('--status', action='store_true', help='Check the local API and page without starting anything')
     args = parser.parse_args(argv)
+    if args.status:
+        port = args.port or running_port() or DEFAULT_PORT
+        ok = healthy(port)
+        print(json.dumps({'reachable': ok, 'url': service_url(port) + '/analysis'}))
+        return 0 if ok else 1
     try:
         port = choose_port(args.port)
     except RuntimeError as exc:

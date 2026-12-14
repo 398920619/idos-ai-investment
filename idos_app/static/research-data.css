@@ -1,0 +1,29 @@
+.research-data-page{margin:0;background:#f5f7fc;color:#263750;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+.research-data-page .site-header{padding:10px max(20px,calc((100vw - 1110px)/2));display:flex;gap:18px;align-items:center}
+.research-data-page .brand{font-size:20px;font-weight:750;color:#3155ad;text-decoration:none}
+.research-data-page main{width:min(1110px,calc(100% - 32px));margin:28px auto 60px}
+.research-data-page h1{margin:0 0 14px;font-size:30px}
+.research-data-page form{display:grid;grid-template-columns:minmax(180px,1fr) minmax(135px,200px) auto;gap:12px;align-items:end}
+.research-data-page label{display:grid;gap:5px;font-weight:600}
+.research-data-page button,.research-data-page input{font:inherit;padding:8px 11px;border:1px solid #acbdd9;border-radius:8px;background:#fff;color:#304567}
+.research-data-page button[type=submit]{background:#355bbf;color:#fff;border-color:#355bbf}
+.research-data-page button{cursor:pointer}
+.research-data-page section:not([hidden]){min-width:0}
+.data-hint,.data-series p{color:#546680}
+.data-examples{display:flex;gap:8px;flex-wrap:wrap}
+.data-series,#dataDetail{margin:12px 0;padding:13px 16px;border:1px solid #d6e0f0;border-radius:12px;background:#fff}
+.data-series>summary{font-weight:650;cursor:pointer}
+.data-series>p,#dataDetail>p{margin:6px 0}
+.data-series a,#dataDetail a,.research-observation-table a{color:#3155ad}
+.research-observation-table{overflow:auto;margin:8px 0}
+.research-observation-table table{border-collapse:collapse;width:100%;text-align:left;min-width:540px}
+.research-observation-table th,.research-observation-table td{padding:7px 10px;border-bottom:1px solid #e3eaf5}
+.research-observation-chart{margin:16px 0;padding:14px;border:1px solid #d6e0f0;border-radius:12px;background:#fff;min-width:0}
+.research-observation-chart h3{margin:0 0 4px}
+.research-observation-chart p{margin:5px 0;color:#546680}
+.research-observation-chart svg{width:100%;height:auto;min-height:190px;background:#f9fbff}
+.data-chart-legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.data-chart-legend span::before{content:"●";margin-right:6px;color:var(--chart-color)}
+.data-chart-axis{fill:#53667e;font-size:13px}
+.data-chart-value{fill:#273b55;font-size:14px;font-weight:650}
+@media(max-width:650px){.research-data-page form{grid-template-columns:1fr}.research-data-page form button{justify-self:start}.research-data-page .site-header{align-items:start}}

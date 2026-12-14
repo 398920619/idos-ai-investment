@@ -106,6 +106,57 @@
     }
     retryDrafts.onclick=()=>{if(busy)return;if(draftStore?.retry()){for(const [key,values] of draftStore.load(draftScope))fieldDrafts.set(key,values);renderGaps();fieldStatus();}persistenceStatus();};
     function busyState(value){busy=value;for(const b of [apply,reset,save,discard,retryDrafts,modelSelect,selection,...Object.values(controls),...Object.values(fieldControls),confirm])b.disabled=value;notify();}
+    function basisEditor(key){
+      const evidence=draft.evidence?.[key], box=element('details',undefined,'ve-basis');
+      const title=element('summary'), note=element('div',undefined,'ve-muted');
+      const inputs={};
+      const active=()=>draft.evidence?.[key];
+      function describe(){
+        const row=active();
+        const sameDefault=(current?.default_assumptions||stock().default_assumptions||{})[key]===draft[key];
+        if(row?.members)title.textContent='已选可比样本 · 查看或更换';
+        else if(row?.source&&row.value===draft[key])title.textContent='已有依据 · 待核验';
+        else if(row)title.textContent='原依据待核对';
+        else title.textContent=draft[key]==null?'可补充依据':sameDefault?'与默认值相同 · 补充依据':'补充取值依据';
+      }
+      box.append(title,note);
+      for(const [name,label] of [['basis','依据类型'],['source','来源及页码'],['as_of','资料日期'],['reason','从资料到取值的推导']]){
+        const wrap=element('label',label), control=element(name==='basis'?'select':'input');
+        if(name==='basis'){
+          for(const [value,text] of [['user','个人研究假设'],['company','依据公司资料推演']]){
+            const option=element('option',text);option.value=value;control.append(option);
+          }
+        }else{
+          control.type=name==='as_of'?'date':'text';control.maxLength=600;
+          if(name==='source')control.placeholder='如年报第 38 页，限公开信息';
+          if(name==='reason')control.placeholder='如量价变化、利润率及再投资假设';
+        }
+        control.value=evidence?.members?'':(evidence?.[name]||'');
+        if(name==='basis'&&!control.value)control.value='user';
+        control.disabled=busy;control.dataset.veBasis=key+'-'+name;
+        controls[key+'-'+name]=inputs[name]=control;
+        control.oninput=()=>{
+          if(busy||destroyed)return;
+          const entry=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
+          if(entry.source||entry.as_of||entry.reason){
+            draft.evidence={...draft.evidence,[key]:{...entry,value:draft[key]}};
+          }else if(draft.evidence){delete draft.evidence[key];}
+          note.textContent=entry.source?'仅记录原始出处，未独立核验。':'填写来源才能作为依据。';
+          describe();mark();
+        };
+        wrap.append(control);box.append(wrap);
+      }
+      note.textContent=evidence?.members?'更换依据会清除原样本。': '先设定取值，再填写依据。修改数值会解除原依据关联。';
+      describe();
+      return {box,changed(){
+        if(active()){
+          delete draft.evidence[key];
+          for(const [k,v] of Object.entries(inputs))v.value=k==='basis'?'user':'';
+          note.textContent='数值已改动，请重新提供依据。';box.open=true;
+        }
+        describe();
+      }};
+    }
     function renderAssumptions(){
       const rows=modelRows();let names;
       if(editModel||model)names=modelInputs[editModel||model]||[];
@@ -118,8 +169,9 @@
       for(const key of names){const def=definitions[key];if(!def)continue;const wrap=element('label',def.label+(def.percent?'（%）':def.unit?'（'+def.unit+'）':''));
         const input=element('input');input.type='number';input.step=key==='years'||key==='forward_years'?'1':'any';input.value=toInput(key,draft[key]);input.dataset.veParam=key;
         input.disabled=busy;
-        input.oninput=()=>{if(busy||destroyed)return;if(input.value.trim()==='')delete draft[key];else {try{draft[key]=fromInput(key,input.value);}catch(_){draft[key]=null;}}mark();};
-        wrap.append(input);fields.append(wrap);controls[key]=input;
+        const basis=basisEditor(key),group=element('div',undefined,'ve-parameter');
+        input.oninput=()=>{if(busy||destroyed)return;const previous=draft[key];if(input.value.trim()==='')delete draft[key];else {try{draft[key]=fromInput(key,input.value);}catch(_){draft[key]=null;}}if(previous!==draft[key])basis.changed();mark();};
+        wrap.append(input);group.append(wrap,basis.box);fields.append(group);controls[key]=input;
       }
       if(!names.length)fields.append(element('p','当前模型尚无可编辑假设，可先核对数据缺口。','ve-muted'));
     }

@@ -24,7 +24,7 @@ def directory(code):
     # Same public endpoint as AKShare; one bounded recent page avoids unbounded
     # history pagination and requests without timeouts in the third-party helper.
     params={'code':code,'qType':0,'pageSize':100,'pageNo':1,
-        'beginTime':(date.today()-timedelta(days=730)).isoformat(),'endTime':date.today().isoformat()}
+        'beginTime':(date.today()-timedelta(days=365)).isoformat(),'endTime':date.today().isoformat()}
     _,_,raw=web.retrieve('https://reportapi.eastmoney.com/report/list?'+urlencode(params))
     data=json.loads(raw);rows=[]
     for r in data.get('data',[]):
@@ -37,21 +37,24 @@ def directory(code):
             '报告PDF链接':'https://pdf.dfcfw.com/pdf/H3_'+identifier+'_1.pdf'})
     return sorted(rows,key=lambda r:r['日期'],reverse=True)[:30]
 
-def select_reports(rows,limit=4):
-    """Recent different institutions first, then a deep report if available."""
-    eligible=[r for r in rows if r.get('报告PDF链接')]
-    eligible.sort(key=lambda r:str(r.get('日期','')),reverse=True)
-    chosen=[];seen=set()
-    for r in eligible:
-        org=r.get('机构') or '未知机构'
-        if org in seen:continue
-        chosen.append(r);seen.add(org)
-        if len(chosen)>=max(1,limit-1):break
-    deep=next((r for r in eligible if '深度' in str(r.get('报告名称')) and r not in chosen),None)
-    if deep:chosen.append(deep)
-    for r in eligible:
-        if len(chosen)>=limit:break
-        if r not in chosen:chosen.append(r)
+def select_reports(rows,limit=4,as_of=None):
+    from research_freshness import recency
+    at = as_of or date.today()
+    chosen = []
+    for tier in ('preferred','supplement'):
+        eligible = sorted((r for r in rows if r.get('报告PDF链接') and recency(r.get('日期'), at) == tier),
+                          key=lambda r:r['日期'], reverse=True)
+        seen = {r.get('机构') for r in chosen}
+        for row in eligible:
+            if len(chosen) >= max(0, limit-1):
+                break
+            if row.get('机构') not in seen:
+                chosen.append(row)
+                seen.add(row.get('机构'))
+        deep = next((r for r in eligible if '深度' in str(r.get('报告名称')) and r not in chosen), None)
+        if deep and len(chosen) < limit:
+            chosen.append(deep)
+        chosen.extend([r for r in eligible if r not in chosen][:max(0, limit-len(chosen))])
     unique={r['报告PDF链接']:r for r in chosen[:limit]}
     return [{'title':r['报告名称'],'url':r['报告PDF链接'],'published_at':str(r['日期']),
         'provider':r.get('机构'),'kind':'券商研究观点，预测不等于已实现事实'} for r in unique.values()]

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IDOS · 数据查询</title>
+  <link rel="stylesheet" href="/static/research-data.css?v=20261123">
+</head>
+<body class="research-data-page">
+  <header class="site-header"><a class="brand" href="/">IDOS</a><nav data-idos-nav></nav></header>
+  <main id="researchData">
+    <h1>数据查询</h1>
+    <form id="dataSearch">
+      <label>关键词<input id="dataQuery" type="search" maxlength="100" placeholder="美国 CPI、中国潮玩零售额、泡泡玛特海外收入"></label>
+      <label>截至日期<input id="dataCutoff" type="date"></label>
+      <button type="submit">查询</button>
+    </form>
+    <p class="data-hint">按原始口径查看数值、公式、修订记录和引用它的报告。选定日期后只显示该日前可见的已收录版本。</p>
+    <div class="data-examples">
+      <button type="button" data-query="美国 CPI">美国 CPI</button>
+      <button type="button" data-query="中国潮玩零售额">中国潮玩零售额</button>
+      <button type="button" data-query="泡泡玛特海外收入">泡泡玛特海外收入</button>
+    </div>
+    <p id="dataStatus" aria-live="polite"></p>
+    <section id="dataDetail" hidden></section>
+    <section id="dataResults"></section>
+  </main>
+  <script src="/static/research-data.js?v=20261124-cutoff"></script>
+  <script src="/static/site-shell.js?v=20261123-research-data"></script>
+</body>
+</html>
